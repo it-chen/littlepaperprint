@@ -1,0 +1,108 @@
+# AGENTS.md — Printable Tools 仓库操作手册
+
+给后续接手这个仓库的 agent（和人）看的正本。改代码、加工具、更新数据前先读完。
+
+## 产品定位
+
+多国多语言可定制打印工具站。核心差异化是**三轴独立**：
+
+1. **界面语言**（中文 / 日本語 / English，可扩）
+2. **节假日地区**（JP / CN / TW / US，可扩）
+3. **练习纸类型**（田字格 / 四线三格 / ひらがな / 塗り絵 / 闪卡，可扩）
+
+目标用户是海外/多语言家庭（海外华人、在日外国人、国际学校家庭）：他们需要「本地假日 + 母语练习纸」的组合，现有竞品全是单语言绑定本国内容，没人服务这个组合。竞品与关键词调研见 `docs/keywords.md` 和仓库外调研报告（2026-12-15）。
+
+变现假设：免费 + AdSense 流量生意。竞品全部免费不限量无水印，**不要加付费墙/水印/注册墙**，那是自杀。信任标配不可缺：浏览器本地生成（隐私）、矢量清晰、mm 精确、100% 打印说明。
+
+## 架构
+
+- 纯静态站，**无构建步骤**。plain HTML/CSS/JS，相对路径，必须同时能在 `file://` 和 GitHub Pages 子路径（`/printable-tools/`）下工作。
+- **不许引入外部 CDN 依赖**（离线可用、无授权意外、加载快）。字体用系统字体栈。
+- 部署：GitHub Pages 从仓库根目录发布（repo: `it-chen/printable-tools`）。push 到 main 即上线，上线前本地验证（见下）。
+
+```
+index.html            首页（语言切换 + 工具卡片）
+calendar.html         节假日日历生成器
+tianzige.html         田字格/米字格/回宫格/方格
+english-lines.html    英文四线三格
+japanese.html         ひらがな・カタカナ练习
+coloring.html         幼儿塗り絵（原创 SVG 线稿）
+flashcards.html       识字闪卡
+assets/style.css      共享样式 + 打印样式（@media print 只印 .sheet）
+assets/app.js         i18n 字典、语言切换、PT.printSheet、PT.cell 练习格
+assets/holidays.js    节假日规则与逐年数据（见下）
+docs/keywords.md      关键词地图（工具 × 语言）
+docs/roadmap.md       工具 backlog 与优先级
+sitemap.xml / robots.txt
+```
+
+约定：
+
+- 每个工具页结构：`<head>` 标题/meta 含目标关键词 → header（导航 + 语言切换，复制现有页的）→ `.panel.no-print` 控制区 → `.sheet-wrap > .sheet` 预览/打印区 → `.doc.no-print` 说明正文 + FAQ → footer → `assets/app.js` + 页内脚本。
+- 打印：只有 `.sheet` 区域进纸。控制区、说明、导航一律加 `no-print`。纸张/方向用 `PT.printSheet(paper, orientation)` 设置 `@page`。
+- 尺寸一律用 mm 单位写进 inline style，保证打印物理尺寸准确。
+- 用户输入只在浏览器内处理，页面上要明示（`data-i18n="privacy"`）。不许加任何把用户输入发到服务器的功能。
+- i18n：共享 UI 文案走 `assets/app.js` 的 DICT + `data-i18n` 属性；页面专属文案在页内脚本里按语言切换，或以主要受众语言写静态正文（SEO 需要可抓取文本，不要把正文全藏进 JS 字典）。语言偏好存 localStorage `pt-lang`，注意 `file://` 下可能抛错，已做 try/catch，新代码沿用。
+
+## 如何加一个工具
+
+1. 复制一个现有工具页改名，改 title/meta（带目标关键词，见 `docs/keywords.md`）。
+2. 控制区 + `.sheet` 渲染逻辑写在页内脚本；共享能力（练习格 `PT.cell`、转义 `PT.esc`、打印 `PT.printSheet`）不要重复实现。
+3. 首页 `index.html` 的 TOOLS 数组加卡片（三语文案）；所有页面的导航加链接；`assets/app.js` DICT 三语加导航词条。
+4. 页内必须有说明正文 + 3–5 条 FAQ（SEO/AdSense 规则，见下）。
+5. `sitemap.xml` 加 URL；`docs/keywords.md` 加该工具的关键词行；`docs/roadmap.md` 把它从 backlog 移到已上线。
+6. 本地验证（见下）后才 push。
+
+## 如何加一个国家/地区（节假日）
+
+在 `assets/holidays.js` 里实现 `xxHolidays(year)` 返回 `{ "YYYY-MM-DD": {name, type} }`，注册进 `Holidays.get` 和 `regions`，`calendar.html` 的地区下拉加选项。
+
+- 能用法规规则算的（固定日期、第 n 个星期几）就用规则，任意年份可用，参考 JP/US 实现。
+- 逐年行政决定的（调休、補班、彈性放假）**只能逐年录入官方公布数据**，参考 CN/TW 实现；`hasCurated()` 必须如实返回，未录入年份 UI 要警告，绝不猜测标注。
+- type 取值：`holiday` / `off`（CN 休）/ `work`（CN 班）/ `makeup`（TW 補假）/ `observed`（US）。新语义先想清楚徽章怎么显示再加。
+
+## 节假日数据维护（重要）
+
+数据错一次，用户就不回来了。规则：
+
+- **只认官方来源**：日本内閣府「国民の祝日」、中国国务院办公厅节假日安排通知（gov.cn）、台湾行政院人事行政總處「政府行政機關辦公日曆表」、美国 5 U.S.C. §6103 / OPM。新闻站、聚合站只能作线索，录入前与官方原文核对。
+- **每年 11 月**做年度更新：中国次年调休通常 10–11 月公布；台湾次年辦公日曆表通常年中公布；日本春分/秋分在前一年 2 月官报正式公布（规则里的天文近似值要与官报核对，差一天就改成硬编码覆盖）。
+- 录入时在 `holidays.js` 注释里写明来源文号和公布日期（现有 CN/TW 已示范）。
+- 开源数据（holiday-cn、taiwan-holidays 等）可作交叉核对，但不能替代官方核对；引用其数据时注意其许可证。
+
+## 授权规则（重要）
+
+- **KanjiVG**（日语書き順数据）：CC BY-SA 3.0。用了必须署名（© Ulrich Apel）且衍生数据同方式共享。接入書き順功能时，页面上要放署名，数据文件保留许可证说明。
+- **Make Me a Hanzi**（汉字笔顺）：开源项目，接入前查其当前许可证（数据含 Arphic 字体衍生部分，条款需逐项确认），确认前不要上线笔顺分解功能。
+- **字体**：只用系统字体或 SIL OFL 等明确可商用嵌入的字体（如 Klee One、Zen Maru Gothic、BIZ UD 系）。描红/点线字体尤其要查授权，不许拿来路不明的字体文件进仓库。
+- **线稿/图片**：塗り絵线稿必须是原创（本站 SVG 均为手写原创）或明确可商用的素材；不许描摹现有卡通形象（版权角色一律不碰）。
+- Emoji 可用系统 emoji 字符，不打包第三方 emoji 图片集。
+
+## SEO 规则
+
+- 每个工具页必须有**可抓取的说明正文 + FAQ**（竞品普遍有长篇教程；纯工具壳在 Google 和 AdSense 眼里是低价值内容，这是 TestNihongo 审核被拒的教训）。
+- title/meta description 带目标关键词（查 `docs/keywords.md`），三语关键词自然混排，不堆砌。
+- 日历做**年份页**：每年 11 月前确保次年日历内容就绪（标题/文案含年份），这是季节流量最大入口。后续可拆 `/calendar-2028.html` 等静态年份落地页。
+- 长尾预生成页（常见姓名描红页、连假说明页）是已验证打法，见 roadmap。
+- 新页面上线后同步 sitemap.xml；域名变更时全局替换 sitemap/robots 里的占位域名 `https://it-chen.github.io/printable-tools/`。
+
+## 打印质量规则
+
+- 格子/行高用 mm 精确设定，打印 100% 时尺子量得准；页面上必须提示「实际大小/100%，不要适合页面」。
+- 线条用矢量（CSS border / SVG），不许用位图凑数。描红字用浅色文字而非图片。
+- 每月/每张图分页用 `page-break-after: always`，最后一页 `auto`，避免打出空白页。
+- 改打印相关代码后，至少用浏览器打印预览检查一遍（或导出 PDF 量尺寸）。
+
+## 本地验证
+
+```bash
+cd printable-site
+node --check assets/app.js && node --check assets/holidays.js   # JS 语法
+python3 -m http.server 8000   # 然后逐页打开检查渲染与控制台报错
+```
+
+页内脚本改动后，把脚本抽出来 `node --check` 或直接在浏览器控制台确认无报错。节假日规则改动后，抽查已知年份：如 2027 日本振替休日（3/22？以官报为准核对）、2027 中国春节连休与调休上班日、2027 台湾補假日。
+
+## 路线图
+
+见 `docs/roadmap.md`。大方向已定（用户授权不用逐项等决策）：先把 MVP 工具做扎实吃 SEO，按 Search Console 真实查询词决定扩哪个国家/工具，不拍脑袋扩功能。
