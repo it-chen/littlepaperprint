@@ -1,4 +1,4 @@
-# AGENTS.md — Printable Tools 仓库操作手册
+# AGENTS.md — Little Paper World（仓库 printable-tools）操作手册
 
 给后续接手这个仓库的 agent（和人）看的正本。改代码、加工具、更新数据前先读完。
 
@@ -32,6 +32,9 @@ name-tracing.html     姓名描红（英四线/中田字格/日十字格，v0.2�
 genkouyoushi.html    原稿用紙（400/200字詰め、縦横、流し込み）
 math.html            幼儿数学（10/20以内加减法+答案页、数字描红）
 habit-chart.html     习惯打卡表（一周/一月、星星奖励）
+kindergarten.html    入园入学准备包（6页组合包）
+weekly.html          Weekly Print Club 每周主题包
+passport.html        多语言护照免费样本（3页）
 coloring.html         幼儿塗り絵（原创 SVG 线稿，冻结开发只观察数据）
 flashcards.html       识字闪卡（降级维护）
 about.html / contact.html / privacy.html  AdSense 就绪三页（三语正文）

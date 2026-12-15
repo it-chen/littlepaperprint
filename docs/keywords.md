@@ -103,3 +103,34 @@
 2. 每个工具页 title/meta 已按上表主攻词写好；新工具上线时先在本表登记词再写页面。
 3. 上线 4–6 周后用 Search Console 真实查询词修订本表：有曝光无点击的改 title，有点击的扩长尾页（如姓名描红预生成页）。
 4. Google 分析（GA4）与 Search Console 接入后，把「关键词 → 落地页 → 打印点击」做成固定复盘；在此之前不凭感觉扩词。
+
+## 入园准备包 kindergarten.html（2026-12-15 建成，待集成导航/首页/sitemap）
+
+产品形态页（idea 碰撞押注②Kindergarten Readiness）：6 页组合包（清单/自我介绍卡/名字描红/数字描红/三语情绪卡/老师卡），免费样本。
+
+| 语言 | 词 | 备注 |
+|---|---|---|
+| zh-CN | 入园准备清单打印 / 入园入学准备 / 幼儿园入园物品清单 | 8–9月与1–2月双峰 |
+| ja | 入園準備 チェックリスト 無料 / 入園 持ち物 リスト 印刷 / 自己紹介カード 幼稚園 | 1–4月入園季尖峰；上履き・給食袋为日本版差异点 |
+| en | kindergarten readiness printable / kindergarten supplies checklist / all about me printable | 英文成熟类目，靠三语情绪卡差异化 |
+| zh-TW | 幼稚園入學準備 清單 列印 | 繁体长尾 |
+
+## 每周练习包 weekly.html（2026-12-15 建成，待集成）
+
+产品形态页（押注①主题打印包/Weekly Print Club）：首期 Animals，三语同主题 5 页，THEME 数据对象换期。
+
+| 语言 | 词 | 备注 |
+|---|---|---|
+| en | weekly printable pack for kids / animal worksheets preschool printable | 主题词随期轮换（animals/food/colors…） |
+| zh-CN | 每周练习包 幼儿 / 动物主题练习纸打印 | 家长群分享属性 |
+| ja | 週間プリント 幼児 / どうぶつ なぞり書き プリント | 与ひらがな页内链 |
+
+## 多语言护照 passport.html（2026-12-15 建成，待集成）
+
+产品形态页（押注③Multilingual Passport）：免费样本 3 页（封面/我的语言/学习印章），完整版计划中。
+
+| 语言 | 词 | 备注 |
+|---|---|---|
+| en | multilingual passport for kids printable / bilingual kids activity book | 跨文化家庭精准长尾，竞品少 |
+| zh-CN | 多语言护照 儿童 / 双语宝宝成长记录打印 | 海外华人家庭 |
+| ja | ことばのパスポート 子ども / バイリンガル 育児 プリント | 在日外国人家庭 |

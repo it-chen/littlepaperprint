@@ -67,3 +67,10 @@
 - 每年 11 月：更新 CN/TW 次年假日数据 + 日历年份页文案（见 AGENTS.md 数据维护）。
 - AdSense 申请时机：About/Contact/Privacy 已于 v0.2 补齐；待内容页与流量达标后再申请，避免重蹈低价值内容审核。
 - 数据事件：接入 GA4 后埋 pdf_download_success（打印点击）事件，与 Search Console 查询词一起复盘（review 建议）。
+
+## 产品形态页（2026-12-15 idea 碰撞第二轮押注，已建成待集成）
+
+- 入园入学准备包 `kindergarten.html`（6 页组合包：三版本清单含日本上履き・給食袋/自我介绍卡/名字描红/数字1–10/三语情绪卡/老师卡）——免费样本，待 parent 集成导航/首页/sitemap/app.js 词条
+- Weekly Print Club `weekly.html`（首期 Animals 三语同主题 5 页，THEME 对象换期）——后续主题与整季合集包为验证后事项
+- 多语言护照 `passport.html`（免费样本 3 页：封面/我的语言/学习印章）——完整版 12 页为验证后事项
+- 变现验证顺序（90 天）：主题包/入园包/护照先以免费样本测打印与分享，再决定数字包（Etsy/Gumroad 等第三方平台处理交易）与联盟位；不做订阅、不自建支付

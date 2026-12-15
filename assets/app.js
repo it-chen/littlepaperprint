@@ -1,14 +1,19 @@
-/* Printable Tools — shared UI: i18n dictionary, language toggle, print helper.
+/* Little Paper World — shared UI: i18n dictionary, language toggle, print helper.
    All generation happens in the browser; user input is never uploaded. */
 (function () {
   "use strict";
 
   var DICT = {
     zh: {
-      siteName: "打印工具箱",
+      siteName: "Little Paper World",
       tagline: "田字格・姓名描红・节假日日历，免费定制打印",
       navHome: "首页", navCalendar: "日历", navTianzige: "田字格", navEnglish: "四线三格",
       navJapanese: "日语练习", navNameTracing: "姓名描红", navGenkouyoushi: "原稿用紙", navMath: "数学练习", navHabit: "习惯打卡", navColoring: "涂色画", navFlashcards: "闪卡",
+      navKindergarten: "入园准备包", navWeekly: "每周练习包", navPassport: "多语言护照",
+      featSectionTitle: "和孩子一起完成的纸上小事", featWeeklyTitle: "本周主题打印包",
+      featWeeklyDesc: "每周一个主题：姓名描红、田字格、假名、数字、观察任务，一周五张纸，打印出来就能陪孩子做。",
+      featKinderTitle: "入园准备包", featKinderDesc: "入园入学前要练的都在一包里：我的名字、数字、生活自理清单、物品配对、自我介绍卡。",
+      featPassportTitle: "多语言护照", featPassportDesc: "孩子自己的语言探索护照：我认识的汉字、会写的假名、学会的英文单词，盖章记录每一步成长。",
       navAbout: "关于", navContact: "联系", navPrivacy: "隐私政策", relatedTitle: "相关工具",
       print: "打印 / 保存 PDF",
       privacy: "所有内容都在你的浏览器里生成，不上传服务器。打印时请选「实际大小 / 100%」，不要选「适合页面」，格子尺寸才准确。",
@@ -16,10 +21,15 @@
       footerNote: "免费 · 免注册 · 无水印。节假日数据请以各国官方公布为准。"
     },
     ja: {
-      siteName: "プリント工房",
+      siteName: "Little Paper World",
       tagline: "名前なぞり書き・ひらがな練習・祝日カレンダーを無料で印刷",
       navHome: "ホーム", navCalendar: "カレンダー", navTianzige: "田字格（漢字）", navEnglish: "英語4線",
       navJapanese: "ひらがな練習", navNameTracing: "名前なぞり書き", navGenkouyoushi: "原稿用紙", navMath: "算数プリント", navHabit: "お支度チェック", navColoring: "塗り絵", navFlashcards: "フラッシュカード",
+      navKindergarten: "入園準備パック", navWeekly: "週間プリント", navPassport: "ことばのパスポート",
+      featSectionTitle: "お子さんと一緒に作る、紙の小さな冒険", featWeeklyTitle: "今週のテーマプリント",
+      featWeeklyDesc: "毎週テーマが変わります。名前なぞり書き・漢字・ひらがな・数字・観察ミッション、1週間分を印刷してすぐ遊べます。",
+      featKinderTitle: "入園準備パック", featKinderDesc: "入園・入学前に練習したいことが全部入り。名前・数字・身の回りのチェックリスト・持ち物マッチング・自己紹介カード。",
+      featPassportTitle: "ことばのパスポート", featPassportDesc: "お子さん専用の言語探検パスポート。覚えた漢字、書けるひらがな、英語の単語にスタンプを押して成長を記録。",
       navAbout: "このサイトについて", navContact: "お問い合わせ", navPrivacy: "プライバシー", relatedTitle: "関連ツール",
       print: "印刷 / PDF保存",
       privacy: "すべてブラウザ内で生成され、サーバーに送信されません。印刷時は「実際のサイズ / 100%」を選んでください（「用紙に合わせる」だとマスの大きさが変わります）。",
@@ -27,10 +37,15 @@
       footerNote: "無料・登録不要・透かしなし。祝日は各国の公式発表をご確認ください。"
     },
     en: {
-      siteName: "Printable Tools",
+      siteName: "Little Paper World",
       tagline: "Name tracing, handwriting grids & holiday calendars — free to customize and print",
       navHome: "Home", navCalendar: "Calendar", navTianzige: "Hanzi Grid", navEnglish: "English Lines",
       navJapanese: "Japanese Kana", navNameTracing: "Name Tracing", navGenkouyoushi: "Manuscript Paper", navMath: "Math Worksheets", navHabit: "Habit Chart", navColoring: "Coloring", navFlashcards: "Flashcards",
+      navKindergarten: "Kindergarten Pack", navWeekly: "Weekly Print Club", navPassport: "Language Passport",
+      featSectionTitle: "Little paper projects to do together", featWeeklyTitle: "Weekly Print Club",
+      featWeeklyDesc: "One theme a week: name tracing, character grids, kana, numbers and a look-and-find mission — five sheets, ready to print.",
+      featKinderTitle: "Kindergarten Readiness Pack", featKinderDesc: "Everything to practise before starting school: my name, numbers, self-care checklist, matching cards and an all-about-me page.",
+      featPassportTitle: "Multilingual Passport", featPassportDesc: "Your child's own language explorer passport: characters they know, kana they can write, English words they've learned — stamped as they grow.",
       navAbout: "About", navContact: "Contact", navPrivacy: "Privacy", relatedTitle: "Related tools",
       print: "Print / Save PDF",
       privacy: "Everything is generated in your browser and never uploaded. Print at “Actual size / 100%”, not “Fit to page”, so grid sizes stay exact.",
