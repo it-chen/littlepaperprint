@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://it-chen.github.io/printable-tools/sitemap.xml

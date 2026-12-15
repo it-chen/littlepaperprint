@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>幼儿涂色画打印｜塗り絵 無料 幼児 大轮廓线稿 Toddler Coloring Pages</title>
+<meta name="description" content="免费幼儿涂色画：猫、鱼、汽车、房子、苹果、星星、电车、蝴蝶、恐龙、火箭，大轮廓粗线条适合2-5岁，单张或整套打印。幼児向け塗り絵無料印刷。Free toddler coloring pages.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site no-print"><div class="wrap">
+  <a class="logo" href="index.html">🖨 <span data-i18n="siteName">打印工具箱</span></a>
+  <nav class="main">
+    <a href="calendar.html" data-i18n="navCalendar">日历</a>
+    <a href="tianzige.html" data-i18n="navTianzige">田字格</a>
+    <a href="english-lines.html" data-i18n="navEnglish">四线三格</a>
+    <a href="japanese.html" data-i18n="navJapanese">日语练习</a>
+    <a href="coloring.html" data-i18n="navColoring">涂色画</a>
+    <a href="flashcards.html" data-i18n="navFlashcards">闪卡</a>
+  </nav>
+  <div class="lang-toggle">
+    <button data-lang="zh">中文</button><button data-lang="ja">日本語</button><button data-lang="en">English</button>
+  </div>
+</div></header>
+
+<div class="wrap"><main class="tool">
+  <h1 class="no-print">🎨 幼儿涂色画 <small style="color:var(--muted);font-size:15px">塗り絵 / Coloring Pages</small></h1>
+  <p class="lede no-print">为 2–5 岁幼儿设计的大轮廓粗线稿，区域大、好涂、不容易涂出界。选一张打印，或整套一次打印装订成涂色册。线稿均为本站原创绘制。</p>
+
+  <section class="panel no-print">
+    <div class="controls">
+      <label class="field">选择图案<select id="pick"></select></label>
+      <label class="field check"><input type="checkbox" id="showName" checked> 印名字栏</label>
+      <button class="btn" id="printBtn" data-i18n="print">🖨 打印 / 保存 PDF</button>
+    </div>
+    <p class="privacy" data-i18n="privacy"></p>
+  </section>
+
+  <div class="sheet-wrap"><div class="sheet" id="sheet"></div></div>
+
+  <section class="doc no-print">
+    <h2>涂色对幼儿有什么好处</h2>
+    <p>涂色练习手部小肌肉和手眼协调，是握笔写字的前置训练；大区域、粗轮廓的设计让低龄孩子容易获得「涂满了」的成就感。建议用粗蜡笔或可水洗彩笔，纸张选稍厚的（100g 以上）不容易透色。</p>
+    <h2>常见问题 FAQ</h2>
+    <details><summary>可以整套打印吗？</summary><p>图案选「全部」即可，每张一页。打印后用订书机装订就是一本涂色册。</p></details>
+    <details><summary>可以在幼儿园/教室里用吗？</summary><p>可以，家庭和教室使用都免费。请不要把线稿打包转售。</p></details>
+    <details><summary>会有更多图案吗？</summary><p>会，季节主题（圣诞、万圣节、樱花）和交通工具、动物系列都在开发计划中。</p></details>
+  </section>
+</main></div>
+
+<footer class="site no-print"><div class="wrap"><span data-i18n="footerNote"></span></div></footer>
+
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var S = 'fill="none" stroke="#111" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"';
+  var F = 'fill="#fff" stroke="#111" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"';
+  function svg(inner) { return '<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">' + inner + "</svg>"; }
+
+  var ART = [
+    { id: "cat", zh: "小猫", ja: "ねこ", en: "Cat", art: svg(
+      '<path ' + F + ' d="M110 130 L95 45 L175 85"/><path ' + F + ' d="M290 130 L305 45 L225 85"/>' +
+      '<circle ' + F + ' cx="200" cy="200" r="120"/>' +
+      '<circle cx="155" cy="185" r="10" fill="#111"/><circle cx="245" cy="185" r="10" fill="#111"/>' +
+      '<path ' + S + ' d="M188 225 L212 225 L200 242 Z"/>' +
+      '<path ' + S + ' d="M200 242 Q200 262 178 262 M200 242 Q200 262 222 262"/>' +
+      '<path ' + S + ' d="M60 215 L125 228 M65 255 L128 248 M340 215 L275 228 M335 255 L272 248"/>') },
+    { id: "fish", zh: "小鱼", ja: "さかな", en: "Fish", art: svg(
+      '<path ' + F + ' d="M60 200 Q160 90 270 200 Q160 310 60 200 Z"/>' +
+      '<path ' + F + ' d="M270 200 L355 120 Q335 200 355 280 Z"/>' +
+      '<circle cx="130" cy="180" r="11" fill="#111"/>' +
+      '<path ' + S + ' d="M185 140 Q215 200 185 260"/>' +
+      '<circle ' + S + ' cx="95" cy="95" r="16"/><circle ' + S + ' cx="140" cy="60" r="11"/><circle ' + S + ' cx="75" cy="140" r="9"/>') },
+    { id: "car", zh: "小汽车", ja: "くるま", en: "Car", art: svg(
+      '<path ' + F + ' d="M45 265 L45 225 Q45 205 75 200 L120 195 L160 130 Q168 115 190 115 L265 115 Q285 115 298 135 L325 195 L345 200 Q360 205 360 228 L360 265"/>' +
+      '<path ' + S + ' d="M45 265 L360 265"/><path ' + S + ' d="M205 122 L205 195 M128 195 L168 130 L190 130"/>' +
+      '<circle ' + F + ' cx="115" cy="272" r="34"/><circle ' + F + ' cx="295" cy="272" r="34"/>' +
+      '<circle cx="115" cy="272" r="12" fill="#111"/><circle cx="295" cy="272" r="12" fill="#111"/>') },
+    { id: "house", zh: "小房子", ja: "おうち", en: "House", art: svg(
+      '<path ' + F + ' d="M70 190 L200 70 L330 190"/><rect ' + F + ' x="100" y="190" width="200" height="150"/>' +
+      '<rect ' + F + ' x="175" y="255" width="52" height="85"/><circle cx="215" cy="300" r="6" fill="#111"/>' +
+      '<rect ' + F + ' x="120" y="220" width="42" height="42"/><rect ' + F + ' x="242" y="220" width="42" height="42"/>' +
+      '<path ' + S + ' d="M141 220 L141 262 M120 241 L162 241 M263 220 L263 262 M242 241 L284 241"/>' +
+      '<circle ' + S + ' cx="200" cy="150" r="20"/>') },
+    { id: "apple", zh: "苹果", ja: "りんご", en: "Apple", art: svg(
+      '<path ' + F + ' d="M200 140 Q150 95 105 140 Q60 185 85 270 Q110 350 165 340 Q185 335 200 335 Q215 335 235 340 Q290 350 315 270 Q340 185 295 140 Q250 95 200 140 Z"/>' +
+      '<path ' + S + ' d="M200 140 Q200 95 228 68"/>' +
+      '<path ' + F + ' d="M228 68 Q285 45 305 85 Q270 122 228 100 Z"/>') },
+    { id: "star", zh: "星星", ja: "ほし", en: "Star", art: svg(
+      '<path ' + F + ' d="M200 45 L245 155 L362 162 L270 235 L300 350 L200 285 L100 350 L130 235 L38 162 L155 155 Z"/>' +
+      '<circle cx="172" cy="205" r="9" fill="#111"/><circle cx="228" cy="205" r="9" fill="#111"/>' +
+      '<path ' + S + ' d="M172 238 Q200 262 228 238"/>') },
+    { id: "train", zh: "电车", ja: "でんしゃ", en: "Train", art: svg(
+      '<rect ' + F + ' x="70" y="95" width="260" height="175" rx="26"/>' +
+      '<rect ' + F + ' x="95" y="125" width="92" height="70" rx="10"/><rect ' + F + ' x="213" y="125" width="92" height="70" rx="10"/>' +
+      '<circle ' + F + ' cx="120" cy="238" r="15"/><circle ' + F + ' cx="280" cy="238" r="15"/>' +
+      '<path ' + S + ' d="M70 270 L330 270 M110 270 L85 320 M290 270 L315 320 M55 335 L345 335"/>' +
+      '<path ' + S + ' d="M165 95 L200 55 L235 95"/>') },
+    { id: "butterfly", zh: "蝴蝶", ja: "ちょうちょ", en: "Butterfly", art: svg(
+      '<ellipse ' + F + ' cx="125" cy="150" rx="85" ry="62" transform="rotate(-24 125 150)"/>' +
+      '<ellipse ' + F + ' cx="275" cy="150" rx="85" ry="62" transform="rotate(24 275 150)"/>' +
+      '<ellipse ' + F + ' cx="135" cy="272" rx="68" ry="52" transform="rotate(20 135 272)"/>' +
+      '<ellipse ' + F + ' cx="265" cy="272" rx="68" ry="52" transform="rotate(-20 265 272)"/>' +
+      '<ellipse ' + F + ' cx="200" cy="215" rx="20" ry="95"/>' +
+      '<circle ' + F + ' cx="200" cy="105" r="24"/>' +
+      '<path ' + S + ' d="M188 88 Q160 45 128 42 M212 88 Q240 45 272 42"/>' +
+      '<circle cx="125" cy="150" r="17" fill="none" stroke="#111" stroke-width="6"/>' +
+      '<circle cx="275" cy="150" r="17" fill="none" stroke="#111" stroke-width="6"/>') },
+    { id: "dino", zh: "恐龙", ja: "きょうりゅう", en: "Dinosaur", art: svg(
+      '<path ' + F + ' d="M70 330 L70 250 Q70 205 120 198 L185 190 Q205 110 268 82 Q322 58 348 92 Q368 118 338 138 L300 152 Q312 205 300 255 L300 330 L252 330 L248 282 Q205 298 158 288 L152 330 Z"/>' +
+      '<circle cx="318" cy="102" r="9" fill="#111"/>' +
+      '<path ' + S + ' d="M300 132 Q325 140 345 128"/>' +
+      '<path ' + S + ' d="M150 192 L168 158 L192 190 M205 178 L228 142 L248 176"/>' +
+      '<circle ' + S + ' cx="150" cy="240" r="17"/><circle ' + S + ' cx="225" cy="232" r="13"/>') },
+    { id: "rocket", zh: "火箭", ja: "ロケット", en: "Rocket", art: svg(
+      '<path ' + F + ' d="M200 35 Q262 105 262 205 L262 262 L138 262 L138 205 Q138 105 200 35 Z"/>' +
+      '<circle ' + F + ' cx="200" cy="165" r="34"/>' +
+      '<path ' + F + ' d="M138 215 Q88 262 82 330 L138 300 Z"/><path ' + F + ' d="M262 215 Q312 262 318 330 L262 300 Z"/>' +
+      '<path ' + S + ' d="M168 262 L168 300 Q200 345 232 300 L232 262"/>' +
+      '<path ' + S + ' d="M70 95 L70 125 M55 110 L85 110 M330 70 L330 100 M315 85 L345 85"/>') }
+  ];
+
+  function buildOptions() {
+    var lang = PT.lang();
+    var allLabel = { zh: "全部（整套打印）", ja: "全部（まとめて印刷）", en: "All (print the set)" }[lang];
+    var cur = $("pick").value || "cat";
+    $("pick").innerHTML = ART.map(function (a) {
+      return '<option value="' + a.id + '">' + PT.esc(a[lang] || a.en) + "</option>";
+    }).join("") + '<option value="all">' + allLabel + "</option>";
+    $("pick").value = cur;
+  }
+  function render() {
+    buildOptions();
+    var lang = PT.lang();
+    var pick = $("pick").value;
+    var items = pick === "all" ? ART : ART.filter(function (a) { return a.id === pick; });
+    $("sheet").innerHTML = items.map(function (a) {
+      var head = $("showName").checked
+        ? '<div class="sheet-head"><span>' + PT.t("name") + '：<span class="fill"></span></span><span>' + PT.t("date") + '：<span class="fill"></span></span></div>'
+        : "";
+      return '<div class="color-page">' + head + a.art +
+        '<div class="cap">' + PT.esc(a[lang] || a.en) + "</div></div>";
+    }).join("");
+  }
+  ["pick", "showName"].forEach(function (id) {
+    $(id).addEventListener("input", render); $(id).addEventListener("change", render);
+  });
+  document.addEventListener("pt-lang-change", render);
+  $("printBtn").addEventListener("click", function () { PT.printSheet("A4", "portrait"); });
+  PT.onReady(render);
+})();
+</script>
+</body>
+</html>

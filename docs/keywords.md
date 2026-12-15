@@ -1,0 +1,70 @@
+# 关键词地图（工具 × 语言）
+
+> ⚠️ 重要说明：本站暂无关键词工具账号（如 Google Keyword Planner / Ahrefs），下表**没有实测搜索量**。词条来自 2026-12-15 竞品调研的 SERP 观察（竞品页面标题/文案实际在吃的词）+ 需求意图推演，饱和度为定性判断。拿到 Search Console / Keyword Planner 数据后，用真实查询词和量级修订本表，再决定扩词顺序。
+
+## 总格局
+
+- **头部词已饱和**（首页全是专用域名和成熟工具站）：`printable calendar`、`calendar maker`、`handwriting worksheet generator`、`田字格生成器`、`カレンダー 印刷 無料`。不硬碰，只作页面文案覆盖。
+- **机会在长尾 + 季节词 + 跨国组合词**：带年份、带地区假日名、带具体场景的词；以及没人做的组合（如中文界面查日本祝日）。
+- **季节性**：日历 11–1 月峰值（提前一年布局年份页）；练习纸常青，日本 4 月入学季、英文 8–9 月开学季有小峰；塗り絵节日前（圣诞/万圣节/新年）有峰。
+
+## 日历 calendar.html
+
+| 语言 | 头部词（饱和） | 长尾/季节词（主攻） | 备注 |
+|---|---|---|---|
+| ja | カレンダー 印刷 無料 | 2027 カレンダー 印刷 祝日入り / 六曜入りカレンダー 印刷 / 月曜始まり カレンダー / 年度カレンダー 4月始まり / 祝日カレンダー 自作 | 日本竞品以 Excel/PDF 静态模板为主，在线生成器弱 |
+| zh-CN | 日历打印 / 2027年日历 | 2027日历打印 调休 / 法定节假日日历 打印 / 带农历日历打印（待农历功能）/ 学年日历 打印 | 调休标注是刚需，竞品 hcju 已做深 |
+| zh-TW | 行事曆 列印 | 2027 行事曆 列印 補假 / 國定假日 行事曆 PDF / 連假 行事曆 | 台湾以懶人包文章+静态下载为主 |
+| en | printable calendar / calendar maker | printable calendar with holidays 2027 / school year calendar printable / calendar with Japanese holidays（跨国组合）/ China holidays calendar English | 英文圈竞品假日以欧美为主，亚洲假日英文页是空白 |
+
+跨国组合词（差异化，竞品无人覆盖）：`日本祝日 日历 中文`、`在日华人 日历`、`Japanese holidays calendar Chinese`、`中国节假日 英文日历`。这类词量小但意图极准，适合做说明页/FAQ 承接。
+
+## 田字格 tianzige.html
+
+| 语言 | 词 | 备注 |
+|---|---|---|
+| zh-CN | 田字格打印 / 田字格生成器 / 米字格打印 / 回宫格 / 汉字描红字帖 / 生字练习纸 / 姓名描红 汉字 | 头部有 DeerTools、printabletoolkit；拼音田字格是独立大词，待功能上线后单独建页 |
+| zh-TW | 田字格 列印 / 國字練習 / 注音田字格（待注音功能） | 台湾用注音不用拼音，功能差异点 |
+| ja | 漢字 練習 マス / 中国語 漢字 プリント | 在日华人孩子学中文场景 |
+| en | Chinese character practice grid / tianzige printable / hanzi tracing worksheet | 海外中文学校/华人家庭 |
+
+## 英文四线三格 english-lines.html
+
+| 语言 | 词 | 备注 |
+|---|---|---|
+| zh-CN | 四线三格打印 / 四线三格 空白 A4 / 英语字帖生成器 / 英语描红 | 「空白四线三格」是明确长尾 |
+| ja | 英語 4線 プリント / アルファベット なぞり書き | 日本小学英语必修后需求涨 |
+| en | four line handwriting paper printable / three line paper / dotted third paper / name tracing worksheet generator | name tracing 是英文圈最热单品，后续单独建姓名描红页 |
+
+## 日语练习 japanese.html
+
+| 语言 | 词 | 备注 |
+|---|---|---|
+| ja | ひらがな なぞり書き プリント 無料 / 名前 なぞり書き プリント / カタカナ 練習 プリント / 書き順 プリント（待書き順功能） | 「名前なぞり書き」已被竞品验证是强需求；4 月入学季峰值 |
+| zh-CN | 日语五十音练习纸 / ひらがな描红 | 中国日语学习者 |
+| en | hiragana practice sheet printable / katakana tracing worksheet | JLPT 学习者，可与 TestNihongo 互导（需用户确认再互链） |
+
+## 塗り絵 coloring.html
+
+| 语言 | 词 | 备注 |
+|---|---|---|
+| ja | 塗り絵 無料 幼児 / ぬりえ 印刷 2歳 3歳 / 塗り絵 クリスマス（季节） | 年龄词（2歳/3歳）意图准；季节主题提前 1 个月上 |
+| zh-CN | 幼儿涂色画打印 / 儿童涂色 2岁 3岁 / 简笔画涂色 | |
+| zh-TW | 著色畫 列印 幼兒 / 塗色圖 | |
+| en | toddler coloring pages printable / coloring pages for 2 year olds / simple coloring pages | 大词饱和，靠年龄+主题长尾 |
+
+## 闪卡 flashcards.html
+
+| 语言 | 词 | 备注 |
+|---|---|---|
+| zh-CN | ABC识字卡打印 / 拼音卡片打印 / 数字卡片 幼儿 / 汉字闪卡 | 拼音卡是中文圈特有需求 |
+| ja | フラッシュカード 印刷 無料 / あいうえお カード / アルファベット カード | |
+| en | printable flashcards ABC / alphabet flashcards printable / number flashcards | |
+| zh-TW | 注音卡 列印 / ㄅㄆㄇ 卡片（待注音卡功能） | 台湾注音符号卡是明确空白 |
+
+## 执行顺序建议
+
+1. 日历年份页先行（季节流量）：每年 11 月前更新次年标题/文案与 CN/TW 数据。
+2. 每个工具页 title/meta 已按上表主攻词写好；新工具上线时先在本表登记词再写页面。
+3. 上线 4–6 周后用 Search Console 真实查询词修订本表：有曝光无点击的改 title，有点击的扩长尾页（如姓名描红预生成页）。
+4. Google 分析（GA4）与 Search Console 接入后，把「关键词 → 落地页 → 打印点击」做成固定复盘；在此之前不凭感觉扩词。

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ひらがな・カタカナ練習プリント作成｜なぞり書き 無料印刷 Japanese Kana Practice</title>
+<meta name="description" content="ひらがな・カタカナのなぞり書きプリントを無料で作成・印刷。五十音表から選ぶか名前を自由入力、お手本→うすい字→空白マス、十字補助線つき、縦書き・横書き対応。日语假名练习纸生成器。Hiragana katakana tracing sheets.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site no-print"><div class="wrap">
+  <a class="logo" href="index.html">🖨 <span data-i18n="siteName">打印工具箱</span></a>
+  <nav class="main">
+    <a href="calendar.html" data-i18n="navCalendar">日历</a>
+    <a href="tianzige.html" data-i18n="navTianzige">田字格</a>
+    <a href="english-lines.html" data-i18n="navEnglish">四线三格</a>
+    <a href="japanese.html" data-i18n="navJapanese">日语练习</a>
+    <a href="coloring.html" data-i18n="navColoring">涂色画</a>
+    <a href="flashcards.html" data-i18n="navFlashcards">闪卡</a>
+  </nav>
+  <div class="lang-toggle">
+    <button data-lang="zh">中文</button><button data-lang="ja">日本語</button><button data-lang="en">English</button>
+  </div>
+</div></header>
+
+<div class="wrap"><main class="tool">
+  <h1 class="no-print">あ ひらがな・カタカナ練習プリント</h1>
+  <p class="lede no-print">五十音の行を選ぶか、お子さんの名前などを自由入力してください。1字ごとに「お手本 → うすい字（なぞり書き）→ 空白マス」の順に並びます。十字の補助線つきで、マスの大きさはmm単位で調整できます。</p>
+
+  <section class="panel no-print">
+    <div class="controls">
+      <label class="field">プリセット<select id="preset">
+        <option value="hira-basic">ひらがな 五十音（清音）</option>
+        <option value="kata-basic">カタカナ 五十音（清音）</option>
+        <option value="hira-daku">ひらがな 濁点・半濁点</option>
+        <option value="custom">自由入力（名前など）</option>
+      </select></label>
+      <label class="field wide">自由入力（プリセットが「自由入力」のときに使います）
+        <input type="text" id="customText" value="さくら" maxlength="40"></label>
+      <label class="field">マスの大きさ <span id="sizeVal">22</span> mm
+        <input type="range" id="size" min="14" max="34" step="1" value="22"></label>
+      <label class="field">なぞりマス数<input type="number" id="traces" value="2" min="0" max="8" style="width:70px"></label>
+      <label class="field">空白マス数<input type="number" id="blanks" value="3" min="0" max="8" style="width:70px"></label>
+      <label class="field check"><input type="checkbox" id="vertical"> 縦書き（右から左）</label>
+      <label class="field check"><input type="checkbox" id="showHead" checked> 名前・日付欄</label>
+      <button class="btn" id="printBtn" data-i18n="print">🖨 印刷 / PDF保存</button>
+    </div>
+    <p class="privacy" data-i18n="privacy"></p>
+  </section>
+
+  <div class="sheet-wrap"><div class="sheet" id="sheet"></div></div>
+
+  <section class="doc no-print">
+    <h2>使い方とコツ</h2>
+    <p>年長さん〜小学1年生のひらがな練習に。まずは自分の名前から始めるのがおすすめです（「自由入力」に名前を入れてください）。マスは年長さんなら25〜30mm、慣れてきたら20mm前後が目安です。十字の補助線は、文字のバランス（中心の位置）を覚える助けになります。</p>
+    <h2>書き順について（正直なお知らせ）</h2>
+    <p>現在のバージョンでは書き順の段階表示（1画ずつ増えるマス）はまだ入っていません。書き順データ（KanjiVG、CC BY-SA）を使った段階表示は開発ロードマップに入れており、対応次第このページに追加します。それまでは、お手本を見ながら書き順を声に出して確認する使い方がおすすめです。</p>
+    <h2>よくある質問 FAQ</h2>
+    <details><summary>コンビニで印刷できますか？</summary><p>「印刷 / PDF保存」でPDFを保存し、コンビニのネットプリントに登録すれば印刷できます。倍率は100%（実際のサイズ）を選んでください。</p></details>
+    <details><summary>漢字も入れられますか？</summary><p>自由入力に漢字を入れればそのまま並びます。ただし書き順表示は未対応です（上記参照）。</p></details>
+    <details><summary>入力した名前は送信されますか？</summary><p>されません。すべてブラウザ内で生成されます。</p></details>
+  </section>
+</main></div>
+
+<footer class="site no-print"><div class="wrap"><span data-i18n="footerNote"></span></div></footer>
+
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var PRESETS = {
+    "hira-basic": "あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをん",
+    "kata-basic": "アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン",
+    "hira-daku": "がぎぐげござじずぜぞだぢづでどばびぶべぼぱぴぷぺぽゃゅょっ"
+  };
+  function render() {
+    var size = parseInt($("size").value, 10);
+    var traces = Math.max(0, parseInt($("traces").value, 10) || 0);
+    var blanks = Math.max(0, parseInt($("blanks").value, 10) || 0);
+    $("sizeVal").textContent = size;
+    var preset = $("preset").value;
+    var text = preset === "custom" ? $("customText").value.replace(/\s/g, "") : PRESETS[preset];
+    var chars = Array.from(text || "あ");
+    var head = "";
+    if ($("showHead").checked) {
+      head = '<div class="sheet-head"><span>' + PT.t("name") + '：<span class="fill"></span></span>' +
+        '<span>' + PT.t("date") + '：<span class="fill"></span></span></div>';
+    }
+    var body = chars.map(function (ch) {
+      var row = '<div class="cell-row">' + PT.cell("cross", size, ch, 1);
+      for (var i = 0; i < traces; i++) row += PT.cell("cross", size, ch, 0.28);
+      for (var j = 0; j < blanks; j++) row += PT.cell("cross", size, "", 1);
+      return row + "</div>";
+    }).join("");
+    $("sheet").innerHTML = head + '<div class="jp-sheet' + ($("vertical").checked ? " vertical" : "") + '">' + body + "</div>";
+  }
+  ["preset","customText","size","traces","blanks","vertical","showHead"].forEach(function (id) {
+    $(id).addEventListener("input", render); $(id).addEventListener("change", render);
+  });
+  document.addEventListener("pt-lang-change", render);
+  $("printBtn").addEventListener("click", function () { PT.printSheet("A4", "portrait"); });
+  PT.onReady(render);
+})();
+</script>
+</body>
+</html>

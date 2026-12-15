@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>识字闪卡生成器｜ABC字母卡・拼音卡・あいうえお フラッシュカード印刷</title>
+<meta name="description" content="免费生成识字闪卡并打印：ABC字母卡（带单词和图）、数字卡、拼音声母韵母卡、あいうえお卡，也可自定义正反面内容，带裁剪线。Printable ABC flashcards, pinyin cards.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site no-print"><div class="wrap">
+  <a class="logo" href="index.html">🖨 <span data-i18n="siteName">打印工具箱</span></a>
+  <nav class="main">
+    <a href="calendar.html" data-i18n="navCalendar">日历</a>
+    <a href="tianzige.html" data-i18n="navTianzige">田字格</a>
+    <a href="english-lines.html" data-i18n="navEnglish">四线三格</a>
+    <a href="japanese.html" data-i18n="navJapanese">日语练习</a>
+    <a href="coloring.html" data-i18n="navColoring">涂色画</a>
+    <a href="flashcards.html" data-i18n="navFlashcards">闪卡</a>
+  </nav>
+  <div class="lang-toggle">
+    <button data-lang="zh">中文</button><button data-lang="ja">日本語</button><button data-lang="en">English</button>
+  </div>
+</div></header>
+
+<div class="wrap"><main class="tool">
+  <h1 class="no-print">🃏 识字闪卡生成器</h1>
+  <p class="lede no-print">选一套预设或自己输入内容，打印后沿虚线裁开就是闪卡。建议用稍厚的纸（120g 以上）或打印后过塑，更耐用。</p>
+
+  <section class="panel no-print">
+    <div class="controls">
+      <label class="field">卡片类型<select id="preset">
+        <option value="abc">ABC 字母卡（单词+图）</option>
+        <option value="numbers">数字卡 1–20</option>
+        <option value="pinyin">拼音声母韵母卡</option>
+        <option value="aiueo">あいうえお カード</option>
+        <option value="custom">自定义（正面|背面）</option>
+      </select></label>
+      <label class="field">每页张数<select id="perPage">
+        <option value="4">4 张（大卡）</option>
+        <option value="6">6 张</option>
+        <option value="8" selected>8 张</option>
+        <option value="12">12 张（小卡）</option>
+      </select></label>
+      <label class="field wide">自定义内容（每行一张：正面|背面，背面可空）
+        <textarea id="customText" placeholder="猫|cat 🐱&#10;狗|dog 🐶&#10;苹果|apple 🍎"></textarea></label>
+      <button class="btn" id="printBtn" data-i18n="print">🖨 打印 / 保存 PDF</button>
+    </div>
+    <p class="privacy" data-i18n="privacy"></p>
+  </section>
+
+  <div class="sheet-wrap"><div class="sheet" id="sheet"></div></div>
+
+  <section class="doc no-print">
+    <h2>闪卡怎么用效果好</h2>
+    <p>幼儿识字闪卡重在「短时、高频、游戏化」：每次 3–5 分钟，先从孩子认识的图开始（比如 ABC 卡先认图再认字母），答对就夸、答错直接告诉答案不纠缠。把卡片藏起来找、配对、排顺序，比坐着认读更有效。</p>
+    <h2>常见问题 FAQ</h2>
+    <details><summary>双面打印对齐吗？</summary><p>当前版本是单面版式（正面大字、背面内容印在卡片下方），裁开后折叠或贴在硬卡纸上即可。双面镜像对齐版在开发计划中。</p></details>
+    <details><summary>可以做自己的单词卡吗？</summary><p>选「自定义」，每行写「正面|背面」，例如「apple|苹果 🍎」。做 JLPT 单词卡、汉字卡、九九乘法卡都可以。</p></details>
+    <details><summary>卡片大小怎么选？</summary><p>2–3 岁用每页 4 张的大卡，好抓握；4 岁以上 8 张；做单词卡随身带用 12 张小卡。</p></details>
+  </section>
+</main></div>
+
+<footer class="site no-print"><div class="wrap"><span data-i18n="footerNote"></span></div></footer>
+
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var ABC = [
+    ["A a","Apple","🍎"],["B b","Banana","🍌"],["C c","Cat","🐱"],["D d","Dog","🐶"],
+    ["E e","Elephant","🐘"],["F f","Fish","🐟"],["G g","Grape","🍇"],["H h","Hat","🎩"],
+    ["I i","Ice cream","🍦"],["J j","Juice","🧃"],["K k","Kite","🪁"],["L l","Lion","🦁"],
+    ["M m","Moon","🌙"],["N n","Nose","👃"],["O o","Orange","🍊"],["P p","Pig","🐷"],
+    ["Q q","Queen","👑"],["R r","Rabbit","🐰"],["S s","Sun","☀️"],["T t","Tiger","🐯"],
+    ["U u","Umbrella","☂️"],["V v","Violin","🎻"],["W w","Whale","🐳"],["X x","Box","📦"],
+    ["Y y","Yo-yo","🪀"],["Z z","Zebra","🦓"]
+  ];
+  var NUM_WORDS = ["one","two","three","four","five","six","seven","eight","nine","ten",
+    "eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen","twenty"];
+  var PINYIN = ["b","p","m","f","d","t","n","l","g","k","h","j","q","x","zh","ch","sh","r","z","c","s","y","w",
+    "a","o","e","i","u","ü","ai","ei","ui","ao","ou","iu","ie","üe","er","an","en","in","un","ün","ang","eng","ing","ong"];
+  var AIUEO = [
+    ["あ","a","🍎 りんご"],["い","i","🐶 いぬ"],["う","u","🐰 うさぎ"],["え","e","🦐 えび"],["お","o","👹 おに"],
+    ["か","ka","🐢 かめ"],["き","ki","🦒 きりん"],["く","ku","🐻 くま"],["け","ke","🍰 ケーキ"],["こ","ko","🐨 コアラ"],
+    ["さ","sa","🐟 さかな"],["し","shi","🦁 しし"],["す","su","🍉 すいか"],["せ","se","🦗 せみ"],["そ","so","🌌 そら"],
+    ["た","ta","🥚 たまご"],["ち","chi","🦋 ちょう"],["つ","tsu","🌙 つき"],["て","te","✋ て"],["と","to","🐯 とら"],
+    ["な","na","🍆 なす"],["に","ni","🌈 にじ"],["ぬ","nu","🧸 ぬいぐるみ"],["ね","ne","🐱 ねこ"],["の","no","🚜 のうき"],
+    ["は","ha","🌸 はな"],["ひ","hi","🐥 ひよこ"],["ふ","fu","🎈 ふうせん"],["へ","he","🐍 へび"],["ほ","ho","⭐ ほし"],
+    ["ま","ma","🐵 さる"],["み","mi","🍊 みかん"],["む","mu","🐛 むし"],["め","me","👁️ め"],["も","mo","🍑 もも"],
+    ["や","ya","🏔️ やま"],["ゆ","yu","❄️ ゆき"],["よ","yo","⛵ ヨット"],
+    ["ら","ra","🦁 ライオン"],["り","ri","🍎 りんご"],["る","ru","🚗 くるま"],["れ","re","🍋 レモン"],["ろ","ro","🤖 ロボット"],
+    ["わ","wa","🐊 わに"],["を","wo",""],["ん","n","🍞 パン"]
+  ];
+  function cards() {
+    var p = $("preset").value;
+    if (p === "abc") return ABC.map(function (r) { return { front: r[0], emoji: r[2], back: r[1] }; });
+    if (p === "numbers") return NUM_WORDS.map(function (w, i) {
+      return { front: String(i + 1), emoji: "", back: w + " · " + "●".repeat(Math.min(i + 1, 10)) + (i >= 10 ? "…" : "") };
+    });
+    if (p === "pinyin") return PINYIN.map(function (s) {
+      return { front: s, emoji: "", back: PINYIN.indexOf(s) < 23 ? "声母" : "韵母" };
+    });
+    if (p === "aiueo") return AIUEO.map(function (r) { return { front: r[0], emoji: "", back: r[1] + (r[2] ? " · " + r[2] : "") }; });
+    return $("customText").value.split(/\n/).map(function (line) { return line.trim(); }).filter(Boolean)
+      .map(function (line) {
+        var parts = line.split("|");
+        return { front: (parts[0] || "").trim(), emoji: "", back: (parts[1] || "").trim() };
+      });
+  }
+  var LAYOUT = { 4: [2, 2], 6: [2, 3], 8: [2, 4], 12: [3, 4] };
+  function render() {
+    var per = parseInt($("perPage").value, 10);
+    var cols = LAYOUT[per][0];
+    var list = cards();
+    if (!list.length) list = [{ front: "?", emoji: "", back: "在上方输入内容" }];
+    var html = "";
+    for (var i = 0; i < list.length; i += per) {
+      html += '<div class="fc-page" style="grid-template-columns:repeat(' + cols + ',1fr)">';
+      list.slice(i, i + per).forEach(function (c) {
+        html += '<div class="fc">' +
+          (c.emoji ? '<div class="emoji">' + c.emoji + "</div>" : "") +
+          '<div class="front">' + PT.esc(c.front) + "</div>" +
+          (c.back ? '<div class="back">' + PT.esc(c.back) + "</div>" : "") +
+          "</div>";
+      });
+      html += "</div>";
+    }
+    $("sheet").innerHTML = html;
+  }
+  ["preset","perPage","customText"].forEach(function (id) {
+    $(id).addEventListener("input", render); $(id).addEventListener("change", render);
+  });
+  $("printBtn").addEventListener("click", function () { PT.printSheet("A4", "portrait"); });
+  PT.onReady(render);
+})();
+</script>
+</body>
+</html>

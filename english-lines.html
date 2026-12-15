@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>英文四线三格练习纸生成器｜英语字帖描红 A4打印 Four-Line Handwriting Paper</title>
+<meta name="description" content="免费生成英文四线三格练习纸：输入字母、单词或句子，范写+描红+空白行，行高按毫米调整，第三线（基线）可标红，A4打印。Free four-line handwriting worksheet generator.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site no-print"><div class="wrap">
+  <a class="logo" href="index.html">🖨 <span data-i18n="siteName">打印工具箱</span></a>
+  <nav class="main">
+    <a href="calendar.html" data-i18n="navCalendar">日历</a>
+    <a href="tianzige.html" data-i18n="navTianzige">田字格</a>
+    <a href="english-lines.html" data-i18n="navEnglish">四线三格</a>
+    <a href="japanese.html" data-i18n="navJapanese">日语练习</a>
+    <a href="coloring.html" data-i18n="navColoring">涂色画</a>
+    <a href="flashcards.html" data-i18n="navFlashcards">闪卡</a>
+  </nav>
+  <div class="lang-toggle">
+    <button data-lang="zh">中文</button><button data-lang="ja">日本語</button><button data-lang="en">English</button>
+  </div>
+</div></header>
+
+<div class="wrap"><main class="tool">
+  <h1 class="no-print">Aa 英文四线三格练习纸</h1>
+  <p class="lede no-print">每行输入一个练习单元（字母组、单词或句子），自动排成「范写一行 → 描红若干行 → 空白行临写」。留空内容则生成整页空白四线三格纸。</p>
+
+  <section class="panel no-print">
+    <div class="controls">
+      <label class="field wide">练习内容（一行一个）
+        <textarea id="text">Aa Bb Cc Dd
+apple banana cat dog
+I can write English.</textarea></label>
+      <label class="field">行高（四线总高）<span id="hVal">15</span> mm
+        <input type="range" id="height" min="9" max="24" step="1" value="15"></label>
+      <label class="field">描红深浅 <span id="opVal">30</span>%
+        <input type="range" id="opacity" min="10" max="70" step="1" value="30"></label>
+      <label class="field">描红行数<input type="number" id="copies" value="2" min="0" max="8" style="width:70px"></label>
+      <label class="field">空白行数<input type="number" id="blanks" value="1" min="0" max="8" style="width:70px"></label>
+      <label class="field check"><input type="checkbox" id="redBase" checked> 第三线标红</label>
+      <label class="field check"><input type="checkbox" id="showHead" checked> 页眉（姓名/日期）</label>
+      <button class="btn" id="printBtn" data-i18n="print">🖨 打印 / 保存 PDF</button>
+    </div>
+    <p class="privacy" data-i18n="privacy"></p>
+  </section>
+
+  <div class="sheet-wrap"><div class="sheet" id="sheet"></div></div>
+
+  <section class="doc no-print">
+    <h2>四线三格的字母占格规则</h2>
+    <p>四条线自上而下为第一至第四线，<strong>第三线是基线</strong>，所有字母都「坐」在基线上。小写 a、c、e、m、n、o、r、s、u、v、w、x、z 只占中格；b、d、f、h、k、l 占上中两格；g、p、q、y 占中下两格（尾巴伸到下格）；i、j 的点在上格。大写字母和数字占上中两格。本工具把第三线标红，就是为了让孩子先记住基线。</p>
+    <h2>行高怎么选</h2>
+    <p>行高指四条线的总高度。学龄前和一年级用 18–24mm，一二年级 14–18mm，三年级以上 10–14mm，接近普通英语本的格线。先打一页让孩子写一行，确认大小合适再批量打印。</p>
+    <h2>常见问题 FAQ</h2>
+    <details><summary>怎么打印空白四线三格纸？</summary><p>把练习内容清空，描红行数设为 0、空白行数调大，就会铺满整页空白格线。</p></details>
+    <details><summary>字母位置和课本略有不同？</summary><p>本工具使用设备自带字体排版，个别字母（如 f、Q）的占格与教材可能略有出入，以老师要求为准。专用描红字体的版本在开发计划中。</p></details>
+    <details><summary>打印后行高变小了？</summary><p>打印缩放选「实际大小 / 100%」，不要选「适合页面」。</p></details>
+  </section>
+</main></div>
+
+<footer class="site no-print"><div class="wrap"><span data-i18n="footerNote"></span></div></footer>
+
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function lineRow(text, heightMm, opacity, redBase) {
+    var third = heightMm / 3;
+    var fontMm = (heightMm * 0.62).toFixed(1);
+    var html = '<div class="eline" style="height:' + heightMm + 'mm">';
+    html += '<div class="guide" style="top:0"></div>';
+    html += '<div class="guide mid" style="top:' + third.toFixed(2) + 'mm"></div>';
+    html += '<div class="guide base' + (redBase ? " red" : "") + '" style="top:' + (third * 2).toFixed(2) + 'mm"></div>';
+    html += '<div class="guide" style="top:' + heightMm + 'mm"></div>';
+    if (text) {
+      /* baseline sits on line 3; offset by typical font descent */
+      var bottom = (third - heightMm * 0.13).toFixed(2);
+      html += '<div class="txt" style="font-size:' + fontMm + "mm;bottom:" + bottom + "mm;opacity:" + opacity + '">' +
+        PT.esc(text) + "</div>";
+    }
+    return html + "</div>";
+  }
+  function render() {
+    var h = parseInt($("height").value, 10);
+    var opacity = parseInt($("opacity").value, 10) / 100;
+    var copies = Math.max(0, parseInt($("copies").value, 10) || 0);
+    var blanks = Math.max(0, parseInt($("blanks").value, 10) || 0);
+    var red = $("redBase").checked;
+    $("hVal").textContent = h;
+    $("opVal").textContent = Math.round(opacity * 100);
+    var lines = $("text").value.split(/\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+    var html = "";
+    if ($("showHead").checked) {
+      html += '<div class="sheet-head"><span>' + PT.t("name") + '：<span class="fill"></span></span>' +
+        '<span>' + PT.t("date") + '：<span class="fill"></span></span></div>';
+    }
+    if (!lines.length) {
+      var n = Math.max(1, blanks + copies + 1);
+      for (var i = 0; i < n; i++) html += lineRow("", h, 1, red);
+    } else {
+      lines.forEach(function (line) {
+        html += lineRow(line, h, 1, red);
+        for (var i = 0; i < copies; i++) html += lineRow(line, h, opacity, red);
+        for (var j = 0; j < blanks; j++) html += lineRow("", h, 1, red);
+        html += '<div style="height:4mm"></div>';
+      });
+    }
+    $("sheet").innerHTML = html;
+  }
+  ["text","height","opacity","copies","blanks","redBase","showHead"].forEach(function (id) {
+    $(id).addEventListener("input", render); $(id).addEventListener("change", render);
+  });
+  document.addEventListener("pt-lang-change", render);
+  $("printBtn").addEventListener("click", function () { PT.printSheet("A4", "portrait"); });
+  PT.onReady(render);
+})();
+</script>
+</body>
+</html>

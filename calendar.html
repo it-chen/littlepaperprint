@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>节假日日历生成器 2027｜日本祝日・中国调休・台湾國定假日・US Holidays Calendar 印刷</title>
+<meta name="description" content="免费生成带法定节假日的日历并打印：日本祝日・振替休日・国民の休日、中国法定节假日标「休」调休标「班」、台湾國定假日與補假、US federal holidays。月历/年历、周一或周日起始、A4/Letter、可加生日纪念日。Printable calendar maker with holidays.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site no-print"><div class="wrap">
+  <a class="logo" href="index.html">🖨 <span data-i18n="siteName">打印工具箱</span></a>
+  <nav class="main">
+    <a href="calendar.html" data-i18n="navCalendar">日历</a>
+    <a href="tianzige.html" data-i18n="navTianzige">田字格</a>
+    <a href="english-lines.html" data-i18n="navEnglish">四线三格</a>
+    <a href="japanese.html" data-i18n="navJapanese">日语练习</a>
+    <a href="coloring.html" data-i18n="navColoring">涂色画</a>
+    <a href="flashcards.html" data-i18n="navFlashcards">闪卡</a>
+  </nav>
+  <div class="lang-toggle">
+    <button data-lang="zh">中文</button><button data-lang="ja">日本語</button><button data-lang="en">English</button>
+  </div>
+</div></header>
+
+<div class="wrap"><main class="tool">
+  <h1 class="no-print">📅 节假日日历生成器 <small style="color:var(--muted);font-size:15px">祝日カレンダー / Holiday Calendar</small></h1>
+  <p class="lede no-print">选年份和节假日地区，生成可打印的月历。日本祝日（含振替休日・国民の休日）和美国联邦假日按法规规则计算，任意年份可用；中国调休、台湾補假按官方公布逐年录入（目前含 2026、2027 年）。还可以把家人生日、纪念日写进日历格子里。</p>
+
+  <section class="panel no-print">
+    <div class="controls">
+      <label class="field">年份 Year<input type="number" id="year" value="2027" min="1900" max="2200" style="width:100px"></label>
+      <label class="field">起始月 Start month<select id="startMonth"></select></label>
+      <label class="field">月数 Months<select id="months"><option value="1">1 个月</option><option value="12" selected>12 个月（整年）</option></select></label>
+      <label class="field">节假日地区 Holidays<select id="region">
+        <option value="JP">🇯🇵 日本（祝日）</option>
+        <option value="CN">🇨🇳 中国（法定+调休）</option>
+        <option value="TW">🇹🇼 台湾（國定假日+補假）</option>
+        <option value="US">🇺🇸 United States (federal)</option>
+        <option value="NONE">无 / None</option>
+      </select></label>
+      <label class="field">每周起始 Week starts<select id="weekStart"><option value="1">周一 Mon</option><option value="0">周日 Sun</option></select></label>
+      <label class="field">纸张 Paper<select id="paper"><option value="A4">A4</option><option value="Letter">Letter</option></select></label>
+      <label class="field">方向 Orientation<select id="orientation"><option value="landscape">横版 Landscape</option><option value="portrait">竖版 Portrait</option></select></label>
+      <label class="field check"><input type="checkbox" id="showNames" checked> 显示假日名称</label>
+      <label class="field check"><input type="checkbox" id="shadeWeekend" checked> 周末底色</label>
+      <label class="field wide">自定义日期（每行一个：2027-03-14 妈妈生日，或 03-14 妈妈生日 表示每年）
+        <textarea id="events" placeholder="03-14 妈妈生日&#10;2027-04-03 入园式"></textarea></label>
+      <button class="btn" id="printBtn" data-i18n="print">🖨 打印 / 保存 PDF</button>
+    </div>
+    <div class="notice" id="dataNotice"></div>
+    <p class="privacy" data-i18n="privacy"></p>
+  </section>
+
+  <div class="sheet-wrap"><div class="sheet landscape" id="sheet"></div></div>
+
+  <section class="doc no-print">
+    <h2>使用说明</h2>
+    <p>设置好年份、地区和版式后预览会自动更新，点「打印 / 保存 PDF」即可。12 个月模式下每个月一页，适合贴墙或装订成家庭日历；也可以从任意月份开始生成 12 个月，做学年日历（日本 4 月起始、欧美 9 月起始）。自定义日期支持两种写法：<code>YYYY-MM-DD 名称</code> 只出现一次，<code>MM-DD 名称</code> 每年重复，生日和纪念日用后者。</p>
+    <h2>各地区假日说明</h2>
+    <h3>🇯🇵 日本</h3>
+    <p>按《国民の祝日に関する法律》规则计算：固定日期、Happy Monday（成人の日、海の日、敬老の日、スポーツの日）、春分・秋分（天文近似值，官方在前一年 2 月的官报中正式公布），并自动处理振替休日（祝日逢周日顺延）和国民の休日（被两个祝日夹住的平日）。</p>
+    <h3>🇨🇳 中国</h3>
+    <p>按国务院办公厅每年公布的放假调休安排标注：放假日标红色「休」，调休上班日标「班」。目前已录入 2026 年（国办发明电〔2025〕7号）和 2027 年（国办发明电〔2026〕10号，春节 2 月 5–13 日连休 9 天、端午和中秋各放 1 天不调休）。未公布年份不会猜测标注。</p>
+    <h3>🇹🇼 台湾</h3>
+    <p>按行政院人事行政總處「政府行政機關辦公日曆表」标注國定假日与補假（假日逢周末时在平日补放）。2026、2027 年均无補班日。民间企业与学校的实际放假可能与行政机关不同，请以各单位公告为准。</p>
+    <h3>🇺🇸 United States</h3>
+    <p>11 个联邦假日按法规规则计算（5 U.S.C. §6103），固定日期假日逢周六/周日时额外标注 observed 日。各州假日不在此列。</p>
+    <h2>常见问题 FAQ</h2>
+    <details><summary>为什么某一年中国/台湾日历上没有假日标注？</summary><p>调休和補班安排每年由官方公布，我们只录入已公布的年份，绝不猜测。公布后会更新数据；在此之前你可以把假期写进「自定义日期」。</p></details>
+    <details><summary>打印出来格子太小/被裁掉怎么办？</summary><p>打印对话框里纸张选与设置一致的 A4 或 Letter，缩放选「实际大小 / 100%」，边距选默认。横版月历格子最大，适合手写安排。</p></details>
+    <details><summary>可以做学年日历吗？</summary><p>可以。起始月选 4 月（日本学年）或 9 月（欧美学年）、月数选 12，就会生成跨年的 12 个月，假日自动按各自年份计算。</p></details>
+    <details><summary>我的生日等自定义日期会被上传吗？</summary><p>不会。所有生成都在浏览器本地完成，刷新页面即消失。</p></details>
+  </section>
+</main></div>
+
+<footer class="site no-print"><div class="wrap"><span data-i18n="footerNote"></span></div></footer>
+
+<script src="assets/app.js"></script>
+<script src="assets/holidays.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var MONTH_NAMES = {
+    zh: ["1月","2月","3月","4月","5月","6月","7月","8月","9月","10月","11月","12月"],
+    ja: ["1月","2月","3月","4月","5月","6月","7月","8月","9月","10月","11月","12月"],
+    en: ["January","February","March","April","May","June","July","August","September","October","November","December"]
+  };
+  var DOW_NAMES = {
+    zh: ["日","一","二","三","四","五","六"],
+    ja: ["日","月","火","水","木","金","土"],
+    en: ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"]
+  };
+  for (var m = 1; m <= 12; m++) {
+    var o = document.createElement("option"); o.value = m; o.textContent = m + " 月";
+    $("startMonth").appendChild(o);
+  }
+
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function parseEvents() {
+    var map = {};
+    $("events").value.split(/\n/).forEach(function (line) {
+      line = line.trim(); if (!line) return;
+      var mm = line.match(/^(\d{4})-(\d{1,2})-(\d{1,2})\s+(.+)$/);
+      if (mm) { (map[mm[1] + "-" + pad(+mm[2]) + "-" + pad(+mm[3])] = map[mm[1] + "-" + pad(+mm[2]) + "-" + pad(+mm[3])] || []).push(mm[4]); return; }
+      mm = line.match(/^(\d{1,2})-(\d{1,2})\s+(.+)$/);
+      if (mm) { (map["*" + pad(+mm[1]) + "-" + pad(+mm[2])] = map["*" + pad(+mm[1]) + "-" + pad(+mm[2])] || []).push(mm[3]); }
+    });
+    return map;
+  }
+
+  function render() {
+    var year = parseInt($("year").value, 10) || 2027;
+    var startMonth = parseInt($("startMonth").value, 10);
+    var months = parseInt($("months").value, 10);
+    var region = $("region").value;
+    var weekStart = parseInt($("weekStart").value, 10);
+    var showNames = $("showNames").checked;
+    var shade = $("shadeWeekend").checked;
+    var lang = PT.lang();
+    var events = parseEvents();
+
+    var sheet = $("sheet");
+    sheet.className = "sheet" + ($("paper").value === "Letter" ? " letter" : "") +
+      ($("orientation").value === "landscape" ? " landscape" : "");
+
+    /* data notice for curated regions */
+    var notice = $("dataNotice");
+    var missing = [];
+    if (region === "CN" || region === "TW") {
+      for (var i = 0; i < months; i++) {
+        var y = year + Math.floor((startMonth - 1 + i) / 12);
+        if (!Holidays.hasCurated(region, y) && missing.indexOf(y) < 0) missing.push(y);
+      }
+    }
+    if (missing.length) {
+      notice.style.display = "block";
+      notice.textContent = "⚠️ " + missing.join("、") + " 年的" + (region === "CN" ? "中国调休" : "台湾國定假日") +
+        "安排尚未录入（官方公布后更新），该年份不标注假日。你可以把假期写进「自定义日期」。";
+    } else notice.style.display = "none";
+
+    var holidayCache = {};
+    function holidaysFor(y) {
+      if (!holidayCache[y]) holidayCache[y] = region === "NONE" ? {} : Holidays.get(region, y);
+      return holidayCache[y];
+    }
+
+    var html = "";
+    for (var i = 0; i < months; i++) {
+      var y = year + Math.floor((startMonth - 1 + i) / 12);
+      var mo = ((startMonth - 1 + i) % 12) + 1;
+      var firstDow = new Date(Date.UTC(y, mo - 1, 1)).getUTCDay();
+      var lead = (firstDow - weekStart + 7) % 7;
+      var daysInMonth = new Date(Date.UTC(y, mo, 0)).getUTCDate();
+      var cells = lead + daysInMonth;
+      var rows = Math.ceil(cells / 7);
+      var hol = holidaysFor(y);
+
+      html += '<div class="cal-month"><h2>' + y + " " + MONTH_NAMES[lang][mo - 1] + '</h2><table class="cal"><tr>';
+      for (var d = 0; d < 7; d++) {
+        var wd = (weekStart + d) % 7;
+        html += '<th class="' + (wd === 0 ? "sun" : wd === 6 ? "sat" : "") + '">' + DOW_NAMES[lang][wd] + "</th>";
+      }
+      html += "</tr>";
+      for (var r = 0; r < rows; r++) {
+        html += "<tr>";
+        for (var c = 0; c < 7; c++) {
+          var dayNum = r * 7 + c - lead + 1;
+          var wd2 = (weekStart + c) % 7;
+          if (dayNum < 1 || dayNum > daysInMonth) { html += '<td class="other"></td>'; continue; }
+          var k = y + "-" + pad(mo) + "-" + pad(dayNum);
+          var h = hol[k];
+          var cls = [];
+          if (wd2 === 0) cls.push("sun"); if (wd2 === 6) cls.push("sat");
+          if (shade && (wd2 === 0 || wd2 === 6)) cls.push("shade");
+          if (h && h.type !== "work") cls.push("holiday");
+          if (h && h.type === "work") cls.push("workday");
+          var badge = "";
+          if (h && h.type === "off") badge = '<span class="badge off">休</span>';
+          if (h && h.type === "work") badge = '<span class="badge work">班</span>';
+          if (h && h.type === "makeup") badge = '<span class="badge makeup">補</span>';
+          var inner = '<span class="dnum">' + dayNum + "</span>" + badge;
+          if (h && showNames) inner += '<div class="hname">' + PT.esc(h.name) + "</div>";
+          var evs = (events[k] || []).concat(events["*" + pad(mo) + "-" + pad(dayNum)] || []);
+          evs.forEach(function (e) { inner += '<div class="ev">• ' + PT.esc(e) + "</div>"; });
+          html += '<td class="' + cls.join(" ") + '">' + inner + "</td>";
+        }
+        html += "</tr>";
+      }
+      html += "</table></div>";
+    }
+    sheet.innerHTML = html;
+  }
+
+  ["year","startMonth","months","region","weekStart","paper","orientation","showNames","shadeWeekend","events"]
+    .forEach(function (id) { $(id).addEventListener("input", render); $(id).addEventListener("change", render); });
+  document.addEventListener("pt-lang-change", render);
+  $("printBtn").addEventListener("click", function () { PT.printSheet($("paper").value, $("orientation").value); });
+  PT.onReady(render);
+})();
+</script>
+</body>
+</html>

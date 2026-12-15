@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>打印工具箱 Printable Tools｜多国节假日日历・田字格・四线三格・塗り絵・闪卡 無料印刷</title>
+<meta name="description" content="免费定制打印工具：带法定节假日的日历（日本祝日・中国调休・台湾國定假日・US holidays）、中文田字格、英文四线三格、日语ひらがな练习、幼儿涂色画、ABC识字闪卡。界面语言、节假日地区、练习纸类型独立可选，为海外多语言家庭设计。Free printable calendar & practice sheet generators.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site no-print"><div class="wrap">
+  <a class="logo" href="index.html">🖨 <span data-i18n="siteName">打印工具箱</span></a>
+  <nav class="main">
+    <a href="calendar.html" data-i18n="navCalendar">日历</a>
+    <a href="tianzige.html" data-i18n="navTianzige">田字格</a>
+    <a href="english-lines.html" data-i18n="navEnglish">四线三格</a>
+    <a href="japanese.html" data-i18n="navJapanese">日语练习</a>
+    <a href="coloring.html" data-i18n="navColoring">涂色画</a>
+    <a href="flashcards.html" data-i18n="navFlashcards">闪卡</a>
+  </nav>
+  <div class="lang-toggle">
+    <button data-lang="zh">中文</button><button data-lang="ja">日本語</button><button data-lang="en">English</button>
+  </div>
+</div></header>
+
+<div class="wrap">
+  <section class="hero">
+    <h1 id="heroTitle">为多语言家庭做的免费打印工具</h1>
+    <p id="heroText">界面语言、节假日地区、练习纸类型，三件事互不绑定：用中文界面生成带日本祝日的日历，再打印中文田字格给孩子练字——住在海外的家庭，要的就是这种组合。全部免费、免注册、无水印，内容只在你的浏览器里生成。</p>
+    <div class="axis"><span>🌐 界面语言</span><span>📅 节假日地区 JP / CN / TW / US</span><span>✏️ 练习纸类型</span></div>
+  </section>
+
+  <section class="grid" id="toolGrid"></section>
+
+  <section class="doc">
+    <h2 id="aboutTitle">为什么做这个站</h2>
+    <p id="aboutText">网上的打印模板很多，但大多是单语言、绑定本国假日和本国练习纸。海外华人家庭、在日外国人家庭、国际学校家庭常常需要「本地的假日 + 母语的练习纸」，却找不到一站解决的地方。这里的每个工具都可定制（格子大小精确到毫米、内容自己输入、假日按官方安排标注），生成后直接打印或保存 PDF。</p>
+  </section>
+</div>
+
+<footer class="site no-print"><div class="wrap">
+  <span data-i18n="footerNote">免费 · 免注册 · 无水印。节假日数据请以各国官方公布为准。</span>
+</div></footer>
+
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  var TOOLS = [
+    { href: "calendar.html", icon: "📅",
+      zh: ["节假日日历生成器", "日本祝日・振替休日、中国法定节假日与调休、台湾國定假日與補假、US federal holidays，可加自己的生日和纪念日。", "2027日历打印 / カレンダー印刷 / printable calendar"],
+      ja: ["祝日カレンダー作成", "日本の祝日・振替休日、中国の法定休日と調休、台湾の國定假日、米国の連邦祝日に対応。誕生日などの予定も追加できます。", "カレンダー 印刷 無料 祝日入り"],
+      en: ["Holiday Calendar Maker", "Japan, China (with 调休 workdays), Taiwan and US federal holidays, plus your own birthdays and events.", "printable calendar with holidays"] },
+    { href: "tianzige.html", icon: "田",
+      zh: ["田字格练字纸", "田字格・米字格・回宫格・方格，输入要练的字，范字+描红+空格临写，格子大小按毫米调。", "田字格打印 / 米字格 / 汉字描红"],
+      ja: ["田字格（漢字練習）", "中国式の漢字練習マス。田字格・米字格・回宫格を切り替え、文字を入力してなぞり書きプリントを作成。", "漢字 練習 マス 印刷"],
+      en: ["Hanzi Grid Practice", "Tianzige / mizige grids for Chinese characters: model, tracing and blank cells, sized in exact millimetres.", "Chinese character practice grid printable"] },
+    { href: "english-lines.html", icon: "Aa",
+      zh: ["英文四线三格", "输入单词或句子生成四线三格描红纸，行高可调，第三线可标红，适合小学英语书写。", "四线三格打印 / 英语字帖"],
+      ja: ["英語4線ノート", "単語や文を入力して4線のなぞり書きプリントを作成。行の高さ調整、ベースライン赤表示対応。", "英語 4線 プリント 無料"],
+      en: ["English Four-Line Paper", "Type words or sentences and get four-line tracing sheets with adjustable line height.", "four line handwriting paper printable"] },
+    { href: "japanese.html", icon: "あ",
+      zh: ["日语假名练习", "ひらがな・カタカナ五十音或自定义文字，お手本→なぞり→空白，十字辅助线，横竖版可选。", "ひらがな練習 / 書き順プリント"],
+      ja: ["ひらがな・カタカナ練習", "五十音表から選ぶか自由入力。お手本→うすい字→空白マスの順で、十字補助線つき。縦書き・横書き対応。", "ひらがな なぞり書き プリント 無料"],
+      en: ["Japanese Kana Practice", "Hiragana & katakana tracing sheets with cross guides, horizontal or vertical.", "hiragana practice sheet printable"] },
+    { href: "coloring.html", icon: "🎨",
+      zh: ["幼儿涂色画", "猫、鱼、汽车、火箭等大轮廓线稿，适合2-5岁幼儿涂色，单张或整套打印。", "幼儿涂色画打印 / 塗り絵"],
+      ja: ["幼児向け塗り絵", "ねこ・さかな・くるま・ロケットなど太い輪郭の線画。2〜5歳向け、1枚でも全種類でも印刷できます。", "塗り絵 無料 幼児 印刷"],
+      en: ["Toddler Coloring Pages", "Big bold outlines — cat, fish, car, rocket and more — for ages 2–5.", "toddler coloring pages printable"] },
+    { href: "flashcards.html", icon: "🃏",
+      zh: ["识字闪卡", "ABC字母卡、数字卡、拼音卡、あいうえお卡，或自定义正反面，带裁剪线。", "ABC识字卡 / 拼音卡片 / 闪卡打印"],
+      ja: ["フラッシュカード", "ABC・数字・ピンイン・あいうえお、自由入力も可能。切り取り線つきで印刷できます。", "フラッシュカード 印刷 無料"],
+      en: ["Flashcards", "ABC, numbers, pinyin, aiueo or your own front/back cards with cut lines.", "printable flashcards ABC"] }
+  ];
+  var COPY = {
+    zh: { title: "为多语言家庭做的免费打印工具",
+      text: "界面语言、节假日地区、练习纸类型，三件事互不绑定：用中文界面生成带日本祝日的日历，再打印中文田字格给孩子练字——住在海外的家庭，要的就是这种组合。全部免费、免注册、无水印，内容只在你的浏览器里生成。",
+      aboutT: "为什么做这个站",
+      about: "网上的打印模板很多，但大多是单语言、绑定本国假日和本国练习纸。海外华人家庭、在日外国人家庭、国际学校家庭常常需要「本地的假日 + 母语的练习纸」，却找不到一站解决的地方。这里的每个工具都可定制（格子大小精确到毫米、内容自己输入、假日按官方安排标注），生成后直接打印或保存 PDF。" },
+    ja: { title: "多言語家庭のための無料プリントツール",
+      text: "表示言語・祝日の国・練習プリントの種類は自由に組み合わせ可能。中国語画面で日本の祝日カレンダーを作り、中国語の漢字練習プリントも印刷できます。無料・登録不要・透かしなし、生成はすべてブラウザ内です。",
+      aboutT: "このサイトについて",
+      about: "印刷テンプレートは多くありますが、ほとんどは単一言語で、その国の祝日と練習プリントに固定されています。海外在住の家庭やインターナショナルスクールの家庭に必要な「現地の祝日＋母語の練習プリント」を一か所で作れる場所を目指しています。マスの大きさはmm単位で調整でき、祝日は公式発表に基づいて表示します。" },
+    en: { title: "Free printable tools for multilingual families",
+      text: "Interface language, holiday country and practice-paper type are independent: use a Chinese interface to make a calendar with Japanese holidays, then print Chinese character grids for your child. Free, no sign-up, no watermark — everything is generated in your browser.",
+      aboutT: "Why this site",
+      about: "Printable templates are everywhere, but most are single-language and locked to one country's holidays and school paper. Families living abroad need local holidays plus home-language practice sheets in one place. Every tool here is customizable — grid sizes in exact millimetres, your own content, holidays marked from official announcements — then print or save as PDF." }
+  };
+  function render(lang) {
+    var c = COPY[lang] || COPY.en;
+    document.getElementById("heroTitle").textContent = c.title;
+    document.getElementById("heroText").textContent = c.text;
+    document.getElementById("aboutTitle").textContent = c.aboutT;
+    document.getElementById("aboutText").textContent = c.about;
+    document.getElementById("toolGrid").innerHTML = TOOLS.map(function (t) {
+      var v = t[lang] || t.en;
+      return '<a class="card" href="' + t.href + '"><div class="icon">' + t.icon + '</div><h2>' +
+        PT.esc(v[0]) + '</h2><p>' + PT.esc(v[1]) + '</p><div class="tags">' + PT.esc(v[2]) + '</div></a>';
+    }).join("");
+  }
+  document.addEventListener("pt-lang-change", function (e) { render(e.detail.lang); });
+  PT.onReady(function () { render(PT.lang()); });
+})();
+</script>
+</body>
+</html>
