@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>田字格练字纸生成器｜米字格・回宫格 汉字描红打印 A4 免费</title>
-<meta name="description" content="免费在线生成田字格练字纸：输入汉字或生字词表，自动排成范字+描红+空格临写，田字格/米字格/回宫格/方格可选，格子大小按毫米精确调整，A4打印。Chinese character tianzige practice sheet generator.">
+<title>田字格打印模板免费下载｜空白田字格生字簿・米字格 汉字描红字帖生成器 A4 PDF</title>
+<meta name="description" content="免费在线生成田字格练字纸：输入汉字或生字词表，自动排成范字+描红+空格临写，田字格/米字格/回宫格/方格可选，格子大小按毫米精确调整，A4打印，保存PDF免费下载。输入框清空即生成空白田字格生字簿模板。适合一年级生字练习、幼小衔接练字。Chinese character tianzige practice sheet generator.">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -12,6 +12,7 @@
   <a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true">印</span><span data-i18n="siteName">Little Paper World</span></a>
   <nav class="main">
     <a class="current" href="tianzige.html" data-i18n="navTianzige">田字格</a>
+    <a href="pinyin-tianzige.html" data-i18n="navPinyin">拼音田字格</a>
     <a href="english-lines.html" data-i18n="navEnglish">四线三格</a>
     <a href="japanese.html" data-i18n="navJapanese">日语练习</a>
     <a href="name-tracing.html" data-i18n="navNameTracing">姓名描红</a>
@@ -31,7 +32,7 @@
 </div></header>
 
 <div class="wrap"><main class="tool">
-  <h1 class="no-print">田 田字格练字纸生成器</h1>
+  <h1 class="no-print">田 田字格打印模板（免费生成）</h1>
   <p class="lede no-print">输入要练的汉字（孩子的姓名、本周生字、古诗都可以），每个字自动排成「范字 → 浅色描红 → 空格临写」。格子大小按毫米设定，打印出来用尺子量就是设定的尺寸。</p>
 
   <section class="panel no-print">
@@ -65,7 +66,7 @@
     <details><summary>打印出来格子尺寸不对？</summary><p>打印时缩放必须选「实际大小 / 100%」，选「适合页面」会把整页缩小几个百分点。打印一页后用尺子量一个格子，应与设定毫米数一致。</p></details>
     <details><summary>可以一次生成全班的姓名练习纸吗？</summary><p>把全班姓名逐行粘贴进来即可，每个字一行；但每人一页、自动印姓名的教师批量功能还在开发计划中（见路线图）。</p></details>
     <details><summary>字体是楷体吗？</summary><p>优先使用设备自带的楷体（楷体/STKaiti/KaiTi），没有楷体的设备会回退到宋体类字体。不同教材个别字的写法可能略有差异，以老师要求为准。</p></details>
-    <details><summary>带拼音的田字格有吗？</summary><p>拼音田字格（自动注音、看拼音写汉字）在开发计划中，上线前可以先用本站闪卡的拼音卡配合练习。</p></details>
+    <details><summary>带拼音的田字格有吗？</summary><p>有，见<a href="pinyin-tianzige.html">拼音田字格生成器</a>：一年级常用生字带拼音预设、自定义「字 拼音」输入、看拼音写词语模式。</p></details>
   </section>
 
   <section class="related no-print">
@@ -108,7 +109,15 @@
         '<span>' + PT.t("className") + '：<span class="fill"></span></span>' +
         '<span>' + PT.t("date") + '：<span class="fill"></span></span></div>';
     }
-    if (!chars.length) chars = ["永"];
+    if (!chars.length) { /* blank template */
+      for (var r = 0; r < 8; r++) {
+        html += '<div class="cell-row">';
+        for (var c = 0; c < 10; c++) html += PT.cell(type, size, "", 1);
+        html += "</div>";
+      }
+      $("sheet").innerHTML = html;
+      return;
+    }
     chars.forEach(function (ch) {
       html += '<div class="cell-row">';
       html += PT.cell(type, size, ch, 1);

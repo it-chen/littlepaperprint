@@ -7,7 +7,7 @@
     zh: {
       siteName: "Little Paper World",
       tagline: "田字格・姓名描红・节假日日历，免费定制打印",
-      navHome: "首页", navCalendar: "日历", navTianzige: "田字格", navEnglish: "四线三格",
+      navHome: "首页", navCalendar: "日历", navTianzige: "田字格", navPinyin: "拼音田字格", navEnglish: "四线三格",
       navJapanese: "日语练习", navNameTracing: "姓名描红", navGenkouyoushi: "原稿用紙", navMath: "数学练习", navHabit: "习惯打卡", navColoring: "涂色画", navFlashcards: "闪卡",
       navKindergarten: "入园准备包", navWeekly: "每周练习包", navPassport: "多语言护照",
       featSectionTitle: "和孩子一起完成的纸上小事", featWeeklyTitle: "本周主题打印包",
@@ -23,7 +23,7 @@
     ja: {
       siteName: "Little Paper World",
       tagline: "名前なぞり書き・ひらがな練習・祝日カレンダーを無料で印刷",
-      navHome: "ホーム", navCalendar: "カレンダー", navTianzige: "田字格（漢字）", navEnglish: "英語4線",
+      navHome: "ホーム", navCalendar: "カレンダー", navTianzige: "田字格（漢字）", navPinyin: "ピンイン田字格", navEnglish: "英語4線",
       navJapanese: "ひらがな練習", navNameTracing: "名前なぞり書き", navGenkouyoushi: "原稿用紙", navMath: "算数プリント", navHabit: "お支度チェック", navColoring: "塗り絵", navFlashcards: "フラッシュカード",
       navKindergarten: "入園準備パック", navWeekly: "週間プリント", navPassport: "ことばのパスポート",
       featSectionTitle: "お子さんと一緒に作る、紙の小さな冒険", featWeeklyTitle: "今週のテーマプリント",
@@ -39,7 +39,7 @@
     en: {
       siteName: "Little Paper World",
       tagline: "Name tracing, handwriting grids & holiday calendars — free to customize and print",
-      navHome: "Home", navCalendar: "Calendar", navTianzige: "Hanzi Grid", navEnglish: "English Lines",
+      navHome: "Home", navCalendar: "Calendar", navTianzige: "Hanzi Grid", navPinyin: "Pinyin Grid", navEnglish: "English Lines",
       navJapanese: "Japanese Kana", navNameTracing: "Name Tracing", navGenkouyoushi: "Manuscript Paper", navMath: "Math Worksheets", navHabit: "Habit Chart", navColoring: "Coloring", navFlashcards: "Flashcards",
       navKindergarten: "Kindergarten Pack", navWeekly: "Weekly Print Club", navPassport: "Language Passport",
       featSectionTitle: "Little paper projects to do together", featWeeklyTitle: "Weekly Print Club",
