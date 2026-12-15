@@ -14,6 +14,8 @@
 
 变现假设：免费 + AdSense 流量生意。竞品全部免费不限量无水印，**不要加付费墙/水印/注册墙**，那是自杀。信任标配不可缺：浏览器本地生成（隐私）、矢量清晰、mm 精确、100% 打印说明。
 
+2026-12-15 三方 review 共识（见 `docs/review-2026-12-15.md`）：三轴独立是架构优势不是 SEO 优势——**页面文案围绕具体需求**（田字格打印、姓名描红、2027 日历带假日），不要围绕「多语言平台」叙事。核心三工具（田字格/四线三格/日语假名）+ 姓名描红重点投入；塗り絵冻结、闪卡降级维护，不要持续增加工具数量。每个工具页底部有相关工具内链区（核心五工具互链），页脚统一带 About/Contact/Privacy，新页面必须沿用。
+
 ## 架构
 
 - 纯静态站，**无构建步骤**。plain HTML/CSS/JS，相对路径，必须同时能在 `file://` 和 GitHub Pages 子路径（`/printable-tools/`）下工作。
@@ -26,8 +28,10 @@ calendar.html         节假日日历生成器
 tianzige.html         田字格/米字格/回宫格/方格
 english-lines.html    英文四线三格
 japanese.html         ひらがな・カタカナ练习
-coloring.html         幼儿塗り絵（原创 SVG 线稿）
-flashcards.html       识字闪卡
+name-tracing.html     姓名描红（英四线/中田字格/日十字格，v0.2）
+coloring.html         幼儿塗り絵（原创 SVG 线稿，冻结开发只观察数据）
+flashcards.html       识字闪卡（降级维护）
+about.html / contact.html / privacy.html  AdSense 就绪三页（三语正文）
 assets/style.css      共享样式 + 打印样式（@media print 只印 .sheet）
 assets/app.js         i18n 字典、语言切换、PT.printSheet、PT.cell 练习格
 assets/holidays.js    节假日规则与逐年数据（见下）

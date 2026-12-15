@@ -44,7 +44,18 @@
 | zh-CN | 日语五十音练习纸 / ひらがな描红 | 中国日语学习者 |
 | en | hiragana practice sheet printable / katakana tracing worksheet | JLPT 学习者，可与 TestNihongo 互导（需用户确认再互链） |
 
-## 塗り絵 coloring.html
+## 姓名描红 name-tracing.html（v0.2 上线，2026-12-15）
+
+三方 review 判定为最优先新工具：三个市场都被验证的强需求，且复用现有练习格/四线引擎。
+
+| 语言 | 词 | 备注 |
+|---|---|---|
+| en | name tracing worksheet generator / name tracing printable / personalized name tracing | 英文圈最热单品；竞品有预生成姓名长尾页打法，后续评估 |
+| zh-CN | 姓名描红 / 名字描红练习纸 / 幼儿姓名描红打印 | 入园入学前刚需；中文名田字格版 |
+| ja | 名前 なぞり書き プリント 無料 / 名前 練習 プリント 入園 | 竞品 teru-education 已验证；4 月入学季峰值；ふりがな対応 |
+| zh-TW | 姓名描紅 / 名字練習 列印 | 繁体姓名田字格同样适用 |
+
+## 塗り絵 coloring.html（v0.2 起冻结开发，只保留页面观察数据）
 
 | 语言 | 词 | 备注 |
 |---|---|---|
@@ -53,7 +64,7 @@
 | zh-TW | 著色畫 列印 幼兒 / 塗色圖 | |
 | en | toddler coloring pages printable / coloring pages for 2 year olds / simple coloring pages | 大词饱和，靠年龄+主题长尾 |
 
-## 闪卡 flashcards.html
+## 闪卡 flashcards.html（降级维护，不扩功能）
 
 | 语言 | 词 | 备注 |
 |---|---|---|

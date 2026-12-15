@@ -6,9 +6,10 @@
   var DICT = {
     zh: {
       siteName: "打印工具箱",
-      tagline: "多国节假日日历 + 学生练习纸，免费定制打印",
+      tagline: "田字格・姓名描红・节假日日历，免费定制打印",
       navHome: "首页", navCalendar: "日历", navTianzige: "田字格", navEnglish: "四线三格",
-      navJapanese: "日语练习", navColoring: "涂色画", navFlashcards: "闪卡",
+      navJapanese: "日语练习", navNameTracing: "姓名描红", navColoring: "涂色画", navFlashcards: "闪卡",
+      navAbout: "关于", navContact: "联系", navPrivacy: "隐私政策", relatedTitle: "相关工具",
       print: "🖨 打印 / 保存 PDF",
       privacy: "所有内容都在你的浏览器里生成，不上传服务器。打印时请选「实际大小 / 100%」，不要选「适合页面」，格子尺寸才准确。",
       name: "姓名", date: "日期", className: "班级",
@@ -16,9 +17,10 @@
     },
     ja: {
       siteName: "プリント工房",
-      tagline: "各国の祝日カレンダー＋学習プリントを無料で作成・印刷",
+      tagline: "名前なぞり書き・ひらがな練習・祝日カレンダーを無料で印刷",
       navHome: "ホーム", navCalendar: "カレンダー", navTianzige: "田字格（漢字）", navEnglish: "英語4線",
-      navJapanese: "ひらがな練習", navColoring: "塗り絵", navFlashcards: "フラッシュカード",
+      navJapanese: "ひらがな練習", navNameTracing: "名前なぞり書き", navColoring: "塗り絵", navFlashcards: "フラッシュカード",
+      navAbout: "このサイトについて", navContact: "お問い合わせ", navPrivacy: "プライバシー", relatedTitle: "関連ツール",
       print: "🖨 印刷 / PDF保存",
       privacy: "すべてブラウザ内で生成され、サーバーに送信されません。印刷時は「実際のサイズ / 100%」を選んでください（「用紙に合わせる」だとマスの大きさが変わります）。",
       name: "名前", date: "日付", className: "クラス",
@@ -26,9 +28,10 @@
     },
     en: {
       siteName: "Printable Tools",
-      tagline: "Holiday calendars & practice sheets for multilingual families — free to customize and print",
+      tagline: "Name tracing, handwriting grids & holiday calendars — free to customize and print",
       navHome: "Home", navCalendar: "Calendar", navTianzige: "Hanzi Grid", navEnglish: "English Lines",
-      navJapanese: "Japanese Kana", navColoring: "Coloring", navFlashcards: "Flashcards",
+      navJapanese: "Japanese Kana", navNameTracing: "Name Tracing", navColoring: "Coloring", navFlashcards: "Flashcards",
+      navAbout: "About", navContact: "Contact", navPrivacy: "Privacy", relatedTitle: "Related tools",
       print: "🖨 Print / Save PDF",
       privacy: "Everything is generated in your browser and never uploaded. Print at “Actual size / 100%”, not “Fit to page”, so grid sizes stay exact.",
       name: "Name", date: "Date", className: "Class",

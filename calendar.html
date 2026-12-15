@@ -3,18 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>节假日日历生成器 2027｜日本祝日・中国调休・台湾國定假日・US Holidays Calendar 印刷</title>
-<meta name="description" content="免费生成带法定节假日的日历并打印：日本祝日・振替休日・国民の休日、中国法定节假日标「休」调休标「班」、台湾國定假日與補假、US federal holidays。月历/年历、周一或周日起始、A4/Letter、可加生日纪念日。Printable calendar maker with holidays.">
+<title>2027日历打印｜日本祝日カレンダー印刷・中国调休・台湾2027行事曆・US Holidays 2027 Printable Calendar</title>
+<meta name="description" content="2027年日历免费打印：2027 日本祝日・振替休日入りカレンダー印刷、中国2027法定节假日与调休（春节连休9天）、台湾2027行事曆國定假日與補假、US federal holidays 2027 printable calendar。月历/年历、周一或周日起始、A4/Letter、可加生日纪念日。">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <header class="site no-print"><div class="wrap">
   <a class="logo" href="index.html">🖨 <span data-i18n="siteName">打印工具箱</span></a>
   <nav class="main">
-    <a href="calendar.html" data-i18n="navCalendar">日历</a>
     <a href="tianzige.html" data-i18n="navTianzige">田字格</a>
     <a href="english-lines.html" data-i18n="navEnglish">四线三格</a>
     <a href="japanese.html" data-i18n="navJapanese">日语练习</a>
+    <a href="name-tracing.html" data-i18n="navNameTracing">姓名描红</a>
+    <a href="calendar.html" data-i18n="navCalendar">日历</a>
     <a href="coloring.html" data-i18n="navColoring">涂色画</a>
     <a href="flashcards.html" data-i18n="navFlashcards">闪卡</a>
   </nav>
@@ -24,8 +25,8 @@
 </div></header>
 
 <div class="wrap"><main class="tool">
-  <h1 class="no-print">📅 节假日日历生成器 <small style="color:var(--muted);font-size:15px">祝日カレンダー / Holiday Calendar</small></h1>
-  <p class="lede no-print">选年份和节假日地区，生成可打印的月历。日本祝日（含振替休日・国民の休日）和美国联邦假日按法规规则计算，任意年份可用；中国调休、台湾補假按官方公布逐年录入（目前含 2026、2027 年）。还可以把家人生日、纪念日写进日历格子里。</p>
+  <h1 class="no-print">📅 2027 节假日日历生成器 <small style="color:var(--muted);font-size:15px">2027 祝日カレンダー印刷 / 2027 Printable Calendar with Holidays</small></h1>
+  <p class="lede no-print">2027 年日历现在就能打印：日本 2027 祝日（含振替休日・国民の休日）、中国 2027 法定节假日与调休安排、台湾 2027 行事曆（國定假日與補假）、美国 2027 联邦假日，选地区即生成整年月历。日本与美国按法规规则计算、任意年份可用；中国调休、台湾補假按官方公布逐年录入（已含 2026、2027 年）。还可以把家人生日、纪念日写进日历格子里。</p>
 
   <section class="panel no-print">
     <div class="controls">
@@ -57,6 +58,8 @@
   <section class="doc no-print">
     <h2>使用说明</h2>
     <p>设置好年份、地区和版式后预览会自动更新，点「打印 / 保存 PDF」即可。12 个月模式下每个月一页，适合贴墙或装订成家庭日历；也可以从任意月份开始生成 12 个月，做学年日历（日本 4 月起始、欧美 9 月起始）。自定义日期支持两种写法：<code>YYYY-MM-DD 名称</code> 只出现一次，<code>MM-DD 名称</code> 每年重复，生日和纪念日用后者。</p>
+    <h2>2027 年各地区假日要点</h2>
+    <p><strong>日本 2027 祝日</strong>：按国民の祝日法规则生成，振替休日与国民の休日自动标注，周一或周日起始可选，适合做 2027 カレンダー印刷的家庭版与学年版（4 月起始）。<strong>中国 2027 调休</strong>：已按国务院办公厅公布安排录入，春节 2 月 5–13 日连休 9 天（1 月 31 日、2 月 14 日调休上班），端午（6 月 9 日）与中秋（9 月 15 日）各放 1 天不调休，放假标「休」、上班标「班」。<strong>台湾 2027 行事曆</strong>：國定假日與補假已录入，2027 年无補班日，春節連假与各連假一目了然。<strong>US holidays 2027</strong>：11 个联邦假日按法规计算，observed 日自动标注，A4 与 Letter 均可打印。</p>
     <h2>各地区假日说明</h2>
     <h3>🇯🇵 日本</h3>
     <p>按《国民の祝日に関する法律》规则计算：固定日期、Happy Monday（成人の日、海の日、敬老の日、スポーツの日）、春分・秋分（天文近似值，官方在前一年 2 月的官报中正式公布），并自动处理振替休日（祝日逢周日顺延）和国民の休日（被两个祝日夹住的平日）。</p>
@@ -72,9 +75,26 @@
     <details><summary>可以做学年日历吗？</summary><p>可以。起始月选 4 月（日本学年）或 9 月（欧美学年）、月数选 12，就会生成跨年的 12 个月，假日自动按各自年份计算。</p></details>
     <details><summary>我的生日等自定义日期会被上传吗？</summary><p>不会。所有生成都在浏览器本地完成，刷新页面即消失。</p></details>
   </section>
+
+  <section class="related no-print">
+    <h2 data-i18n="relatedTitle">相关工具</h2>
+    <div class="related-links">
+      <a href="tianzige.html" data-i18n="navTianzige">田字格</a>
+      <a href="english-lines.html" data-i18n="navEnglish">四线三格</a>
+      <a href="japanese.html" data-i18n="navJapanese">日语练习</a>
+      <a href="name-tracing.html" data-i18n="navNameTracing">姓名描红</a>
+    </div>
+  </section>
 </main></div>
 
-<footer class="site no-print"><div class="wrap"><span data-i18n="footerNote"></span></div></footer>
+<footer class="site no-print"><div class="wrap">
+  <span data-i18n="footerNote"></span>
+  <span class="footer-links">
+    <a href="about.html" data-i18n="navAbout">关于</a>
+    <a href="contact.html" data-i18n="navContact">联系</a>
+    <a href="privacy.html" data-i18n="navPrivacy">隐私政策</a>
+  </span>
+</div></footer>
 
 <script src="assets/app.js"></script>
 <script src="assets/holidays.js"></script>
