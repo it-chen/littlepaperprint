@@ -29,6 +29,9 @@ tianzige.html         田字格/米字格/回宫格/方格
 english-lines.html    英文四线三格
 japanese.html         ひらがな・カタカナ练习
 name-tracing.html     姓名描红（英四线/中田字格/日十字格，v0.2）
+genkouyoushi.html    原稿用紙（400/200字詰め、縦横、流し込み）
+math.html            幼儿数学（10/20以内加减法+答案页、数字描红）
+habit-chart.html     习惯打卡表（一周/一月、星星奖励）
 coloring.html         幼儿塗り絵（原创 SVG 线稿，冻结开发只观察数据）
 flashcards.html       识字闪卡（降级维护）
 about.html / contact.html / privacy.html  AdSense 就绪三页（三语正文）

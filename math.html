@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta name="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>幼儿数学练习题打印｜10以内/20以内加减法・数字描红 Math Worksheets for Kids Printable</title>
+<meta name="description" content="免费生成幼儿数学练习纸：10以内、20以内加减法（横式/竖式、附答案页），0-9数字描红大格。每次随机出题不重复，打印即练。Math worksheets for kids printable, addition subtraction within 10/20. 幼児 算数 プリント 無料、足し算・引き算・数字なぞり書き。">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .math-page{page-break-after:always}
+  .math-page:last-child{page-break-after:auto}
+  .math-title{text-align:center;font-size:20px;font-weight:700;margin:0 0 5mm;color:#111}
+  .math-grid{display:grid;gap:7mm 6mm}
+  .prob{font-size:22px;color:#111;white-space:nowrap}
+  .prob .blank{display:inline-block;border-bottom:1.6px solid #999;min-width:14mm;height:1em;vertical-align:bottom}
+  .prob .ans{color:var(--red,#d92d20);font-weight:700}
+  .prob.vert{display:inline-block;text-align:right;font-size:22px;line-height:1.25;min-width:22mm}
+  .prob.vert .op-row{border-bottom:1.8px solid #333;padding-bottom:1mm}
+  .prob.vert .ans-row{min-height:1.3em}
+  .num-row{display:flex;flex-wrap:wrap;margin-bottom:3mm;page-break-inside:avoid}
+</style>
+</head>
+<body>
+<header class="site no-print"><div class="wrap">
+  <a class="logo" href="index.html">🖨 <span data-i18n="siteName">打印工具箱</span></a>
+  <nav class="main">
+    <a href="tianzige.html" data-i18n="navTianzige">田字格</a>
+    <a href="english-lines.html" data-i18n="navEnglish">四线三格</a>
+    <a href="japanese.html" data-i18n="navJapanese">日语练习</a>
+    <a href="name-tracing.html" data-i18n="navNameTracing">姓名描红</a>
+    <a href="genkouyoushi.html" data-i18n="navGenkouyoushi">原稿用紙</a>
+    <a href="math.html" data-i18n="navMath">数学练习</a>
+    <a href="habit-chart.html" data-i18n="navHabit">习惯打卡</a>
+    <a href="calendar.html" data-i18n="navCalendar">日历</a>
+    <a href="coloring.html" data-i18n="navColoring">涂色画</a>
+    <a href="flashcards.html" data-i18n="navFlashcards">闪卡</a>
+  </nav>
+  <div class="lang-toggle">
+    <button data-lang="zh">中文</button><button data-lang="ja">日本語</button><button data-lang="en">English</button>
+  </div>
+</div></header>
+
+<div class="wrap"><main class="tool">
+  <h1 class="no-print">幼儿数学练习纸（加减法・数字描红）</h1>
+  <p class="lede no-print">10以内 / 20以内加减法随机出题，横式竖式可选，附答案页方便家长批改；也有0–9数字描红大格。每次点「换一套题」都是新题，免费打印、不用注册。</p>
+
+  <section class="panel no-print">
+    <div class="controls">
+      <label class="field">练习类型<select id="mode">
+        <option value="arith">加减法练习</option>
+        <option value="trace">数字描红（0–9）</option>
+      </select></label>
+      <label class="field">范围<select id="range">
+        <option value="10">10以内</option>
+        <option value="20" selected>20以内</option>
+      </select></label>
+      <label class="field">运算<select id="ops">
+        <option value="mix">加减混合</option>
+        <option value="add">只加法</option>
+        <option value="sub">只减法</option>
+      </select></label>
+      <label class="field">题目数量<input type="number" id="count" value="20" min="4" max="60" style="width:76px"></label>
+      <label class="field">题型<select id="format">
+        <option value="h">横式</option>
+        <option value="v">竖式</option>
+      </select></label>
+      <label class="field">描红格大小 <span id="sizeVal">20</span> mm
+        <input type="range" id="size" min="14" max="30" step="1" value="20"></label>
+      <label class="field check"><input type="checkbox" id="answerPage" checked> 附答案页</label>
+      <label class="field check"><input type="checkbox" id="showHead" checked> 姓名・日期栏</label>
+      <button class="btn ghost" id="regenBtn">🔀 换一套题</button>
+      <button class="btn" id="printBtn" data-i18n="print">🖨 打印 / 保存 PDF</button>
+    </div>
+    <p class="privacy" data-i18n="privacy"></p>
+  </section>
+
+  <div class="sheet-wrap"><div class="sheet" id="sheet"></div></div>
+
+  <section class="doc no-print">
+    <h2>怎么用这张练习纸</h2>
+    <p>幼儿园大班到小学一年级，数学启蒙的核心是「数感」：先会数、会写数字，再理解加减。建议顺序是先用数字描红模式把0–9写顺（范字→浅色描红→空白格），再做10以内加减法，最后进阶到20以内（涉及进位退位）。每天一页、10分钟，比周末刷一叠更有效。题目每次随机生成且同一页尽量不重复，点「换一套题」即可刷新；答案页单独分页打印，家长批改不用自己算。</p>
+    <h2>使い方（日本語）</h2>
+    <p>幼児〜小学1年生向けの算数プリントです。10まで・20までの足し算と引き算をランダムに出題し、横式・筆算（縦式）どちらも選べます。答えのページが別に付くので、丸つけも簡単です。数字のなぞり書きモードでは0〜9を大きなマスで練習できます。毎回新しい問題になるので、毎日の家庭学習にそのまま使えます。</p>
+    <h2>How it works (English)</h2>
+    <p>Free printable math worksheets for kindergarten and first grade: addition and subtraction within 10 or 20, horizontal or vertical format, with a separate answer key page. Switch to number tracing mode for big 0–9 tracing grids (model → trace → blank). Every click of “New set” generates a fresh, non-repeating set of problems — print one page a day for steady number-sense practice.</p>
+    <h2>常见问题 FAQ</h2>
+    <details><summary>20以内加减法包括进位退位吗？</summary><p>包括。加法结果不超过20、减法不出现负数，所以会出现如 8+7、15−6 这类需要进位退位的题。刚开始建议先练10以内。</p></details>
+    <details><summary>题目会重复吗？</summary><p>同一页内尽量不重复（程序去重）。但10以内纯加法的组合总数有限，题目数量设得太多时可能出现少量重复或实际题数少于设定值。</p></details>
+    <details><summary>答案页可以不打印吗？</summary><p>可以，取消勾选「附答案页」即可；或者在打印对话框里只选第一页。</p></details>
+    <details><summary>竖式适合几岁？</summary><p>竖式（笔算）一般小学一、二年级学进位退位时用；幼儿园阶段建议横式，先理解加减的含义。</p></details>
+  </section>
+
+  <section class="related no-print">
+    <h2 data-i18n="relatedTitle">相关工具</h2>
+    <div class="related-links">
+      <a href="tianzige.html" data-i18n="navTianzige">田字格</a>
+      <a href="name-tracing.html" data-i18n="navNameTracing">姓名描红</a>
+      <a href="habit-chart.html" data-i18n="navHabit">习惯打卡</a>
+      <a href="flashcards.html" data-i18n="navFlashcards">闪卡</a>
+      <a href="genkouyoushi.html" data-i18n="navGenkouyoushi">原稿用紙</a>
+    </div>
+  </section>
+</main></div>
+
+<footer class="site no-print"><div class="wrap">
+  <span data-i18n="footerNote"></span>
+  <span class="footer-links">
+    <a href="about.html" data-i18n="navAbout">关于</a>
+    <a href="contact.html" data-i18n="navContact">联系</a>
+    <a href="privacy.html" data-i18n="navPrivacy">隐私政策</a>
+  </span>
+</div></footer>
+
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* GEN-START: pure problem generation (unit-tested with node) */
+  function genProblems(range, ops, count, rand) {
+    rand = rand || Math.random;
+    var seen = {}, out = [], guard = 0;
+    while (out.length < count && guard++ < count * 200) {
+      var op = ops === "mix" ? (rand() < 0.5 ? "+" : "−") : (ops === "add" ? "+" : "−");
+      var a, b, ans;
+      if (op === "+") {
+        a = Math.floor(rand() * (range + 1));
+        b = Math.floor(rand() * (range - a + 1));
+        ans = a + b;
+      } else {
+        a = Math.floor(rand() * (range + 1));
+        b = Math.floor(rand() * (a + 1));
+        ans = a - b;
+      }
+      var key = a + op + b;
+      if (seen[key]) continue;
+      seen[key] = true;
+      out.push({ a: a, op: op, b: b, ans: ans });
+    }
+    return out;
+  }
+  /* GEN-END */
+
+  var problems = [];
+  var TITLES = {
+    zh: { arith: "加减法练习", trace: "数字描红", answers: "答案" },
+    ja: { arith: "たしざん・ひきざん", trace: "数字のなぞり書き", answers: "答え" },
+    en: { arith: "Addition & Subtraction", trace: "Number Tracing", answers: "Answers" }
+  };
+
+  function head() {
+    if (!$("showHead").checked) return "";
+    return '<div class="sheet-head"><span>' + PT.t("name") + '：<span class="fill"></span></span>' +
+      '<span>' + PT.t("date") + '：<span class="fill"></span></span></div>';
+  }
+
+  function probHTML(p, vertical, showAns) {
+    var ans = showAns ? '<span class="ans">' + p.ans + "</span>" : '<span class="blank"></span>';
+    if (vertical) {
+      return '<div class="prob vert"><div>' + p.a + '</div><div class="op-row">' +
+        p.op + " " + p.b + '</div><div class="ans-row">' +
+        (showAns ? '<span class="ans">' + p.ans + "</span>" : "&nbsp;") + "</div></div>";
+    }
+    return '<div class="prob">' + p.a + " " + p.op + " " + p.b + " = " + ans + "</div>";
+  }
+
+  function render() {
+    var lang = PT.lang(), t = TITLES[lang] || TITLES.en;
+    $("sizeVal").textContent = $("size").value;
+    if ($("mode").value === "trace") {
+      var size = parseInt($("size").value, 10);
+      var rows = "0123456789".split("").map(function (d) {
+        var row = '<div class="num-row">' + PT.cell("fang", size, d, 1);
+        for (var i = 0; i < 2; i++) row += PT.cell("fang", size, d, 0.25);
+        for (var j = 0; j < 4; j++) row += PT.cell("fang", size, "", 1);
+        return row + "</div>";
+      }).join("");
+      $("sheet").innerHTML = '<div class="math-page">' + head() +
+        '<div class="math-title">' + t.trace + "</div>" + rows + "</div>";
+      return;
+    }
+    var vertical = $("format").value === "v";
+    var cols = problems.length <= 12 ? 3 : (problems.length <= 24 ? 4 : 5);
+    function page(title, showAns) {
+      return '<div class="math-page">' + head() + '<div class="math-title">' + title + "</div>" +
+        '<div class="math-grid" style="grid-template-columns:repeat(' + cols + ',1fr)">' +
+        problems.map(function (p) { return probHTML(p, vertical, showAns); }).join("") + "</div></div>";
+    }
+    var html = page(t.arith + " (" + $("range").value + ")", false);
+    if ($("answerPage").checked) html += page(t.answers, true);
+    $("sheet").innerHTML = html;
+  }
+
+  function regenerate() {
+    var count = Math.min(60, Math.max(4, parseInt($("count").value, 10) || 20));
+    problems = genProblems(parseInt($("range").value, 10), $("ops").value, count);
+    render();
+  }
+
+  ["mode", "format", "size", "answerPage", "showHead"].forEach(function (id) {
+    $(id).addEventListener("input", render); $(id).addEventListener("change", render);
+  });
+  ["range", "ops", "count"].forEach(function (id) {
+    $(id).addEventListener("change", regenerate);
+  });
+  $("regenBtn").addEventListener("click", regenerate);
+  document.addEventListener("pt-lang-change", render);
+  $("printBtn").addEventListener("click", function () { PT.printSheet("A4", "portrait"); });
+  PT.onReady(regenerate);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta name="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>儿童习惯打卡表打印｜作息表・奖励贴纸表 Habit Tracker Chart for Kids Printable</title>
+<meta name="description" content="免费定制儿童习惯打卡表：刷牙、早睡、读书等习惯自由增减，一周/一月打卡格，星星或勾选样式，带孩子名字和奖励目标，打印贴墙上。Habit tracker chart for kids printable, reward chart. お支度ボード・チェック表 無料印刷、ごほうびシール台紙。">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .habit-title{text-align:center;font-size:22px;font-weight:700;margin:0 0 2mm;color:#111}
+  .habit-sub{text-align:center;font-size:14px;color:#444;margin:0 0 5mm}
+  table.habit{border-collapse:collapse;margin:0 auto}
+  table.habit th,table.habit td{border:1px solid #b9c0cc;text-align:center;vertical-align:middle;color:#111}
+  table.habit th{background:var(--accent-soft,#e8effd);font-size:13px;padding:2mm 1mm}
+  table.habit td.hname{text-align:left;font-size:15px;padding:1mm 3mm;white-space:nowrap}
+  table.habit td.mark{color:#c9d2e0;line-height:1}
+  .habit-reward{margin-top:6mm;font-size:15px;color:#111}
+  .habit-reward .fill{border-bottom:1px solid #999;min-width:80mm;display:inline-block;height:1.2em;vertical-align:bottom}
+</style>
+</head>
+<body>
+<header class="site no-print"><div class="wrap">
+  <a class="logo" href="index.html">🖨 <span data-i18n="siteName">打印工具箱</span></a>
+  <nav class="main">
+    <a href="tianzige.html" data-i18n="navTianzige">田字格</a>
+    <a href="english-lines.html" data-i18n="navEnglish">四线三格</a>
+    <a href="japanese.html" data-i18n="navJapanese">日语练习</a>
+    <a href="name-tracing.html" data-i18n="navNameTracing">姓名描红</a>
+    <a href="genkouyoushi.html" data-i18n="navGenkouyoushi">原稿用紙</a>
+    <a href="math.html" data-i18n="navMath">数学练习</a>
+    <a href="habit-chart.html" data-i18n="navHabit">习惯打卡</a>
+    <a href="calendar.html" data-i18n="navCalendar">日历</a>
+    <a href="coloring.html" data-i18n="navColoring">涂色画</a>
+    <a href="flashcards.html" data-i18n="navFlashcards">闪卡</a>
+  </nav>
+  <div class="lang-toggle">
+    <button data-lang="zh">中文</button><button data-lang="ja">日本語</button><button data-lang="en">English</button>
+  </div>
+</div></header>
+
+<div class="wrap"><main class="tool">
+  <h1 class="no-print">儿童习惯打卡表（作息表・奖励表）</h1>
+  <p class="lede no-print">刷牙、早睡、读书、练琴……把想养成的习惯写进去，生成一周或一个月的打卡表，打印贴在墙上。做到一天涂一颗星，集满换奖励——对幼儿比讲道理管用得多。</p>
+
+  <section class="panel no-print">
+    <div class="controls">
+      <label class="field">孩子名字<input type="text" id="childName" maxlength="20" placeholder="如：小明"></label>
+      <label class="field">周期<select id="period">
+        <option value="week">一周（7天）</option>
+        <option value="month">一月（31天）</option>
+      </select></label>
+      <label class="field">打卡样式<select id="mark">
+        <option value="star">☆ 星星（涂色）</option>
+        <option value="check">☐ 方框（打勾）</option>
+        <option value="circle">○ 圆圈（贴纸）</option>
+      </select></label>
+      <label class="field">奖励目标<input type="text" id="reward" maxlength="40" placeholder="如：集满星星去动物园"></label>
+      <label class="field">预设习惯<select id="preset">
+        <option value="zh">中文预设</option>
+        <option value="ja">日本語プリセット</option>
+        <option value="en">English preset</option>
+        <option value="custom">自定义（不覆盖）</option>
+      </select></label>
+      <button class="btn" id="printBtn" data-i18n="print">🖨 打印 / 保存 PDF</button>
+    </div>
+    <div class="controls" style="margin-top:12px">
+      <label class="field wide">习惯清单（一行一个，可自由增减改名；行首可加 emoji 图标）
+        <textarea id="habits" rows="6"></textarea></label>
+    </div>
+    <p class="privacy" data-i18n="privacy"></p>
+  </section>
+
+  <div class="sheet-wrap"><div class="sheet" id="sheet"></div></div>
+
+  <section class="doc no-print">
+    <h2>打卡表为什么管用</h2>
+    <p>3–7岁孩子对抽象的「要养成好习惯」没感觉，但对「今天星星涂上了没有」非常在意。打卡表把行为变成看得见的进度：每天固定时间（比如睡前）一起回顾、涂星，本身就是仪式感。建议习惯别贪多，3–5个足够；奖励目标写具体（去动物园、选一本绘本），比「表现好有奖励」有效。一周表适合刚开始或短期挑战（戒夜奶、自己穿衣服），一月表适合长期习惯（读书、练琴）。打印后贴在孩子够得着、看得见的地方，冰箱门和书桌前最好。</p>
+    <h2>使い方（日本語）</h2>
+    <p>お支度ボード・ごほうびシール台紙として使えるチェック表です。はみがき、早寝、読書、ピアノの練習など、習慣を自由に書き換えられます。1週間版は入園・入学準備の短期チャレンジに、1ヶ月版は長期の習慣づくりに。できたら星を塗る・シールを貼るなど、目に見える形で記録するのが続くコツです。お子さんの名前とごほうび目標を入れると、やる気がぐっと上がります。</p>
+    <h2>How it works (English)</h2>
+    <p>A printable habit tracker / reward chart for kids: list up to a dozen habits (brush teeth, early bedtime, reading, piano practice…), pick a week or a full month, choose stars to color, boxes to tick, or circles for stickers, add your child's name and a reward goal, then print and stick it on the fridge. Visible progress beats lectures — review and color the star together every evening.</p>
+    <h2>常见问题 FAQ</h2>
+    <details><summary>习惯可以自己改吗？</summary><p>可以。清单里一行一个习惯，随意增减改名，行首加 emoji 图标孩子更容易认。预设只是起点。</p></details>
+    <details><summary>一月表打印出来会不会太小？</summary><p>一月表自动按横向（landscape）排版，31天格子在A4上每格约6.5mm，涂星或贴小贴纸都够用。打印时请选100%实际大小。</p></details>
+    <details><summary>几岁开始用打卡表合适？</summary><p>3岁左右能理解「涂星星」就可以开始，先从2–3个简单习惯（刷牙、收玩具）入手；小学生可以自己管理一月表。</p></details>
+    <details><summary>名字和习惯会上传吗？</summary><p>不会。全部在浏览器里生成，不上传服务器。</p></details>
+  </section>
+
+  <section class="related no-print">
+    <h2 data-i18n="relatedTitle">相关工具</h2>
+    <div class="related-links">
+      <a href="calendar.html" data-i18n="navCalendar">日历</a>
+      <a href="math.html" data-i18n="navMath">数学练习</a>
+      <a href="name-tracing.html" data-i18n="navNameTracing">姓名描红</a>
+      <a href="coloring.html" data-i18n="navColoring">涂色画</a>
+      <a href="genkouyoushi.html" data-i18n="navGenkouyoushi">原稿用紙</a>
+    </div>
+  </section>
+</main></div>
+
+<footer class="site no-print"><div class="wrap">
+  <span data-i18n="footerNote"></span>
+  <span class="footer-links">
+    <a href="about.html" data-i18n="navAbout">关于</a>
+    <a href="contact.html" data-i18n="navContact">联系</a>
+    <a href="privacy.html" data-i18n="navPrivacy">隐私政策</a>
+  </span>
+</div></footer>
+
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var PRESETS = {
+    zh: ["🪥 刷牙", "🌙 早睡", "📚 读书", "🎹 练琴", "🏃 运动", "🧸 收玩具"],
+    ja: ["🪥 はみがき", "🌙 早寝", "📚 読書", "🎹 ピアノ練習", "🏃 運動", "🧸 お片付け"],
+    en: ["🪥 Brush teeth", "🌙 Early bedtime", "📚 Reading", "🎹 Piano practice", "🏃 Exercise", "🧸 Tidy up"]
+  };
+  var LABELS = {
+    zh: { title: "习惯打卡表", week: ["一", "二", "三", "四", "五", "六", "日"], habit: "习惯", reward: "奖励目标", nameSuffix: "的" },
+    ja: { title: "がんばりチェック表", week: ["月", "火", "水", "木", "金", "土", "日"], habit: "やること", reward: "ごほうび目標", nameSuffix: "の" },
+    en: { title: "Habit Chart", week: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], habit: "Habit", reward: "Reward goal", nameSuffix: "'s " }
+  };
+  var MARKS = { star: "☆", check: "☐", circle: "○" };
+
+  function render() {
+    var lang = PT.lang(), L = LABELS[lang] || LABELS.en;
+    var month = $("period").value === "month";
+    var days = month ? 31 : 7;
+    var mark = MARKS[$("mark").value] || "☆";
+    var habits = $("habits").value.split("\n").map(function (s) { return s.trim(); })
+      .filter(Boolean).slice(0, 12);
+    if (!habits.length) habits = PRESETS[lang] || PRESETS.en;
+    var cellMm = month ? 6.5 : 16;
+    var fontMm = month ? 4.5 : 10;
+
+    var name = $("childName").value.trim();
+    var title = (name ? PT.esc(name) + L.nameSuffix : "") + L.title;
+    var html = '<div class="habit-title">' + title + "</div>";
+
+    html += '<table class="habit"><tr><th>' + L.habit + "</th>";
+    for (var d = 0; d < days; d++) {
+      html += "<th>" + (month ? (d + 1) : L.week[d]) + "</th>";
+    }
+    html += "</tr>";
+    habits.forEach(function (h) {
+      html += '<tr><td class="hname">' + PT.esc(h) + "</td>";
+      for (var i = 0; i < days; i++) {
+        html += '<td class="mark" style="width:' + cellMm + "mm;height:" + cellMm +
+          "mm;font-size:" + fontMm + 'mm">' + mark + "</td>";
+      }
+      html += "</tr>";
+    });
+    html += "</table>";
+
+    var reward = $("reward").value.trim();
+    html += '<div class="habit-reward">🎁 ' + L.reward + "：" +
+      (reward ? PT.esc(reward) : '<span class="fill"></span>') + "</div>";
+
+    var sheet = $("sheet");
+    sheet.className = "sheet" + (month ? " landscape" : "");
+    sheet.innerHTML = html;
+  }
+
+  $("preset").addEventListener("change", function () {
+    var v = $("preset").value;
+    if (PRESETS[v]) $("habits").value = PRESETS[v].join("\n");
+    render();
+  });
+  ["childName", "period", "mark", "reward", "habits"].forEach(function (id) {
+    $(id).addEventListener("input", render); $(id).addEventListener("change", render);
+  });
+  document.addEventListener("pt-lang-change", render);
+  $("printBtn").addEventListener("click", function () {
+    PT.printSheet("A4", $("period").value === "month" ? "landscape" : "portrait");
+  });
+  PT.onReady(function () {
+    var lang = PT.lang();
+    if (PRESETS[lang]) { $("preset").value = lang; $("habits").value = PRESETS[lang].join("\n"); }
+    render();
+  });
+})();
+</script>
+</body>
+</html>

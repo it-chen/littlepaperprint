@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>原稿用紙 テンプレート 無料印刷｜400字詰め・200字詰め ジェネレーター Genkouyoushi</title>
+<meta name="description" content="原稿用紙を無料で作成・印刷。400字詰め（20×20）・200字詰め（20×10）、縦書き・横書き、ます目の大きさ調整、文章の流し込み・なぞり書き対応。空白の原稿用紙テンプレートとしても使えます。日本語作文格纸生成器，可打印400字/200字原稿纸。">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .genkou-page{page-break-after:always;margin-bottom:8mm}
+  .genkou-page:last-child{page-break-after:auto;margin-bottom:0}
+  .genkou-head{display:flex;justify-content:space-between;gap:20px;font-size:14px;margin-bottom:4mm;color:#333}
+  .genkou-head .fill{border-bottom:1px solid #999;min-width:52mm;display:inline-block;height:1.2em;vertical-align:bottom}
+  .genkou-grid{display:flex;justify-content:center}
+  .genkou-grid.horizontal{flex-direction:column;align-items:center}
+  .genkou-grid.vertical{flex-direction:row-reverse}
+  .genkou-line{display:flex}
+  .genkou-grid.vertical .genkou-line{flex-direction:column}
+  .gcell{position:relative;flex:0 0 auto;border:0.6px solid #b9c4a8;margin:-0.3px;display:flex;align-items:center;justify-content:center;line-height:1;color:#111}
+  .gcell .hang{position:absolute;right:0;bottom:0;font-size:0.55em;line-height:1}
+  .genkou-grid.horizontal .gcell .hang{right:0;top:0;bottom:auto}
+</style>
+</head>
+<body>
+<header class="site no-print"><div class="wrap">
+  <a class="logo" href="index.html">🖨 <span data-i18n="siteName">打印工具箱</span></a>
+  <nav class="main">
+    <a href="tianzige.html" data-i18n="navTianzige">田字格</a>
+    <a href="english-lines.html" data-i18n="navEnglish">四线三格</a>
+    <a href="japanese.html" data-i18n="navJapanese">日语练习</a>
+    <a href="name-tracing.html" data-i18n="navNameTracing">姓名描红</a>
+    <a href="genkouyoushi.html" data-i18n="navGenkouyoushi">原稿用紙</a>
+    <a href="math.html" data-i18n="navMath">数学练习</a>
+    <a href="habit-chart.html" data-i18n="navHabit">习惯打卡</a>
+    <a href="calendar.html" data-i18n="navCalendar">日历</a>
+    <a href="coloring.html" data-i18n="navColoring">涂色画</a>
+    <a href="flashcards.html" data-i18n="navFlashcards">闪卡</a>
+  </nav>
+  <div class="lang-toggle">
+    <button data-lang="zh">中文</button><button data-lang="ja">日本語</button><button data-lang="en">English</button>
+  </div>
+</div></header>
+
+<div class="wrap"><main class="tool">
+  <h1 class="no-print">原稿用紙ジェネレーター（400字詰め・200字詰め）</h1>
+  <p class="lede no-print">空白の原稿用紙テンプレートとして印刷するだけでも、文章を流し込んで清書・なぞり書き用にするのも自由自在。縦書き・横書き、ます目の大きさ（mm）も調整できます。登録不要・無料・透かしなし。</p>
+
+  <section class="panel no-print">
+    <div class="controls">
+      <label class="field">形式<select id="format">
+        <option value="400">400字詰め（20字×20行）</option>
+        <option value="200">200字詰め（20字×10行）</option>
+      </select></label>
+      <label class="field">向き<select id="direction">
+        <option value="vertical">縦書き</option>
+        <option value="horizontal">横書き</option>
+      </select></label>
+      <label class="field">ます目の大きさ <span id="sizeVal">9</span> mm
+        <input type="range" id="size" min="6" max="9.5" step="0.5" value="9"></label>
+      <label class="field">題名<input type="text" id="titleText" maxlength="30" placeholder="題名（空欄なら記入欄）"></label>
+      <label class="field">名前<input type="text" id="nameText" maxlength="20" placeholder="名前（空欄なら記入欄）"></label>
+      <label class="field check"><input type="checkbox" id="indent" checked> 段落の最初は1マス空ける</label>
+      <label class="field check"><input type="checkbox" id="trace"> なぞり書き（うすい字）</label>
+      <button class="btn" id="printBtn" data-i18n="print">🖨 印刷 / PDF保存</button>
+    </div>
+    <div class="controls" style="margin-top:12px">
+      <label class="field wide">文章を流し込む（空欄なら空白の原稿用紙になります。改行＝段落）
+        <textarea id="bodyText" rows="4" placeholder="ここに作文や手紙の文章を貼り付けてください。1マスに1文字ずつ入ります。"></textarea></label>
+    </div>
+    <p class="privacy" data-i18n="privacy"></p>
+  </section>
+
+  <div class="sheet-wrap"><div class="sheet" id="sheet"></div></div>
+
+  <section class="doc no-print">
+    <h2>原稿用紙の使い方</h2>
+    <p>小学校の作文・読書感想文、中学・高校の小論文練習、履歴書の下書き、手紙の清書まで、原稿用紙は「1マス1文字」で文章量と段落構成を目で確認できるのが強みです。このツールでは、まず空白のまま印刷して手書き用テンプレートとして使う方法と、文章を貼り付けて流し込み、字数確認やなぞり書き練習に使う方法の両方ができます。400字詰めは20字×20行、200字詰めは20字×10行で、どちらもA4用紙に100%倍率で収まります。ます目は標準的な9mmが初期値で、小さいお子さん向けには大きく、字数を詰めたいときは小さく調整してください。</p>
+    <p>段落の最初を1マス空ける設定は初期状態でオンです。句読点や小さい「ゃ・ゅ・ょ・っ」が行の先頭に来てしまう場合は、前のマスにぶら下げる簡易処理を行います。ただし、行末に開き括弧が来る場合の追い出しなど、完全な禁則処理には未対応です。学校提出用の清書では、印刷後に目視で確認してください。</p>
+    <h2>中文说明</h2>
+    <p>这是日本原稿用紙（作文格纸）生成器：400字詰め为20字×20行，200字詰め为20字×10行，支持縦書き（竖排、从右到左）和横書き。留空直接打印就是空白作文纸模板；粘贴文章则自动一字一格排版，还可切换成浅色描红模式给孩子临摹。在日华人家庭给孩子练日语作文、写読書感想文时很好用。打印请选100%实际大小。</p>
+    <h2>よくある質問 FAQ</h2>
+    <details><summary>空白の原稿用紙だけ印刷できますか？</summary><p>できます。文章欄を空欄のまま印刷すれば、ます目だけのテンプレートになります。400字詰め・200字詰め、縦書き・横書きを選べます。</p></details>
+    <details><summary>400字を超える文章はどうなりますか？</summary><p>自動で次のページに続きます。ページごとに題名・名前欄が付きます。印刷時はページ単位で改ページされます。</p></details>
+    <details><summary>禁則処理（句読点のぶら下げ）は対応していますか？</summary><p>句読点・小書き仮名・閉じ括弧が行頭に来る場合のぶら下げは簡易対応しています。行末の開き括弧の追い出しなど完全な禁則処理は未対応なので、提出用清書では印刷後の確認をお願いします。</p></details>
+    <details><summary>コンビニで印刷できますか？</summary><p>「印刷 / PDF保存」でPDFを保存し、コンビニのネットプリントに登録すれば印刷できます。倍率は100%（実際のサイズ）を選んでください。</p></details>
+  </section>
+
+  <section class="related no-print">
+    <h2 data-i18n="relatedTitle">相关工具</h2>
+    <div class="related-links">
+      <a href="japanese.html" data-i18n="navJapanese">日语练习</a>
+      <a href="name-tracing.html" data-i18n="navNameTracing">姓名描红</a>
+      <a href="tianzige.html" data-i18n="navTianzige">田字格</a>
+      <a href="math.html" data-i18n="navMath">数学练习</a>
+      <a href="habit-chart.html" data-i18n="navHabit">习惯打卡</a>
+    </div>
+  </section>
+</main></div>
+
+<footer class="site no-print"><div class="wrap">
+  <span data-i18n="footerNote"></span>
+  <span class="footer-links">
+    <a href="about.html" data-i18n="navAbout">关于</a>
+    <a href="contact.html" data-i18n="navContact">联系</a>
+    <a href="privacy.html" data-i18n="navPrivacy">隐私政策</a>
+  </span>
+</div></footer>
+
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var HANG = "、。・：；？！）」』】〕〉》ゃゅょっぁぃぅぇぉャュョッァィゥェォー…‥";
+
+  /* Flow text into lines of `cols` cells. Each cell: {ch, hang} where hang is a
+     kinsoku character squeezed into the same cell. Paragraphs start with a
+     blank cell when indent is on. Returns array of lines (arrays of cells). */
+  function flowLines(text, cols, indent) {
+    var lines = [], line = [];
+    function pushLine() { while (line.length < cols) line.push({ ch: "", hang: "" }); lines.push(line); line = []; }
+    var paras = String(text || "").replace(/\r\n?/g, "\n").split("\n");
+    paras.forEach(function (para, pi) {
+      var chars = Array.from(para);
+      if (!chars.length) { if (pi < paras.length - 1) pushLine(); return; }
+      if (indent) { if (line.length >= cols) pushLine(); line.push({ ch: "", hang: "" }); }
+      chars.forEach(function (ch) {
+        if (line.length >= cols && HANG.indexOf(ch) >= 0 && line.length) {
+          line[line.length - 1].hang += ch; return;
+        }
+        if (line.length >= cols) pushLine();
+        line.push({ ch: ch, hang: "" });
+      });
+      pushLine();
+    });
+    return lines;
+  }
+
+  function render() {
+    var cols = 20, rows = $("format").value === "200" ? 10 : 20;
+    var size = parseFloat($("size").value);
+    $("sizeVal").textContent = size;
+    var vertical = $("direction").value === "vertical";
+    var opacity = $("trace").checked ? 0.25 : 1;
+    var fontMm = (size * 0.8).toFixed(1);
+    var lines = flowLines($("bodyText").value, cols, $("indent").checked);
+    if (!lines.length) lines = [[]];
+    var pages = [];
+    for (var p = 0; p < lines.length; p += rows) pages.push(lines.slice(p, p + rows));
+
+    var title = $("titleText").value.trim(), name = $("nameText").value.trim();
+    var head = '<div class="genkou-head"><span>題名：' +
+      (title ? PT.esc(title) : '<span class="fill"></span>') + '</span><span>名前：' +
+      (name ? PT.esc(name) : '<span class="fill"></span>') + "</span></div>";
+
+    $("sheet").innerHTML = pages.map(function (pageLines) {
+      var grid = '<div class="genkou-grid ' + (vertical ? "vertical" : "horizontal") + '">';
+      for (var r = 0; r < rows; r++) {
+        var cells = pageLines[r] || [];
+        grid += '<div class="genkou-line">';
+        for (var c = 0; c < cols; c++) {
+          var cell = cells[c] || { ch: "", hang: "" };
+          grid += '<div class="gcell" style="width:' + size + "mm;height:" + size +
+            "mm;font-size:" + fontMm + "mm;opacity:" + (cell.ch ? opacity : 1) + '">' +
+            PT.esc(cell.ch) +
+            (cell.hang ? '<span class="hang">' + PT.esc(cell.hang) + "</span>" : "") + "</div>";
+        }
+        grid += "</div>";
+      }
+      return '<div class="genkou-page">' + head + grid + "</div></div>";
+    }).join("");
+  }
+
+  ["format", "direction", "size", "titleText", "nameText", "indent", "trace", "bodyText"].forEach(function (id) {
+    $(id).addEventListener("input", render); $(id).addEventListener("change", render);
+  });
+  document.addEventListener("pt-lang-change", render);
+  $("printBtn").addEventListener("click", function () { PT.printSheet("A4", "portrait"); });
+  PT.onReady(render);
+})();
+</script>
+</body>
+</html>

@@ -73,6 +73,30 @@
 | en | printable flashcards ABC / alphabet flashcards printable / number flashcards | |
 | zh-TW | 注音卡 列印 / ㄅㄆㄇ 卡片（待注音卡功能） | 台湾注音符号卡是明确空白 |
 
+## 原稿用紙 genkouyoushi.html（2026-12-15 建成，待集成导航/首页/sitemap）
+
+| 语言 | 词 | 备注 |
+|---|---|---|
+| ja | 原稿用紙 テンプレート 無料 印刷 / 400字詰め 原稿用紙 / 200字詰め / 原稿用紙 縦書き / 作文用紙 印刷 | 日本成熟需求；空白テンプレート与文章流し込み双意图，title 已覆盖 |
+| zh-CN | 日语作文格纸打印 / 原稿用纸 400字 | 在日华人家庭长尾，与日语练习页内链 |
+| en | genkouyoushi paper printable / Japanese manuscript paper template | 日语学习者小众但精准 |
+
+## 幼儿数学 math.html（2026-12-15 建成，待集成导航/首页/sitemap）
+
+| 语言 | 词 | 备注 |
+|---|---|---|
+| zh-CN | 幼儿数学练习题打印 / 10以内加减法练习题 / 20以内加减法 / 数字描红 0-9 | 家长高频刚需；答案页是差异点 |
+| ja | 幼児 算数 プリント 無料 / 足し算 引き算 プリント 10まで / 数字 なぞり書き | 与ひらがな练习同人群 |
+| en | math worksheets for kids printable / addition subtraction within 10 worksheet / number tracing worksheet | 英文大词竞争激烈，靠长尾与答案页切入 |
+
+## 习惯打卡 habit-chart.html（2026-12-15 建成，待集成导航/首页/sitemap）
+
+| 语言 | 词 | 备注 |
+|---|---|---|
+| zh-CN | 习惯打卡表打印 / 儿童作息表 / 奖励贴纸表 幼儿 | 家长高频打印物，分享性强 |
+| ja | お支度ボード チェック表 無料 / ごほうびシール 台紙 / 習慣 チェック表 子供 | 入園・入学准备季（1–3月）尖峰 |
+| en | habit tracker chart for kids printable / reward chart printable / chore chart for kids | 英文 reward chart 是成熟大词类目 |
+
 ## 执行顺序建议
 
 1. 日历年份页先行（季节流量）：每年 11 月前更新次年标题/文案与 CN/TW 数据。
