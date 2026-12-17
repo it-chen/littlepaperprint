@@ -35,6 +35,7 @@ name-tracing.html     姓名描红（英四线/中田字格/日十字格，v0.2�
 genkouyoushi.html    原稿用紙（400/200字詰め、縦横、流し込み）
 math.html            幼儿数学（10/20以内加减法+答案页、数字描红）
 habit-chart.html     习惯打卡表（一周/一月、星星奖励）
+oshitaku.html        お支度ボード（朝/夜手順カード+1週間チェック、v0.8）
 kindergarten.html    入园入学准备包（6页组合包）
 weekly.html          Weekly Print Club 每周主题包
 passport.html        多语言护照免费样本（3页）

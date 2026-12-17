@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>お支度ボード 無料テンプレート印刷｜朝の支度・夜の支度チェック表 幼児・入園準備</title>
+<meta name="description" content="お支度ボードの無料テンプレートをそのまま印刷。朝の支度（起きる・着替え・朝ごはん・歯みがき・持ち物チェック）と夜の支度を絵つき手順カードで表示、名前入り・手順の自由編集・1週間チェック表にも対応。入園・入学準備に、登録不要・ブラウザで作成。">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .oshi-title{text-align:center;font-size:24px;font-weight:700;margin:0 0 2mm;color:#111}
+  .oshi-sub{text-align:center;font-size:14px;color:#444;margin:0 0 6mm}
+  .oshi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:4mm}
+  .oshi-card{border:1.5px solid #b9c0cc;border-radius:4mm;padding:4mm 5mm;display:flex;align-items:center;gap:4mm;color:#111;background:#fff}
+  .oshi-num{flex:0 0 auto;width:9mm;height:9mm;border-radius:50%;background:var(--accent-soft,#e8effd);color:#234;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center}
+  .oshi-icon{flex:0 0 auto;font-size:30px;line-height:1}
+  .oshi-text{flex:1 1 auto;font-size:19px;font-weight:600;line-height:1.35}
+  .oshi-check{flex:0 0 auto;width:11mm;height:11mm;border:1.5px solid #98a4b8;border-radius:50%;color:#c9d2e0;font-size:20px;display:flex;align-items:center;justify-content:center}
+  .oshi-note{margin-top:6mm;text-align:center;font-size:15px;color:#333}
+  table.oshi-week{border-collapse:collapse;margin:0 auto}
+  table.oshi-week th,table.oshi-week td{border:1px solid #b9c0cc;text-align:center;vertical-align:middle;color:#111}
+  table.oshi-week th{background:var(--accent-soft,#e8effd);font-size:13px;padding:2mm 1mm}
+  table.oshi-week td.hname{text-align:left;font-size:15px;padding:1mm 3mm;white-space:nowrap}
+  table.oshi-week td.mark{color:#c9d2e0;line-height:1}
+</style>
+</head>
+<body>
+<header class="site no-print"><div class="wrap">
+  <a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true">印</span><span data-i18n="siteName">Little Paper World</span></a>
+  <nav class="main">
+    <a href="tianzige.html" data-i18n="navTianzige">田字格</a>
+    <a href="pinyin-tianzige.html" data-i18n="navPinyin">拼音田字格</a>
+    <a href="english-lines.html" data-i18n="navEnglish">四线三格</a>
+    <a href="japanese.html" data-i18n="navJapanese">日语练习</a>
+    <a href="name-tracing.html" data-i18n="navNameTracing">姓名描红</a>
+    <a href="genkouyoushi.html" data-i18n="navGenkouyoushi">原稿用紙</a>
+    <a href="math.html" data-i18n="navMath">数学练习</a>
+    <a href="habit-chart.html" data-i18n="navHabit">习惯打卡</a>
+    <a href="oshitaku.html" data-i18n="navOshitaku">お支度ボード</a>
+    <a href="kindergarten.html" data-i18n="navKindergarten">入园准备包</a>
+    <a href="weekly.html" data-i18n="navWeekly">每周练习包</a>
+    <a href="passport.html" data-i18n="navPassport">多语言护照</a>
+    <a href="calendar.html" data-i18n="navCalendar">日历</a>
+    <a href="coloring.html" data-i18n="navColoring">涂色画</a>
+    <a href="flashcards.html" data-i18n="navFlashcards">闪卡</a>
+  </nav>
+  <div class="lang-toggle">
+    <button data-lang="zh">中文</button><button data-lang="ja">日本語</button><button data-lang="en">English</button>
+  </div>
+</div></header>
+
+<div class="wrap"><main class="tool">
+  <h1 class="no-print">お支度ボード 無料テンプレート｜朝の支度・夜の支度チェック表</h1>
+  <p class="lede no-print">「早くして！」を減らす一番の近道は、やることを目に見える順番にすること。朝の支度・夜の支度を絵つきの手順カードにして印刷し、玄関や洗面所に貼るだけ。できたら丸にチェック（シールでもOK）。名前入り・手順は自由に書き換えられます。入園・入学準備にも。</p>
+
+  <section class="panel no-print">
+    <div class="controls">
+      <label class="field">お子さんの名前<input type="text" id="childName" maxlength="20" placeholder="例：はな"></label>
+      <label class="field">種類<select id="mode">
+        <option value="morning">☀️ 朝の支度ボード</option>
+        <option value="evening">🌙 夜の支度ボード</option>
+        <option value="week">🗓 1週間チェック表</option>
+      </select></label>
+      <label class="field">チェック欄<select id="mark">
+        <option value="circle">○ 丸（シール・はんこ）</option>
+        <option value="star">☆ 星（ぬる）</option>
+        <option value="check">☐ 四角（チェック）</option>
+      </select></label>
+      <button class="btn" id="printBtn" data-i18n="print">🖨 打印 / 保存 PDF</button>
+    </div>
+    <div class="controls" style="margin-top:12px">
+      <label class="field wide">手順（1行に1つ、順番どおりに。行頭の絵文字は自由に変更できます）
+        <textarea id="steps" rows="8"></textarea></label>
+    </div>
+    <p class="privacy" data-i18n="privacy"></p>
+  </section>
+
+  <div class="sheet-wrap"><div class="sheet" id="sheet"></div></div>
+
+  <section class="doc no-print">
+    <h2>お支度ボードの使い方</h2>
+    <p>お支度ボードは、朝や夜にやることを「絵＋短い言葉＋順番」で見せるボードです。3〜6歳の子は、耳で聞いた指示よりも、目で見て確認できる手順のほうがずっと動きやすくなります。使い方は簡単で、印刷して子どもの目の高さ（玄関・洗面所・子ども部屋のドアなど）に貼り、終わった手順の丸にシールを貼る・はんこを押す・色をぬる、それだけです。「次は何だっけ？」と聞かれたら、答える代わりにボードを指さすのがコツ。自分で確認して動けた経験が、「自分でできた」という自信につながります。</p>
+    <p>手順は家庭の生活に合わせて自由に書き換えられます。幼稚園・保育園の朝なら「起きる→トイレ→顔を洗う→着替える→朝ごはん→歯みがき→かばんチェック→いってきます」、小学校入学前後は「ランドセルに教科書」「ハンカチ・ティッシュ」「水筒」などの持ち物チェックを足すと忘れ物が減ります。夜の支度は「明日の準備を先に終わらせる」のがポイントで、翌朝のバタバタがぐっと減ります。手順は多すぎると逆効果なので、まずは6〜8個から始めるのがおすすめです。</p>
+    <h2>入園・入学準備に</h2>
+    <p>入園・入学の前後は生活リズムが大きく変わり、朝の支度が一番の山場になります。入園の1〜2ヶ月前からお支度ボードで「朝の流れ」を体に覚えさせておくと、4月の新生活がスムーズです。名前入りにすると「自分のボード」という意識が強くなり、やる気も上がります。1週間チェック表モードは、毎日できたかどうかを記録する版で、ごほうびシール台紙として使えます。長く続けたい習慣づくりには<a href="habit-chart.html">習慣チェック表・ごほうびシール台紙</a>、名前の練習には<a href="name-tracing.html">名前なぞり書きプリント</a>、入園グッズの準備には<a href="kindergarten.html">入園準備パック</a>もあわせてどうぞ。</p>
+    <h2>中文说明</h2>
+    <p>这是日本家庭常用的「お支度ボード」（晨间/晚间流程板）：把起床、洗脸、换衣服、吃早饭、刷牙、检查书包等步骤做成带图标的顺序卡片，打印贴在玄关或洗手间，孩子做完一步打一个勾。对在日华人家庭的入园入学准备尤其实用——流程词都是幼儿园里每天听到的日语。可改名字、自由增删步骤，也可切换成一周打卡表。全部在浏览器里生成，不上传。</p>
+    <h2>English</h2>
+    <p>A free printable morning &amp; evening routine chart (oshitaku board) for toddlers and preschoolers: picture steps in order — wake up, toilet, wash face, get dressed, breakfast, brush teeth, bag check — with a big circle to sticker or stamp when done. Personalise with your child's name, edit every step, or switch to a one-week check chart. Great for kindergarten and school readiness. Generated in your browser; nothing is uploaded.</p>
+    <h2>よくある質問 FAQ</h2>
+    <details><summary>何歳から使えますか？</summary><p>絵を見て「次はこれ」が分かる3歳ごろから使えます。文字が読めなくても絵文字アイコンで判断できるようにしてあるので、入園前から大丈夫です。小学生には持ち物チェック中心の内容に書き換えてください。</p></details>
+    <details><summary>手順は変えられますか？</summary><p>はい。手順の欄は1行に1つ、自由に増減・並び替え・書き換えができます。行頭の絵文字も好きなものに変えられます。朝・夜・1週間チェックを切り替えると、その種類の定番手順が入ります（書き換えた内容は上書きされるので、切り替え前にコピーをおすすめします）。</p></details>
+    <details><summary>毎日チェックする版はありますか？</summary><p>「1週間チェック表」モードが、曜日ごとにできたかどうかを記録する版です。1ヶ月単位で続けたい場合は<a href="habit-chart.html">習慣チェック表</a>の1ヶ月版をご利用ください。</p></details>
+    <details><summary>印刷のコツは？</summary><p>A4・実際のサイズ（100%）で印刷してください。「ページに合わせる」を選ぶと小さくなります。毎日使うものなので、クリアファイルに入れるかラミネートすると長持ちし、ホワイトボードマーカーで書いて消す使い方もできます。</p></details>
+    <details><summary>名前や手順は送信されますか？</summary><p>されません。すべてブラウザの中で生成され、サーバーには送られません。</p></details>
+  </section>
+
+  <section class="related no-print">
+    <h2 data-i18n="relatedTitle">相关工具</h2>
+    <div class="related-links">
+      <a href="habit-chart.html" data-i18n="navHabit">习惯打卡</a>
+      <a href="kindergarten.html" data-i18n="navKindergarten">入园准备包</a>
+      <a href="name-tracing.html" data-i18n="navNameTracing">姓名描红</a>
+      <a href="japanese.html" data-i18n="navJapanese">日语练习</a>
+      <a href="calendar.html" data-i18n="navCalendar">日历</a>
+    </div>
+  </section>
+</main></div>
+
+<footer class="site no-print"><div class="wrap">
+  <span class="footer-brand">Little Paper World — Small Pages. Big Discoveries.</span>
+  <span data-i18n="footerNote"></span>
+  <span class="footer-links">
+    <a href="about.html" data-i18n="navAbout">关于</a>
+    <a href="contact.html" data-i18n="navContact">联系</a>
+    <a href="privacy.html" data-i18n="navPrivacy">隐私政策</a>
+  </span>
+</div></footer>
+
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var PRESETS = {
+    morning: {
+      title: "あさの お支度ボード", sub: "じゅんばんに できたら ○に シールをはろう！",
+      steps: ["☀️ おきる", "🚽 トイレに いく", "💧 かおを あらう", "👕 きがえる",
+              "🍚 あさごはんを たべる", "🪥 はみがき", "🎒 かばんチェック", "👟 いってきます！"]
+    },
+    evening: {
+      title: "よるの お支度ボード", sub: "あしたの じゅんびを さきに おわらせよう",
+      steps: ["🎒 あしたの じゅんび", "🍽 よるごはん", "🛁 おふろに はいる", "👕 パジャマに きがえる",
+              "🪥 はみがき", "🚽 トイレに いく", "📖 えほんを よむ", "🌙 おやすみなさい"]
+    },
+    week: {
+      title: "1週間 お支度チェック表", sub: "できたら その日の ますに シールをはろう",
+      steps: ["☀️ あさ じぶんで おきる", "👕 じぶんで きがえる", "🪥 はみがき", "🎒 かばんチェック",
+              "🛁 おふろ", "📖 えほん", "🌙 はやく ねる"]
+    }
+  };
+  var MARKS = { circle: "○", star: "☆", check: "☐" };
+  var WEEK = ["月", "火", "水", "木", "金", "土", "日"];
+
+  function splitIcon(line) {
+    var m = line.match(/^(\S+)\s+(.+)$/);
+    if (m && /[^\x00-\x7F]/.test(m[1]) && m[1].length <= 4 && !/[぀-ヿ一-鿿]/.test(m[1])) {
+      return { icon: m[1], text: m[2] };
+    }
+    return { icon: "⭐", text: line };
+  }
+
+  function render() {
+    var mode = $("mode").value, P = PRESETS[mode] || PRESETS.morning;
+    var mark = MARKS[$("mark").value] || "○";
+    var steps = $("steps").value.split("\n").map(function (s) { return s.trim(); })
+      .filter(Boolean).slice(0, 12);
+    if (!steps.length) steps = P.steps;
+    var name = $("childName").value.trim();
+    var title = (name ? PT.esc(name) + "の " : "") + P.title;
+    var html = '<div class="oshi-title">' + title + '</div>' +
+               '<div class="oshi-sub">' + P.sub + "</div>";
+
+    if (mode === "week") {
+      html += '<table class="oshi-week"><tr><th>やること</th>';
+      WEEK.forEach(function (d) { html += "<th>" + d + "</th>"; });
+      html += "</tr>";
+      steps.forEach(function (s) {
+        html += '<tr><td class="hname">' + PT.esc(s) + "</td>";
+        for (var i = 0; i < 7; i++) {
+          html += '<td class="mark" style="width:15mm;height:15mm;font-size:9mm">' + mark + "</td>";
+        }
+        html += "</tr>";
+      });
+      html += "</table>";
+    } else {
+      html += '<div class="oshi-grid">';
+      steps.forEach(function (s, i) {
+        var p = splitIcon(s);
+        html += '<div class="oshi-card"><div class="oshi-num">' + (i + 1) + "</div>" +
+          '<div class="oshi-icon">' + PT.esc(p.icon) + "</div>" +
+          '<div class="oshi-text">' + PT.esc(p.text) + "</div>" +
+          '<div class="oshi-check">' + mark + "</div></div>";
+      });
+      html += "</div>";
+    }
+    html += '<div class="oshi-note">🌸 ぜんぶ できたら すごい！ 🌸</div>';
+
+    var sheet = $("sheet");
+    sheet.className = "sheet" + (mode === "week" ? " landscape" : "");
+    sheet.innerHTML = html;
+  }
+
+  $("mode").addEventListener("change", function () {
+    var P = PRESETS[$("mode").value];
+    if (P) $("steps").value = P.steps.join("\n");
+    render();
+  });
+  ["childName", "mark", "steps"].forEach(function (id) {
+    $(id).addEventListener("input", render); $(id).addEventListener("change", render);
+  });
+  $("printBtn").addEventListener("click", function () {
+    PT.printSheet("A4", $("mode").value === "week" ? "landscape" : "portrait");
+  });
+  PT.onReady(function () {
+    $("steps").value = PRESETS.morning.steps.join("\n");
+    render();
+  });
+})();
+</script>
+</body>
+</html>
