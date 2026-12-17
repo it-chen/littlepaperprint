@@ -91,4 +91,4 @@
 
 - 新页 oshitaku.html：朝の支度/夜の支度 絵つき手順カード（番号+絵文字+チェック丸、名前入り、手順自由編集）+1週間チェック表模式，复用 habit 引擎思路；全站导航+首页卡片+sitemap+app.js navOshitaku 三语词条同步。
 - 理由：12-16 三方 review 共识第 1 位；1–3月入園・入学季窗口；habit-chart 混排页承接不了日文お支度意图，专用页吃「お支度ボード 無料 テンプレート」。
-- 下一步候选（review 排序）：name tracing 蓝红蓝三色线+班级名单批量、中国2027调休内容页（官方已公布、模板现成）、英文 US 2027 long weekends、台湾注音描寫、KanjiVG 書き順。
+- 下一步候选（12-17 review 排序，见 docs/review-2026-12-17.md）：v0.9 中国2027调休・拼假内容页 ＞ v1.0 name tracing 蓝红蓝+班级批量（Teacher Kit 形态一并评估）＞ oshitaku 补强（纯图模式/年龄场景预设/URL 分享）＞ 台湾注音 / US long weekends；KanjiVG 与数学扩100以内正式冻结。
