@@ -151,50 +151,58 @@
     }
   };
 
-  /* Grouped nav dropdowns: hover opens (CSS); click pins/unpins.
-     Esc, outside click and scroll close. .suppress keeps a just-closed
-     panel hidden while the pointer is still hovering it, until mouseleave. */
+  /* Grouped nav dropdowns — explicit state machine, JS is the only
+     authority: a panel is visible iff its group has .open (CSS has no
+     hover/focus show rules). Hover opens via mouseenter on fine pointers;
+     label click toggles; Esc / outside click / scroll / switching group /
+     focus leaving the group all close. */
   function initNav() {
-    var groups = document.querySelectorAll(".nav-group");
-    function close(g, suppress) {
-      g.classList.remove("open");
-      if (suppress) g.classList.add("suppress");
-      var label = g.querySelector(".nav-group-label");
-      if (label) label.setAttribute("aria-expanded", "false");
+    var groups = Array.prototype.slice.call(document.querySelectorAll(".nav-group"));
+    var canHover = !!(window.matchMedia &&
+      window.matchMedia("(hover: hover) and (pointer: fine)").matches);
+    var openGroupEl = null;
+
+    function labelOf(g) { return g.querySelector(".nav-group-label"); }
+    function setOpen(g, open) {
+      g.classList.toggle("open", open);
+      var label = labelOf(g);
+      if (label) label.setAttribute("aria-expanded", open ? "true" : "false");
+      if (open) openGroupEl = g;
+      else if (openGroupEl === g) openGroupEl = null;
     }
-    function closeAll(except, suppress) {
-      for (var i = 0; i < groups.length; i++) {
-        if (groups[i] !== except) close(groups[i], suppress && groups[i].matches(":hover"));
+    function closeAll(except) {
+      groups.forEach(function (g) { if (g !== except) setOpen(g, false); });
+    }
+    function open(g) { closeAll(g); setOpen(g, true); }
+    function close(g) { setOpen(g, false); }
+
+    groups.forEach(function (g) {
+      var label = labelOf(g);
+      if (!label) return;
+      label.setAttribute("aria-expanded", "false");
+      if (canHover) {
+        g.addEventListener("mouseenter", function () { open(g); });
+        g.addEventListener("mouseleave", function () { close(g); });
       }
-    }
-    for (var i = 0; i < groups.length; i++) {
-      (function (g) {
-        var label = g.querySelector(".nav-group-label");
-        if (!label) return;
-        label.setAttribute("aria-expanded", "false");
-        label.addEventListener("click", function () {
-          if (g.classList.contains("open")) { close(g, true); label.blur(); }
-          else {
-            closeAll(g, true);
-            g.classList.remove("suppress");
-            g.classList.add("open");
-            label.setAttribute("aria-expanded", "true");
-          }
-        });
-        g.addEventListener("mouseleave", function () { g.classList.remove("suppress"); });
-      })(groups[i]);
-    }
+      label.addEventListener("click", function () {
+        if (g.classList.contains("open")) close(g); else open(g);
+      });
+      g.addEventListener("focusout", function (e) {
+        if (!e.relatedTarget || !g.contains(e.relatedTarget)) close(g);
+      });
+    });
+
     document.addEventListener("click", function (e) {
-      if (!e.target.closest || !e.target.closest(".nav-group")) closeAll(null, true);
+      if (!e.target.closest || !e.target.closest(".nav-group")) closeAll(null);
     });
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") {
-        closeAll(null, true);
-        if (document.activeElement && document.activeElement.closest &&
-            document.activeElement.closest(".nav-group")) document.activeElement.blur();
-      }
+      if (e.key !== "Escape" || !openGroupEl) return;
+      var g = openGroupEl;
+      close(g);
+      var label = labelOf(g);
+      if (label && document.activeElement && g.contains(document.activeElement)) label.focus();
     });
-    window.addEventListener("scroll", function () { closeAll(null, true); }, { passive: true });
+    window.addEventListener("scroll", function () { closeAll(null); }, { passive: true });
   }
 
   PT.onReady(function () {
