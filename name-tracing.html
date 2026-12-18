@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://it-chen.github.io/printable-tools/name-tracing.html">
 <meta name="theme-color" content="#FAF7F0">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="assets/style.css?v=20261219b">
+<link rel="stylesheet" href="assets/style.css?v=20261219c">
 </head>
 <body>
 <a class="skip-link" href="#main">跳到主要内容</a>
@@ -59,16 +59,16 @@
   </div>
 </div></header>
 
-<div class="wrap"><main id="main" class="tool">
+<div class="wrap"><main id="main" class="tool tool-split">
   <p class="crumb no-print"><a href="index.html">Little Paper World</a><span aria-hidden="true">／</span><span data-i18n="grpWrite">写字练习</span></p>
   <h1 class="no-print">名字描红生成器（姓名描红） <small style="color:var(--muted);font-size:15px">Name Tracing / 名前なぞり書き</small></h1>
   <p class="lede no-print">输入孩子的名字，生成一整页姓名描红练习纸：英文名用四线三格、中文名用田字格、日语名用十字格。范字一行、浅色描红若干行、最后留空白行自己写——入园入学前练写自己的名字，三种语言一页搞定。</p>
 
   <section class="panel no-print" data-font-picker>
     <div class="mode-toggle" role="group" aria-label="Name language">
-      <button type="button" data-mode="en" class="active" aria-pressed="true">English name</button>
+      <button type="button" data-mode="en" class="active" aria-pressed="true">English</button>
       <button type="button" data-mode="zh" aria-pressed="false">中文姓名</button>
-      <button type="button" data-mode="ja" aria-pressed="false">日本語の名前</button>
+      <button type="button" data-mode="ja" aria-pressed="false">日本語</button>
     </div>
     <div class="controls">
       <label class="field wide"><span id="nameLabel">Name / 姓名 / 名前</span>
@@ -88,12 +88,12 @@
       </select></label>
       <label class="field check" id="repeatField"><input type="checkbox" id="repeatAcross" checked> 一行重复写满</label>
       <label class="field check"><input type="checkbox" id="showHead" checked> 页眉（日期）</label>
-      <button class="btn" id="printBtn" data-i18n="print">打印 / 保存 PDF</button>
     </div>
+    <div class="panel-cta"><button class="btn" id="printBtn" data-i18n="print">打印 / 保存 PDF</button></div>
     <p class="privacy" data-i18n="privacy"></p>
   </section>
 
-  <div class="sheet-wrap"><div class="sheet" id="sheet"></div></div>
+  <div class="tool-preview"><div class="sheet-wrap"><div class="sheet" id="sheet"></div></div></div>
 
   <section class="doc no-print">
     <h2 data-lang-block="zh">为什么先练写自己的名字</h2>
@@ -130,7 +130,7 @@
   </span>
 </div></footer>
 
-<script src="assets/app.js?v=20261219b"></script>
+<script src="assets/app.js?v=20261219c"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -203,9 +203,10 @@
     var name = $("nameInput").value.slice(0, 24).trim();
     var html = "";
     if ($("showHead").checked) {
+      var colon = PT.lang() === "en" ? ": " : "：";
       html += '<div class="sheet-head"><span>' +
-        (name ? PT.esc(name) : PT.t("name") + '：<span class="fill"></span>') + '</span>' +
-        '<span>' + PT.t("date") + '：<span class="fill"></span></span></div>';
+        (name ? PT.esc(name) : PT.t("name") + colon + '<span class="fill"></span>') + '</span>' +
+        '<span>' + PT.t("date") + colon + '<span class="fill"></span></span></div>';
     }
     var i, j;
     if (mode === "en") {
@@ -225,13 +226,20 @@
       if (mode === "ja" && $("reading").value.trim()) {
         html += '<div style="font-size:5mm;color:#444;margin-bottom:2mm">' + PT.esc($("reading").value.trim()) + "</div>";
       }
+      var colsMax = Math.max(1, Math.floor(190 / size));
       if (!chars.length) { /* blank template */
-        var colsB = Math.max(1, Math.min(8, Math.floor(190 / size)));
+        var colsB = Math.max(1, Math.min(8, colsMax));
         for (i = 0; i < 1 + copies + blanks; i++) html += blankCellRow(colsB, type, size);
       } else {
-        html += cellRow(chars, type, size, 1);
-        for (i = 0; i < copies; i++) html += cellRow(chars, type, size, opacity);
-        for (j = 0; j < blanks; j++) html += blankCellRow(chars.length, type, size);
+        var rowChars = chars;
+        if ($("repeatAcross").checked && colsMax >= chars.length * 2) {
+          var repsC = Math.floor(colsMax / chars.length);
+          rowChars = [];
+          for (var r = 0; r < repsC; r++) rowChars = rowChars.concat(chars);
+        }
+        html += cellRow(rowChars, type, size, 1);
+        for (i = 0; i < copies; i++) html += cellRow(rowChars, type, size, opacity);
+        for (j = 0; j < blanks; j++) html += blankCellRow(rowChars.length, type, size);
       }
     }
     $("sheet").innerHTML = html;
@@ -251,7 +259,7 @@
     }
     refreshLabels();
     $("readingField").style.display = mode === "ja" ? "" : "none";
-    $("repeatField").style.display = mode === "en" ? "" : "none";
+    $("repeatField").style.display = "";
     $("lineColorField").style.display = mode === "en" ? "" : "none";
     render();
   }

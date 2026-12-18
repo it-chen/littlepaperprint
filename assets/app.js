@@ -18,8 +18,8 @@
       print: "打印 / 保存 PDF",
       privacy: "所有内容都在你的浏览器里生成，不上传服务器。打印时请选「实际大小 / 100%」，不要选「适合页面」，格子尺寸才准确。",
       name: "姓名", date: "日期", className: "班级",
-      fontLabel: "字体", fontDefault: "默认（系统字体）", fontLoadLocal: "读取本机全部字体", fontManual: "手动输入字体名", fontWeight: "字重", fontLight: "细", fontNormal: "标准", fontBold: "粗", fontUnsupported: "此浏览器不支持读取本机字体（Chrome/Edge 可用），请用预设或手动输入字体名。", fontDenied: "未获得字体读取许可，请用预设或手动输入字体名。", fontLoaded: "已读取本机字体，可在下拉中选择。", fontLocalGroup: "本机字体", fontPresetGroup: "常用预设",
-      navLabel: "主导航", previewLabel: "打印预览", zoomFit: "适宽",
+      fontLabel: "字体", fontDefault: "默认（系统字体）", fontLoadLocal: "读取本机全部字体", fontLoading: "正在读取...", fontManual: "手动输入字体名", fontWeight: "字重", fontLight: "细", fontNormal: "标准", fontBold: "粗", fontUnsupported: "此浏览器不支持读取本机字体（Chrome/Edge 可用），请用预设或手动输入字体名。", fontDenied: "未获得字体读取许可，请用预设或手动输入字体名。", fontLoaded: "已读取本机字体，可在下拉中选择。", fontLocalGroup: "本机字体", fontPresetGroup: "常用预设",
+      navLabel: "主导航", navMenu: "菜单", previewLabel: "打印预览", zoomFit: "适宽", ledeMore: "展开说明", ledeLess: "收起",
       footerNote: "免费 · 免注册 · 无水印。节假日数据请以各国官方公布为准。"
     },
     ja: {
@@ -36,8 +36,8 @@
       print: "印刷 / PDF保存",
       privacy: "すべてブラウザ内で生成され、サーバーに送信されません。印刷時は「実際のサイズ / 100%」を選んでください（「用紙に合わせる」だとマスの大きさが変わります）。",
       name: "名前", date: "日付", className: "クラス",
-      fontLabel: "フォント", fontDefault: "デフォルト（システム）", fontLoadLocal: "端末の全フォントを読み込む", fontManual: "フォント名を手入力", fontWeight: "太さ", fontLight: "細い", fontNormal: "標準", fontBold: "太い", fontUnsupported: "このブラウザは端末フォントの読み込みに未対応です（Chrome/Edge対応）。プリセットか手入力をご利用ください。", fontDenied: "フォント読み込みが許可されませんでした。プリセットか手入力をご利用ください。", fontLoaded: "端末フォントを読み込みました。リストから選べます。", fontLocalGroup: "端末フォント", fontPresetGroup: "プリセット",
-      navLabel: "メインナビゲーション", previewLabel: "印刷プレビュー", zoomFit: "幅に合わせる",
+      fontLabel: "フォント", fontDefault: "デフォルト（システム）", fontLoadLocal: "端末の全フォントを読み込む", fontLoading: "読み込み中...", fontManual: "フォント名を手入力", fontWeight: "太さ", fontLight: "細い", fontNormal: "標準", fontBold: "太い", fontUnsupported: "このブラウザは端末フォントの読み込みに未対応です（Chrome/Edge対応）。プリセットか手入力をご利用ください。", fontDenied: "フォント読み込みが許可されませんでした。プリセットか手入力をご利用ください。", fontLoaded: "端末フォントを読み込みました。リストから選べます。", fontLocalGroup: "端末フォント", fontPresetGroup: "プリセット",
+      navLabel: "メインナビゲーション", navMenu: "メニュー", previewLabel: "印刷プレビュー", zoomFit: "幅に合わせる", ledeMore: "続きを読む", ledeLess: "閉じる",
       footerNote: "無料・登録不要・透かしなし。祝日は各国の公式発表をご確認ください。"
     },
     en: {
@@ -54,8 +54,8 @@
       print: "Print / Save PDF",
       privacy: "Everything is generated in your browser and never uploaded. Print at “Actual size / 100%”, not “Fit to page”, so grid sizes stay exact.",
       name: "Name", date: "Date", className: "Class",
-      fontLabel: "Font", fontDefault: "Default (system)", fontLoadLocal: "Load all local fonts", fontManual: "Type a font name", fontWeight: "Weight", fontLight: "Light", fontNormal: "Regular", fontBold: "Bold", fontUnsupported: "This browser cannot list local fonts (Chrome/Edge can). Use a preset or type a font name.", fontDenied: "Font access was not granted. Use a preset or type a font name.", fontLoaded: "Local fonts loaded — pick one from the list.", fontLocalGroup: "Local fonts", fontPresetGroup: "Presets",
-      navLabel: "Main navigation", previewLabel: "Print preview", zoomFit: "Fit width",
+      fontLabel: "Font", fontDefault: "Default (system)", fontLoadLocal: "Load all local fonts", fontLoading: "Loading...", fontManual: "Type a font name", fontWeight: "Weight", fontLight: "Light", fontNormal: "Regular", fontBold: "Bold", fontUnsupported: "This browser cannot list local fonts (Chrome/Edge can). Use a preset or type a font name.", fontDenied: "Font access was not granted. Use a preset or type a font name.", fontLoaded: "Local fonts loaded — pick one from the list.", fontLocalGroup: "Local fonts", fontPresetGroup: "Presets",
+      navLabel: "Main navigation", navMenu: "Menu", previewLabel: "Print preview", zoomFit: "Fit width", ledeMore: "Read more", ledeLess: "Show less",
       footerNote: "Free · No sign-up · No watermark. Always confirm holidays against official announcements."
     }
   };
@@ -252,10 +252,44 @@
      label click toggles; Esc / outside click / scroll / switching group /
      focus leaving the group all close. */
   function initNav() {
+    var header = document.querySelector("header.site");
+    var nav = header && header.querySelector("nav.main");
     var groups = Array.prototype.slice.call(document.querySelectorAll(".nav-group"));
     var canHover = !!(window.matchMedia &&
       window.matchMedia("(hover: hover) and (pointer: fine)").matches);
+    var isMobile = function () {
+      return !!(window.matchMedia && window.matchMedia("(max-width: 640px)").matches);
+    };
     var openGroupEl = null;
+    var pinnedGroupEl = null;
+    var drawerBtn = null;
+
+    function setDrawer(open) {
+      if (!header || !drawerBtn) return;
+      header.classList.toggle("nav-open", open);
+      drawerBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      if (!open) closeAll(null);
+    }
+
+    if (header && nav && !header.querySelector(".nav-drawer-btn")) {
+      var wrap = header.querySelector(".wrap");
+      if (wrap) {
+        drawerBtn = document.createElement("button");
+        drawerBtn.type = "button";
+        drawerBtn.className = "nav-drawer-btn";
+        drawerBtn.setAttribute("aria-expanded", "false");
+        drawerBtn.setAttribute("aria-label", PT.t("navMenu"));
+        drawerBtn.innerHTML = '<span class="nav-drawer-bars" aria-hidden="true"><span></span><span></span><span></span></span>';
+        wrap.appendChild(drawerBtn);
+        drawerBtn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          setDrawer(!header.classList.contains("nav-open"));
+        });
+        document.addEventListener("pt-lang-change", function () {
+          drawerBtn.setAttribute("aria-label", PT.t("navMenu"));
+        });
+      }
+    }
 
     function labelOf(g) { return g.querySelector(".nav-group-label"); }
     function setOpen(g, open) {
@@ -263,7 +297,10 @@
       var label = labelOf(g);
       if (label) label.setAttribute("aria-expanded", open ? "true" : "false");
       if (open) openGroupEl = g;
-      else if (openGroupEl === g) openGroupEl = null;
+      else {
+        if (openGroupEl === g) openGroupEl = null;
+        if (pinnedGroupEl === g) pinnedGroupEl = null;
+      }
     }
     function closeAll(except) {
       groups.forEach(function (g) { if (g !== except) setOpen(g, false); });
@@ -276,33 +313,80 @@
       if (!label) return;
       label.setAttribute("aria-expanded", "false");
       if (canHover) {
-        g.addEventListener("mouseenter", function () { open(g); });
-        g.addEventListener("mouseleave", function () { close(g); });
+        g.addEventListener("mouseenter", function () {
+          if (isMobile()) return;
+          if (pinnedGroupEl && pinnedGroupEl !== g) return;
+          open(g);
+        });
+        g.addEventListener("mouseleave", function () {
+          if (isMobile()) return;
+          if (pinnedGroupEl === g) return;
+          close(g);
+        });
       }
-      label.addEventListener("click", function () {
-        if (g.classList.contains("open")) close(g); else open(g);
+      label.addEventListener("click", function (e) {
+        e.stopPropagation();
+        if (isMobile()) {
+          if (g.classList.contains("open")) close(g);
+          else { open(g); pinnedGroupEl = g; }
+          return;
+        }
+        if (g.classList.contains("open") && pinnedGroupEl !== g) {
+          /* Hover already opened it: first click pins instead of collapsing. */
+          pinnedGroupEl = g;
+          return;
+        }
+        if (g.classList.contains("open")) {
+          pinnedGroupEl = null;
+          close(g);
+        } else {
+          open(g);
+          pinnedGroupEl = g;
+        }
       });
       g.addEventListener("focusout", function (e) {
-        if (!e.relatedTarget || !g.contains(e.relatedTarget)) close(g);
+        if (isMobile()) return;
+        if (!e.relatedTarget || !g.contains(e.relatedTarget)) {
+          pinnedGroupEl = null;
+          close(g);
+        }
       });
     });
 
     document.addEventListener("click", function (e) {
-      if (!e.target.closest || !e.target.closest(".nav-group")) closeAll(null);
+      if (!e.target.closest || !e.target.closest("header.site")) {
+        pinnedGroupEl = null;
+        closeAll(null);
+        setDrawer(false);
+      } else if (!e.target.closest(".nav-group") && !e.target.closest(".nav-drawer-btn")) {
+        pinnedGroupEl = null;
+        closeAll(null);
+      }
     });
     document.addEventListener("keydown", function (e) {
-      if (e.key !== "Escape" || !openGroupEl) return;
-      var g = openGroupEl;
-      close(g);
-      var label = labelOf(g);
-      if (label && document.activeElement && g.contains(document.activeElement)) label.focus();
+      if (e.key !== "Escape") return;
+      if (openGroupEl) {
+        var g = openGroupEl;
+        pinnedGroupEl = null;
+        close(g);
+        var label = labelOf(g);
+        if (label && document.activeElement && g.contains(document.activeElement)) label.focus();
+      } else if (header && header.classList.contains("nav-open")) {
+        setDrawer(false);
+        if (drawerBtn) drawerBtn.focus();
+      }
     });
     window.addEventListener("scroll", function () {
+      if (isMobile()) return;
       var ae = document.activeElement;
       if (openGroupEl && ae && ae.closest && ae.closest(".nav-panel") &&
           openGroupEl.contains(ae)) return;
+      pinnedGroupEl = null;
       closeAll(null);
     }, { passive: true });
+    window.addEventListener("resize", function () {
+      if (!isMobile() && header && header.classList.contains("nav-open")) setDrawer(false);
+    });
   }
 
 
@@ -310,11 +394,14 @@
      its container (no horizontal scroll) on every tool page. Screen only —
      @media print forces zoom:1, and beforeprint resets it too. */
   function refreshZoomBtn(wrap, lang) {
-    var btn = wrap.__ptZoomBtn;
-    if (!btn) return;
+    var ctrl = wrap.__ptZoomCtrl;
+    if (!ctrl) return;
     var actual = wrap.getAttribute("data-zoom-mode") === "actual";
-    btn.textContent = actual ? (DICT[lang] || DICT.en).zoomFit : "100%";
-    btn.setAttribute("aria-pressed", actual ? "true" : "false");
+    ctrl.fit.textContent = (DICT[lang] || DICT.en).zoomFit;
+    ctrl.fit.classList.toggle("active", !actual);
+    ctrl.fit.setAttribute("aria-pressed", !actual ? "true" : "false");
+    ctrl.actual.classList.toggle("active", actual);
+    ctrl.actual.setAttribute("aria-pressed", actual ? "true" : "false");
   }
   function fitSheets() {
     var wraps = document.querySelectorAll(".sheet-wrap");
@@ -363,20 +450,26 @@
         wrap.setAttribute("tabindex", "0");
         wrap.setAttribute("role", "region");
         wrap.setAttribute("aria-label", PT.t("previewLabel"));
-        if (wrap.__ptZoomBtn || !wrap.parentNode) return;
+        if (wrap.__ptZoomCtrl || !wrap.parentNode) return;
         var bar = document.createElement("div");
         bar.className = "sheet-tools no-print";
-        bar.style.cssText = "text-align:right;margin:0 0 8px";
-        var btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "btn ghost sheet-zoom-toggle";
-        btn.style.cssText = "padding:6px 14px;font-size:13px;width:auto";
-        bar.appendChild(btn);
+        var grp = document.createElement("div");
+        grp.className = "sheet-zoom-group";
+        grp.setAttribute("role", "group");
+        grp.setAttribute("aria-label", PT.t("previewLabel"));
+        var fitBtn = document.createElement("button");
+        fitBtn.type = "button";
+        fitBtn.className = "active";
+        var actBtn = document.createElement("button");
+        actBtn.type = "button";
+        actBtn.textContent = "100%";
+        grp.appendChild(fitBtn);
+        grp.appendChild(actBtn);
+        bar.appendChild(grp);
         wrap.parentNode.insertBefore(bar, wrap);
-        wrap.__ptZoomBtn = btn;
+        wrap.__ptZoomCtrl = { fit: fitBtn, actual: actBtn };
         refreshZoomBtn(wrap, currentLang());
-        btn.addEventListener("click", function () {
-          var actual = wrap.getAttribute("data-zoom-mode") !== "actual";
+        function setZoomMode(actual) {
           wrap.setAttribute("data-zoom-mode", actual ? "actual" : "fit");
           var sheet = wrap.querySelector(".sheet");
           if (sheet) {
@@ -385,7 +478,9 @@
           }
           refreshZoomBtn(wrap, currentLang());
           if (actual) wrap.scrollLeft = 0; else fitSheets();
-        });
+        }
+        fitBtn.addEventListener("click", function () { setZoomMode(false); });
+        actBtn.addEventListener("click", function () { setZoomMode(true); });
       })(wraps[i]);
     }
     fitSheets();
@@ -589,6 +684,7 @@
     } else {
       loadBtn.addEventListener("click", function () {
         loadBtn.disabled = true;
+        loadBtn.textContent = PT.t("fontLoading");
         window.queryLocalFonts().then(function (fonts) {
           var seen = {}, fams = [];
           fonts.forEach(function (f) {
@@ -602,7 +698,10 @@
         }).catch(function () {
           hintKey = "fontDenied";
           hint.textContent = PT.t(hintKey);
-        }).then(function () { loadBtn.disabled = false; });
+        }).then(function () {
+          loadBtn.disabled = false;
+          loadBtn.textContent = PT.t("fontLoadLocal");
+        });
       });
     }
     document.addEventListener("pt-lang-change", refreshLabels);
@@ -610,8 +709,48 @@
     refreshLabels();
   }
 
+  function initLedeToggles() {
+    var ledes = document.querySelectorAll("main.tool .lede");
+    for (var i = 0; i < ledes.length; i++) {
+      (function (el) {
+        if (el.__ptToggle || !el.parentNode) return;
+        var box = document.createElement("div");
+        box.className = "lede-box no-print";
+        el.parentNode.insertBefore(box, el);
+        box.appendChild(el);
+        el.classList.add("clamp");
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "lede-toggle";
+        btn.setAttribute("aria-expanded", "false");
+        function checkOverflow() {
+          if (el.classList.contains("expanded")) { btn.hidden = false; return; }
+          btn.hidden = el.scrollHeight <= el.clientHeight + 2;
+        }
+        function sync() {
+          var expanded = el.classList.contains("expanded");
+          btn.textContent = PT.t(expanded ? "ledeLess" : "ledeMore");
+          btn.setAttribute("aria-expanded", expanded ? "true" : "false");
+          checkOverflow();
+        }
+        btn.addEventListener("click", function () {
+          el.classList.toggle("expanded");
+          sync();
+        });
+        box.appendChild(btn);
+        el.__ptToggle = btn;
+        sync();
+        window.addEventListener("resize", checkOverflow);
+        document.addEventListener("pt-lang-change", function () {
+          setTimeout(sync, 0);
+        });
+      })(ledes[i]);
+    }
+  }
+
   PT.onReady(function () {
     initNav();
+    initLedeToggles();
     initFontPicker();
     initFitSheets();
     var btns = document.querySelectorAll(".lang-toggle button");

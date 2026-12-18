@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://it-chen.github.io/printable-tools/calendar.html">
 <meta name="theme-color" content="#FAF7F0">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="assets/style.css?v=20261219b">
+<link rel="stylesheet" href="assets/style.css?v=20261219c">
 </head>
 <body>
 <a class="skip-link" href="#main">跳到主要内容</a>
@@ -83,10 +83,10 @@
       <label class="field check"><input type="checkbox" id="shadeWeekend" checked> 周末底色</label>
       <label class="field wide">自定义日期（每行一个：2027-03-14 妈妈生日，或 03-14 妈妈生日 表示每年）
         <textarea id="events" maxlength="4000" placeholder="03-14 妈妈生日&#10;2027-04-03 入园式"></textarea></label>
-      <button class="btn" id="printBtn" data-i18n="print">打印 / 保存 PDF</button>
     </div>
     <div class="notice" id="dataNotice" role="status"></div>
     <div class="notice" id="eventNotice" role="status" style="display:none"></div>
+    <div class="panel-cta"><button class="btn" id="printBtn" data-i18n="print">打印 / 保存 PDF</button></div>
     <p class="privacy" data-i18n="privacy"></p>
   </section>
 
@@ -138,8 +138,8 @@
   </span>
 </div></footer>
 
-<script src="assets/app.js?v=20261219b"></script>
-<script src="assets/holidays.js?v=20261219b"></script>
+<script src="assets/app.js?v=20261219c"></script>
+<script src="assets/holidays.js?v=20261219c"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -350,15 +350,24 @@
           (function (yy, mm2) {
             var b = document.createElement("button"); b.type = "button";
             b.textContent = yy + " " + MONTH_NAMES[lang][mm2 - 1];
+            if (j === 0) { b.classList.add("active"); b.setAttribute("aria-current", "true"); }
             b.addEventListener("click", function () {
+              Array.prototype.forEach.call(nav.children, function (btn) {
+                var on = btn === b;
+                btn.classList.toggle("active", on);
+                if (on) btn.setAttribute("aria-current", "true");
+                else btn.removeAttribute("aria-current");
+              });
               var t = document.getElementById("cal-" + yy + "-" + pad(mm2));
               var wrap = $("sheetWrap"); if (!t || !wrap) return;
-              /* Rect-based landing: exact under preview zoom (offsetTop is
-                 unzoomed in some browsers, which undershot December).
-                 Bottom spacer padding lets the last month reach the top. */
-              var top = wrap.scrollTop +
-                (t.getBoundingClientRect().top - wrap.getBoundingClientRect().top) - 14;
-              wrap.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+              if (wrap.scrollHeight > wrap.clientHeight + 4) {
+                var top = wrap.scrollTop +
+                  (t.getBoundingClientRect().top - wrap.getBoundingClientRect().top) - 14;
+                wrap.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+              } else {
+                var yTop = window.scrollY + t.getBoundingClientRect().top - 72;
+                window.scrollTo({ top: Math.max(0, yTop), behavior: "smooth" });
+              }
             });
             nav.appendChild(b);
           })(yy, mm2);
