@@ -351,8 +351,9 @@ footer.site .wrap{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px}
   main.tool.cal-layout>.crumb{grid-row:1}
   main.tool.cal-layout>h1{grid-row:2}
   main.tool.cal-layout>.lede{grid-row:3}
-  main.tool.cal-layout>.panel{grid-column:1;grid-row:4;position:sticky;top:76px;
-    align-self:start;max-height:calc(100dvh - 92px);overflow-y:auto;margin-bottom:0}
+  /* panel intentionally NOT sticky: a pinned panel overlaps the full-width
+     .doc row as it scrolls underneath (verified in real browser 2026-12-18) */
+  main.tool.cal-layout>.panel{grid-column:1;grid-row:4;align-self:start;margin-bottom:0}
   main.tool.cal-layout>.cal-preview{grid-column:2;grid-row:4;min-width:0}
   main.tool.cal-layout>.doc{grid-row:5}
   main.tool.cal-layout>.related{grid-row:6}
