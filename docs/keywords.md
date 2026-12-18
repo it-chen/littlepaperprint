@@ -161,3 +161,10 @@
 | ja | お支度ボード 無料 テンプレート / 朝の支度表 印刷 / お支度表 幼児 / 入園準備 チェック表 | 1–3月入園・入学季尖峰；朝/夜手順カード＋1週間チェック、名前入り・手順自由編集。habit-chart 的お支度词由本页主承接，habit 页保留ごほうびシール/奖励表定位 |
 | zh-CN | お支度ボード / 日本幼儿园 入园准备 流程表 | 在日华人家庭长尾，页内中文段承接 |
 | en | morning routine chart printable preschool / evening routine chart toddler | 英文 routine chart 成熟类目，页内英文段承接 |
+
+## 2027中国放假调休 calendar-china-2027.html（v0.9，2026-12-18，三方 review 共识第 1 位）
+
+| 语言 | 词 | 备注 |
+|---|---|---|
+| zh-CN | 2027放假安排 / 2027调休安排 / 春节放假几天 2027 / 2027拼假攻略 / 全年休息多少天 | 内容页承接「答案型」查询（放假调休一览+拼假：春节请4休13、国庆请1休8），导流 calendar.html 生成器；数据依国办发明电〔2026〕10号，与 holidays.js CN 2027 一致，全年休息117天 |
+| en | China public holidays 2027 / China make-up workdays 2027 | 页内英文卡片承接，跨国家庭长尾 |

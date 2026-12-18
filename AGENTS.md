@@ -29,6 +29,7 @@ tianzige.html         田字格/米字格/回宫格/方格
 pinyin-tianzige.html  拼音田字格（一年级生字预设/看拼音写词语，v0.6）
 calendar-taiwan-2027.html 2027台湾行事曆連假・請假攻略内容页（v0.6）
 calendar-japan-2027.html 2027日本祝日・連休・有給攻略内容页（v0.7）
+calendar-china-2027.html 2027中国放假调休・拼假攻略内容页（v0.9）
 english-lines.html    英文四线三格
 japanese.html         ひらがな・カタカナ练习
 name-tracing.html     姓名描红（英四线/中田字格/日十字格，v0.2）
