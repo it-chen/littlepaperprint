@@ -246,8 +246,58 @@
     window.addEventListener("scroll", function () { closeAll(null); }, { passive: true });
   }
 
+
+  /* Preview fit-to-screen: zoom .sheet down so the whole paper width fits
+     its container (no horizontal scroll) on every tool page. Screen only —
+     @media print forces zoom:1, and beforeprint resets it too. */
+  function fitSheets() {
+    var wraps = document.querySelectorAll(".sheet-wrap");
+    for (var i = 0; i < wraps.length; i++) {
+      var wrap = wraps[i], sheet = wrap.querySelector(".sheet");
+      if (!sheet) continue;
+      sheet.style.zoom = "1";
+      var cs = window.getComputedStyle(wrap);
+      var padX = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
+      var padY = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+      var naturalW = sheet.offsetWidth;
+      if (!naturalW) continue;
+      var scale = Math.min(1, (wrap.clientWidth - padX) / naturalW);
+      var firstMonth = sheet.querySelector(".cal-month");
+      if (firstMonth && wrap.clientHeight > 240) {
+        var scs = window.getComputedStyle(sheet);
+        var sheetPadY = parseFloat(scs.paddingTop) + parseFloat(scs.paddingBottom);
+        var monthH = firstMonth.offsetHeight + sheetPadY;
+        if (monthH > 0) scale = Math.min(scale, (wrap.clientHeight - padY) / monthH);
+      }
+      sheet.style.zoom = String(Math.max(0.2, scale));
+    }
+  }
+  function initFitSheets() {
+    if (!document.querySelector(".sheet-wrap")) return;
+    fitSheets();
+    var t = null;
+    window.addEventListener("resize", function () {
+      clearTimeout(t); t = setTimeout(fitSheets, 120);
+    });
+    if (window.MutationObserver) {
+      var mo = new MutationObserver(function () {
+        clearTimeout(t); t = setTimeout(fitSheets, 30);
+      });
+      var sheets = document.querySelectorAll(".sheet-wrap .sheet");
+      for (var i = 0; i < sheets.length; i++) {
+        mo.observe(sheets[i], { childList: true, attributes: true, attributeFilter: ["class"] });
+      }
+    }
+    window.addEventListener("beforeprint", function () {
+      var sheets = document.querySelectorAll(".sheet-wrap .sheet");
+      for (var i = 0; i < sheets.length; i++) sheets[i].style.zoom = "1";
+    });
+    window.addEventListener("afterprint", fitSheets);
+  }
+
   PT.onReady(function () {
     initNav();
+    initFitSheets();
     var btns = document.querySelectorAll(".lang-toggle button");
     for (var i = 0; i < btns.length; i++) {
       btns[i].addEventListener("click", function () { applyLang(this.getAttribute("data-lang")); });

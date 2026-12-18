@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>2027年カレンダー無料印刷 祝日入り｜2027日历打印带调休｜2027行事曆連假・補假｜Printable 2027 Calendar with Holidays</title>
 <meta name="description" content="2027年日历免费打印：2027 日本祝日・振替休日入りカレンダー印刷、中国2027法定节假日与调休（春节连休9天）、台湾2027行事曆國定假日與補假、US federal holidays 2027 printable calendar。月間カレンダー12枚・年間カレンダー1枚、周一或周日起始、A4/Letter、可加生日纪念日。台湾2027連假一覽・請假攻略见站内专页。">
-<link rel="stylesheet" href="assets/style.css?v=20261218e">
+<link rel="stylesheet" href="assets/style.css?v=20261218f">
 </head>
 <body>
 <header class="site no-print"><div class="wrap">
@@ -51,10 +51,10 @@
   </div>
 </div></header>
 
-<div class="wrap"><main class="tool">
+<div class="wrap"><main class="tool cal-layout">
   <p class="crumb no-print"><a href="index.html">Little Paper World</a><span aria-hidden="true">／</span><span data-i18n="grpCalendar">日历假日</span></p>
   <h1 class="no-print">2027 节假日日历生成器 <small style="color:var(--muted);font-size:15px">2027 祝日カレンダー印刷 / 2027 Printable Calendar with Holidays</small></h1>
-  <p class="lede no-print">2027 年日历现在就能打印：日本 2027 祝日（含振替休日・国民の休日）、中国 2027 法定节假日与调休安排、台湾 2027 行事曆（國定假日與補假）、美国 2027 联邦假日，选地区即生成整年月历。日本与美国按法规规则计算、任意年份可用；中国调休、台湾補假按官方公布逐年录入（已含 2026、2027 年）。还可以把家人生日、纪念日写进日历格子里。</p>
+  <p class="lede clamp no-print">2027 年日历现在就能打印：日本 2027 祝日（含振替休日・国民の休日）、中国 2027 法定节假日与调休安排、台湾 2027 行事曆（國定假日與補假）、美国 2027 联邦假日，选地区即生成整年月历。日本与美国按法规规则计算、任意年份可用；中国调休、台湾補假按官方公布逐年录入（已含 2026、2027 年）。还可以把家人生日、纪念日写进日历格子里。</p>
 
   <section class="panel no-print">
     <div class="controls">
@@ -81,7 +81,8 @@
     <p class="privacy" data-i18n="privacy"></p>
   </section>
 
-  <div class="sheet-wrap"><div class="sheet landscape" id="sheet"></div></div>
+  <div class="cal-preview"><div class="month-nav no-print" id="monthNav"></div>
+  <div class="sheet-wrap" id="sheetWrap"><div class="sheet landscape" id="sheet"></div></div></div>
 
   <section class="doc no-print">
     <h2>使用说明</h2>
@@ -128,8 +129,8 @@
   </span>
 </div></footer>
 
-<script src="assets/app.js?v=20261218e"></script>
-<script src="assets/holidays.js?v=20261218e"></script>
+<script src="assets/app.js?v=20261218f"></script>
+<script src="assets/holidays.js?v=20261218f"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -208,7 +209,7 @@
       var rows = Math.ceil(cells / 7);
       var hol = holidaysFor(y);
 
-      html += '<div class="cal-month"><h2>' + y + " " + MONTH_NAMES[lang][mo - 1] + '</h2><table class="cal"><tr>';
+      html += '<div class="cal-month" id="cal-' + y + '-' + pad(mo) + '"><h2>' + y + " " + MONTH_NAMES[lang][mo - 1] + '</h2><table class="cal"><tr>';
       for (var d = 0; d < 7; d++) {
         var wd = (weekStart + d) % 7;
         html += '<th class="' + (wd === 0 ? "sun" : wd === 6 ? "sat" : "") + '">' + DOW_NAMES[lang][wd] + "</th>";
@@ -242,6 +243,24 @@
       html += "</table></div>";
     }
     sheet.innerHTML = html;
+    var nav = $("monthNav"); nav.innerHTML = "";
+    if (months > 1) {
+      for (var j = 0; j < months; j++) {
+        var yy = year + Math.floor((startMonth - 1 + j) / 12);
+        var mm2 = ((startMonth - 1 + j) % 12) + 1;
+        (function (yy, mm2) {
+          var b = document.createElement("button"); b.type = "button";
+          b.textContent = yy + " " + MONTH_NAMES[lang][mm2 - 1];
+          b.addEventListener("click", function () {
+            var t = document.getElementById("cal-" + yy + "-" + pad(mm2));
+            var wrap = $("sheetWrap"); if (!t || !wrap) return;
+            var z = parseFloat(sheet.style.zoom) || 1;
+            wrap.scrollTop = Math.max(0, (t.offsetTop - sheet.offsetTop) * z - 8);
+          });
+          nav.appendChild(b);
+        })(yy, mm2);
+      }
+    }
   }
 
   ["year","startMonth","months","region","weekStart","paper","orientation","showNames","shadeWeekend","events"]
