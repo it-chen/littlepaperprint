@@ -1,0 +1,782 @@
+{
+  "田 田字格打印模板（免费生成）": {
+    "zh": "田 田字格打印模板（免费生成）",
+    "ja": "田 田字格プリント（無料作成）",
+    "en": "田 Tianzige Practice Sheet (Free Generator)"
+  },
+  "输入要练的汉字（孩子的姓名、本周生字、古诗都可以），每个字自动排成「范字 → 浅色描红 → 空格临写」。格子大小按毫米设定，打印出来用尺子量就是设定的尺寸。": {
+    "zh": "输入要练的汉字（孩子的姓名、本周生字、古诗都可以），每个字自动排成「范字 → 浅色描红 → 空格临写」。格子大小按毫米设定，打印出来用尺子量就是设定的尺寸。",
+    "ja": "練習したい漢字（お子さんの名前、今週の新出漢字、漢詩など）を入力すると、1字ごとに「お手本 → うすい字のなぞり書き → 空白マスに自分で書く」の順に自動で並びます。マスの大きさはmm単位で設定でき、印刷後に定規で測ると設定どおりの大きさになります。",
+    "en": "Type the Chinese characters to practice (your child's name, this week's new characters, a poem — anything), and each character is laid out automatically as model → light tracing → blank grid to write on your own. Grid size is set in millimetres, so what you measure with a ruler after printing is exactly the size you set."
+  },
+  "练字内容（空格和标点会被忽略）": {
+    "zh": "练字内容（空格和标点会被忽略）",
+    "ja": "練習する文字（空白と句読点は無視されます）",
+    "en": "Characters to practice (spaces and punctuation are ignored)"
+  },
+  "格子类型": {
+    "zh": "格子类型",
+    "ja": "マスの種類",
+    "en": "Grid type"
+  },
+  "田字格": {
+    "zh": "田字格",
+    "ja": "田字格",
+    "en": "Tianzige (field grid)"
+  },
+  "米字格": {
+    "zh": "米字格",
+    "ja": "米字格",
+    "en": "Mizige (rice grid)"
+  },
+  "回宫格": {
+    "zh": "回宫格",
+    "ja": "回宮格",
+    "en": "Huigongge (inner-box grid)"
+  },
+  "方格": {
+    "zh": "方格",
+    "ja": "方格（補助線なし）",
+    "en": "Plain square grid"
+  },
+  "格子边长": {
+    "zh": "格子边长",
+    "ja": "マスの一辺",
+    "en": "Grid size"
+  },
+  "描红深浅": {
+    "zh": "描红深浅",
+    "ja": "なぞり文字の濃さ",
+    "en": "Tracing darkness"
+  },
+  "每字描红格数": {
+    "zh": "每字描红格数",
+    "ja": "1字あたりのなぞりマス数",
+    "en": "Tracing grids per character"
+  },
+  "末尾空格数": {
+    "zh": "末尾空格数",
+    "ja": "最後の空白マス数",
+    "en": "Blank grids at the end"
+  },
+  "页眉（姓名/日期）": {
+    "zh": "页眉（姓名/日期）",
+    "ja": "ヘッダー（名前／日付）",
+    "en": "Header (name / date)"
+  },
+  "田字格、米字格、回宫格怎么选": {
+    "zh": "田字格、米字格、回宫格怎么选",
+    "ja": "田字格・米字格・回宮格の選び方",
+    "en": "Choosing between Tianzige, Mizige and Huigongge"
+  },
+  "最通用，十字虚线帮助定位笔画的起止和重心，适合幼小衔接和小学低年级。": {
+    "zh": "最通用，十字虚线帮助定位笔画的起止和重心，适合幼小衔接和小学低年级。",
+    "ja": "は最も一般的で、十字の点線が画の始点・終点と文字の重心を決める助けになります。就学前〜小学校低学年におすすめです。",
+    "en": " is the most common type: the dashed cross helps locate where strokes start and end and where the character's centre of gravity sits. Good for preschool transition and early elementary grades."
+  },
+  "多了两条对角线，斜向笔画（撇、捺）更好找角度，适合开始练结构的时候。": {
+    "zh": "多了两条对角线，斜向笔画（撇、捺）更好找角度，适合开始练结构的时候。",
+    "ja": "は対角線が2本加わり、斜めの画（はらいなど）の角度が取りやすくなります。文字の構造を意識し始める時期におすすめです。",
+    "en": " adds two diagonal lines, making slanted strokes (such as left- and right-falling strokes) easier to angle. Good when learners start working on character structure."
+  },
+  "内圈提示字应该写多大，专治「字写得满格飞」。": {
+    "zh": "内圈提示字应该写多大，专治「字写得满格飞」。",
+    "ja": "は内側の枠で文字の大きさの目安を示し、「マスいっぱいに大きく書きすぎる」癖の矯正に役立ちます。",
+    "en": " uses an inner box to show how big the character should be — ideal for fixing the habit of writing characters that fill the whole grid."
+  },
+  "没有辅助线，过渡到独立书写和考试答题卡。": {
+    "zh": "没有辅助线，过渡到独立书写和考试答题卡。",
+    "ja": "は補助線がなく、自力で書く練習や試験の解答欄への移行に使えます。",
+    "en": " has no guide lines and is for moving on to independent writing and exam answer sheets."
+  },
+  "格子大小建议": {
+    "zh": "格子大小建议",
+    "ja": "マスの大きさの目安",
+    "en": "Recommended grid sizes"
+  },
+  "学龄前和一年级用 20–25mm，手部控制还不稳，大格子更容易成功；二三年级 16–20mm；四年级以上或成人练字 13–16mm。描红深浅建议从 25% 开始，孩子能独立写出字形后逐步调淡到 10% 左右，最后只留范字和空格。": {
+    "zh": "学龄前和一年级用 20–25mm，手部控制还不稳，大格子更容易成功；二三年级 16–20mm；四年级以上或成人练字 13–16mm。描红深浅建议从 25% 开始，孩子能独立写出字形后逐步调淡到 10% 左右，最后只留范字和空格。",
+    "ja": "就学前・1年生は20〜25mmがおすすめです。手のコントロールがまだ安定しないため、大きいマスのほうが成功しやすくなります。2〜3年生は16〜20mm、4年生以上や大人の練習は13〜16mmが目安です。なぞり文字の濃さは25%から始め、自力で字形が書けるようになったら10%程度まで少しずつ薄くし、最後はお手本と空白マスだけにしましょう。",
+    "en": "Use 20–25mm for preschoolers and Grade 1 — hand control is still unsteady, and bigger grids make success easier; 16–20mm for Grades 2–3; 13–16mm for Grade 4 and up or adult practice. Start tracing darkness at 25%, fade it gradually to about 10% once your child can form characters independently, and finally keep only the model and blank grids."
+  },
+  "常见问题 FAQ": {
+    "zh": "常见问题 FAQ",
+    "ja": "よくある質問 FAQ",
+    "en": "Frequently Asked Questions (FAQ)"
+  },
+  "打印出来格子尺寸不对？": {
+    "zh": "打印出来格子尺寸不对？",
+    "ja": "印刷したらマスの大きさが合いません",
+    "en": "The printed grid size is wrong — why?"
+  },
+  "打印时缩放必须选「实际大小 / 100%」，选「适合页面」会把整页缩小几个百分点。打印一页后用尺子量一个格子，应与设定毫米数一致。": {
+    "zh": "打印时缩放必须选「实际大小 / 100%」，选「适合页面」会把整页缩小几个百分点。打印一页后用尺子量一个格子，应与设定毫米数一致。",
+    "ja": "印刷時の倍率は必ず「実際のサイズ／100%」を選んでください。「ページに合わせる」を選ぶと全体が数パーセント縮小されます。1枚印刷してマスを定規で測ると、設定したmm数と一致するはずです。",
+    "en": "Print scaling must be set to “Actual size / 100%”; “Fit to page” shrinks the whole page by a few percent. Print one page and measure a grid with a ruler — it should match the millimetre size you set."
+  },
+  "可以一次生成全班的姓名练习纸吗？": {
+    "zh": "可以一次生成全班的姓名练习纸吗？",
+    "ja": "クラス全員分の名前練習プリントを一度に作れますか？",
+    "en": "Can I generate name practice sheets for a whole class at once?"
+  },
+  "把全班姓名逐行粘贴进来即可，每个字一行；但每人一页、自动印姓名的教师批量功能还在开发计划中（见路线图）。": {
+    "zh": "把全班姓名逐行粘贴进来即可，每个字一行；但每人一页、自动印姓名的教师批量功能还在开发计划中（见路线图）。",
+    "ja": "クラス全員の名前を1行ずつ貼り付けると、1字ごとに1行で並びます。ただし、1人1ページで名前も自動印刷する先生向け一括機能はまだ開発予定です（ロードマップ参照）。",
+    "en": "Paste the class list in, one name per line, and each character gets its own row. A teacher batch feature that makes one page per student with the name printed automatically is still on the roadmap."
+  },
+  "字体是楷体吗？": {
+    "zh": "字体是楷体吗？",
+    "ja": "フォントは楷書体ですか？",
+    "en": "Is the font Kaiti (regular script)?"
+  },
+  "优先使用设备自带的楷体（楷体/STKaiti/KaiTi），没有楷体的设备会回退到宋体类字体。不同教材个别字的写法可能略有差异，以老师要求为准。": {
+    "zh": "优先使用设备自带的楷体（楷体/STKaiti/KaiTi），没有楷体的设备会回退到宋体类字体。不同教材个别字的写法可能略有差异，以老师要求为准。",
+    "ja": "端末内蔵の楷書体（楷体／STKaiti／KaiTi）を優先して使い、楷書体がない端末では宋朝体系フォントに切り替わります。教材によって一部の字の書き方が少し異なる場合があるため、先生の指示を優先してください。",
+    "en": "The sheet prefers your device's built-in Kaiti font (楷体 / STKaiti / KaiTi); devices without Kaiti fall back to a Songti-style font. Individual characters may differ slightly between textbooks — follow your teacher's requirements."
+  },
+  "带拼音的田字格有吗？": {
+    "zh": "带拼音的田字格有吗？",
+    "ja": "拼音付きの田字格はありますか？",
+    "en": "Is there a Tianzige with pinyin?"
+  },
+  "有，见": {
+    "zh": "有，见",
+    "ja": "あります。",
+    "en": "Yes — see the "
+  },
+  "拼音田字格生成器": {
+    "zh": "拼音田字格生成器",
+    "ja": "拼音田字格ジェネレーター",
+    "en": "Pinyin Tianzige generator"
+  },
+  "：一年级常用生字带拼音预设、自定义「字 拼音」输入、看拼音写词语模式。": {
+    "zh": "：一年级常用生字带拼音预设、自定义「字 拼音」输入、看拼音写词语模式。",
+    "ja": "：1年生の常用漢字に拼音が付いたプリセット、カスタムの「字 拼音」入力、拼音を見て単語を書くモードがあります。",
+    "en": ": Grade 1 common characters with pinyin presets, custom “character + pinyin” input, and a write-the-word-from-pinyin mode."
+  },
+  "拼音田字格打印模板（免费生成）": {
+    "zh": "拼音田字格打印模板（免费生成）",
+    "ja": "拼音田字格プリント（無料作成）",
+    "en": "Pinyin Tianzige Practice Sheet (Free Generator)"
+  },
+  "上方拼音格、下方田字格，一年级生字练习的标准版式。点「一年级常用生字」直接用 96 个带拼音的预设字，或自己输入「字 拼音」——拼音写成 māo 或 mao1 都可以，数字声调会自动转成调号。": {
+    "zh": "上方拼音格、下方田字格，一年级生字练习的标准版式。点「一年级常用生字」直接用 96 个带拼音的预设字，或自己输入「字 拼音」——拼音写成 māo 或 mao1 都可以，数字声调会自动转成调号。",
+    "ja": "上段に拼音マス、下段に田字格という、1年生の新出漢字練習の標準レイアウトです。「1年生の常用漢字」を押すと拼音付きプリセット96字をそのまま使えます。自分で「字 拼音」と入力することもでき、拼音は māo でも mao1 でもOKで、数字の声調は自動で声調記号に変換されます。",
+    "en": "Pinyin grid on top, Tianzige below — the standard layout for Grade 1 character practice. Tap “Grade 1 common characters” to use 96 preset characters with pinyin, or type your own “character + pinyin” pairs: pinyin can be written as māo or mao1, and number tones are converted to tone marks automatically."
+  },
+  "生字与拼音（每组「字 拼音」，空格或换行分隔，如：猫 mao1 狗 gǒu）": {
+    "zh": "生字与拼音（每组「字 拼音」，空格或换行分隔，如：猫 mao1 狗 gǒu）",
+    "ja": "漢字と拼音（「字 拼音」の組を空白または改行で区切る。例：猫 mao1 狗 gǒu）",
+    "en": "Characters and pinyin (each pair as “character pinyin”, separated by spaces or line breaks, e.g. 猫 mao1 狗 gǒu)"
+  },
+  "模式": {
+    "zh": "模式",
+    "ja": "モード",
+    "en": "Mode"
+  },
+  "范字描红（拼音+汉字）": {
+    "zh": "范字描红（拼音+汉字）",
+    "ja": "お手本なぞり（拼音＋漢字）",
+    "en": "Model tracing (pinyin + character)"
+  },
+  "看拼音写词语（只给拼音）": {
+    "zh": "看拼音写词语（只给拼音）",
+    "ja": "拼音を見て単語を書く（拼音のみ）",
+    "en": "Write from pinyin (pinyin only)"
+  },
+  "一年级常用生字（96字带拼音）": {
+    "zh": "一年级常用生字（96字带拼音）",
+    "ja": "1年生の常用漢字（拼音付き96字）",
+    "en": "Grade 1 common characters (96 with pinyin)"
+  },
+  "拼音田字格怎么用": {
+    "zh": "拼音田字格怎么用",
+    "ja": "拼音田字格の使い方",
+    "en": "How to use the pinyin Tianzige"
+  },
+  "范字描红模式": {
+    "zh": "范字描红模式",
+    "ja": "お手本なぞりモード",
+    "en": "Model tracing mode"
+  },
+  "适合学新字：每个字先看拼音读一遍，再描红、临写，把字形和读音绑在一起。": {
+    "zh": "适合学新字：每个字先看拼音读一遍，再描红、临写，把字形和读音绑在一起。",
+    "ja": "は新しい字を覚えるのに向いています。まず拼音を見て読み、次になぞり書きと自力書きをして、字形と読みを結びつけます。",
+    "en": " is for learning new characters: read each one from its pinyin first, then trace it and write it on your own, tying the character's shape to its pronunciation."
+  },
+  "看拼音写词语模式": {
+    "zh": "看拼音写词语模式",
+    "ja": "拼音を見て単語を書くモード",
+    "en": "Write-from-pinyin mode"
+  },
+  "适合听写前的自测和单元复习：纸上只有拼音，孩子在田字格里写出汉字，写完对照课本自查。预设的 96 个字是幼小衔接和一年级上册最常见的字（天、地、人、你、我、他、一到十、山水花草、爸爸妈妈、春夏秋冬等），拼音按字典读音标注；「一」等字在词组里有变调，朗读时以老师示范为准。": {
+    "zh": "适合听写前的自测和单元复习：纸上只有拼音，孩子在田字格里写出汉字，写完对照课本自查。预设的 96 个字是幼小衔接和一年级上册最常见的字（天、地、人、你、我、他、一到十、山水花草、爸爸妈妈、春夏秋冬等），拼音按字典读音标注；「一」等字在词组里有变调，朗读时以老师示范为准。",
+    "ja": "は書き取り前のセルフチェックや単元復習に向いています。紙には拼音だけがあり、子どもが田字格に漢字を書き、終わったら教科書と照らして確認します。プリセットの96字は就学前〜1年生前期で最もよく出る字（天、地、人、你、我、他、一から十、山水花草、爸爸妈妈、春夏秋冬など）で、拼音は辞書の読みで付けています。「一」などは語句の中で声調が変わるため、音読時は先生の見本に従ってください。",
+    "en": " is for self-testing before dictation and for unit review: only pinyin is printed, your child writes the characters in the grids, then checks against the textbook. The 96 preset characters are the most common ones in preschool transition and the first half of Grade 1 (天、地、人、你、我、他, one to ten, 山水花草, 爸爸妈妈, 春夏秋冬 and more), with dictionary pronunciations; characters such as 一 change tone inside phrases, so follow the teacher's model when reading aloud."
+  },
+  "自定义本周生字": {
+    "zh": "自定义本周生字",
+    "ja": "今週の新出漢字をカスタム入力",
+    "en": "Enter this week's characters yourself"
+  },
+  "把老师布置的生字按「字 拼音」逐组输入即可，拼音可以带调号（māo），也可以用数字声调（mao1），ü 可以写成 v 或 u:（如 绿 lv4）。多音字请按课文里的读音填写。格子大小建议一年级用 20mm 左右，拼音格高度会自动按比例缩放。": {
+    "zh": "把老师布置的生字按「字 拼音」逐组输入即可，拼音可以带调号（māo），也可以用数字声调（mao1），ü 可以写成 v 或 u:（如 绿 lv4）。多音字请按课文里的读音填写。格子大小建议一年级用 20mm 左右，拼音格高度会自动按比例缩放。",
+    "ja": "先生が出した新出漢字を「字 拼音」の組で順に入力するだけです。拼音は声調記号付き（māo）でも数字声調（mao1）でもよく、ü は v または u: と書けます（例：绿 lv4）。多音字は教科書での読みで入力してください。マスの大きさは1年生なら20mm前後がおすすめで、拼音マスの高さは自動で比例調整されます。",
+    "en": "Just enter the characters your teacher assigned as “character + pinyin” pairs. Pinyin may carry tone marks (māo) or number tones (mao1), and ü can be typed as v or u: (e.g. 绿 lv4). For characters with multiple readings, use the reading from the textbook. About 20mm is recommended for Grade 1, and the pinyin grid height scales automatically in proportion."
+  },
+  "拼音的调号标错了怎么办？": {
+    "zh": "拼音的调号标错了怎么办？",
+    "ja": "拼音の声調記号が間違っていたら？",
+    "en": "What if a pinyin tone mark is wrong?"
+  },
+  "预设 96 字已逐字核对；自定义输入时数字声调按标准规则标调（a、o、e 优先，iu/ui 标在后面一个元音上）。如果发现预设拼音有误，欢迎到本站 GitHub 仓库提 Issue，我们会修正。": {
+    "zh": "预设 96 字已逐字核对；自定义输入时数字声调按标准规则标调（a、o、e 优先，iu/ui 标在后面一个元音上）。如果发现预设拼音有误，欢迎到本站 GitHub 仓库提 Issue，我们会修正。",
+    "ja": "プリセット96字は1字ずつ確認済みです。カスタム入力では数字声調が標準ルールで記号化されます（a・o・e を優先し、iu／ui は後ろの母音に付きます）。プリセット拼音の誤りを見つけたら、本サイトのGitHubリポジトリにIssueを立ててください。修正します。",
+    "en": "The 96 preset characters have been checked one by one; for custom input, number tones are marked by the standard rules (a, o and e take priority; in iu/ui the mark goes on the second vowel). If you spot an error in a preset pinyin, please open an Issue in this site's GitHub repository and we will fix it."
+  },
+  "打印缩放选「实际大小 / 100%」，不要选「适合页面」。量一下田字格边长，应与设定的毫米数一致。": {
+    "zh": "打印缩放选「实际大小 / 100%」，不要选「适合页面」。量一下田字格边长，应与设定的毫米数一致。",
+    "ja": "印刷倍率は「実際のサイズ／100%」を選び、「ページに合わせる」は選ばないでください。田字格の一辺を測ると、設定したmm数と一致するはずです。",
+    "en": "Set print scaling to “Actual size / 100%”, not “Fit to page”. Measure one side of a grid — it should match the millimetre size you set."
+  },
+  "可以只要空白拼音田字格模板吗？": {
+    "zh": "可以只要空白拼音田字格模板吗？",
+    "ja": "空白の拼音田字格テンプレートだけ印刷できますか？",
+    "en": "Can I print just a blank pinyin Tianzige template?"
+  },
+  "可以：把输入框清空后点打印，会生成一页空白的拼音格+田字格模板，格子大小照样可调。": {
+    "zh": "可以：把输入框清空后点打印，会生成一页空白的拼音格+田字格模板，格子大小照样可调。",
+    "ja": "できます。入力欄を空にして印刷すると、拼音マス＋田字格の空白テンプレートが1ページ生成され、マスの大きさも調整できます。",
+    "en": "Yes: clear the input box and print, and you get a full page of blank pinyin-grid + Tianzige template, with grid size still adjustable."
+  },
+  "和普通田字格有什么区别？": {
+    "zh": "和普通田字格有什么区别？",
+    "ja": "通常の田字格との違いは？",
+    "en": "How is this different from a regular Tianzige?"
+  },
+  "普通": {
+    "zh": "普通",
+    "ja": "通常の",
+    "en": "The regular "
+  },
+  "只有汉字格，适合纯练字；拼音田字格每个字上方多一行拼音格，适合一年级「认字+读音」同步练习和看拼音写词语。": {
+    "zh": "只有汉字格，适合纯练字；拼音田字格每个字上方多一行拼音格，适合一年级「认字+读音」同步练习和看拼音写词语。",
+    "ja": "は漢字マスだけで、純粋な字の練習に向いています。拼音田字格は各字の上に拼音マスが1行加わり、1年生の「字を覚える＋読み」同時練習や、拼音を見て単語を書く練習に適しています。",
+    "en": " has only character grids and suits pure handwriting practice; the pinyin Tianzige adds a pinyin row above each character, suiting Grade 1 practice that pairs character recognition with pronunciation, and writing words from pinyin."
+  },
+  "Aa 英文字帖・四线三格练习纸": {
+    "zh": "Aa 英文字帖・四线三格练习纸",
+    "ja": "Aa 英語練習プリント・四線三格（4本線）",
+    "en": "Aa English Handwriting — Four-Line Practice Paper"
+  },
+  "每行输入一个练习单元（字母组、单词或句子），自动排成「范写一行 → 描红若干行 → 空白行临写」。留空内容则生成整页空白四线三格纸。": {
+    "zh": "每行输入一个练习单元（字母组、单词或句子），自动排成「范写一行 → 描红若干行 → 空白行临写」。留空内容则生成整页空白四线三格纸。",
+    "ja": "1行に1つの練習単位（文字の組み合わせ、単語、文）を入力すると、「お手本1行 → なぞり書き数行 → 空白行に自分で書く」の順に自動で並びます。内容を空にすると、空白の四線三格用紙が1ページ生成されます。",
+    "en": "Enter one practice unit per line (a letter group, word or sentence) and it is laid out automatically as one model row → several tracing rows → blank rows to write on your own. Leave the content empty to generate a full page of blank four-line paper."
+  },
+  "练习内容（一行一个）": {
+    "zh": "练习内容（一行一个）",
+    "ja": "練習内容（1行に1つ）",
+    "en": "Practice content (one per line)"
+  },
+  "行高（四线总高）": {
+    "zh": "行高（四线总高）",
+    "ja": "行の高さ（4本線の合計）",
+    "en": "Line height (total height of the four lines)"
+  },
+  "描红行数": {
+    "zh": "描红行数",
+    "ja": "なぞり行数",
+    "en": "Tracing rows"
+  },
+  "空白行数": {
+    "zh": "空白行数",
+    "ja": "空白行数",
+    "en": "Blank rows"
+  },
+  "第三线标红": {
+    "zh": "第三线标红",
+    "ja": "第3線を赤くする",
+    "en": "Highlight the third line in red"
+  },
+  "四线三格的字母占格规则": {
+    "zh": "四线三格的字母占格规则",
+    "ja": "四線三格での文字の位置ルール",
+    "en": "Where letters sit on the four lines"
+  },
+  "四条线自上而下为第一至第四线，": {
+    "zh": "四条线自上而下为第一至第四线，",
+    "ja": "4本の線は上から第1〜第4線で、",
+    "en": "The four lines are numbered 1 to 4 from the top, and "
+  },
+  "第三线是基线": {
+    "zh": "第三线是基线",
+    "ja": "第3線がベースライン",
+    "en": "the third line is the baseline"
+  },
+  "，所有字母都「坐」在基线上。小写 a、c、e、m、n、o、r、s、u、v、w、x、z 只占中格；b、d、f、h、k、l 占上中两格；g、p、q、y 占中下两格（尾巴伸到下格）；i、j 的点在上格。大写字母和数字占上中两格。本工具把第三线标红，就是为了让孩子先记住基线。": {
+    "zh": "，所有字母都「坐」在基线上。小写 a、c、e、m、n、o、r、s、u、v、w、x、z 只占中格；b、d、f、h、k、l 占上中两格；g、p、q、y 占中下两格（尾巴伸到下格）；i、j 的点在上格。大写字母和数字占上中两格。本工具把第三线标红，就是为了让孩子先记住基线。",
+    "ja": "です。すべての文字はベースラインの上に「座り」ます。小文字 a・c・e・m・n・o・r・s・u・v・w・x・z は真ん中の段だけ、b・d・f・h・k・l は上と真ん中の2段、g・p・q・y は真ん中と下の2段（しっぽが下段に伸びます）を使い、i・j の点は上段に来ます。大文字と数字は上と真ん中の2段を使います。本ツールが第3線を赤くするのは、まずベースラインを覚えてもらうためです。",
+    "en": ": every letter “sits” on the baseline. Lowercase a, c, e, m, n, o, r, s, u, v, w, x and z use only the middle space; b, d, f, h, k and l use the top and middle spaces; g, p, q and y use the middle and bottom spaces (their tails reach down); the dots of i and j go in the top space. Capital letters and numbers use the top and middle spaces. This tool highlights the third line in red so children learn the baseline first."
+  },
+  "行高怎么选": {
+    "zh": "行高怎么选",
+    "ja": "行の高さの選び方",
+    "en": "Choosing a line height"
+  },
+  "行高指四条线的总高度。学龄前和一年级用 18–24mm，一二年级 14–18mm，三年级以上 10–14mm，接近普通英语本的格线。先打一页让孩子写一行，确认大小合适再批量打印。": {
+    "zh": "行高指四条线的总高度。学龄前和一年级用 18–24mm，一二年级 14–18mm，三年级以上 10–14mm，接近普通英语本的格线。先打一页让孩子写一行，确认大小合适再批量打印。",
+    "ja": "行の高さとは4本線の合計の高さです。就学前・1年生は18〜24mm、1〜2年生は14〜18mm、3年生以上は10〜14mmが目安で、通常の英語ノートの罫線に近くなります。まず1枚印刷してお子さんに1行書かせ、大きさが合うことを確認してからまとめて印刷しましょう。",
+    "en": "Line height means the total height of the four lines. Use 18–24mm for preschool and Grade 1, 14–18mm for Grades 1–2, and 10–14mm for Grade 3 and up, close to ordinary English notebook ruling. Print one page first, have your child write a row, and batch-print once the size feels right."
+  },
+  "怎么打印空白四线三格纸？": {
+    "zh": "怎么打印空白四线三格纸？",
+    "ja": "空白の四線三格用紙はどう印刷しますか？",
+    "en": "How do I print blank four-line paper?"
+  },
+  "把练习内容清空，描红行数设为 0、空白行数调大，就会铺满整页空白格线。": {
+    "zh": "把练习内容清空，描红行数设为 0、空白行数调大，就会铺满整页空白格线。",
+    "ja": "練習内容を空にし、なぞり行数を0、空白行数を大きくすると、ページ全体が空白の罫線で埋まります。",
+    "en": "Clear the practice content, set tracing rows to 0 and increase blank rows, and the whole page fills with blank ruled lines."
+  },
+  "字母位置和课本略有不同？": {
+    "zh": "字母位置和课本略有不同？",
+    "ja": "文字の位置が教科書と少し違います",
+    "en": "Letter positions differ slightly from the textbook — why?"
+  },
+  "本工具使用设备自带字体排版，个别字母（如 f、Q）的占格与教材可能略有出入，以老师要求为准。专用描红字体的版本在开发计划中。": {
+    "zh": "本工具使用设备自带字体排版，个别字母（如 f、Q）的占格与教材可能略有出入，以老师要求为准。专用描红字体的版本在开发计划中。",
+    "ja": "本ツールは端末内蔵フォントで組版するため、一部の文字（f、Qなど）の位置が教材と少し異なる場合があります。先生の指示を優先してください。専用なぞりフォント版は開発予定です。",
+    "en": "This tool typesets with your device's built-in fonts, so a few letters (such as f and Q) may sit slightly differently from the textbook — follow your teacher's requirements. A version with a dedicated tracing font is on the roadmap."
+  },
+  "打印后行高变小了？": {
+    "zh": "打印后行高变小了？",
+    "ja": "印刷したら行の高さが小さくなりました",
+    "en": "The line height shrank after printing — why?"
+  },
+  "打印缩放选「实际大小 / 100%」，不要选「适合页面」。": {
+    "zh": "打印缩放选「实际大小 / 100%」，不要选「适合页面」。",
+    "ja": "印刷倍率は「実際のサイズ／100%」を選び、「ページに合わせる」は選ばないでください。",
+    "en": "Set print scaling to “Actual size / 100%”, not “Fit to page”."
+  },
+  "あ ひらがな・カタカナ練習プリント（全46字）": {
+    "zh": "あ 平假名・片假名练习纸（全46字）",
+    "ja": "あ ひらがな・カタカナ練習プリント（全46字）",
+    "en": "あ Hiragana & Katakana Practice Sheets (All 46 Characters)"
+  },
+  "五十音の行を選ぶか、お子さんの名前などを自由入力してください。1字ごとに「お手本 → うすい字（なぞり書き）→ 空白マス」の順に並びます。十字の補助線つきで、マスの大きさはmm単位で調整できます。": {
+    "zh": "选择五十音的行，或自由输入孩子的名字等。每个字按「范字 → 浅色字（描红）→ 空格」的顺序排列。带十字辅助线，格子大小可按 mm 调整。",
+    "ja": "五十音の行を選ぶか、お子さんの名前などを自由入力してください。1字ごとに「お手本 → うすい字（なぞり書き）→ 空白マス」の順に並びます。十字の補助線つきで、マスの大きさはmm単位で調整できます。",
+    "en": "Choose a row of the gojuon chart, or freely type your child's name or any other text. Each character is laid out as model → light character (tracing) → blank grid, with dashed cross guides, and grid size adjusts in millimetres."
+  },
+  "プリセット": {
+    "zh": "预设",
+    "ja": "プリセット",
+    "en": "Preset"
+  },
+  "ひらがな 五十音（清音）": {
+    "zh": "平假名 五十音（清音）",
+    "ja": "ひらがな 五十音（清音）",
+    "en": "Hiragana gojuon (seion)"
+  },
+  "カタカナ 五十音（清音）": {
+    "zh": "片假名 五十音（清音）",
+    "ja": "カタカナ 五十音（清音）",
+    "en": "Katakana gojuon (seion)"
+  },
+  "ひらがな 濁点・半濁点": {
+    "zh": "平假名 浊音・半浊音",
+    "ja": "ひらがな 濁点・半濁点",
+    "en": "Hiragana dakuten & handakuten"
+  },
+  "自由入力（名前など）": {
+    "zh": "自由输入（名字等）",
+    "ja": "自由入力（名前など）",
+    "en": "Free input (name, etc.)"
+  },
+  "自由入力（プリセットが「自由入力」のときに使います）": {
+    "zh": "自由输入（预设选「自由输入」时使用）",
+    "ja": "自由入力（プリセットが「自由入力」のときに使います）",
+    "en": "Free input (used when the preset is “Free input”)"
+  },
+  "マスの大きさ": {
+    "zh": "格子大小",
+    "ja": "マスの大きさ",
+    "en": "Grid size"
+  },
+  "なぞりマス数": {
+    "zh": "描红格数",
+    "ja": "なぞりマス数",
+    "en": "Tracing grids"
+  },
+  "空白マス数": {
+    "zh": "空格数",
+    "ja": "空白マス数",
+    "en": "Blank grids"
+  },
+  "縦書き（右から左）": {
+    "zh": "竖排（从右到左）",
+    "ja": "縦書き（右から左）",
+    "en": "Vertical writing (right to left)"
+  },
+  "名前・日付欄": {
+    "zh": "姓名・日期栏",
+    "ja": "名前・日付欄",
+    "en": "Name & date fields"
+  },
+  "使い方とコツ": {
+    "zh": "使用方法与小窍门",
+    "ja": "使い方とコツ",
+    "en": "How to use it, and tips"
+  },
+  "年長さん〜小学1年生のひらがな練習に。まずは自分の名前から始めるのがおすすめです（「自由入力」に名前を入れてください）。マスは年長さんなら25〜30mm、慣れてきたら20mm前後が目安です。十字の補助線は、文字のバランス（中心の位置）を覚える助けになります。": {
+    "zh": "适合幼儿园大班到小学一年级的平假名练习。建议先从自己的名字开始（在「自由输入」里填名字）。格子大小：大班用 25〜30mm，熟练后 20mm 左右为宜。十字辅助线有助于记住文字的平衡（中心位置）。",
+    "ja": "年長さん〜小学1年生のひらがな練習に。まずは自分の名前から始めるのがおすすめです（「自由入力」に名前を入れてください）。マスは年長さんなら25〜30mm、慣れてきたら20mm前後が目安です。十字の補助線は、文字のバランス（中心の位置）を覚える助けになります。",
+    "en": "For hiragana practice from the final year of kindergarten through Grade 1. Starting with the child's own name is recommended (enter it under “Free input”). Grid size: 25–30mm for kindergarteners, around 20mm once they are used to it. The dashed cross guides help children learn each character's balance (where its centre sits)."
+  },
+  "書き順について（正直なお知らせ）": {
+    "zh": "关于笔顺（坦白说明）",
+    "ja": "書き順について（正直なお知らせ）",
+    "en": "About stroke order (an honest note)"
+  },
+  "現在のバージョンでは書き順の段階表示（1画ずつ増えるマス）はまだ入っていません。書き順データ（KanjiVG、CC BY-SA）を使った段階表示は開発ロードマップに入れており、対応次第このページに追加します。それまでは、お手本を見ながら書き順を声に出して確認する使い方がおすすめです。": {
+    "zh": "当前版本还没有笔顺分步显示（逐画增加的格子）。使用笔顺数据（KanjiVG，CC BY-SA）的分步显示已列入开发路线图，做好后会加到本页。在此之前，建议看着范字、一边出声确认笔顺一边写。",
+    "ja": "現在のバージョンでは書き順の段階表示（1画ずつ増えるマス）はまだ入っていません。書き順データ（KanjiVG、CC BY-SA）を使った段階表示は開発ロードマップに入れており、対応次第このページに追加します。それまでは、お手本を見ながら書き順を声に出して確認する使い方がおすすめです。",
+    "en": "The current version does not yet show stroke order step by step (grids that add one stroke at a time). Step-by-step display using stroke-order data (KanjiVG, CC BY-SA) is on the development roadmap and will be added to this page when ready. Until then, we recommend writing while looking at the model and saying the stroke order aloud to check it."
+  },
+  "よくある質問 FAQ": {
+    "zh": "常见问题 FAQ",
+    "ja": "よくある質問 FAQ",
+    "en": "Frequently Asked Questions (FAQ)"
+  },
+  "コンビニで印刷できますか？": {
+    "zh": "可以在便利店打印吗？",
+    "ja": "コンビニで印刷できますか？",
+    "en": "Can I print this at a convenience store?"
+  },
+  "「印刷 / PDF保存」でPDFを保存し、コンビニのネットプリントに登録すれば印刷できます。倍率は100%（実際のサイズ）を選んでください。": {
+    "zh": "用「打印 / 保存 PDF」保存 PDF，登记到便利店的网络打印即可打印。倍率请选 100%（实际大小）。",
+    "ja": "「印刷 / PDF保存」でPDFを保存し、コンビニのネットプリントに登録すれば印刷できます。倍率は100%（実際のサイズ）を選んでください。",
+    "en": "Save the PDF with “Print / Save PDF”, register it with a convenience store net-print service, and print it there. Choose 100% scale (actual size)."
+  },
+  "漢字も入れられますか？": {
+    "zh": "汉字也可以输入吗？",
+    "ja": "漢字も入れられますか？",
+    "en": "Can I enter kanji too?"
+  },
+  "自由入力に漢字を入れればそのまま並びます。ただし書き順表示は未対応です（上記参照）。": {
+    "zh": "在自由输入里填汉字，就会原样排列。不过笔顺显示尚不支持（见上文）。",
+    "ja": "自由入力に漢字を入れればそのまま並びます。ただし書き順表示は未対応です（上記参照）。",
+    "en": "Yes — type kanji in the free-input field and they will be laid out as-is. Stroke-order display is not supported yet, though (see above)."
+  },
+  "入力した名前は送信されますか？": {
+    "zh": "输入的名字会被发送吗？",
+    "ja": "入力した名前は送信されますか？",
+    "en": "Is the name I enter sent anywhere?"
+  },
+  "されません。すべてブラウザ内で生成されます。": {
+    "zh": "不会。全部在浏览器内生成。",
+    "ja": "されません。すべてブラウザ内で生成されます。",
+    "en": "No. Everything is generated inside your browser."
+  },
+  "名字描红生成器（姓名描红）": {
+    "zh": "名字描红生成器（姓名描红）",
+    "ja": "名前なぞり書きジェネレーター",
+    "en": "Name Tracing Worksheet Generator"
+  },
+  "Name Tracing / 名前なぞり書き": {
+    "zh": "Name Tracing / 名前なぞり書き",
+    "ja": "名前なぞり書き / Name Tracing",
+    "en": "Name Tracing Worksheet"
+  },
+  "输入孩子的名字，生成一整页姓名描红练习纸：英文名用四线三格、中文名用田字格、日语名用十字格。范字一行、浅色描红若干行、最后留空白行自己写——入园入学前练写自己的名字，三种语言一页搞定。": {
+    "zh": "输入孩子的名字，生成一整页姓名描红练习纸：英文名用四线三格、中文名用田字格、日语名用十字格。范字一行、浅色描红若干行、最后留空白行自己写——入园入学前练写自己的名字，三种语言一页搞定。",
+    "ja": "お子さんの名前を入力すると、名前なぞり書き練習プリントが1ページできます。英語の名前は四線三格、中国語の名前は田字格、日本語の名前は十字マスを使います。お手本1行、うすい字のなぞり数行、最後は空白行に自分で書く構成で、入園・入学前に自分の名前を書く練習が、3言語とも1ページで完結します。",
+    "en": "Type your child's name and get a full page of name tracing practice: English names on four-line guides, Chinese names in Tianzige grids, Japanese names in cross grids. One model row, several light tracing rows, then blank rows to write independently — practicing their own name before kindergarten or school entry, in three languages on one page."
+  },
+  "English name": {
+    "zh": "英文名字",
+    "ja": "英語の名前",
+    "en": "English name"
+  },
+  "中文姓名": {
+    "zh": "中文姓名",
+    "ja": "中国語の名前",
+    "en": "Chinese name"
+  },
+  "日本語の名前": {
+    "zh": "日语名字",
+    "ja": "日本語の名前",
+    "en": "Japanese name"
+  },
+  "Name / 姓名 / 名前": {
+    "zh": "姓名",
+    "ja": "名前",
+    "en": "Name"
+  },
+  "ふりがな（任意）": {
+    "zh": "注音假名（可选）",
+    "ja": "ふりがな（任意）",
+    "en": "Furigana (optional)"
+  },
+  "やまだ はな": {
+    "zh": "やまだ はな",
+    "ja": "やまだ はな",
+    "en": "やまだ はな"
+  },
+  "行高": {
+    "zh": "行高",
+    "ja": "行の高さ",
+    "en": "Line height"
+  },
+  "纸张 Paper": {
+    "zh": "纸张",
+    "ja": "用紙",
+    "en": "Paper"
+  },
+  "A4": {
+    "zh": "A4",
+    "ja": "A4",
+    "en": "A4"
+  },
+  "Letter": {
+    "zh": "Letter（美式）",
+    "ja": "レター",
+    "en": "Letter"
+  },
+  "线条颜色 Lines": {
+    "zh": "线条颜色",
+    "ja": "罫線の色",
+    "en": "Line colour"
+  },
+  "标准（红基线）": {
+    "zh": "标准（红基线）",
+    "ja": "標準（赤いベースライン）",
+    "en": "Standard (red baseline)"
+  },
+  "蓝红蓝 Blue-Red-Blue": {
+    "zh": "蓝红蓝",
+    "ja": "青・赤・青",
+    "en": "Blue-Red-Blue"
+  },
+  "一行重复写满": {
+    "zh": "一行重复写满",
+    "ja": "1行に繰り返して埋める",
+    "en": "Repeat across the row"
+  },
+  "页眉（日期）": {
+    "zh": "页眉（日期）",
+    "ja": "ヘッダー（日付）",
+    "en": "Header (date)"
+  },
+  "为什么先练写自己的名字": {
+    "zh": "为什么先练写自己的名字",
+    "ja": "なぜ最初に自分の名前を練習するのか",
+    "en": "Why start by practicing their own name"
+  },
+  "名字是孩子最先想写、也最有动力写好的词：入园入学的用品、作品、签到表都要写名字。姓名描红的顺序是「看范字 → 沿浅色字描 → 在空白行独立写」，一页之内逐步撤掉辅助，比整页描红更能真正学会。英文名用四线三格（第三线是基线，字母坐在线上），中文名用田字格（十字虚线定位笔画），日语名用十字格（ひらがな・漢字都可）。": {
+    "zh": "名字是孩子最先想写、也最有动力写好的词：入园入学的用品、作品、签到表都要写名字。姓名描红的顺序是「看范字 → 沿浅色字描 → 在空白行独立写」，一页之内逐步撤掉辅助，比整页描红更能真正学会。英文名用四线三格（第三线是基线，字母坐在线上），中文名用田字格（十字虚线定位笔画），日语名用十字格（ひらがな・漢字都可）。",
+    "ja": "名前は、子どもが最初に書きたがり、最も意欲を持って上手く書こうとする言葉です。入園・入学の持ち物、作品、出席表のすべてに名前を書きます。名前なぞり書きの順序は「お手本を見る → うすい字をなぞる → 空白行に自力で書く」で、1ページの中で補助を少しずつ外していくため、全面なぞり書きよりも本当に身につきます。英語の名前は四線三格（第3線がベースラインで、文字がその上に座ります）、中国語の名前は田字格（十字の点線で画の位置を決めます）、日本語の名前は十字マス（ひらがな・漢字どちらも可）を使います。",
+    "en": "A child's name is the first word they want to write and the one they are most motivated to write well: belongings, artwork and sign-in sheets at kindergarten and school all need it. Name tracing goes model → trace the light letters → write independently on blank rows, gradually removing support within a single page, which teaches far more than a full page of tracing. English names use four-line guides (the third line is the baseline letters sit on), Chinese names use Tianzige grids (the dashed cross positions the strokes), and Japanese names use cross grids (hiragana and kanji both work)."
+  },
+  "Name tracing worksheet — how it works": {
+    "zh": "姓名描红练习纸 — 使用方法",
+    "ja": "名前なぞり書きプリントの使い方",
+    "en": "Name tracing worksheet — how it works"
+  },
+  "Type your child's name and get a printable name tracing worksheet: one solid model row on four-line guides, light tracing rows to follow, then blank rows for independent writing. Choose standard lines or blue-red-blue lines (blue and red guides). Adjust line height in millimetres (18–24mm for preschool, 14–18mm for early elementary), tracing darkness, and paper size (A4 or US Letter). Print at 100% / actual size.": {
+    "zh": "输入孩子的名字，即可得到可打印的姓名描红练习纸：四线三格上一行实色范字、若干行浅色描红、然后是独立书写的空白行。可选标准线条或蓝红蓝线条（蓝色与红色辅助线）。可调整行高（学龄前 18–24mm、小学低年级 14–18mm）、描红深浅和纸张大小（A4 或美式 Letter）。打印请选 100% / 实际大小。",
+    "ja": "お子さんの名前を入力すると、印刷できる名前なぞり書きプリントができます。四線三格の上に濃いお手本1行、うすいなぞり行、そして自力で書く空白行が並びます。罫線は標準または青・赤・青（青と赤の補助線）から選べます。行の高さ（就学前18〜24mm、小学校低学年14〜18mm）、なぞり文字の濃さ、用紙サイズ（A4またはUSレター）を調整でき、印刷は100%／実際のサイズでどうぞ。",
+    "en": "Type your child's name and get a printable name tracing worksheet: one solid model row on four-line guides, light tracing rows to follow, then blank rows for independent writing. Choose standard lines or blue-red-blue lines (blue and red guides). Adjust line height in millimetres (18–24mm for preschool, 14–18mm for early elementary), tracing darkness, and paper size (A4 or US Letter). Print at 100% / actual size."
+  },
+  "名前なぞり書きプリントの使い方": {
+    "zh": "日语名字描红练习纸的使用方法",
+    "ja": "名前なぞり書きプリントの使い方",
+    "en": "How to use the Japanese name tracing sheet"
+  },
+  "お子さんの名前（ひらがな・カタカナ・漢字）を入力すると、お手本→うすい字なぞり→空白マスの順に並んだ練習プリントができます。ふりがなも入れられます。入園・入学前に自分の名前を書く練習にどうぞ。書き順の段階表示は今後の対応予定です（現在はお手本と十字補助線のみ）。": {
+    "zh": "输入孩子的名字（平假名・片假名・汉字），即可生成按「范字→浅色字描红→空格」顺序排列的练习纸。也可以填写注音假名。适合入园・入学前练写自己的名字。笔顺分步显示为今后计划（目前只有范字和十字辅助线）。",
+    "ja": "お子さんの名前（ひらがな・カタカナ・漢字）を入力すると、お手本→うすい字なぞり→空白マスの順に並んだ練習プリントができます。ふりがなも入れられます。入園・入学前に自分の名前を書く練習にどうぞ。書き順の段階表示は今後の対応予定です（現在はお手本と十字補助線のみ）。",
+    "en": "Enter your child's name (hiragana, katakana or kanji) to create a practice sheet laid out as model → light tracing → blank grids. Furigana can be added too. Perfect for practicing their own name before kindergarten or school entry. Step-by-step stroke order is planned for the future (for now, models and cross guides only)."
+  },
+  "名字会被上传吗？": {
+    "zh": "名字会被上传吗？",
+    "ja": "名前はアップロードされますか？",
+    "en": "Will the name be uploaded?"
+  },
+  "不会。练习纸完全在你的浏览器里生成，名字不会发送到任何服务器，刷新页面即消失。": {
+    "zh": "不会。练习纸完全在你的浏览器里生成，名字不会发送到任何服务器，刷新页面即消失。",
+    "ja": "されません。プリントはすべてブラウザ内で生成され、名前がサーバーに送信されることはありません。ページを再読み込みすると消えます。",
+    "en": "No. The worksheet is generated entirely in your browser; the name is never sent to any server and disappears when you refresh the page."
+  },
+  "可以给全班每个孩子各生成一页吗？": {
+    "zh": "可以给全班每个孩子各生成一页吗？",
+    "ja": "クラス全員分を1人1ページずつ作れますか？",
+    "en": "Can I generate one page for every child in the class?"
+  },
+  "目前一次生成一个名字，改名字后重新打印即可。全班名单批量生成在开发计划中。": {
+    "zh": "目前一次生成一个名字，改名字后重新打印即可。全班名单批量生成在开发计划中。",
+    "ja": "現在は1回に1つの名前までで、名前を変えて印刷し直してください。クラス名簿からの一括生成は開発予定です。",
+    "en": "For now it generates one name at a time — change the name and print again. Batch generation from a class list is on the roadmap."
+  },
+  "描红太淡/太深怎么办？": {
+    "zh": "描红太淡/太深怎么办？",
+    "ja": "なぞり文字が薄すぎる／濃すぎる場合は？",
+    "en": "What if the tracing is too light or too dark?"
+  },
+  "调「描红深浅」：刚开始用 40–50%，能独立写后逐步调到 15% 左右，最后只留范字和空白行。打印时缩放选「实际大小 / 100%」。": {
+    "zh": "调「描红深浅」：刚开始用 40–50%，能独立写后逐步调到 15% 左右，最后只留范字和空白行。打印时缩放选「实际大小 / 100%」。",
+    "ja": "「なぞり文字の濃さ」を調整してください。最初は40〜50%、自力で書けるようになったら15%程度まで少しずつ薄くし、最後はお手本と空白行だけにします。印刷倍率は「実際のサイズ／100%」を選んでください。",
+    "en": "Adjust “Tracing darkness”: start at 40–50%, fade gradually to about 15% once they can write independently, and finally keep only the model and blank rows. Print at “Actual size / 100%”."
+  },
+  "中文名带拼音、日语名带書き順吗？": {
+    "zh": "中文名带拼音、日语名带笔顺吗？",
+    "ja": "中国語の名前に拼音、日本語の名前に書き順は付きますか？",
+    "en": "Do Chinese names get pinyin, and Japanese names stroke order?"
+  },
+  "拼音注音和日语書き順段階表示都在开发计划中；现在中文名是田字格范字+描红，日语名可填ふりがな显示在练习纸上方。": {
+    "zh": "拼音注音和日语笔顺分步显示都在开发计划中；现在中文名是田字格范字+描红，日语名可填注音假名显示在练习纸上方。",
+    "ja": "拼音の注音と日本語の書き順段階表示はどちらも開発予定です。現在、中国語の名前は田字格のお手本＋なぞり書き、日本語の名前はふりがなを入力するとプリント上部に表示されます。",
+    "en": "Pinyin annotation and Japanese step-by-step stroke order are both on the roadmap. For now, Chinese names get a Tianzige model plus tracing, and Japanese names can show furigana above the practice area."
+  },
+  "原稿用紙ジェネレーター（400字詰め・200字詰め）": {
+    "zh": "原稿用纸生成器（400字格・200字格）",
+    "ja": "原稿用紙ジェネレーター（400字詰め・200字詰め）",
+    "en": "Genkouyoushi Generator (400- and 200-Character Sheets)"
+  },
+  "空白の原稿用紙テンプレートとして印刷するだけでも、文章を流し込んで清書・なぞり書き用にするのも自由自在。縦書き・横書き、ます目の大きさ（mm）も調整できます。登録不要・無料・透かしなし。": {
+    "zh": "既可直接打印空白原稿用纸模板，也可把文章填入做誊清・描红练习。竖排・横排、格子大小（mm）都可调整。无需注册・免费・无水印。",
+    "ja": "空白の原稿用紙テンプレートとして印刷するだけでも、文章を流し込んで清書・なぞり書き用にするのも自由自在。縦書き・横書き、ます目の大きさ（mm）も調整できます。登録不要・無料・透かしなし。",
+    "en": "Print it as a blank genkouyoushi (Japanese manuscript paper) template, or flow your text in for fair-copy and tracing practice. Vertical or horizontal writing, and grid size in millimetres, are all adjustable. No sign-up, free, no watermark."
+  },
+  "形式": {
+    "zh": "形式",
+    "ja": "形式",
+    "en": "Format"
+  },
+  "400字詰め（20字×20行）": {
+    "zh": "400字格（20字×20行）",
+    "ja": "400字詰め（20字×20行）",
+    "en": "400 characters (20 × 20)"
+  },
+  "200字詰め（20字×10行）": {
+    "zh": "200字格（20字×10行）",
+    "ja": "200字詰め（20字×10行）",
+    "en": "200 characters (20 × 10)"
+  },
+  "向き": {
+    "zh": "方向",
+    "ja": "向き",
+    "en": "Direction"
+  },
+  "縦書き": {
+    "zh": "竖排",
+    "ja": "縦書き",
+    "en": "Vertical"
+  },
+  "横書き": {
+    "zh": "横排",
+    "ja": "横書き",
+    "en": "Horizontal"
+  },
+  "ます目の大きさ": {
+    "zh": "格子大小",
+    "ja": "ます目の大きさ",
+    "en": "Grid size"
+  },
+  "題名": {
+    "zh": "标题",
+    "ja": "題名",
+    "en": "Title"
+  },
+  "題名（空欄なら記入欄）": {
+    "zh": "标题（留空则为填写栏）",
+    "ja": "題名（空欄なら記入欄）",
+    "en": "Title (leave blank for a write-in field)"
+  },
+  "名前": {
+    "zh": "姓名",
+    "ja": "名前",
+    "en": "Name"
+  },
+  "名前（空欄なら記入欄）": {
+    "zh": "姓名（留空则为填写栏）",
+    "ja": "名前（空欄なら記入欄）",
+    "en": "Name (leave blank for a write-in field)"
+  },
+  "段落の最初は1マス空ける": {
+    "zh": "段落开头空一格",
+    "ja": "段落の最初は1マス空ける",
+    "en": "Indent the first grid of each paragraph"
+  },
+  "なぞり書き（うすい字）": {
+    "zh": "描红（浅色字）",
+    "ja": "なぞり書き（うすい字）",
+    "en": "Tracing (light characters)"
+  },
+  "文章を流し込む（空欄なら空白の原稿用紙になります。改行＝段落）": {
+    "zh": "填入文章（留空则为空白原稿用纸。换行＝段落）",
+    "ja": "文章を流し込む（空欄なら空白の原稿用紙になります。改行＝段落）",
+    "en": "Flow in your text (leave blank for blank manuscript paper; line break = new paragraph)"
+  },
+  "ここに作文や手紙の文章を貼り付けてください。1マスに1文字ずつ入ります。": {
+    "zh": "把作文或书信的文章粘贴到这里。一格填一个字。",
+    "ja": "ここに作文や手紙の文章を貼り付けてください。1マスに1文字ずつ入ります。",
+    "en": "Paste your essay or letter here. One character goes in each grid."
+  },
+  "原稿用紙の使い方": {
+    "zh": "原稿用纸的使用方法",
+    "ja": "原稿用紙の使い方",
+    "en": "How to use genkouyoushi"
+  },
+  "小学校の作文・読書感想文、中学・高校の小論文練習、履歴書の下書き、手紙の清書まで、原稿用紙は「1マス1文字」で文章量と段落構成を目で確認できるのが強みです。このツールでは、まず空白のまま印刷して手書き用テンプレートとして使う方法と、文章を貼り付けて流し込み、字数確認やなぞり書き練習に使う方法の両方ができます。400字詰めは20字×20行、200字詰めは20字×10行で、どちらもA4用紙に100%倍率で収まります。ます目は標準的な9mmが初期値で、小さいお子さん向けには大きく、字数を詰めたいときは小さく調整してください。": {
+    "zh": "从小学作文・读后感、中学・高中小论文练习、简历草稿到书信誊清，原稿用纸的优势是「一格一字」，文章量和段落结构一目了然。本工具既可留空打印作手写模板，也可粘贴文章填入，用于确认字数或描红练习。400字格为20字×20行、200字格为20字×10行，都能以100%倍率装进A4纸。格子默认是标准的9mm，给小孩子用可调大，想多塞字数可调小。",
+    "ja": "小学校の作文・読書感想文、中学・高校の小論文練習、履歴書の下書き、手紙の清書まで、原稿用紙は「1マス1文字」で文章量と段落構成を目で確認できるのが強みです。このツールでは、まず空白のまま印刷して手書き用テンプレートとして使う方法と、文章を貼り付けて流し込み、字数確認やなぞり書き練習に使う方法の両方ができます。400字詰めは20字×20行、200字詰めは20字×10行で、どちらもA4用紙に100%倍率で収まります。ます目は標準的な9mmが初期値で、小さいお子さん向けには大きく、字数を詰めたいときは小さく調整してください。",
+    "en": "From elementary-school compositions and book reports to middle- and high-school essay practice, résumé drafts and fair copies of letters, genkouyoushi's strength is one character per grid, so text length and paragraph structure are visible at a glance. With this tool you can print it blank as a handwriting template, or paste text in to check character count or practice tracing. The 400-character format is 20 × 20 and the 200-character format 20 × 10; both fit A4 at 100% scale. Grid size defaults to the standard 9mm — make it bigger for young children, smaller to fit more characters."
+  },
+  "段落の最初を1マス空ける設定は初期状態でオンです。句読点や小さい「ゃ・ゅ・ょ・っ」が行の先頭に来てしまう場合は、前のマスにぶら下げる簡易処理を行います。ただし、行末に開き括弧が来る場合の追い出しなど、完全な禁則処理には未対応です。学校提出用の清書では、印刷後に目視で確認してください。": {
+    "zh": "段落开头空一格的设置默认开启。句读点或小写「ゃ・ゅ・ょ・っ」落到行首时，会做挂到前一格的简易处理。但行尾出现开括号时的推出等完整禁则处理尚不支持。学校提交用誊清请在打印后目视确认。",
+    "ja": "段落の最初を1マス空ける設定は初期状態でオンです。句読点や小さい「ゃ・ゅ・ょ・っ」が行の先頭に来てしまう場合は、前のマスにぶら下げる簡易処理を行います。ただし、行末に開き括弧が来る場合の追い出しなど、完全な禁則処理には未対応です。学校提出用の清書では、印刷後に目視で確認してください。",
+    "en": "Paragraph indenting (leaving the first grid empty) is on by default. If punctuation or small kana (ゃ・ゅ・ょ・っ) would land at the start of a line, a simple hanging treatment attaches them to the previous grid. Full kinsoku processing — such as pushing out an opening bracket at line end — is not supported, so check school fair copies visually after printing."
+  },
+  "中文说明": {
+    "zh": "中文说明",
+    "ja": "中国語の説明",
+    "en": "Notes in Chinese"
+  },
+  "这是日本原稿用紙（作文格纸）生成器：400字詰め为20字×20行，200字詰め为20字×10行，支持縦書き（竖排、从右到左）和横書き。留空直接打印就是空白作文纸模板；粘贴文章则自动一字一格排版，还可切换成浅色描红模式给孩子临摹。在日华人家庭给孩子练日语作文、写読書感想文时很好用。打印请选100%实际大小。": {
+    "zh": "这是日本原稿用纸（作文格纸）生成器：400字格为20字×20行，200字格为20字×10行，支持竖排（从右到左）和横排。留空直接打印就是空白作文纸模板；粘贴文章则自动一字一格排版，还可切换成浅色描红模式给孩子临摹。在日华人家庭给孩子练日语作文、写读后感时很好用。打印请选100%实际大小。",
+    "ja": "これは日本の原稿用紙（作文用マス目用紙）ジェネレーターです。400字詰めは20字×20行、200字詰めは20字×10行で、縦書き（右から左）と横書きに対応します。空欄のまま印刷すれば空白の作文用紙テンプレートになり、文章を貼り付けると1マス1文字で自動組版され、うすい字のなぞり書きモードに切り替えてお子さんに練習させることもできます。日本在住の中国人家庭で、お子さんの日本語作文や読書感想文の練習に便利です。印刷は100%（実際のサイズ）を選んでください。",
+    "en": "This is a Japanese genkouyoushi (composition grid paper) generator: the 400-character format is 20 × 20 and the 200-character format 20 × 10, with vertical (right-to-left) and horizontal writing. Print it blank for a blank composition-paper template, or paste text to typeset it automatically one character per grid, with a light tracing mode for children to copy. Handy for Chinese families in Japan practicing Japanese compositions and book reports. Print at 100% actual size."
+  },
+  "空白の原稿用紙だけ印刷できますか？": {
+    "zh": "可以只打印空白原稿用纸吗？",
+    "ja": "空白の原稿用紙だけ印刷できますか？",
+    "en": "Can I print just blank manuscript paper?"
+  },
+  "できます。文章欄を空欄のまま印刷すれば、ます目だけのテンプレートになります。400字詰め・200字詰め、縦書き・横書きを選べます。": {
+    "zh": "可以。文章栏留空打印，就是只有格子的模板。可选400字格・200字格、竖排・横排。",
+    "ja": "できます。文章欄を空欄のまま印刷すれば、ます目だけのテンプレートになります。400字詰め・200字詰め、縦書き・横書きを選べます。",
+    "en": "Yes. Print with the text field blank and you get a grids-only template, in 400- or 200-character format, vertical or horizontal."
+  },
+  "400字を超える文章はどうなりますか？": {
+    "zh": "超过400字的文章会怎样？",
+    "ja": "400字を超える文章はどうなりますか？",
+    "en": "What happens to text longer than 400 characters?"
+  },
+  "自動で次のページに続きます。ページごとに題名・名前欄が付きます。印刷時はページ単位で改ページされます。": {
+    "zh": "自动续到下一页。每页都带标题・姓名栏。打印时按页分页。",
+    "ja": "自動で次のページに続きます。ページごとに題名・名前欄が付きます。印刷時はページ単位で改ページされます。",
+    "en": "It continues automatically onto the next page. Each page has its own title and name fields, and printing breaks page by page."
+  },
+  "禁則処理（句読点のぶら下げ）は対応していますか？": {
+    "zh": "支持禁则处理（句读点悬挂）吗？",
+    "ja": "禁則処理（句読点のぶら下げ）は対応していますか？",
+    "en": "Is kinsoku processing (hanging punctuation) supported?"
+  },
+  "句読点・小書き仮名・閉じ括弧が行頭に来る場合のぶら下げは簡易対応しています。行末の開き括弧の追い出しなど完全な禁則処理は未対応なので、提出用清書では印刷後の確認をお願いします。": {
+    "zh": "句读点・小写假名・闭括号落到行首时的悬挂有简易支持。行尾开括号推出等完整禁则处理尚不支持，提交用誊清请打印后确认。",
+    "ja": "句読点・小書き仮名・閉じ括弧が行頭に来る場合のぶら下げは簡易対応しています。行末の開き括弧の追い出しなど完全な禁則処理は未対応なので、提出用清書では印刷後の確認をお願いします。",
+    "en": "Hanging treatment for punctuation, small kana and closing brackets at line start is supported in a simple form. Full kinsoku processing, such as pushing out opening brackets at line end, is not supported, so please check fair copies for submission after printing."
+  }
+}

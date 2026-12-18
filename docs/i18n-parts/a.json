@@ -1,0 +1,2022 @@
+{
+  "Little Paper World · Small Pages. Big Discoveries.": {
+    "zh": "Little Paper World · Small Pages. Big Discoveries.",
+    "ja": "Little Paper World · Small Pages. Big Discoveries.",
+    "en": "Little Paper World · Small Pages. Big Discoveries."
+  },
+  "田字格打印": {
+    "zh": "田字格打印",
+    "ja": "田字格を印刷",
+    "en": "Print tianzige grids"
+  },
+  "姓名描红 Name Tracing": {
+    "zh": "姓名描红 Name Tracing",
+    "ja": "名前なぞり書き Name Tracing",
+    "en": "姓名描红 Name Tracing"
+  },
+  "2027 日历・祝日・调休": {
+    "zh": "2027 日历・祝日・调休",
+    "ja": "2027カレンダー・祝日・調休",
+    "en": "2027 calendar · holidays · make-up workdays"
+  },
+  "ひらがな練習": {
+    "zh": "日语假名练习",
+    "ja": "ひらがな練習",
+    "en": "Hiragana practice"
+  },
+  "2027 节假日日历生成器": {
+    "zh": "2027 节假日日历生成器",
+    "ja": "2027年 祝日カレンダー作成",
+    "en": "2027 Holiday Calendar Maker"
+  },
+  "2027 祝日カレンダー印刷 / 2027 Printable Calendar with Holidays": {
+    "zh": "2027 祝日カレンダー印刷 / 2027 Printable Calendar with Holidays",
+    "ja": "2027 祝日カレンダー印刷 / 2027 Printable Calendar with Holidays",
+    "en": "2027 祝日カレンダー印刷 / 2027 Printable Calendar with Holidays"
+  },
+  "2027 年日历现在就能打印：日本 2027 祝日（含振替休日・国民の休日）、中国 2027 法定节假日与调休安排、台湾 2027 行事曆（國定假日與補假）、美国 2027 联邦假日，选地区即生成整年月历。日本与美国按法规规则计算、任意年份可用；中国调休、台湾補假按官方公布逐年录入（已含 2026、2027 年）。还可以把家人生日、纪念日写进日历格子里。": {
+    "zh": "2027 年日历现在就能打印：日本 2027 祝日（含振替休日・国民の休日）、中国 2027 法定节假日与调休安排、台湾 2027 行事曆（國定假日與補假）、美国 2027 联邦假日，选地区即生成整年月历。日本与美国按法规规则计算、任意年份可用；中国调休、台湾補假按官方公布逐年录入（已含 2026、2027 年）。还可以把家人生日、纪念日写进日历格子里。",
+    "ja": "2027年のカレンダーが今すぐ印刷できます。日本の2027年祝日（振替休日・国民の休日入り）、中国の2027年法定休日と調休、台湾の2027年行事曆（國定假日・補假）、アメリカの2027年連邦祝日に対応し、国を選ぶだけで1年分の月間カレンダーを作成できます。日本とアメリカは法令のルールで計算するため何年でも使え、中国の調休と台湾の補假は公式発表に基づき年ごとに入力しています（2026年・2027年分あり）。家族の誕生日や記念日をカレンダーに入れることもできます。",
+    "en": "Print your 2027 calendar now: Japan's 2027 national holidays (including substitute holidays), China's 2027 statutory holidays and make-up workdays, Taiwan's 2027 holidays and make-up days off, and US federal holidays for 2027 — pick a region to generate a full year of monthly calendars. Japan and the US are calculated from the legal rules for any year; China's make-up workdays and Taiwan's make-up days off are entered year by year from official announcements (2026 and 2027 included). You can also add family birthdays and anniversaries."
+  },
+  "年份 Year": {
+    "zh": "年份",
+    "ja": "年",
+    "en": "Year"
+  },
+  "起始月 Start month": {
+    "zh": "起始月",
+    "ja": "開始月",
+    "en": "Start month"
+  },
+  "月数 Months": {
+    "zh": "月数",
+    "ja": "月数",
+    "en": "Months"
+  },
+  "1 个月": {
+    "zh": "1 个月",
+    "ja": "1か月",
+    "en": "1 month"
+  },
+  "12 个月（整年）": {
+    "zh": "12 个月（整年）",
+    "ja": "12か月（1年分）",
+    "en": "12 months (full year)"
+  },
+  "节假日地区 Holidays": {
+    "zh": "节假日地区",
+    "ja": "祝日の国・地域",
+    "en": "Holidays"
+  },
+  "🇯🇵 日本（祝日）": {
+    "zh": "🇯🇵 日本（祝日）",
+    "ja": "🇯🇵 日本（祝日）",
+    "en": "🇯🇵 Japan (national holidays)"
+  },
+  "🇨🇳 中国（法定+调休）": {
+    "zh": "🇨🇳 中国（法定+调休）",
+    "ja": "🇨🇳 中国（法定休日＋調休）",
+    "en": "🇨🇳 China (statutory + make-up workdays)"
+  },
+  "🇹🇼 台湾（國定假日+補假）": {
+    "zh": "🇹🇼 台湾（國定假日+補假）",
+    "ja": "🇹🇼 台湾（國定假日＋補假）",
+    "en": "🇹🇼 Taiwan (national holidays + make-up days off)"
+  },
+  "🇺🇸 United States (federal)": {
+    "zh": "🇺🇸 美国（联邦假日）",
+    "ja": "🇺🇸 アメリカ（連邦祝日）",
+    "en": "🇺🇸 United States (federal)"
+  },
+  "无 / None": {
+    "zh": "无",
+    "ja": "なし",
+    "en": "None"
+  },
+  "每周起始 Week starts": {
+    "zh": "每周起始",
+    "ja": "週の始まり",
+    "en": "Week starts"
+  },
+  "周一 Mon": {
+    "zh": "周一",
+    "ja": "月曜始まり",
+    "en": "Mon"
+  },
+  "周日 Sun": {
+    "zh": "周日",
+    "ja": "日曜始まり",
+    "en": "Sun"
+  },
+  "纸张 Paper": {
+    "zh": "纸张",
+    "ja": "用紙",
+    "en": "Paper"
+  },
+  "方向 Orientation": {
+    "zh": "方向",
+    "ja": "向き",
+    "en": "Orientation"
+  },
+  "横版 Landscape": {
+    "zh": "横版",
+    "ja": "横向き",
+    "en": "Landscape"
+  },
+  "竖版 Portrait": {
+    "zh": "竖版",
+    "ja": "縦向き",
+    "en": "Portrait"
+  },
+  "显示假日名称": {
+    "zh": "显示假日名称",
+    "ja": "祝日名を表示",
+    "en": "Show holiday names"
+  },
+  "周末底色": {
+    "zh": "周末底色",
+    "ja": "土日に色をつける",
+    "en": "Shade weekends"
+  },
+  "自定义日期（每行一个：2027-03-14 妈妈生日，或 03-14 妈妈生日 表示每年）": {
+    "zh": "自定义日期（每行一个：2027-03-14 妈妈生日，或 03-14 妈妈生日 表示每年）",
+    "ja": "カスタム日付（1行に1件：2027-03-14 ママの誕生日、または毎年なら 03-14 ママの誕生日）",
+    "en": "Custom dates (one per line: 2027-03-14 Mom's birthday, or 03-14 Mom's birthday for every year)"
+  },
+  "03-14 妈妈生日\n2027-04-03 入园式": {
+    "zh": "03-14 妈妈生日\n2027-04-03 入园式",
+    "ja": "03-14 ママの誕生日\n2027-04-03 入園式",
+    "en": "03-14 Mom's birthday\n2027-04-03 First day of kindergarten"
+  },
+  "使用说明": {
+    "zh": "使用说明",
+    "ja": "使い方",
+    "en": "How to use"
+  },
+  "设置好年份、地区和版式后预览会自动更新，点「打印 / 保存 PDF」即可。12 个月模式下每个月一页，适合贴墙或装订成家庭日历；也可以从任意月份开始生成 12 个月，做学年日历（日本 4 月起始、欧美 9 月起始）。自定义日期支持两种写法：": {
+    "zh": "设置好年份、地区和版式后预览会自动更新，点「打印 / 保存 PDF」即可。12 个月模式下每个月一页，适合贴墙或装订成家庭日历；也可以从任意月份开始生成 12 个月，做学年日历（日本 4 月起始、欧美 9 月起始）。自定义日期支持两种写法：",
+    "ja": "年・国・レイアウトを設定するとプレビューが自動で更新されます。「印刷 / PDF保存」を押してください。12か月モードでは1か月が1ページになり、壁に貼ったり家族カレンダーとして綴じたりできます。任意の月から12か月分を作って学年カレンダーにもできます（日本は4月始まり、欧米は9月始まり）。カスタム日付の書き方は2種類あります：",
+    "en": "Set the year, region and layout and the preview updates automatically — then tap “Print / Save PDF”. In 12-month mode each month gets its own page, ready to pin on the wall or bind as a family calendar; you can also start from any month to make a school-year calendar (April start in Japan, September in the West). Custom dates support two formats:"
+  },
+  "YYYY-MM-DD 名称": {
+    "zh": "YYYY-MM-DD 名称",
+    "ja": "YYYY-MM-DD 名前",
+    "en": "YYYY-MM-DD name"
+  },
+  "只出现一次，": {
+    "zh": "只出现一次，",
+    "ja": "は1回だけ表示され、",
+    "en": "appears once, while"
+  },
+  "MM-DD 名称": {
+    "zh": "MM-DD 名称",
+    "ja": "MM-DD 名前",
+    "en": "MM-DD name"
+  },
+  "每年重复，生日和纪念日用后者。": {
+    "zh": "每年重复，生日和纪念日用后者。",
+    "ja": "は毎年繰り返されます。誕生日や記念日には後者を使ってください。",
+    "en": "repeats every year — use the second for birthdays and anniversaries."
+  },
+  "2027 年各地区假日要点": {
+    "zh": "2027 年各地区假日要点",
+    "ja": "2027年 各国の祝日のポイント",
+    "en": "2027 holiday highlights by region"
+  },
+  "日本 2027 祝日": {
+    "zh": "日本 2027 祝日",
+    "ja": "日本 2027年祝日",
+    "en": "Japan holidays 2027"
+  },
+  "：按国民の祝日法规则生成，振替休日与国民の休日自动标注，周一或周日起始可选，适合做 2027 カレンダー印刷的家庭版与学年版（4 月起始）。2027 年祝日 16 日＋振替休日 1 日、3 連休 6 回、GW 5 連休与有給攻略见": {
+    "zh": "：按国民の祝日法规则生成，振替休日与国民の休日自动标注，周一或周日起始可选，适合做 2027 カレンダー印刷的家庭版与学年版（4 月起始）。2027 年祝日 16 日＋振替休日 1 日、3 連休 6 回、GW 5 連休与有給攻略见",
+    "ja": "：国民の祝日法のルールで生成し、振替休日と国民の休日を自動表示。月曜始まり・日曜始まりを選べ、家庭用にも4月始まりの学年用にも使えます。2027年は祝日16日＋振替休日1日、3連休6回、GW5連休と有給攻略は",
+    "en": ": generated from the National Holidays Act rules, with substitute holidays and citizens' holidays marked automatically; Monday or Sunday week start, for family or April-start school-year calendars. For 2027's 16 holidays plus 1 substitute holiday, six 3-day weekends, the 5-day Golden Week and leave tips, see"
+  },
+  "2027年カレンダー祝日入り・連休一覧专页": {
+    "zh": "2027日本祝日・連休一览专页",
+    "ja": "2027年カレンダー祝日入り・連休一覧专页",
+    "en": "Japan 2027 holidays & long weekends page"
+  },
+  "中国 2027 调休": {
+    "zh": "中国 2027 调休",
+    "ja": "中国 2027年 調休",
+    "en": "China make-up workdays 2027"
+  },
+  "：已按国务院办公厅公布安排录入，春节 2 月 5–13 日连休 9 天（1 月 31 日、2 月 14 日调休上班），端午（6 月 9 日）与中秋（9 月 15 日）各放 1 天不调休，放假标「休」、上班标「班」。放假调休一览与拼假攻略（春节9天请4休13、国庆请1休8等）见": {
+    "zh": "：已按国务院办公厅公布安排录入，春节 2 月 5–13 日连休 9 天（1 月 31 日、2 月 14 日调休上班），端午（6 月 9 日）与中秋（9 月 15 日）各放 1 天不调休，放假标「休」、上班标「班」。放假调休一览与拼假攻略（春节9天请4休13、国庆请1休8等）见",
+    "ja": "：国務院弁公庁の発表どおりに入力済み。春節は2月5〜13日の9連休（1月31日・2月14日は振替出勤）、端午節（6月9日）と中秋節（9月15日）は各1日で振替出勤なし。休日は「休」、振替出勤日は「班」と表示します。休日・振替出勤の一覧と有給攻略（春節は有給4日で13連休、国慶節は有給1日で8連休など）は",
+    "en": ": entered from the State Council General Office announcement. Spring Festival runs Feb 5–13 (9 days; make-up workdays on Jan 31 and Feb 14), Dragon Boat Festival (Jun 9) and Mid-Autumn Festival (Sep 15) are 1 day each with no make-up workday. Days off are marked 休 and make-up workdays 班. For the full list and leave hacks (4 days off for a 13-day Spring Festival break, 1 day for 8 days at National Day), see"
+  },
+  "2027放假安排・调休・拼假攻略专页": {
+    "zh": "2027放假安排・调休・拼假攻略专页",
+    "ja": "2027年中国祝日・調休・有給攻略ページ",
+    "en": "China 2027 holidays, make-up workdays & leave hacks page"
+  },
+  "台湾 2027 行事曆": {
+    "zh": "台湾 2027 行事曆",
+    "ja": "台湾 2027年行事曆",
+    "en": "Taiwan calendar 2027"
+  },
+  "：國定假日與補假已录入，2027 年无補班日。連假一覽与請假攻略（春節7天、請2休11等）见": {
+    "zh": "：國定假日與補假已录入，2027 年无補班日。連假一覽与請假攻略（春節7天、請2休11等）见",
+    "ja": "：國定假日と補假を入力済みで、2027年は補班（振替出勤）がありません。連休一覧と有給攻略（春節7連休、有給2日で11連休など）は",
+    "en": ": national holidays and make-up days off are entered, with no make-up workdays in 2027. For long weekends and leave hacks (7-day Lunar New Year, 2 days off for 11 days), see"
+  },
+  "2027行事曆連假・請假攻略专页": {
+    "zh": "2027台湾行事曆連假・請假攻略专页",
+    "ja": "2027台湾カレンダー連休・有給攻略ページ",
+    "en": "Taiwan 2027 long weekends & leave hacks page"
+  },
+  "US holidays 2027": {
+    "zh": "美国 2027 联邦假日",
+    "ja": "アメリカ 2027年連邦祝日",
+    "en": "US holidays 2027"
+  },
+  "：11 个联邦假日按法规计算，observed 日自动标注，A4 与 Letter 均可打印。": {
+    "zh": "：11 个联邦假日按法规计算，observed 日自动标注，A4 与 Letter 均可打印。",
+    "ja": "：11の連邦祝日を法令のルールで計算し、observed（振替）日も自動表示。A4・Letterどちらでも印刷できます。",
+    "en": ": 11 federal holidays calculated from the legal rules, with observed days marked automatically; printable on A4 or Letter."
+  },
+  "各地区假日说明": {
+    "zh": "各地区假日说明",
+    "ja": "各国の祝日について",
+    "en": "About holidays in each region"
+  },
+  "🇯🇵 日本": {
+    "zh": "🇯🇵 日本",
+    "ja": "🇯🇵 日本",
+    "en": "🇯🇵 Japan"
+  },
+  "按《国民の祝日に関する法律》规则计算：固定日期、Happy Monday（成人の日、海の日、敬老の日、スポーツの日）、春分・秋分（天文近似值，官方在前一年 2 月的官报中正式公布），并自动处理振替休日（祝日逢周日顺延）和国民の休日（被两个祝日夹住的平日）。": {
+    "zh": "按《国民の祝日に関する法律》规则计算：固定日期、Happy Monday（成人の日、海の日、敬老の日、スポーツの日）、春分・秋分（天文近似值，官方在前一年 2 月的官报中正式公布），并自动处理振替休日（祝日逢周日顺延）和国民の休日（被两个祝日夹住的平日）。",
+    "ja": "「国民の祝日に関する法律」のルールで計算します：固定日、ハッピーマンデー（成人の日・海の日・敬老の日・スポーツの日）、春分・秋分（天文計算による近似値で、正式には前年2月の官報で公表）。振替休日（祝日が日曜のとき翌平日が休み）と国民の休日（祝日に挟まれた平日）も自動で処理します。",
+    "en": "Calculated from the National Holidays Act: fixed dates, Happy Mondays (Coming of Age Day, Marine Day, Respect for the Aged Day, Sports Day), and the equinoxes (astronomical approximations, officially published in the gazette the previous February), with substitute holidays and citizens' holidays handled automatically."
+  },
+  "🇨🇳 中国": {
+    "zh": "🇨🇳 中国",
+    "ja": "🇨🇳 中国",
+    "en": "🇨🇳 China"
+  },
+  "按国务院办公厅每年公布的放假调休安排标注：放假日标红色「休」，调休上班日标「班」。目前已录入 2026 年（国办发明电〔2025〕7号）和 2027 年（国办发明电〔2026〕10号，春节 2 月 5–13 日连休 9 天、端午和中秋各放 1 天不调休）。未公布年份不会猜测标注。": {
+    "zh": "按国务院办公厅每年公布的放假调休安排标注：放假日标红色「休」，调休上班日标「班」。目前已录入 2026 年（国办发明电〔2025〕7号）和 2027 年（国办发明电〔2026〕10号，春节 2 月 5–13 日连休 9 天、端午和中秋各放 1 天不调休）。未公布年份不会猜测标注。",
+    "ja": "国務院弁公庁が毎年発表する休日・振替出勤の安排どおりに表示します。休日は赤い「休」、振替出勤日は「班」です。現在2026年分（国办发明电〔2025〕7号）と2027年分（国办发明电〔2026〕10号、春節2月5〜13日の9連休、端午・中秋は各1日で振替出勤なし）を入力済み。未発表の年は推測で表示しません。",
+    "en": "Marked from the State Council General Office's annual holiday announcement: days off get a red 休, make-up workdays 班. 2026 and 2027 are entered (Spring Festival Feb 5–13, 9 days; Dragon Boat and Mid-Autumn 1 day each, no make-up workday). Unannounced years are never guessed."
+  },
+  "🇹🇼 台湾": {
+    "zh": "🇹🇼 台湾",
+    "ja": "🇹🇼 台湾",
+    "en": "🇹🇼 Taiwan"
+  },
+  "按行政院人事行政總處「政府行政機關辦公日曆表」标注國定假日与補假（假日逢周末时在平日补放）。2026、2027 年均无補班日。民间企业与学校的实际放假可能与行政机关不同，请以各单位公告为准。": {
+    "zh": "按行政院人事行政總處「政府行政機關辦公日曆表」标注國定假日与補假（假日逢周末时在平日补放）。2026、2027 年均无補班日。民间企业与学校的实际放假可能与行政机关不同，请以各单位公告为准。",
+    "ja": "行政院人事行政總處「政府行政機關辦公日曆表」に基づき國定假日と補假（祝日が週末に当たるとき平日に振り替える休み）を表示します。2026年・2027年とも補班（振替出勤）はありません。民間企業や学校の実際の休みは行政機関と異なる場合があるため、各団体の発表をご確認ください。",
+    "en": "National holidays and make-up days off follow the official government office calendar. There are no make-up workdays in 2026 or 2027. Private companies and schools may differ — check their own announcements."
+  },
+  "🇺🇸 United States": {
+    "zh": "🇺🇸 美国",
+    "ja": "🇺🇸 アメリカ",
+    "en": "🇺🇸 United States"
+  },
+  "11 个联邦假日按法规规则计算（5 U.S.C. §6103），固定日期假日逢周六/周日时额外标注 observed 日。各州假日不在此列。": {
+    "zh": "11 个联邦假日按法规规则计算（5 U.S.C. §6103），固定日期假日逢周六/周日时额外标注 observed 日。各州假日不在此列。",
+    "ja": "11の連邦祝日を法令（5 U.S.C. §6103）のルールで計算し、固定日の祝日が土日に当たるときはobserved日も表示します。州の祝日は含みません。",
+    "en": "11 federal holidays calculated from the statutory rules (5 U.S.C. §6103), with observed days marked when a fixed-date holiday falls on a weekend. State holidays are not included."
+  },
+  "常见问题 FAQ": {
+    "zh": "常见问题 FAQ",
+    "ja": "よくある質問 FAQ",
+    "en": "FAQ"
+  },
+  "为什么某一年中国/台湾日历上没有假日标注？": {
+    "zh": "为什么某一年中国/台湾日历上没有假日标注？",
+    "ja": "ある年の中国・台湾カレンダーに祝日が表示されないのはなぜ？",
+    "en": "Why are there no holidays marked for China/Taiwan in some years?"
+  },
+  "调休和補班安排每年由官方公布，我们只录入已公布的年份，绝不猜测。公布后会更新数据；在此之前你可以把假期写进「自定义日期」。": {
+    "zh": "调休和補班安排每年由官方公布，我们只录入已公布的年份，绝不猜测。公布后会更新数据；在此之前你可以把假期写进「自定义日期」。",
+    "ja": "調休・補班の安排は毎年公式に発表されるため、発表済みの年だけを入力し、推測はしません。発表後にデータを更新します。それまでは「カスタム日付」に休みを書き込むことができます。",
+    "en": "Make-up workday arrangements are announced officially each year, so we only enter announced years and never guess. Data is updated after each announcement; until then, add your days off under “Custom dates”."
+  },
+  "打印出来格子太小/被裁掉怎么办？": {
+    "zh": "打印出来格子太小/被裁掉怎么办？",
+    "ja": "印刷するとマスが小さい／切れてしまう場合は？",
+    "en": "What if the printed cells are too small or cut off?"
+  },
+  "打印对话框里纸张选与设置一致的 A4 或 Letter，缩放选「实际大小 / 100%」，边距选默认。横版月历格子最大，适合手写安排。": {
+    "zh": "打印对话框里纸张选与设置一致的 A4 或 Letter，缩放选「实际大小 / 100%」，边距选默认。横版月历格子最大，适合手写安排。",
+    "ja": "印刷ダイアログで用紙を設定と同じA4またはLetterにし、拡大縮小は「実際のサイズ / 100%」、余白はデフォルトを選んでください。横向きの月間カレンダーがいちばんマスが大きく、手書きの予定に便利です。",
+    "en": "In the print dialog, choose the same paper size as your setting (A4 or Letter), set scale to “Actual size / 100%” and margins to default. Landscape monthly calendars have the largest cells for handwriting plans."
+  },
+  "可以做学年日历吗？": {
+    "zh": "可以做学年日历吗？",
+    "ja": "学年カレンダーは作れますか？",
+    "en": "Can I make a school-year calendar?"
+  },
+  "可以。起始月选 4 月（日本学年）或 9 月（欧美学年）、月数选 12，就会生成跨年的 12 个月，假日自动按各自年份计算。": {
+    "zh": "可以。起始月选 4 月（日本学年）或 9 月（欧美学年）、月数选 12，就会生成跨年的 12 个月，假日自动按各自年份计算。",
+    "ja": "できます。開始月を4月（日本の学年）または9月（欧米の学年）、月数を12にすると、年をまたぐ12か月分を作成し、祝日はそれぞれの年で自動計算されます。",
+    "en": "Yes. Set the start month to April (Japanese school year) or September (Western school year) and months to 12; holidays are calculated for each year automatically."
+  },
+  "我的生日等自定义日期会被上传吗？": {
+    "zh": "我的生日等自定义日期会被上传吗？",
+    "ja": "誕生日などのカスタム日付はアップロードされますか？",
+    "en": "Are my custom dates like birthdays uploaded?"
+  },
+  "不会。所有生成都在浏览器本地完成，刷新页面即消失。": {
+    "zh": "不会。所有生成都在浏览器本地完成，刷新页面即消失。",
+    "ja": "されません。すべてブラウザ内で生成され、ページを更新すると消えます。",
+    "en": "No. Everything is generated locally in your browser and disappears when you refresh."
+  },
+  "2027年カレンダー祝日・連休一覧": {
+    "zh": "2027日本祝日・連休一览",
+    "ja": "2027年カレンダー祝日・連休一覧",
+    "en": "Japan holidays & long weekends 2027"
+  },
+  "2027行事曆連假・請假攻略": {
+    "zh": "2027台湾行事曆連假・請假攻略",
+    "ja": "2027台湾カレンダー連休・有給攻略",
+    "en": "Taiwan long weekends & leave hacks 2027"
+  },
+  "2027放假安排・调休・拼假攻略": {
+    "zh": "2027放假安排・调休・拼假攻略",
+    "ja": "2027年中国祝日・調休・有給攻略",
+    "en": "China holidays, make-up workdays & leave hacks 2027"
+  },
+  "2027放假安排・调休一览・拼假攻略": {
+    "zh": "2027放假安排・调休一览・拼假攻略",
+    "ja": "2027年中国祝日・調休一覧・有給攻略",
+    "en": "China holidays 2027: make-up workdays & leave hacks"
+  },
+  "2027年中国法定节假日共7个：": {
+    "zh": "2027年中国法定节假日共7个：",
+    "ja": "2027年の中国の法定休日は7つ：",
+    "en": "China has 7 statutory holidays in 2027:"
+  },
+  "春节连休9天": {
+    "zh": "春节连休9天",
+    "ja": "春節は9連休",
+    "en": "Spring Festival: 9 days off"
+  },
+  "（2/5–2/13）、国庆7天、劳动节5天，端午和中秋各放1天不调休。全年调休上班共": {
+    "zh": "（2/5–2/13）、国庆7天、劳动节5天，端午和中秋各放1天不调休。全年调休上班共",
+    "ja": "（2/5〜2/13）、国慶節7日、労働節5日、端午節と中秋節は各1日で振替出勤なし。振替出勤は年間",
+    "en": " (Feb 5–13), National Day 7 days, Labour Day 5 days, and Dragon Boat Festival and Mid-Autumn Festival 1 day each with no make-up workday. Make-up workdays total "
+  },
+  "，连同周末全年休息": {
+    "zh": "，连同周末全年休息",
+    "ja": "、週末と合わせて年間の休みは",
+    "en": ", for a yearly total of "
+  },
+  "。拼假最划算的是春节请4天休13天、国庆请1天休8天。数据依国务院办公厅国办发明电〔2026〕10号（2026年11月5日公布）录入。": {
+    "zh": "。拼假最划算的是春节请4天休13天、国庆请1天休8天。数据依国务院办公厅国办发明电〔2026〕10号（2026年11月5日公布）录入。",
+    "ja": "。有給攻略でいちばんお得なのは春節（有給4日で13連休）と国慶節（有給1日で8連休）です。データは国務院弁公庁の発表（国办发明电〔2026〕10号、2026年11月5日公表）に基づきます。",
+    "en": " days off including weekends. The best leave hacks are Spring Festival (4 days off for 13) and National Day (1 day off for 8). Data follows the State Council General Office announcement of Nov 5, 2026."
+  },
+  "生成2027日历免费打印（带调休「休/班」标注）": {
+    "zh": "生成2027日历免费打印（带调休「休/班」标注）",
+    "ja": "2027年カレンダーを無料印刷（「休/班」表示入り）",
+    "en": "Make a free printable 2027 calendar (with 休/班 marks)"
+  },
+  "打印放假调休一览表": {
+    "zh": "打印放假调休一览表",
+    "ja": "休日・振替出勤一覧表を印刷",
+    "en": "Print the holiday & make-up workday table"
+  },
+  "2027中国放假调休一览（全年休息117天）": {
+    "zh": "2027中国放假调休一览（全年休息117天）",
+    "ja": "2027年中国 休日・振替出勤一覧（年間休日117日）",
+    "en": "China holidays & make-up workdays 2027 (117 days off)"
+  },
+  "假期": {
+    "zh": "假期",
+    "ja": "休日",
+    "en": "Holiday"
+  },
+  "放假日期": {
+    "zh": "放假日期",
+    "ja": "休みの日付",
+    "en": "Dates off"
+  },
+  "天数": {
+    "zh": "天数",
+    "ja": "日数",
+    "en": "Days"
+  },
+  "调休上班": {
+    "zh": "调休上班",
+    "ja": "振替出勤",
+    "en": "Make-up workday"
+  },
+  "元旦": {
+    "zh": "元旦",
+    "ja": "元日",
+    "en": "New Year's Day"
+  },
+  "无": {
+    "zh": "无",
+    "ja": "なし",
+    "en": "None"
+  },
+  "春节": {
+    "zh": "春节",
+    "ja": "春節",
+    "en": "Spring Festival"
+  },
+  "清明节": {
+    "zh": "清明节",
+    "ja": "清明節",
+    "en": "Qingming Festival"
+  },
+  "劳动节": {
+    "zh": "劳动节",
+    "ja": "労働節",
+    "en": "Labour Day"
+  },
+  "端午节": {
+    "zh": "端午节",
+    "ja": "端午節",
+    "en": "Dragon Boat Festival"
+  },
+  "无（不调休）": {
+    "zh": "无（不调休）",
+    "ja": "なし（振替出勤なし）",
+    "en": "None (no make-up workday)"
+  },
+  "中秋节": {
+    "zh": "中秋节",
+    "ja": "中秋節",
+    "en": "Mid-Autumn Festival"
+  },
+  "国庆节": {
+    "zh": "国庆节",
+    "ja": "国慶節",
+    "en": "National Day"
+  },
+  "资料来源：国务院办公厅关于2027年部分节假日安排的通知（国办发明电〔2026〕10号）。全年休息117天 = 周末与法定节假日合计扣除5个调休上班日后推导。": {
+    "zh": "资料来源：国务院办公厅关于2027年部分节假日安排的通知（国办发明电〔2026〕10号）。全年休息117天 = 周末与法定节假日合计扣除5个调休上班日后推导。",
+    "ja": "出典：国務院弁公庁「2027年部分節假日安排の通知」（国办发明电〔2026〕10号）。年間休日117日は、週末と法定休日の合計から振替出勤5日を引いて算出しています。",
+    "en": "Source: State Council General Office notice on 2027 holiday arrangements. The 117 days off = weekends plus statutory holidays, minus the 5 make-up workdays."
+  },
+  "2027拼假攻略：请几天、休几天": {
+    "zh": "2027拼假攻略：请几天、休几天",
+    "ja": "2027年 有給攻略：何日休めば何連休？",
+    "en": "Leave hacks 2027: days off vs. days away"
+  },
+  "拼假的关键是避开调休上班日：春节和国庆的长假前后都被调休日「封口」，只能往一侧拼；劳动节、国庆节请1天就能多休1天，是性价比最高的拼法。": {
+    "zh": "拼假的关键是避开调休上班日：春节和国庆的长假前后都被调休日「封口」，只能往一侧拼；劳动节、国庆节请1天就能多休1天，是性价比最高的拼法。",
+    "ja": "コツは振替出勤日を避けること。春節と国慶節の長い休みは前後を振替出勤日に「封じられ」ているため、片側にだけ有給をつなげられます。労働節と国慶節は有給1日で1日延ばせる、いちばん効率のいい組み合わせです。",
+    "en": "The key is avoiding make-up workdays: the Spring Festival and National Day breaks are “sealed” by make-up workdays on both sides, so leave can only extend one side. Labour Day and National Day give an extra day for a single day of leave — the best value."
+  },
+  "请假日": {
+    "zh": "请假日",
+    "ja": "有給を入れる日",
+    "en": "Take off"
+  },
+  "可休": {
+    "zh": "可休",
+    "ja": "連休",
+    "en": "Days off"
+  },
+  "（1/31、2/14调休上班，前后周末拼不上）": {
+    "zh": "（1/31、2/14调休上班，前后周末拼不上）",
+    "ja": "（1/31・2/14は振替出勤のため前後の週末はつなげられません）",
+    "en": "(make-up workdays on Jan 31 & Feb 14 block both weekends)"
+  },
+  "清明节（长拼）": {
+    "zh": "清明节（长拼）",
+    "ja": "清明節（長め）",
+    "en": "Qingming Festival (longer break)"
+  },
+  "劳动节（长拼）": {
+    "zh": "劳动节（长拼）",
+    "ja": "労働節（長め）",
+    "en": "Labour Day (longer break)"
+  },
+  "（5/8调休上班）": {
+    "zh": "（5/8调休上班）",
+    "ja": "（5/8は振替出勤）",
+    "en": "(make-up workday May 8)"
+  },
+  "端午节6/9（三）": {
+    "zh": "端午节6/9（三）",
+    "ja": "端午節 6/9（水）",
+    "en": "Dragon Boat Festival Jun 9 (Wed)"
+  },
+  "中秋节9/15（三）": {
+    "zh": "中秋节9/15（三）",
+    "ja": "中秋節 9/15（水）",
+    "en": "Mid-Autumn Festival Sep 15 (Wed)"
+  },
+  "（10/9调休上班）": {
+    "zh": "（10/9调休上班）",
+    "ja": "（10/9は振替出勤）",
+    "en": "(make-up workday Oct 9)"
+  },
+  "国庆节（长拼）": {
+    "zh": "国庆节（长拼）",
+    "ja": "国慶節（長め）",
+    "en": "National Day (longer break)"
+  },
+  "（9/26调休上班）": {
+    "zh": "（9/26调休上班）",
+    "ja": "（9/26は振替出勤）",
+    "en": "(make-up workday Sep 26)"
+  },
+  "把2027日历打印出来贴墙上": {
+    "zh": "把2027日历打印出来贴墙上",
+    "ja": "2027年カレンダーを印刷して壁に貼ろう",
+    "en": "Print the 2027 calendar for your wall"
+  },
+  "用本站": {
+    "zh": "用本站",
+    "ja": "当サイトの",
+    "en": "Use this site's "
+  },
+  "节假日日历生成器": {
+    "zh": "节假日日历生成器",
+    "ja": "祝日カレンダー作成ツール",
+    "en": "holiday calendar maker"
+  },
+  "选「中国」地区，即可生成2027年月历或全年日历，放假标「休」、调休上班标「班」，还能加上家人生日和纪念日，A4免费打印、无水印、免注册。同站也支持日本祝日、台湾國定假日與補假、美国联邦假日——在日华人、跨国家庭可以把两边的假期印在同一张日历上对照：日本2027年祝日与连休见": {
+    "zh": "选「中国」地区，即可生成2027年月历或全年日历，放假标「休」、调休上班标「班」，还能加上家人生日和纪念日，A4免费打印、无水印、免注册。同站也支持日本祝日、台湾國定假日與補假、美国联邦假日——在日华人、跨国家庭可以把两边的假期印在同一张日历上对照：日本2027年祝日与连休见",
+    "ja": "で「中国」を選ぶだけで、2027年の月間・年間カレンダーを作成できます。休日は「休」、振替出勤は「班」と表示され、家族の誕生日や記念日も追加可能。A4で無料印刷、透かしなし、登録不要です。日本の祝日、台湾の國定假日・補假、アメリカの連邦祝日にも対応しているので、海外在住のご家庭は両国の休みを見比べられます。日本の2027年祝日・連休は",
+    "en": ", choose China, and generate monthly or full-year 2027 calendars with 休/班 marks plus family birthdays and anniversaries — free A4 printing, no watermark, no sign-up. Japan, Taiwan and US holidays are supported too, so families abroad can compare both countries side by side: see "
+  },
+  "2027日本祝日・連休一覧": {
+    "zh": "2027日本祝日・連休一覧",
+    "ja": "2027年 日本の祝日・連休一覧",
+    "en": "Japan holidays & long weekends 2027"
+  },
+  "，台湾见": {
+    "zh": "，台湾见",
+    "ja": "、台湾は",
+    "en": " and for Taiwan, "
+  },
+  "2027年春节放假几天？调休怎么安排？": {
+    "zh": "2027年春节放假几天？调休怎么安排？",
+    "ja": "2027年の春節は何連休？振替出勤はいつ？",
+    "en": "How long is Spring Festival 2027, and when are the make-up workdays?"
+  },
+  "春节2月5日（周五）至2月13日（周六）连休9天，是2027年最长的假期。1月31日（周日）和2月14日（周日）调休上班，所以长假前后的周末都被调休日占掉，拼假只能请2月1–4日4天、休2月1–13日共13天。": {
+    "zh": "春节2月5日（周五）至2月13日（周六）连休9天，是2027年最长的假期。1月31日（周日）和2月14日（周日）调休上班，所以长假前后的周末都被调休日占掉，拼假只能请2月1–4日4天、休2月1–13日共13天。",
+    "ja": "春節は2月5日（金）から2月13日（土）までの9連休で、2027年最長の休みです。1月31日（日）と2月14日（日）が振替出勤のため前後の週末は使えず、有給をつなぐなら2月1〜4日の4日を休んで2月1〜13日の13連休にする方法だけです。",
+    "en": "Spring Festival runs Friday Feb 5 to Saturday Feb 13 — 9 days, the longest break of 2027. Jan 31 and Feb 14 (both Sundays) are make-up workdays, so the only way to extend it is taking Feb 1–4 off for 13 days total (Feb 1–13)."
+  },
+  "2027年国庆节怎么拼假最划算？": {
+    "zh": "2027年国庆节怎么拼假最划算？",
+    "ja": "2027年の国慶節、有給の使い方は？",
+    "en": "What's the best leave hack for National Day 2027?"
+  },
+  "国庆10月1–7日连休7天，9月26日和10月9日调休上班。只请10月8日1天，就能休10月1–8日共8天；想休更长可请9月27–30日4天，休9月27日至10月7日共11天。": {
+    "zh": "国庆10月1–7日连休7天，9月26日和10月9日调休上班。只请10月8日1天，就能休10月1–8日共8天；想休更长可请9月27–30日4天，休9月27日至10月7日共11天。",
+    "ja": "国慶節は10月1〜7日の7連休で、9月26日と10月9日が振替出勤です。10月8日の1日だけ有給を入れれば10月1〜8日の8連休に。もっと長くするなら9月27〜30日の4日を休んで、9月27日〜10月7日の11連休にできます。",
+    "en": "National Day is Oct 1–7 (7 days), with make-up workdays on Sep 26 and Oct 9. Taking just Oct 8 off gives Oct 1–8 (8 days); taking Sep 27–30 off gives Sep 27–Oct 7 (11 days)."
+  },
+  "2027年端午和中秋为什么只放1天？": {
+    "zh": "2027年端午和中秋为什么只放1天？",
+    "ja": "2027年の端午節・中秋節が1日だけなのはなぜ？",
+    "en": "Why are Dragon Boat and Mid-Autumn only 1 day in 2027?"
+  },
+  "2027年端午节（6月9日）和中秋节（9月15日）都落在周三，按国务院办公厅安排各放假1天、不调休。请前后各2天年假可以拼成5天小长假。": {
+    "zh": "2027年端午节（6月9日）和中秋节（9月15日）都落在周三，按国务院办公厅安排各放假1天、不调休。请前后各2天年假可以拼成5天小长假。",
+    "ja": "2027年の端午節（6月9日）と中秋節（9月15日）はどちらも水曜日で、国務院弁公庁の安排では各1日の休み、振替出勤はありません。前後に有給を2日ずつ入れれば5連休にできます。",
+    "en": "Both fall on Wednesdays in 2027 (Jun 9 and Sep 15) and are 1 day each with no make-up workday under the official arrangement. Two days of leave on either side makes a 5-day break."
+  },
+  "全年休息117天怎么算？": {
+    "zh": "全年休息117天怎么算？",
+    "ja": "年間休日117日はどう数えた？",
+    "en": "How are the 117 days off counted?"
+  },
+  "2027年周末与7个法定节假日放假区间合计后，扣除5个调休上班日（1/31、2/14、5/8、9/26、10/9），休息日共117天。本页天数均由官方放假调休表与2027年日历推导。": {
+    "zh": "2027年周末与7个法定节假日放假区间合计后，扣除5个调休上班日（1/31、2/14、5/8、9/26、10/9），休息日共117天。本页天数均由官方放假调休表与2027年日历推导。",
+    "ja": "2027年の週末と7つの法定休日の期間を合計し、振替出勤5日（1/31・2/14・5/8・9/26・10/9）を引くと117日になります。このページの日数は公式の休日表と2027年のカレンダーから算出しています。",
+    "en": "Weekends plus the 7 statutory holiday periods, minus the 5 make-up workdays (Jan 31, Feb 14, May 8, Sep 26, Oct 9), gives 117 days. All figures here are derived from the official table and the 2027 calendar."
+  },
+  "数据来源是什么？会更新吗？": {
+    "zh": "数据来源是什么？会更新吗？",
+    "ja": "データの出典は？更新されますか？",
+    "en": "What's the data source? Will it be updated?"
+  },
+  "依国务院办公厅国办发明电〔2026〕10号（2026年11月5日公布）逐项录入，与本站日历生成器的中国2027年数据一致。若官方后续调整，本站会同步更新；重要出行安排请再以官方公告为准。": {
+    "zh": "依国务院办公厅国办发明电〔2026〕10号（2026年11月5日公布）逐项录入，与本站日历生成器的中国2027年数据一致。若官方后续调整，本站会同步更新；重要出行安排请再以官方公告为准。",
+    "ja": "国務院弁公庁の発表（国办发明电〔2026〕10号、2026年11月5日公表）を項目ごとに入力しており、当サイトのカレンダー作成ツールの中国2027年データと一致します。公式に変更があれば同期して更新します。大切な旅行の予定は公式発表でもご確認ください。",
+    "en": "Entered item by item from the State Council General Office announcement (Nov 5, 2026), matching this site's calendar maker data for China 2027. If officials revise it, we'll update too; please confirm important travel plans against the official announcement."
+  },
+  "2027年カレンダー 祝日入り｜3連休・GW・有給攻略": {
+    "zh": "2027日本祝日日历｜3连休・黄金周・有给攻略",
+    "ja": "2027年カレンダー 祝日入り｜3連休・GW・有給攻略",
+    "en": "Japan calendar 2027 with holidays | 3-day weekends, Golden Week & leave hacks"
+  },
+  "2027年（令和9年）の国民の祝日は": {
+    "zh": "2027年（令和9年）的国民祝日有",
+    "ja": "2027年（令和9年）の国民の祝日は",
+    "en": "Japan has "
+  },
+  "、振替休日が1日（3/22）で、休みになる日は合計": {
+    "zh": "，振替休日1天（3/22），合计休息",
+    "ja": "、振替休日が1日（3/22）で、休みになる日は合計",
+    "en": " national holidays in 2027 (Reiwa 9), plus 1 substitute holiday (Mar 22), for "
+  },
+  "。土日祝休みなら年間休日は": {
+    "zh": "。如果周六日和祝日都休息，全年休息",
+    "ja": "。土日祝休みなら年間休日は",
+    "en": " days off in total. With weekends and holidays off, that's "
+  },
+  "です。3連休は": {
+    "zh": "。3连休有",
+    "ja": "です。3連休は",
+    "en": " days off a year. There are "
+  },
+  "、ゴールデンウィークは5/1（土）〜5/5（水）の": {
+    "zh": "，黄金周是5/1（周六）～5/5（周三）的",
+    "ja": "、ゴールデンウィークは5/1（土）〜5/5（水）の",
+    "en": " 3-day weekends, and Golden Week runs Sat May 1 to Wed May 5 ("
+  },
+  "で、4/30（金）に有給を1日入れると4/29〜5/5の": {
+    "zh": "，4/30（周五）请1天有给，就能连成4/29～5/5的",
+    "ja": "で、4/30（金）に有給を1日入れると4/29〜5/5の",
+    "en": "); taking Fri Apr 30 off makes Apr 29–May 5 a "
+  },
+  "になります。祝日データは内閣府「国民の祝日について」の公表どおりです。": {
+    "zh": "。祝日数据依内阁府「国民の祝日について」公布。",
+    "ja": "になります。祝日データは内閣府「国民の祝日について」の公表どおりです。",
+    "en": ". Holiday data follows the Cabinet Office announcement."
+  },
+  "2027年カレンダーを無料印刷（祝日・振替休日入り）": {
+    "zh": "免费打印2027日历（带祝日・振替休日）",
+    "ja": "2027年カレンダーを無料印刷（祝日・振替休日入り）",
+    "en": "Print a free 2027 calendar (with holidays & substitute holidays)"
+  },
+  "連休一覧表を印刷": {
+    "zh": "打印连休一览表",
+    "ja": "連休一覧表を印刷",
+    "en": "Print the long-weekend table"
+  },
+  "2027年 連休一覧（祝日17日・土日祝で年間120日）": {
+    "zh": "2027连休一览（祝日17天・周末加祝日全年120天）",
+    "ja": "2027年 連休一覧（祝日17日・土日祝で年間120日）",
+    "en": "Long weekends 2027 (17 holidays; 120 days off with weekends)"
+  },
+  "連休": {
+    "zh": "连休",
+    "ja": "連休",
+    "en": "Long weekend"
+  },
+  "日付": {
+    "zh": "日期",
+    "ja": "日付",
+    "en": "Dates"
+  },
+  "日数": {
+    "zh": "天数",
+    "ja": "日数",
+    "en": "Days"
+  },
+  "メモ": {
+    "zh": "备注",
+    "ja": "メモ",
+    "en": "Note"
+  },
+  "元日": {
+    "zh": "元日",
+    "ja": "元日",
+    "en": "New Year's Day"
+  },
+  "元日が金曜日": {
+    "zh": "元日是周五",
+    "ja": "元日が金曜日",
+    "en": "New Year's Day falls on Friday"
+  },
+  "成人の日": {
+    "zh": "成人之日",
+    "ja": "成人の日",
+    "en": "Coming of Age Day"
+  },
+  "1月第2月曜日": {
+    "zh": "1月第2个周一",
+    "ja": "1月第2月曜日",
+    "en": "2nd Monday of January"
+  },
+  "春分の日": {
+    "zh": "春分之日",
+    "ja": "春分の日",
+    "en": "Vernal Equinox Day"
+  },
+  "春分の日3/21（日）の振替休日が3/22": {
+    "zh": "春分之日3/21（周日）的振替休日是3/22",
+    "ja": "春分の日3/21（日）の振替休日が3/22",
+    "en": "Substitute holiday on Mar 22 for Sun Mar 21"
+  },
+  "ゴールデンウィーク": {
+    "zh": "黄金周",
+    "ja": "ゴールデンウィーク",
+    "en": "Golden Week"
+  },
+  "憲法記念日・みどりの日・こどもの日。昭和の日4/29（木）は単独": {
+    "zh": "宪法纪念日・绿之日・儿童之日。昭和之日4/29（周四）单独一天",
+    "ja": "憲法記念日・みどりの日・こどもの日。昭和の日4/29（木）は単独",
+    "en": "Constitution Day, Greenery Day, Children's Day; Showa Day Thu Apr 29 stands alone"
+  },
+  "海の日": {
+    "zh": "海之日",
+    "ja": "海の日",
+    "en": "Marine Day"
+  },
+  "7月第3月曜日": {
+    "zh": "7月第3个周一",
+    "ja": "7月第3月曜日",
+    "en": "3rd Monday of July"
+  },
+  "敬老の日": {
+    "zh": "敬老之日",
+    "ja": "敬老の日",
+    "en": "Respect for the Aged Day"
+  },
+  "秋分の日は9/23（木）で、国民の休日はなし": {
+    "zh": "秋分之日是9/23（周四），没有国民的休日",
+    "ja": "秋分の日は9/23（木）で、国民の休日はなし",
+    "en": "Autumnal Equinox Thu Sep 23; no citizens' holiday"
+  },
+  "スポーツの日": {
+    "zh": "体育之日",
+    "ja": "スポーツの日",
+    "en": "Sports Day"
+  },
+  "10月第2月曜日": {
+    "zh": "10月第2个周一",
+    "ja": "10月第2月曜日",
+    "en": "2nd Monday of October"
+  },
+  "出典：内閣府「国民の祝日について」（令和9年）、国立天文台「令和9年暦要項」（春分の日3/21・秋分の日9/23）。6月と12月は祝日がありません。年末年始の休みは会社ごとに異なるため、ここでは法定の祝日だけを数えています。": {
+    "zh": "来源：内阁府「国民の祝日について」（令和9年）、国立天文台「令和9年暦要項」（春分之日3/21・秋分之日9/23）。6月和12月没有祝日。年末年初假期各公司不同，这里只计算法定祝日。",
+    "ja": "出典：内閣府「国民の祝日について」（令和9年）、国立天文台「令和9年暦要項」（春分の日3/21・秋分の日9/23）。6月と12月は祝日がありません。年末年始の休みは会社ごとに異なるため、ここでは法定の祝日だけを数えています。",
+    "en": "Sources: Cabinet Office national holidays list (Reiwa 9) and the National Astronomical Observatory calendar (equinoxes Mar 21 & Sep 23). June and December have no holidays. Year-end/New Year company holidays vary, so only statutory holidays are counted here."
+  },
+  "有給でつなぐ2027年 連休攻略": {
+    "zh": "用有给拼连休：2027连休攻略",
+    "ja": "有給でつなぐ2027年 連休攻略",
+    "en": "Leave hacks 2027: stretching long weekends"
+  },
+  "狙い目": {
+    "zh": "目标假期",
+    "ja": "狙い目",
+    "en": "Target"
+  },
+  "有給を入れる日": {
+    "zh": "请有给的日子",
+    "ja": "有給を入れる日",
+    "en": "Take off"
+  },
+  "建国記念の日 2/11（木）": {
+    "zh": "建国纪念之日 2/11（周四）",
+    "ja": "建国記念の日 2/11（木）",
+    "en": "National Foundation Day Thu Feb 11"
+  },
+  "天皇誕生日 2/23（火）": {
+    "zh": "天皇诞生日 2/23（周二）",
+    "ja": "天皇誕生日 2/23（火）",
+    "en": "Emperor's Birthday Tue Feb 23"
+  },
+  "（2027年いちばん効率がいい1日）": {
+    "zh": "（2027年性价比最高的1天）",
+    "ja": "（2027年いちばん効率がいい1日）",
+    "en": "(the best-value single day of 2027)"
+  },
+  "山の日 8/11（水）": {
+    "zh": "山之日 8/11（周三）",
+    "ja": "山の日 8/11（水）",
+    "en": "Mountain Day Wed Aug 11"
+  },
+  "8/9・8/10 または 8/12・8/13 の2日": {
+    "zh": "8/9、8/10或8/12、8/13共2天",
+    "ja": "8/9・8/10 または 8/12・8/13 の2日",
+    "en": "Aug 9–10 or Aug 12–13 (2 days)"
+  },
+  "5連休（お盆休みと重なる会社は要確認）": {
+    "zh": "连休5天（与盂兰盆假期重叠的公司需确认）",
+    "ja": "5連休（お盆休みと重なる会社は要確認）",
+    "en": "5-day break (check if your company has Obon holidays)"
+  },
+  "敬老の日〜秋分の日": {
+    "zh": "敬老之日～秋分之日",
+    "ja": "敬老の日〜秋分の日",
+    "en": "Respect for the Aged Day – Autumnal Equinox"
+  },
+  "文化の日 11/3（水）": {
+    "zh": "文化之日 11/3（周三）",
+    "ja": "文化の日 11/3（水）",
+    "en": "Culture Day Wed Nov 3"
+  },
+  "11/1・11/2 または 11/4・11/5 の2日": {
+    "zh": "11/1、11/2或11/4、11/5共2天",
+    "ja": "11/1・11/2 または 11/4・11/5 の2日",
+    "en": "Nov 1–2 or Nov 4–5 (2 days)"
+  },
+  "勤労感謝の日 11/23（火）": {
+    "zh": "勤劳感谢之日 11/23（周二）",
+    "ja": "勤労感謝の日 11/23（火）",
+    "en": "Labour Thanksgiving Day Tue Nov 23"
+  },
+  "2027年 祝日一覧（全17日）": {
+    "zh": "2027祝日一览（共17天）",
+    "ja": "2027年 祝日一覧（全17日）",
+    "en": "All holidays 2027 (17 days)"
+  },
+  "曜日": {
+    "zh": "星期",
+    "ja": "曜日",
+    "en": "Day"
+  },
+  "祝日・休日": {
+    "zh": "祝日・休日",
+    "ja": "祝日・休日",
+    "en": "Holiday"
+  },
+  "建国記念の日": {
+    "zh": "建国纪念之日",
+    "ja": "建国記念の日",
+    "en": "National Foundation Day"
+  },
+  "天皇誕生日": {
+    "zh": "天皇诞生日",
+    "ja": "天皇誕生日",
+    "en": "Emperor's Birthday"
+  },
+  "休日（振替休日）": {
+    "zh": "休日（振替休日）",
+    "ja": "休日（振替休日）",
+    "en": "Substitute holiday"
+  },
+  "昭和の日": {
+    "zh": "昭和之日",
+    "ja": "昭和の日",
+    "en": "Showa Day"
+  },
+  "憲法記念日": {
+    "zh": "宪法纪念日",
+    "ja": "憲法記念日",
+    "en": "Constitution Memorial Day"
+  },
+  "みどりの日": {
+    "zh": "绿之日",
+    "ja": "みどりの日",
+    "en": "Greenery Day"
+  },
+  "こどもの日": {
+    "zh": "儿童之日",
+    "ja": "こどもの日",
+    "en": "Children's Day"
+  },
+  "山の日": {
+    "zh": "山之日",
+    "ja": "山の日",
+    "en": "Mountain Day"
+  },
+  "秋分の日": {
+    "zh": "秋分之日",
+    "ja": "秋分の日",
+    "en": "Autumnal Equinox Day"
+  },
+  "文化の日": {
+    "zh": "文化之日",
+    "ja": "文化の日",
+    "en": "Culture Day"
+  },
+  "勤労感謝の日": {
+    "zh": "勤劳感谢之日",
+    "ja": "勤労感謝の日",
+    "en": "Labour Thanksgiving Day"
+  },
+  "壁に貼るカレンダーがほしいときは、当サイトの": {
+    "zh": "想把日历贴墙上时，用本站的",
+    "ja": "壁に貼るカレンダーがほしいときは、当サイトの",
+    "en": "Want a calendar for the wall? Use this site's "
+  },
+  "カレンダー生成ツール": {
+    "zh": "日历生成器",
+    "ja": "カレンダー生成ツール",
+    "en": "calendar maker"
+  },
+  "で「日本」を選ぶだけ。祝日・振替休日入りの月間カレンダーを12か月分まとめて、月曜始まり・日曜始まり、4月始まりの年度カレンダーでも、家族の誕生日や記念日入りでも、A4で無料印刷できます。中国の調休・台湾の國定假日・アメリカの連邦祝日にも対応しているので、海外の家族と予定を合わせるときにも使えます。": {
+    "zh": "选「日本」即可。带祝日・振替休日的月历可一次生成12个月，周一或周日起始、4月起始的学年版、加上家人生日纪念日都可以，A4免费打印。也支持中国调休、台湾國定假日、美国联邦假日，方便和海外家人对假期。",
+    "ja": "で「日本」を選ぶだけ。祝日・振替休日入りの月間カレンダーを12か月分まとめて、月曜始まり・日曜始まり、4月始まりの年度カレンダーでも、家族の誕生日や記念日入りでも、A4で無料印刷できます。中国の調休・台湾の國定假日・アメリカの連邦祝日にも対応しているので、海外の家族と予定を合わせるときにも使えます。",
+    "en": " and choose Japan. Get 12 months of calendars with holidays and substitute holidays — Monday or Sunday start, April-start school year, family birthdays included — free A4 printing. China, Taiwan and US holidays are supported too, handy for coordinating with family abroad."
+  },
+  "在日本生活的华人家庭也可以用：生成器界面可切换中文，日历上标注日本祝日与振替休日，还能把中国调休、台湾假日一起对照打印。": {
+    "zh": "在日本生活的华人家庭也可以用：生成器界面可切换中文，日历上标注日本祝日与振替休日，还能把中国调休、台湾假日一起对照打印。",
+    "ja": "日本で暮らす華人家庭にも便利です：画面は中国語に切り替えられ、日本の祝日・振替休日に加えて中国の調休や台湾の休日も見比べて印刷できます。",
+    "en": "Handy for Chinese-speaking families in Japan too: switch the interface to Chinese, and print Japan's holidays alongside China's make-up workdays and Taiwan's holidays for comparison."
+  },
+  "よくある質問 FAQ": {
+    "zh": "常见问题 FAQ",
+    "ja": "よくある質問 FAQ",
+    "en": "FAQ"
+  },
+  "2027年のゴールデンウィークは何連休？": {
+    "zh": "2027年黄金周连休几天？",
+    "ja": "2027年のゴールデンウィークは何連休？",
+    "en": "How long is Golden Week 2027?"
+  },
+  "法定の祝日だけでは5/1（土）〜5/5（水）の5連休です。昭和の日4/29（木）とつなぐには4/30（金）に有給を1日入れると、4/29〜5/5の7連休になります。": {
+    "zh": "只算法定祝日是5/1（周六）～5/5（周三）连休5天。想和昭和之日4/29（周四）连起来，4/30（周五）请1天有给，就能连休4/29～5/5共7天。",
+    "ja": "法定の祝日だけでは5/1（土）〜5/5（水）の5連休です。昭和の日4/29（木）とつなぐには4/30（金）に有給を1日入れると、4/29〜5/5の7連休になります。",
+    "en": "Statutory holidays alone give Sat May 1 to Wed May 5 (5 days). Take Fri Apr 30 off to connect Showa Day (Thu Apr 29) for Apr 29–May 5, 7 days."
+  },
+  "2027年に国民の休日はある？": {
+    "zh": "2027年有国民的休日吗？",
+    "ja": "2027年に国民の休日はある？",
+    "en": "Is there a citizens' holiday in 2027?"
+  },
+  "ありません。2026年は9/22が国民の休日でしたが、2027年は敬老の日9/20（月）と秋分の日9/23（木）の間が2日空くため、9/21・9/22は平日です。有給2日で9/18〜9/23の6連休にできます。": {
+    "zh": "没有。2026年9/22是国民的休日，但2027年敬老之日9/20（周一）和秋分之日9/23（周四）之间隔了2天，9/21、9/22是平日。请2天有给可以连休9/18～9/23共6天。",
+    "ja": "ありません。2026年は9/22が国民の休日でしたが、2027年は敬老の日9/20（月）と秋分の日9/23（木）の間が2日空くため、9/21・9/22は平日です。有給2日で9/18〜9/23の6連休にできます。",
+    "en": "No. Sep 22 was one in 2026, but in 2027 Respect for the Aged Day (Mon Sep 20) and the Autumnal Equinox (Thu Sep 23) are two days apart, so Sep 21–22 are workdays. Two days of leave makes Sep 18–23 a 6-day break."
+  },
+  "振替休日はいつ？": {
+    "zh": "振替休日是哪天？",
+    "ja": "振替休日はいつ？",
+    "en": "When is the substitute holiday?"
+  },
+  "3/22（月）の1日だけです。春分の日3/21が日曜日に当たるため、翌月曜日が休日になります。": {
+    "zh": "只有3/22（周一）1天。春分之日3/21是周日，所以次日周一休息。",
+    "ja": "3/22（月）の1日だけです。春分の日3/21が日曜日に当たるため、翌月曜日が休日になります。",
+    "en": "Just Mon Mar 22. The Vernal Equinox (Mar 21) falls on Sunday, so the following Monday is a holiday."
+  },
+  "年間休日120日はどう数えた？": {
+    "zh": "全年休息120天怎么算？",
+    "ja": "年間休日120日はどう数えた？",
+    "en": "How are the 120 days off counted?"
+  },
+  "2027年の土日104日に、土日と重ならない祝日・振替休日16日を足して120日です。年末年始やお盆の会社休日は含みません。": {
+    "zh": "2027年周六日104天，加上不与周末重叠的祝日・振替休日16天，共120天。不含年末年初和盂兰盆的公司假期。",
+    "ja": "2027年の土日104日に、土日と重ならない祝日・振替休日16日を足して120日です。年末年始やお盆の会社休日は含みません。",
+    "en": "104 weekend days in 2027 plus 16 holidays/substitute holidays that don't fall on weekends = 120. Company New Year and Obon holidays are not included."
+  },
+  "祝日データの出典は？": {
+    "zh": "祝日数据来源是什么？",
+    "ja": "祝日データの出典は？",
+    "en": "What's the holiday data source?"
+  },
+  "内閣府「国民の祝日について」の令和9年一覧と、国立天文台が2026年2月に官報で公表した令和9年暦要項（春分の日・秋分の日）です。重要な予定は公式情報でもご確認ください。": {
+    "zh": "内阁府「国民の祝日について」令和9年一览，以及国立天文台2026年2月在官报公布的令和9年暦要項（春分之日・秋分之日）。重要安排请再以官方信息确认。",
+    "ja": "内閣府「国民の祝日について」の令和9年一覧と、国立天文台が2026年2月に官報で公表した令和9年暦要項（春分の日・秋分の日）です。重要な予定は公式情報でもご確認ください。",
+    "en": "The Cabinet Office Reiwa 9 holiday list and the National Astronomical Observatory's calendar published in the gazette in February 2026 (for the equinoxes). Please confirm important plans against official sources."
+  },
+  "金": {
+    "zh": "五",
+    "ja": "金",
+    "en": "Fri"
+  },
+  "月": {
+    "zh": "一",
+    "ja": "月",
+    "en": "Mon"
+  },
+  "火": {
+    "zh": "二",
+    "ja": "火",
+    "en": "Tue"
+  },
+  "水": {
+    "zh": "三",
+    "ja": "水",
+    "en": "Wed"
+  },
+  "木": {
+    "zh": "四",
+    "ja": "木",
+    "en": "Thu"
+  },
+  "日": {
+    "zh": "日",
+    "ja": "日",
+    "en": "Sun"
+  },
+  "一": {
+    "zh": "一",
+    "ja": "月",
+    "en": "Mon"
+  },
+  "二": {
+    "zh": "二",
+    "ja": "火",
+    "en": "Tue"
+  },
+  "三": {
+    "zh": "三",
+    "ja": "水",
+    "en": "Wed"
+  },
+  "四": {
+    "zh": "四",
+    "ja": "木",
+    "en": "Thu"
+  },
+  "五": {
+    "zh": "五",
+    "ja": "金",
+    "en": "Fri"
+  },
+  "六": {
+    "zh": "六",
+    "ja": "土",
+    "en": "Sat"
+  },
+  "六–一": {
+    "zh": "六–一",
+    "ja": "土〜月",
+    "en": "Sat–Mon"
+  },
+  "二、三": {
+    "zh": "二、三",
+    "ja": "火・水",
+    "en": "Tue, Wed"
+  },
+  "2027行事曆連假一覽・請假攻略": {
+    "zh": "2027台湾行事历连假一览・请假攻略",
+    "ja": "2027台湾カレンダー連休一覧・有給攻略",
+    "en": "Taiwan holidays 2027: long weekends & leave hacks"
+  },
+  "2027年台灣": {
+    "zh": "2027年台湾",
+    "ja": "2027年台灣",
+    "en": "Taiwan in 2027: "
+  },
+  "0補班": {
+    "zh": "0补班",
+    "ja": "補班（振替出勤）なし",
+    "en": "no make-up workdays"
+  },
+  "，國定假日與補假共24天，連同週末全年放假": {
+    "zh": "，国定假日与补假共24天，连同周末全年放假",
+    "ja": "。國定假日と補假は計24日、週末と合わせて年間の休みは",
+    "en": ", 24 national holidays and make-up days off, for "
+  },
+  "，3天以上連假共": {
+    "zh": "，3天以上连假共",
+    "ja": "。3日以上の連休は",
+    "en": " days off including weekends, with "
+  },
+  "8段": {
+    "zh": "8段",
+    "ja": "8回",
+    "en": "8 long weekends"
+  },
+  "（另有跨年連假）。最長是春節7天，請2天假可以休到11天。資料依行政院人事行政總處「政府行政機關辦公日曆表」錄入。": {
+    "zh": "（另有跨年连假）。最长是春节7天，请2天假可以休到11天。资料依行政院人事行政总处「政府行政机关办公日历表」录入。",
+    "ja": "（ほかに年末年始の連休あり）。最長は春節の7連休で、有給2日を入れれば11連休にできます。データは行政院人事行政總處「政府行政機關辦公日曆表」に基づきます。",
+    "en": " of 3+ days (plus a New Year break). The longest is Lunar New Year at 7 days — 2 days of leave stretches it to 11. Data follows the official government office calendar."
+  },
+  "生成2027月曆免費打印（台灣國定假日+補假）": {
+    "zh": "生成2027月历免费打印（台湾国定假日+补假）",
+    "ja": "2027年カレンダーを無料印刷（台湾の國定假日＋補假入り）",
+    "en": "Make a free printable 2027 calendar (Taiwan holidays included)"
+  },
+  "打印連假一覽表": {
+    "zh": "打印连假一览表",
+    "ja": "連休一覧表を印刷",
+    "en": "Print the long-weekend table"
+  },
+  "2027台灣連假一覽（0補班・全年放假121天）": {
+    "zh": "2027台湾连假一览（0补班・全年放假121天）",
+    "ja": "2027年台湾 連休一覧（振替出勤なし・年間休日121日）",
+    "en": "Taiwan long weekends 2027 (no make-up workdays; 121 days off)"
+  },
+  "連假": {
+    "zh": "连假",
+    "ja": "連假",
+    "en": "Long weekend"
+  },
+  "日期": {
+    "zh": "日期",
+    "ja": "日付",
+    "en": "Dates"
+  },
+  "天數": {
+    "zh": "天数",
+    "ja": "日数",
+    "en": "Days"
+  },
+  "說明": {
+    "zh": "说明",
+    "ja": "メモ",
+    "en": "Note"
+  },
+  "開國紀念日": {
+    "zh": "开国纪念日",
+    "ja": "開国記念日",
+    "en": "Founding Day"
+  },
+  "元旦在週五，直接連週末": {
+    "zh": "元旦在周五，直接连周末",
+    "ja": "元日が金曜で、そのまま週末とつながります",
+    "en": "New Year's Day on Friday, straight into the weekend"
+  },
+  "春節": {
+    "zh": "春节",
+    "ja": "春節",
+    "en": "Lunar New Year"
+  },
+  "小年夜、除夕、春節初一至初三，2/9、2/10補假": {
+    "zh": "小年夜、除夕、春节初一至初三，2/9、2/10补假",
+    "ja": "小年夜・除夕・春節1〜3日目、2/9・2/10は補假",
+    "en": "Little New Year's Eve, New Year's Eve, Lunar New Year days 1–3; make-up days off Feb 9–10"
+  },
+  "和平紀念日": {
+    "zh": "和平纪念日",
+    "ja": "和平記念日",
+    "en": "Peace Memorial Day"
+  },
+  "2/28在週日，3/1補假": {
+    "zh": "2/28在周日，3/1补假",
+    "ja": "2/28が日曜のため3/1が補假",
+    "en": "Feb 28 on Sunday; make-up day off Mar 1"
+  },
+  "兒童節・清明節": {
+    "zh": "儿童节・清明节",
+    "ja": "児童節・清明節",
+    "en": "Children's Day · Qingming Festival"
+  },
+  "兒童節4/4（日）、清明節4/5（一），4/6補假": {
+    "zh": "儿童节4/4（周日）、清明节4/5（周一），4/6补假",
+    "ja": "児童節4/4（日）・清明節4/5（月）、4/6は補假",
+    "en": "Children's Day Sun Apr 4, Qingming Mon Apr 5; make-up day off Apr 6"
+  },
+  "勞動節": {
+    "zh": "劳动节",
+    "ja": "労働節",
+    "en": "Labour Day"
+  },
+  "勞動節5/1在週六，4/30補假": {
+    "zh": "劳动节5/1在周六，4/30补假",
+    "ja": "労働節5/1が土曜のため4/30が補假",
+    "en": "Labour Day Sat May 1; make-up day off Apr 30"
+  },
+  "國慶日": {
+    "zh": "国庆日",
+    "ja": "国慶日",
+    "en": "National Day"
+  },
+  "國慶日10/10在週日，10/11補假": {
+    "zh": "国庆日10/10在周日，10/11补假",
+    "ja": "国慶日10/10が日曜のため10/11が補假",
+    "en": "National Day Sun Oct 10; make-up day off Oct 11"
+  },
+  "臺灣光復紀念日": {
+    "zh": "台湾光复纪念日",
+    "ja": "台湾光復記念日",
+    "en": "Retrocession Day"
+  },
+  "10/25在週一": {
+    "zh": "10/25在周一",
+    "ja": "10/25が月曜",
+    "en": "Oct 25 falls on Monday"
+  },
+  "行憲紀念日": {
+    "zh": "行宪纪念日",
+    "ja": "行憲記念日",
+    "en": "Constitution Day"
+  },
+  "行憲紀念日12/25在週六，12/24補假": {
+    "zh": "行宪纪念日12/25在周六，12/24补假",
+    "ja": "行憲記念日12/25が土曜のため12/24が補假",
+    "en": "Constitution Day Sat Dec 25; make-up day off Dec 24"
+  },
+  "跨年": {
+    "zh": "跨年",
+    "ja": "年末年始",
+    "en": "New Year break"
+  },
+  "12/31補假，連2028年元旦週末": {
+    "zh": "12/31补假，连2028年元旦周末",
+    "ja": "12/31は補假で、2028年元日の週末とつながります",
+    "en": "Make-up day off Dec 31, into the 2028 New Year weekend"
+  },
+  "資料來源：行政院人事行政總處「政府行政機關辦公日曆表」（民國116年）。端午節6/9（三）、中秋節9/15（三）、教師節9/28（二）為單日假日，配合請假可成連假，見請假攻略。": {
+    "zh": "资料来源：行政院人事行政总处「政府行政机关办公日历表」（民国116年）。端午节6/9（周三）、中秋节9/15（周三）、教师节9/28（周二）为单日假日，配合请假可成连假，见请假攻略。",
+    "ja": "出典：行政院人事行政總處「政府行政機關辦公日曆表」（民国116年）。端午節6/9（水）・中秋節9/15（水）・教師節9/28（火）は単日の休みで、有給と組み合わせれば連休にできます（有給攻略参照）。",
+    "en": "Source: official government office calendar (ROC 116). Dragon Boat Festival Wed Jun 9, Mid-Autumn Festival Wed Sep 15 and Teachers' Day Tue Sep 28 are single days off that leave can stretch into long weekends — see the leave hacks."
+  },
+  "2027請假攻略：請幾天、休幾天": {
+    "zh": "2027请假攻略：请几天、休几天",
+    "ja": "2027年 有給攻略：何日休めば何連休？",
+    "en": "Leave hacks 2027: days off vs. days away"
+  },
+  "假日": {
+    "zh": "假日",
+    "ja": "休日",
+    "en": "Holiday"
+  },
+  "請假日": {
+    "zh": "请假日",
+    "ja": "有給を入れる日",
+    "en": "Take off"
+  },
+  "春節連假": {
+    "zh": "春节连假",
+    "ja": "春節連休",
+    "en": "Lunar New Year break"
+  },
+  "端午節6/9（三）": {
+    "zh": "端午节6/9（周三）",
+    "ja": "端午節 6/9（水）",
+    "en": "Dragon Boat Festival Jun 9 (Wed)"
+  },
+  "中秋節9/15（三）": {
+    "zh": "中秋节9/15（周三）",
+    "ja": "中秋節 9/15（水）",
+    "en": "Mid-Autumn Festival Sep 15 (Wed)"
+  },
+  "教師節9/28（二）": {
+    "zh": "教师节9/28（周二）",
+    "ja": "教師節 9/28（火）",
+    "en": "Teachers' Day Sep 28 (Tue)"
+  },
+  "2027國定假日與補假完整列表": {
+    "zh": "2027国定假日与补假完整列表",
+    "ja": "2027年 國定假日・補假 完全リスト",
+    "en": "All national holidays & make-up days off 2027"
+  },
+  "星期": {
+    "zh": "星期",
+    "ja": "曜日",
+    "en": "Day"
+  },
+  "小年夜": {
+    "zh": "小年夜",
+    "ja": "小年夜",
+    "en": "Little New Year's Eve"
+  },
+  "農曆除夕": {
+    "zh": "农历除夕",
+    "ja": "旧暦の大晦日",
+    "en": "Lunar New Year's Eve"
+  },
+  "補假": {
+    "zh": "补假",
+    "ja": "補假（振替休日）",
+    "en": "Make-up day off"
+  },
+  "兒童節": {
+    "zh": "儿童节",
+    "ja": "児童節",
+    "en": "Children's Day"
+  },
+  "清明節": {
+    "zh": "清明节",
+    "ja": "清明節",
+    "en": "Qingming Festival"
+  },
+  "補假（勞動節）": {
+    "zh": "补假（劳动节）",
+    "ja": "補假（労働節）",
+    "en": "Make-up day off (Labour Day)"
+  },
+  "端午節": {
+    "zh": "端午节",
+    "ja": "端午節",
+    "en": "Dragon Boat Festival"
+  },
+  "中秋節": {
+    "zh": "中秋节",
+    "ja": "中秋節",
+    "en": "Mid-Autumn Festival"
+  },
+  "孔子誕辰紀念日／教師節": {
+    "zh": "孔子诞辰纪念日／教师节",
+    "ja": "孔子誕辰記念日／教師節",
+    "en": "Confucius' Birthday / Teachers' Day"
+  },
+  "臺灣光復暨金門古寧頭大捷紀念日": {
+    "zh": "台湾光复暨金门古宁头大捷纪念日",
+    "ja": "台湾光復・金門古寧頭大捷記念日",
+    "en": "Retrocession Day & Battle of Guningtou Memorial Day"
+  },
+  "補假（行憲紀念日）": {
+    "zh": "补假（行宪纪念日）",
+    "ja": "補假（行憲記念日）",
+    "en": "Make-up day off (Constitution Day)"
+  },
+  "想把整年行事曆貼在牆上？用本站": {
+    "zh": "想把整年行事历贴在墙上？用本站",
+    "ja": "1年分のカレンダーを壁に貼りたいときは、当サイトの",
+    "en": "Want the whole year on your wall? Use this site's "
+  },
+  "節假日日历生成器": {
+    "zh": "节假日日历生成器",
+    "ja": "祝日カレンダー作成ツール",
+    "en": "holiday calendar maker"
+  },
+  "選「台灣」地區，即可生成含國定假日與補假標註的2027月曆/年曆，還能加上家人生日和紀念日，A4免費打印。同站也支援日本祝日、中國調休、美國聯邦假日，適合跨國家庭。": {
+    "zh": "选「台湾」地区，即可生成含国定假日与补假标注的2027月历/年历，还能加上家人生日和纪念日，A4免费打印。同站也支持日本祝日、中国调休、美国联邦假日，适合跨国家庭。",
+    "ja": "で「台湾」を選ぶだけで、國定假日・補假入りの2027年月間・年間カレンダーを作成できます。家族の誕生日や記念日も追加でき、A4で無料印刷。日本の祝日、中国の調休、アメリカの連邦祝日にも対応し、国をまたぐご家庭に便利です。",
+    "en": ", choose Taiwan, and generate 2027 monthly/yearly calendars with holidays marked, plus family birthdays and anniversaries — free A4 printing. Japan, China and US holidays are supported too, ideal for families across countries."
+  },
+  "常見問題 FAQ": {
+    "zh": "常见问题 FAQ",
+    "ja": "よくある質問 FAQ",
+    "en": "FAQ"
+  },
+  "2027年台灣真的0補班嗎？": {
+    "zh": "2027年台湾真的0补班吗？",
+    "ja": "2027年の台湾は本当に振替出勤なし？",
+    "en": "Really no make-up workdays in Taiwan in 2027?"
+  },
+  "是。依行政院人事行政總處公布的民國116年政府行政機關辦公日曆表，2027年沒有需要補行上班的週六；假日落在週末的，以補假方式處理（如3/1、4/6、10/11等）。民間企業是否比照，依各公司規定。": {
+    "zh": "是。依行政院人事行政总处公布的民国116年政府行政机关办公日历表，2027年没有需要补行上班的周六；假日落在周末的，以补假方式处理（如3/1、4/6、10/11等）。民间企业是否比照，依各公司规定。",
+    "ja": "はい。行政院人事行政總處が発表した民国116年の政府機関カレンダーでは、2027年に振替出勤の土曜はありません。祝日が週末に当たる場合は補假で対応します（3/1・4/6・10/11など）。民間企業が同じかどうかは各社の規定によります。",
+    "en": "Yes. Under the official ROC 116 government office calendar, no Saturday workdays are required in 2027; holidays falling on weekends are handled with make-up days off (e.g. Mar 1, Apr 6, Oct 11). Private companies may differ."
+  },
+  "2027春節連假幾天？怎麼請假最划算？": {
+    "zh": "2027春节连假几天？怎么请假最划算？",
+    "ja": "2027年の春節連休は何日？有給の使い方は？",
+    "en": "How long is Lunar New Year 2027, and what's the best leave hack?"
+  },
+  "春節連假2/4（四）到2/10（三）共7天。再請2/11、2/12兩天，連上2/13、2/14週末，可以休2/4–2/14共11天，是2027年最長的請假組合。": {
+    "zh": "春节连假2/4（周四）到2/10（周三）共7天。再请2/11、2/12两天，连上2/13、2/14周末，可以休2/4–2/14共11天，是2027年最长的请假组合。",
+    "ja": "春節連休は2/4（木）から2/10（水）までの7日間。2/11・2/12の2日に有給を入れ、2/13・2/14の週末とつなげれば2/4〜2/14の11連休になり、2027年最長の組み合わせです。",
+    "en": "The Lunar New Year break is Thu Feb 4 to Wed Feb 10 (7 days). Taking Feb 11–12 off connects the Feb 13–14 weekend for Feb 4–14, 11 days — the longest combination of 2027."
+  },
+  "全年放假121天怎麼算？": {
+    "zh": "全年放假121天怎么算？",
+    "ja": "年間休日121日はどう数えた？",
+    "en": "How are the 121 days off counted?"
+  },
+  "2027年週末共104天，加上落在平日的國定假日與補假17天，合計121天。本頁連假天數均由官方假日表與週末推導。": {
+    "zh": "2027年周末共104天，加上落在平日的国定假日与补假17天，合计121天。本页连假天数均由官方假日表与周末推导。",
+    "ja": "2027年の週末104日に、平日に当たる國定假日・補假17日を足して121日です。このページの連休日数は公式の祝日表と週末から算出しています。",
+    "en": "104 weekend days in 2027 plus 17 national holidays/make-up days off falling on weekdays = 121. Long-weekend figures here are derived from the official table and weekends."
+  },
+  "資料來源是什麼？會更新嗎？": {
+    "zh": "资料来源是什么？会更新吗？",
+    "ja": "データの出典は？更新されますか？",
+    "en": "What's the data source? Will it be updated?"
+  },
+  "依行政院人事行政總處「政府行政機關辦公日曆表」逐年錄入（目前含2026、2027年）。若官方修訂，本站會同步更新；重要安排請再以官方公告為準。": {
+    "zh": "依行政院人事行政总处「政府行政机关办公日历表」逐年录入（目前含2026、2027年）。若官方修订，本站会同步更新；重要安排请再以官方公告为准。",
+    "ja": "行政院人事行政總處「政府行政機關辦公日曆表」を年ごとに入力しています（現在2026年・2027年分）。公式に改訂があれば同期して更新します。大切な予定は公式発表でもご確認ください。",
+    "en": "Entered year by year from the official government office calendar (2026 and 2027 so far). If officials revise it, we'll update too; please confirm important plans against official announcements."
+  },
+  "关于本站 About / このサイトについて": {
+    "zh": "关于本站",
+    "ja": "このサイトについて",
+    "en": "About"
+  },
+  "中文": {
+    "zh": "中文",
+    "ja": "中国語",
+    "en": "Chinese"
+  },
+  "日本語": {
+    "zh": "日语",
+    "ja": "日本語",
+    "en": "Japanese"
+  },
+  "English": {
+    "zh": "英语",
+    "ja": "英語",
+    "en": "English"
+  },
+  "Little Paper World（小小纸张，大大探索）是一个由个人维护的免费打印工具站，为家长、老师和学习者提供可定制的练习纸与日历：田字格练字纸、英文四线三格、日语假名练习、姓名描红、带法定节假日的日历（日本・中国・台湾・美国）、幼儿涂色画和识字闪卡。": {
+    "zh": "Little Paper World（小小纸张，大大探索）是一个由个人维护的免费打印工具站，为家长、老师和学习者提供可定制的练习纸与日历：田字格练字纸、英文四线三格、日语假名练习、姓名描红、带法定节假日的日历（日本・中国・台湾・美国）、幼儿涂色画和识字闪卡。",
+    "ja": "Little Paper World（小さな紙、大きな発見）は、個人が運営する無料の印刷ツールサイトです。田字格（漢字練習マス）、英語4線ノート、ひらがな・カタカナ練習、名前なぞり書き、各国の祝日カレンダー（日本・中国・台湾・アメリカ）、幼児向け塗り絵、フラッシュカードを作成できます。",
+    "en": "Little Paper World — Small Pages. Big Discoveries. — is a free, independently maintained site of customizable printable generators: Chinese character grids (tianzige), English four-line handwriting paper, Japanese kana practice, name tracing worksheets, holiday calendars (Japan, China, Taiwan, US), toddler coloring pages and flashcards."
+  },
+  "本站的出发点是海外多语言家庭的真实需求：界面语言、节假日地区和练习纸类型可以独立组合——例如用中文界面生成带日本祝日的日历，再打印中文田字格。所有工具免费、免注册、无水印，生成过程全部在你的浏览器里完成，你输入的内容不会上传。": {
+    "zh": "本站的出发点是海外多语言家庭的真实需求：界面语言、节假日地区和练习纸类型可以独立组合——例如用中文界面生成带日本祝日的日历，再打印中文田字格。所有工具免费、免注册、无水印，生成过程全部在你的浏览器里完成，你输入的内容不会上传。",
+    "ja": "表示言語・祝日の国・練習プリントの種類を自由に組み合わせられるのが特徴で、海外在住の多言語家庭を想定しています。すべて無料・登録不要・透かしなしで、生成はブラウザ内で完結し、入力内容が送信されることはありません。",
+    "en": "Interface language, holiday country and practice-paper type can be combined independently — built for multilingual families living abroad. Everything is free, with no sign-up and no watermark, and all generation happens in your browser: nothing you type is uploaded."
+  },
+  "节假日数据以各国官方公布为准录入（日本内閣府、中国国务院办公厅、台湾行政院人事行政總處、美国联邦法规），逐年行政决定的调休/補假只录入已公布年份，不猜测。发现错误欢迎通过": {
+    "zh": "节假日数据以各国官方公布为准录入（日本内閣府、中国国务院办公厅、台湾行政院人事行政總處、美国联邦法规），逐年行政决定的调休/補假只录入已公布年份，不猜测。发现错误欢迎通过",
+    "ja": "祝日は各国の公式発表に基づいて表示し、年ごとに決まる調休・補假は発表済みの年だけを入力します。誤りを見つけたら",
+    "en": "Holiday data follows official announcements in each country, and make-up workdays/days off decided year by year are only entered once announced. Found an error? Please tell us via the "
+  },
+  "联系页": {
+    "zh": "联系页",
+    "ja": "お問い合わせページ",
+    "en": "contact page"
+  },
+  "反馈。": {
+    "zh": "反馈。",
+    "ja": "からお知らせください。",
+    "en": "."
+  },
+  "Little Paper World（小さな紙、大きな発見）は、個人が運営する無料の印刷ツールサイトです。田字格（漢字練習マス）、英語4線ノート、ひらがな・カタカナ練習、名前なぞり書き、各国の祝日カレンダー（日本・中国・台湾・アメリカ）、幼児向け塗り絵、フラッシュカードを作成できます。": {
+    "zh": "Little Paper World（小小纸张，大大探索）是一个由个人维护的免费打印工具站，为家长、老师和学习者提供可定制的练习纸与日历：田字格练字纸、英文四线三格、日语假名练习、姓名描红、带法定节假日的日历（日本・中国・台湾・美国）、幼儿涂色画和识字闪卡。",
+    "ja": "Little Paper World（小さな紙、大きな発見）は、個人が運営する無料の印刷ツールサイトです。田字格（漢字練習マス）、英語4線ノート、ひらがな・カタカナ練習、名前なぞり書き、各国の祝日カレンダー（日本・中国・台湾・アメリカ）、幼児向け塗り絵、フラッシュカードを作成できます。",
+    "en": "Little Paper World — Small Pages. Big Discoveries. — is a free, independently maintained site of customizable printable generators: Chinese character grids (tianzige), English four-line handwriting paper, Japanese kana practice, name tracing worksheets, holiday calendars (Japan, China, Taiwan, US), toddler coloring pages and flashcards."
+  },
+  "表示言語・祝日の国・練習プリントの種類を自由に組み合わせられるのが特徴で、海外在住の多言語家庭を想定しています。すべて無料・登録不要・透かしなしで、生成はブラウザ内で完結し、入力内容が送信されることはありません。祝日は各国の公式発表に基づいて表示します。": {
+    "zh": "本站的出发点是海外多语言家庭的真实需求：界面语言、节假日地区和练习纸类型可以独立组合。所有工具免费、免注册、无水印，生成过程全部在你的浏览器里完成，你输入的内容不会上传。节假日数据以各国官方公布为准。",
+    "ja": "表示言語・祝日の国・練習プリントの種類を自由に組み合わせられるのが特徴で、海外在住の多言語家庭を想定しています。すべて無料・登録不要・透かしなしで、生成はブラウザ内で完結し、入力内容が送信されることはありません。祝日は各国の公式発表に基づいて表示します。",
+    "en": "Interface language, holiday country and practice-paper type can be combined independently — built for multilingual families living abroad. Everything is free, with no sign-up and no watermark, and all generation happens in your browser: nothing you type is uploaded. Holiday data follows official announcements in each country."
+  },
+  "Little Paper World — Small Pages. Big Discoveries. — is a free, independently maintained site of customizable printable generators: Chinese character grids (tianzige), English four-line handwriting paper, Japanese kana practice, name tracing worksheets, holiday calendars (Japan, China, Taiwan, US), toddler coloring pages and flashcards.": {
+    "zh": "Little Paper World（小小纸张，大大探索）是一个由个人维护的免费打印工具站，为家长、老师和学习者提供可定制的练习纸与日历：田字格练字纸、英文四线三格、日语假名练习、姓名描红、带法定节假日的日历（日本・中国・台湾・美国）、幼儿涂色画和识字闪卡。",
+    "ja": "Little Paper World（小さな紙、大きな発見）は、個人が運営する無料の印刷ツールサイトです。田字格（漢字練習マス）、英語4線ノート、ひらがな・カタカナ練習、名前なぞり書き、各国の祝日カレンダー（日本・中国・台湾・アメリカ）、幼児向け塗り絵、フラッシュカードを作成できます。",
+    "en": "Little Paper World — Small Pages. Big Discoveries. — is a free, independently maintained site of customizable printable generators: Chinese character grids (tianzige), English four-line handwriting paper, Japanese kana practice, name tracing worksheets, holiday calendars (Japan, China, Taiwan, US), toddler coloring pages and flashcards."
+  },
+  "Interface language, holiday country and practice-paper type can be combined independently — built for multilingual families living abroad. Everything is free, with no sign-up and no watermark, and all generation happens in your browser: nothing you type is uploaded. Holiday data follows official announcements in each country.": {
+    "zh": "本站的出发点是海外多语言家庭的真实需求：界面语言、节假日地区和练习纸类型可以独立组合。所有工具免费、免注册、无水印，生成过程全部在你的浏览器里完成，你输入的内容不会上传。节假日数据以各国官方公布为准。",
+    "ja": "表示言語・祝日の国・練習プリントの種類を自由に組み合わせられるのが特徴で、海外在住の多言語家庭を想定しています。すべて無料・登録不要・透かしなしで、生成はブラウザ内で完結し、入力内容が送信されることはありません。祝日は各国の公式発表に基づいて表示します。",
+    "en": "Interface language, holiday country and practice-paper type can be combined independently — built for multilingual families living abroad. Everything is free, with no sign-up and no watermark, and all generation happens in your browser: nothing you type is uploaded. Holiday data follows official announcements in each country."
+  },
+  "联系 Contact / お問い合わせ": {
+    "zh": "联系",
+    "ja": "お問い合わせ",
+    "en": "Contact"
+  },
+  "发现节假日数据错误、工具不好用，或想许愿新工具（例如拼音田字格、原稿用紙、课程表），请到本站的 GitHub 仓库提 Issue：": {
+    "zh": "发现节假日数据错误、工具不好用，或想许愿新工具（例如拼音田字格、原稿用紙、课程表），请到本站的 GitHub 仓库提 Issue：",
+    "ja": "祝日データの誤り、使いにくい点、新しいツールのリクエスト（書き順プリント、原稿用紙など）は、GitHub リポジトリの Issue でお知らせください：",
+    "en": "Found a wrong holiday, a bug, or want a new tool (pinyin grids, genkouyoushi, class timetables)? Please open an issue on the GitHub repository:"
+  },
+  "。反馈假日问题时请附上国家、年份和你查到的官方来源链接，方便核对修正。": {
+    "zh": "。反馈假日问题时请附上国家、年份和你查到的官方来源链接，方便核对修正。",
+    "ja": "。祝日のご指摘の際は、国・年・公式情報へのリンクを添えていただけると確認がスムーズです。",
+    "en": ". For holiday corrections, include the country, year and a link to the official source."
+  },
+  "本站由个人维护，回复可能不及时，请见谅。涉及孩子姓名等个人信息的内容不要贴到公开 Issue 里——工具本身也不会收集这些信息（见": {
+    "zh": "本站由个人维护，回复可能不及时，请见谅。涉及孩子姓名等个人信息的内容不要贴到公开 Issue 里——工具本身也不会收集这些信息（见",
+    "ja": "個人が運営しているため、返信が遅れる場合があります。お子さんの名前など個人情報は公開 Issue に書かないでください。ツール自体もそうした情報を収集しません（",
+    "en": "This site is maintained by one person, so replies may be slow. Please don't post personal information (such as children's names) in public issues — the tools themselves collect none of it (see the "
+  },
+  "隐私政策": {
+    "zh": "隐私政策",
+    "ja": "プライバシーポリシー",
+    "en": "Privacy Policy"
+  },
+  "）。": {
+    "zh": "）。",
+    "ja": "参照）。",
+    "en": ")."
+  },
+  "祝日データの誤り、使いにくい点、新しいツールのリクエスト（書き順プリント、原稿用紙など）は、GitHub リポジトリの Issue でお知らせください：": {
+    "zh": "发现节假日数据错误、工具不好用，或想许愿新工具（例如拼音田字格、原稿用紙、课程表），请到本站的 GitHub 仓库提 Issue：",
+    "ja": "祝日データの誤り、使いにくい点、新しいツールのリクエスト（書き順プリント、原稿用紙など）は、GitHub リポジトリの Issue でお知らせください：",
+    "en": "Found a wrong holiday, a bug, or want a new tool (pinyin grids, genkouyoushi, class timetables)? Please open an issue on the GitHub repository:"
+  },
+  "。祝日のご指摘の際は、国・年・公式情報へのリンクを添えていただけると確認がスムーズです。個人情報は公開 Issue に書かないでください。": {
+    "zh": "。反馈假日问题时请附上国家、年份和你查到的官方来源链接，方便核对修正。涉及孩子姓名等个人信息的内容不要贴到公开 Issue 里。",
+    "ja": "。祝日のご指摘の際は、国・年・公式情報へのリンクを添えていただけると確認がスムーズです。個人情報は公開 Issue に書かないでください。",
+    "en": ". For holiday corrections, include the country, year and a link to the official source. Please don't post personal information (such as children's names) in public issues."
+  },
+  "Found a wrong holiday, a bug, or want a new tool (pinyin grids, genkouyoushi, class timetables)? Please open an issue on the GitHub repository:": {
+    "zh": "发现节假日数据错误、工具不好用，或想许愿新工具（例如拼音田字格、原稿用紙、课程表），请到本站的 GitHub 仓库提 Issue：",
+    "ja": "祝日データの誤り、使いにくい点、新しいツールのリクエスト（書き順プリント、原稿用紙など）は、GitHub リポジトリの Issue でお知らせください：",
+    "en": "Found a wrong holiday, a bug, or want a new tool (pinyin grids, genkouyoushi, class timetables)? Please open an issue on the GitHub repository:"
+  },
+  ". For holiday corrections, include the country, year and a link to the official source. Please don't post personal information (such as children's names) in public issues.": {
+    "zh": "。反馈假日问题时请附上国家、年份和你查到的官方来源链接，方便核对修正。涉及孩子姓名等个人信息的内容不要贴到公开 Issue 里。",
+    "ja": "。祝日のご指摘の際は、国・年・公式情報へのリンクを添えていただけると確認がスムーズです。個人情報は公開 Issue に書かないでください。",
+    "en": ". For holiday corrections, include the country, year and a link to the official source. Please don't post personal information (such as children's names) in public issues."
+  },
+  "隐私政策 Privacy Policy / プライバシーポリシー": {
+    "zh": "隐私政策",
+    "ja": "プライバシーポリシー",
+    "en": "Privacy Policy"
+  },
+  "你输入的内容不会离开你的设备。": {
+    "zh": "你输入的内容不会离开你的设备。",
+    "ja": "入力した内容が端末の外に出ることはありません。",
+    "en": "What you type never leaves your device."
+  },
+  "本站所有工具（姓名、练字内容、自定义日期等）都在你的浏览器本地生成练习纸和日历，不向服务器上传、不保存，刷新或关闭页面即消失。本站没有账号系统，不要求注册，不收集姓名、邮箱等个人信息。": {
+    "zh": "本站所有工具（姓名、练字内容、自定义日期等）都在你的浏览器本地生成练习纸和日历，不向服务器上传、不保存，刷新或关闭页面即消失。本站没有账号系统，不要求注册，不收集姓名、邮箱等个人信息。",
+    "ja": "名前・練習内容・予定などの生成はすべてブラウザ内で行われ、サーバーへの送信や保存は一切ありません。アカウント登録も不要で、個人情報を収集しません。",
+    "en": "Every generator on this site (names, practice text, custom calendar dates) runs entirely in your browser. Nothing is uploaded or stored on a server, and closing or refreshing the page erases it. There are no accounts and we do not collect personal information such as names or email addresses."
+  },
+  "本站只在你的浏览器本地存储（localStorage）保存界面语言偏好一项设置，不用于追踪。托管平台（GitHub Pages）可能按其自身政策记录访问日志（如 IP 地址、浏览器类型），详见 GitHub 的隐私声明。": {
+    "zh": "本站只在你的浏览器本地存储（localStorage）保存界面语言偏好一项设置，不用于追踪。托管平台（GitHub Pages）可能按其自身政策记录访问日志（如 IP 地址、浏览器类型），详见 GitHub 的隐私声明。",
+    "ja": "ブラウザの localStorage には表示言語の設定のみを保存します。ホスティング（GitHub Pages）が自社のポリシーに基づきアクセスログを記録する場合があります。",
+    "en": "The only thing saved in your browser's local storage is your interface-language preference. Our hosting provider (GitHub Pages) may keep access logs under its own privacy policy."
+  },
+  "如果将来本站接入广告或访问统计（如 Google AdSense / Google Analytics），本页会提前更新说明其数据收集方式，并按相关法规提供必要的同意机制。在此之前，本站不投放广告、不做跨站追踪。": {
+    "zh": "如果将来本站接入广告或访问统计（如 Google AdSense / Google Analytics），本页会提前更新说明其数据收集方式，并按相关法规提供必要的同意机制。在此之前，本站不投放广告、不做跨站追踪。",
+    "ja": "将来、広告やアクセス解析を導入する場合は、事前に本ページを更新してお知らせします。それまで広告の掲載やクロスサイト追跡は行いません。",
+    "en": "If advertising or analytics (such as Google AdSense or Google Analytics) are added in the future, this page will be updated first to explain what is collected, with any consent mechanism required by law. Until then, this site shows no ads and does no cross-site tracking."
+  },
+  "入力した内容が端末の外に出ることはありません。": {
+    "zh": "你输入的内容不会离开你的设备。",
+    "ja": "入力した内容が端末の外に出ることはありません。",
+    "en": "What you type never leaves your device."
+  },
+  "名前・練習内容・予定などの生成はすべてブラウザ内で行われ、サーバーへの送信や保存は一切ありません。アカウント登録も不要で、個人情報を収集しません。": {
+    "zh": "本站所有工具（姓名、练字内容、自定义日期等）都在你的浏览器本地生成练习纸和日历，不向服务器上传、不保存，刷新或关闭页面即消失。本站没有账号系统，不要求注册，不收集姓名、邮箱等个人信息。",
+    "ja": "名前・練習内容・予定などの生成はすべてブラウザ内で行われ、サーバーへの送信や保存は一切ありません。アカウント登録も不要で、個人情報を収集しません。",
+    "en": "Every generator on this site (names, practice text, custom calendar dates) runs entirely in your browser. Nothing is uploaded or stored on a server, and closing or refreshing the page erases it. There are no accounts and we do not collect personal information such as names or email addresses."
+  },
+  "ブラウザの localStorage には表示言語の設定のみを保存します。ホスティング（GitHub Pages）が自社のポリシーに基づきアクセスログを記録する場合があります。将来、広告やアクセス解析を導入する場合は、事前に本ページを更新してお知らせします。": {
+    "zh": "本站只在你的浏览器本地存储（localStorage）保存界面语言偏好一项设置，不用于追踪。托管平台（GitHub Pages）可能按其自身政策记录访问日志。如果将来本站接入广告或访问统计，本页会提前更新说明。",
+    "ja": "ブラウザの localStorage には表示言語の設定のみを保存します。ホスティング（GitHub Pages）が自社のポリシーに基づきアクセスログを記録する場合があります。将来、広告やアクセス解析を導入する場合は、事前に本ページを更新してお知らせします。",
+    "en": "The only thing saved in your browser's local storage is your interface-language preference. Our hosting provider (GitHub Pages) may keep access logs under its own privacy policy. If advertising or analytics are added in the future, this page will be updated first to explain what is collected."
+  },
+  "What you type never leaves your device.": {
+    "zh": "你输入的内容不会离开你的设备。",
+    "ja": "入力した内容が端末の外に出ることはありません。",
+    "en": "What you type never leaves your device."
+  },
+  "Every generator on this site (names, practice text, custom calendar dates) runs entirely in your browser. Nothing is uploaded or stored on a server, and closing or refreshing the page erases it. There are no accounts and we do not collect personal information such as names or email addresses.": {
+    "zh": "本站所有工具（姓名、练字内容、自定义日期等）都在你的浏览器本地生成练习纸和日历，不向服务器上传、不保存，刷新或关闭页面即消失。本站没有账号系统，不要求注册，不收集姓名、邮箱等个人信息。",
+    "ja": "名前・練習内容・予定などの生成はすべてブラウザ内で行われ、サーバーへの送信や保存は一切ありません。アカウント登録も不要で、個人情報を収集しません。",
+    "en": "Every generator on this site (names, practice text, custom calendar dates) runs entirely in your browser. Nothing is uploaded or stored on a server, and closing or refreshing the page erases it. There are no accounts and we do not collect personal information such as names or email addresses."
+  },
+  "The only thing saved in your browser's local storage is your interface-language preference. Our hosting provider (GitHub Pages) may keep access logs under its own privacy policy. If advertising or analytics (such as Google AdSense or Google Analytics) are added in the future, this page will be updated first to explain what is collected, with any consent mechanism required by law. Until then, this site shows no ads and does no cross-site tracking.": {
+    "zh": "本站只在你的浏览器本地存储（localStorage）保存界面语言偏好一项设置，不用于追踪。托管平台（GitHub Pages）可能按其自身政策记录访问日志。如果将来本站接入广告或访问统计（如 Google AdSense / Google Analytics），本页会提前更新说明其数据收集方式，并按相关法规提供必要的同意机制。在此之前，本站不投放广告、不做跨站追踪。",
+    "ja": "ブラウザの localStorage には表示言語の設定のみを保存します。ホスティング（GitHub Pages）が自社のポリシーに基づきアクセスログを記録する場合があります。将来、広告やアクセス解析を導入する場合は、事前に本ページを更新してお知らせし、法令上必要な同意の仕組みを用意します。それまで広告の掲載やクロスサイト追跡は行いません。",
+    "en": "The only thing saved in your browser's local storage is your interface-language preference. Our hosting provider (GitHub Pages) may keep access logs under its own privacy policy. If advertising or analytics (such as Google AdSense or Google Analytics) are added in the future, this page will be updated first to explain what is collected, with any consent mechanism required by law. Until then, this site shows no ads and does no cross-site tracking."
+  },
+  "5天": {
+    "zh": "5天",
+    "ja": "5日",
+    "en": "5 days"
+  },
+  "117天": {
+    "zh": "117天",
+    "ja": "117日",
+    "en": "117 days"
+  },
+  "1/1（五）– 1/3（日）": {
+    "zh": "1/1（五）– 1/3（日）",
+    "ja": "1/1（金）– 1/3（日）",
+    "en": "1/1(Fri)– 1/3(Sun)"
+  },
+  "3天": {
+    "zh": "3天",
+    "ja": "3日",
+    "en": "3 days"
+  },
+  "2/5（五）– 2/13（六）": {
+    "zh": "2/5（五）– 2/13（六）",
+    "ja": "2/5（金）– 2/13（土）",
+    "en": "2/5(Fri)– 2/13(Sat)"
+  },
+  "9天": {
+    "zh": "9天",
+    "ja": "9日",
+    "en": "9 days"
+  },
+  "1/31（日）、2/14（日）": {
+    "zh": "1/31（日）、2/14（日）",
+    "ja": "1/31（日）、2/14（日）",
+    "en": "1/31(Sun)、2/14(Sun)"
+  },
+  "4/3（六）– 4/5（一）": {
+    "zh": "4/3（六）– 4/5（一）",
+    "ja": "4/3（土）– 4/5（月）",
+    "en": "4/3(Sat)– 4/5(Mon)"
+  },
+  "5/1（六）– 5/5（三）": {
+    "zh": "5/1（六）– 5/5（三）",
+    "ja": "5/1（土）– 5/5（水）",
+    "en": "5/1(Sat)– 5/5(Wed)"
+  },
+  "5/8（六）": {
+    "zh": "5/8（六）",
+    "ja": "5/8（土）",
+    "en": "5/8(Sat)"
+  },
+  "6/9（三）": {
+    "zh": "6/9（三）",
+    "ja": "6/9（水）",
+    "en": "6/9(Wed)"
+  },
+  "1天": {
+    "zh": "1天",
+    "ja": "1日",
+    "en": "1 day"
+  },
+  "9/15（三）": {
+    "zh": "9/15（三）",
+    "ja": "9/15（水）",
+    "en": "9/15(Wed)"
+  },
+  "10/1（五）– 10/7（四）": {
+    "zh": "10/1（五）– 10/7（四）",
+    "ja": "10/1（金）– 10/7（木）",
+    "en": "10/1(Fri)– 10/7(Thu)"
+  },
+  "7天": {
+    "zh": "7天",
+    "ja": "7日",
+    "en": "7 days"
+  },
+  "9/26（日）、10/9（六）": {
+    "zh": "9/26（日）、10/9（六）",
+    "ja": "9/26（日）、10/9（土）",
+    "en": "9/26(Sun)、10/9(Sat)"
+  },
+  "请12/31（四）1天（2026年）": {
+    "zh": "请12/31（四）1天（2026年）",
+    "ja": "有給：12/31（木）（2026年・1日）",
+    "en": "Take 12/31(Thu) off (1 day, 2026)"
+  },
+  "4天": {
+    "zh": "4天",
+    "ja": "4日",
+    "en": "4 days"
+  },
+  "请2/1–2/4共4天": {
+    "zh": "请2/1–2/4共4天",
+    "ja": "有給：2/1–2/4（4日）",
+    "en": "Take 2/1–2/4 off (4 days)"
+  },
+  "13天": {
+    "zh": "13天",
+    "ja": "13日",
+    "en": "13 days"
+  },
+  "请4/2（五）1天": {
+    "zh": "请4/2（五）1天",
+    "ja": "有給：4/2（金）（1日）",
+    "en": "Take 4/2(Fri) off (1 day)"
+  },
+  "请4/6–4/9共4天": {
+    "zh": "请4/6–4/9共4天",
+    "ja": "有給：4/6–4/9（4日）",
+    "en": "Take 4/6–4/9 off (4 days)"
+  },
+  "请4/30（五）1天": {
+    "zh": "请4/30（五）1天",
+    "ja": "有給：4/30（金）（1日）",
+    "en": "Take 4/30(Fri) off (1 day)"
+  },
+  "6天": {
+    "zh": "6天",
+    "ja": "6日",
+    "en": "6 days"
+  },
+  "请5/6、5/7共2天": {
+    "zh": "请5/6、5/7共2天",
+    "ja": "有給：5/6、5/7（2日）",
+    "en": "Take 5/6, 5/7 off (2 days)"
+  },
+  "请6/7、6/8或6/10、6/11共2天": {
+    "zh": "请6/7、6/8或6/10、6/11共2天",
+    "ja": "有給：6/7、6/8または6/10、6/11（2日）",
+    "en": "Take 6/7, 6/8 or 6/10, 6/11 off (2 days)"
+  },
+  "请9/13、9/14或9/16、9/17共2天": {
+    "zh": "请9/13、9/14或9/16、9/17共2天",
+    "ja": "有給：9/13、9/14または9/16、9/17（2日）",
+    "en": "Take 9/13, 9/14 or 9/16, 9/17 off (2 days)"
+  },
+  "请10/8（五）1天": {
+    "zh": "请10/8（五）1天",
+    "ja": "有給：10/8（金）（1日）",
+    "en": "Take 10/8(Fri) off (1 day)"
+  },
+  "8天": {
+    "zh": "8天",
+    "ja": "8日",
+    "en": "8 days"
+  },
+  "请9/27–9/30共4天": {
+    "zh": "请9/27–9/30共4天",
+    "ja": "有給：9/27–9/30（4日）",
+    "en": "Take 9/27–9/30 off (4 days)"
+  },
+  "11天": {
+    "zh": "11天",
+    "ja": "11日",
+    "en": "11 days"
+  },
+  "16日": {
+    "zh": "16天",
+    "ja": "16日",
+    "en": "16 days"
+  },
+  "17日": {
+    "zh": "17天",
+    "ja": "17日",
+    "en": "17 days"
+  },
+  "120日": {
+    "zh": "120天",
+    "ja": "120日",
+    "en": "120 days"
+  },
+  "6回": {
+    "zh": "6次",
+    "ja": "6回",
+    "en": "6 times"
+  },
+  "5連休": {
+    "zh": "连休5天",
+    "ja": "5連休",
+    "en": "5-day break"
+  },
+  "7連休": {
+    "zh": "连休7天",
+    "ja": "7連休",
+    "en": "7-day break"
+  },
+  "1/1（金）〜1/3（日）": {
+    "zh": "1/1（五）〜1/3（日）",
+    "ja": "1/1（金）〜1/3（日）",
+    "en": "1/1(Fri)〜1/3(Sun)"
+  },
+  "3日": {
+    "zh": "3天",
+    "ja": "3日",
+    "en": "3 days"
+  },
+  "1/9（土）〜1/11（月）": {
+    "zh": "1/9（六）〜1/11（一）",
+    "ja": "1/9（土）〜1/11（月）",
+    "en": "1/9(Sat)〜1/11(Mon)"
+  },
+  "3/20（土）〜3/22（月）": {
+    "zh": "3/20（六）〜3/22（一）",
+    "ja": "3/20（土）〜3/22（月）",
+    "en": "3/20(Sat)〜3/22(Mon)"
+  },
+  "5/1（土）〜5/5（水）": {
+    "zh": "5/1（六）〜5/5（三）",
+    "ja": "5/1（土）〜5/5（水）",
+    "en": "5/1(Sat)〜5/5(Wed)"
+  },
+  "5日": {
+    "zh": "5天",
+    "ja": "5日",
+    "en": "5 days"
+  },
+  "7/17（土）〜7/19（月）": {
+    "zh": "7/17（六）〜7/19（一）",
+    "ja": "7/17（土）〜7/19（月）",
+    "en": "7/17(Sat)〜7/19(Mon)"
+  },
+  "9/18（土）〜9/20（月）": {
+    "zh": "9/18（六）〜9/20（一）",
+    "ja": "9/18（土）〜9/20（月）",
+    "en": "9/18(Sat)〜9/20(Mon)"
+  },
+  "10/9（土）〜10/11（月）": {
+    "zh": "10/9（六）〜10/11（一）",
+    "ja": "10/9（土）〜10/11（月）",
+    "en": "10/9(Sat)〜10/11(Mon)"
+  },
+  "2/12（金）1日": {
+    "zh": "2/12（五）请1天",
+    "ja": "2/12（金）1日",
+    "en": "2/12 (Fri) — 1 day off"
+  },
+  "4連休": {
+    "zh": "连休4天",
+    "ja": "4連休",
+    "en": "4-day break"
+  },
+  "2/22（月）1日": {
+    "zh": "2/22（一）请1天",
+    "ja": "2/22（月）1日",
+    "en": "2/22 (Mon) — 1 day off"
+  },
+  "4/30（金）1日": {
+    "zh": "4/30（五）请1天",
+    "ja": "4/30（金）1日",
+    "en": "4/30 (Fri) — 1 day off"
+  },
+  "9/21（火）・9/22（水）2日": {
+    "zh": "9/21（二）、9/22（三）请2天",
+    "ja": "9/21（火）・9/22（水）2日",
+    "en": "9/21 (Tue) & 9/22 (Wed) — 2 days off"
+  },
+  "6連休": {
+    "zh": "连休6天",
+    "ja": "6連休",
+    "en": "6-day break"
+  },
+  "11/22（月）1日": {
+    "zh": "11/22（一）请1天",
+    "ja": "11/22（月）1日",
+    "en": "11/22 (Mon) — 1 day off"
+  },
+  "1月1日": {
+    "zh": "1月1日",
+    "ja": "1月1日",
+    "en": "Jan 1"
+  },
+  "1月11日": {
+    "zh": "1月11日",
+    "ja": "1月11日",
+    "en": "Jan 11"
+  },
+  "2月11日": {
+    "zh": "2月11日",
+    "ja": "2月11日",
+    "en": "Feb 11"
+  },
+  "2月23日": {
+    "zh": "2月23日",
+    "ja": "2月23日",
+    "en": "Feb 23"
+  },
+  "3月21日": {
+    "zh": "3月21日",
+    "ja": "3月21日",
+    "en": "Mar 21"
+  },
+  "3月22日": {
+    "zh": "3月22日",
+    "ja": "3月22日",
+    "en": "Mar 22"
+  },
+  "4月29日": {
+    "zh": "4月29日",
+    "ja": "4月29日",
+    "en": "Apr 29"
+  },
+  "5月3日": {
+    "zh": "5月3日",
+    "ja": "5月3日",
+    "en": "May 3"
+  },
+  "5月4日": {
+    "zh": "5月4日",
+    "ja": "5月4日",
+    "en": "May 4"
+  },
+  "5月5日": {
+    "zh": "5月5日",
+    "ja": "5月5日",
+    "en": "May 5"
+  },
+  "7月19日": {
+    "zh": "7月19日",
+    "ja": "7月19日",
+    "en": "Jul 19"
+  },
+  "8月11日": {
+    "zh": "8月11日",
+    "ja": "8月11日",
+    "en": "Aug 11"
+  },
+  "9月20日": {
+    "zh": "9月20日",
+    "ja": "9月20日",
+    "en": "Sep 20"
+  },
+  "9月23日": {
+    "zh": "9月23日",
+    "ja": "9月23日",
+    "en": "Sep 23"
+  },
+  "10月11日": {
+    "zh": "10月11日",
+    "ja": "10月11日",
+    "en": "Oct 11"
+  },
+  "11月3日": {
+    "zh": "11月3日",
+    "ja": "11月3日",
+    "en": "Nov 3"
+  },
+  "11月23日": {
+    "zh": "11月23日",
+    "ja": "11月23日",
+    "en": "Nov 23"
+  },
+  "121天": {
+    "zh": "121天",
+    "ja": "121日",
+    "en": "121 days"
+  },
+  "2/4（四）– 2/10（三）": {
+    "zh": "2/4（四）– 2/10（三）",
+    "ja": "2/4（木）– 2/10（水）",
+    "en": "2/4(Thu)– 2/10(Wed)"
+  },
+  "2/27（六）– 3/1（一）": {
+    "zh": "2/27（六）– 3/1（一）",
+    "ja": "2/27（土）– 3/1（月）",
+    "en": "2/27(Sat)– 3/1(Mon)"
+  },
+  "4/3（六）– 4/6（二）": {
+    "zh": "4/3（六）– 4/6（二）",
+    "ja": "4/3（土）– 4/6（火）",
+    "en": "4/3(Sat)– 4/6(Tue)"
+  },
+  "4/30（五）– 5/2（日）": {
+    "zh": "4/30（五）– 5/2（日）",
+    "ja": "4/30（金）– 5/2（日）",
+    "en": "4/30(Fri)– 5/2(Sun)"
+  },
+  "10/9（六）– 10/11（一）": {
+    "zh": "10/9（六）– 10/11（一）",
+    "ja": "10/9（土）– 10/11（月）",
+    "en": "10/9(Sat)– 10/11(Mon)"
+  },
+  "10/23（六）– 10/25（一）": {
+    "zh": "10/23（六）– 10/25（一）",
+    "ja": "10/23（土）– 10/25（月）",
+    "en": "10/23(Sat)– 10/25(Mon)"
+  },
+  "12/24（五）– 12/26（日）": {
+    "zh": "12/24（五）– 12/26（日）",
+    "ja": "12/24（金）– 12/26（日）",
+    "en": "12/24(Fri)– 12/26(Sun)"
+  },
+  "12/31（五）– 2028/1/2（日）": {
+    "zh": "12/31（五）– 2028/1/2（日）",
+    "ja": "12/31（金）– 2028/1/2（日）",
+    "en": "12/31(Fri)– 2028/1/2(Sun)"
+  },
+  "請2/11（四）、2/12（五）共2天": {
+    "zh": "请2/11（四）、2/12（五）共2天",
+    "ja": "有給：2/11（木）、2/12（金）（2日）",
+    "en": "Take 2/11(Thu), 2/12(Fri) off (2 days)"
+  },
+  "請2/26（五）1天": {
+    "zh": "请2/26（五）1天",
+    "ja": "有給：2/26（金）（1日）",
+    "en": "Take 2/26(Fri) off (1 day)"
+  },
+  "2/26–3/1，4天": {
+    "zh": "2/26–3/1，4天",
+    "ja": "2/26–3/1、4日",
+    "en": "2/26–3/1, 4 days"
+  },
+  "請4/7（三）1天": {
+    "zh": "请4/7（三）1天",
+    "ja": "有給：4/7（水）（1日）",
+    "en": "Take 4/7(Wed) off (1 day)"
+  },
+  "4/3–4/7，5天": {
+    "zh": "4/3–4/7，5天",
+    "ja": "4/3–4/7、5日",
+    "en": "4/3–4/7, 5 days"
+  },
+  "請5/3（一）1天": {
+    "zh": "请5/3（一）1天",
+    "ja": "有給：5/3（月）（1日）",
+    "en": "Take 5/3(Mon) off (1 day)"
+  },
+  "4/30–5/3，4天": {
+    "zh": "4/30–5/3，4天",
+    "ja": "4/30–5/3、4日",
+    "en": "4/30–5/3, 4 days"
+  },
+  "請6/7、6/8或6/10、6/11共2天": {
+    "zh": "请6/7、6/8或6/10、6/11共2天",
+    "ja": "有給：6/7、6/8または6/10、6/11（2日）",
+    "en": "Take 6/7, 6/8 or 6/10, 6/11 off (2 days)"
+  },
+  "請9/13、9/14或9/16、9/17共2天": {
+    "zh": "请9/13、9/14或9/16、9/17共2天",
+    "ja": "有給：9/13、9/14または9/16、9/17（2日）",
+    "en": "Take 9/13, 9/14 or 9/16, 9/17 off (2 days)"
+  },
+  "請9/27（一）1天": {
+    "zh": "请9/27（一）1天",
+    "ja": "有給：9/27（月）（1日）",
+    "en": "Take 9/27(Mon) off (1 day)"
+  },
+  "9/25–9/28，4天": {
+    "zh": "9/25–9/28，4天",
+    "ja": "9/25–9/28、4日",
+    "en": "9/25–9/28, 4 days"
+  },
+  "請10/12（二）1天": {
+    "zh": "请10/12（二）1天",
+    "ja": "有給：10/12（火）（1日）",
+    "en": "Take 10/12(Tue) off (1 day)"
+  },
+  "10/9–10/12，4天": {
+    "zh": "10/9–10/12，4天",
+    "ja": "10/9–10/12、4日",
+    "en": "10/9–10/12, 4 days"
+  },
+  "請10/22（五）1天": {
+    "zh": "请10/22（五）1天",
+    "ja": "有給：10/22（金）（1日）",
+    "en": "Take 10/22(Fri) off (1 day)"
+  },
+  "10/22–10/25，4天": {
+    "zh": "10/22–10/25，4天",
+    "ja": "10/22–10/25、4日",
+    "en": "10/22–10/25, 4 days"
+  },
+  "請12/27（一）1天": {
+    "zh": "请12/27（一）1天",
+    "ja": "有給：12/27（月）（1日）",
+    "en": "Take 12/27(Mon) off (1 day)"
+  },
+  "12/24–12/27，4天": {
+    "zh": "12/24–12/27，4天",
+    "ja": "12/24–12/27、4日",
+    "en": "12/24–12/27, 4 days"
+  },
+  "請12/30（四）1天": {
+    "zh": "请12/30（四）1天",
+    "ja": "有給：12/30（木）（1日）",
+    "en": "Take 12/30(Thu) off (1 day)"
+  },
+  "12/30–2028/1/2，4天": {
+    "zh": "12/30–2028/1/2，4天",
+    "ja": "12/30–2028/1/2、4日",
+    "en": "12/30–2028/1/2, 4 days"
+  }
+}

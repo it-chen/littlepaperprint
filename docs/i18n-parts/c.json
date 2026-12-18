@@ -1,0 +1,892 @@
+{
+  "幼儿数学练习纸（加减法・数字描红）": {
+    "zh": "幼儿数学练习纸（加减法・数字描红）",
+    "ja": "幼児算数プリント（足し算・引き算・数字なぞり書き）",
+    "en": "Kids Math Worksheets (Addition, Subtraction & Number Tracing)"
+  },
+  "10以内 / 20以内加减法随机出题，横式竖式可选，附答案页方便家长批改；也有0–9数字描红大格。每次点「换一套题」都是新题，免费打印、不用注册。": {
+    "zh": "10以内 / 20以内加减法随机出题，横式竖式可选，附答案页方便家长批改；也有0–9数字描红大格。每次点「换一套题」都是新题，免费打印、不用注册。",
+    "ja": "10まで・20までの足し算と引き算をランダムに出題。横式・筆算（縦式）が選べ、答えのページ付きで丸つけも簡単です。0〜9の数字なぞり書きの大きなマスもあります。「新しい問題」を押すたびに新しい問題に。無料印刷・登録不要。",
+    "en": "Random addition and subtraction within 10 or 20, in horizontal or vertical format, with an answer key page for easy checking; plus big 0–9 number-tracing grids. Every click of “New set” makes fresh problems. Free to print, no sign-up."
+  },
+  "练习类型": {
+    "zh": "练习类型",
+    "ja": "練習の種類",
+    "en": "Practice type"
+  },
+  "加减法练习": {
+    "zh": "加减法练习",
+    "ja": "足し算・引き算",
+    "en": "Addition & subtraction"
+  },
+  "数字描红（0–9）": {
+    "zh": "数字描红（0–9）",
+    "ja": "数字なぞり書き（0〜9）",
+    "en": "Number tracing (0–9)"
+  },
+  "范围": {
+    "zh": "范围",
+    "ja": "範囲",
+    "en": "Range"
+  },
+  "10以内": {
+    "zh": "10以内",
+    "ja": "10まで",
+    "en": "Within 10"
+  },
+  "20以内": {
+    "zh": "20以内",
+    "ja": "20まで",
+    "en": "Within 20"
+  },
+  "运算": {
+    "zh": "运算",
+    "ja": "計算",
+    "en": "Operation"
+  },
+  "加减混合": {
+    "zh": "加减混合",
+    "ja": "足し算と引き算",
+    "en": "Mixed + and −"
+  },
+  "只加法": {
+    "zh": "只加法",
+    "ja": "足し算のみ",
+    "en": "Addition only"
+  },
+  "只减法": {
+    "zh": "只减法",
+    "ja": "引き算のみ",
+    "en": "Subtraction only"
+  },
+  "题目数量": {
+    "zh": "题目数量",
+    "ja": "問題数",
+    "en": "Number of problems"
+  },
+  "题型": {
+    "zh": "题型",
+    "ja": "形式",
+    "en": "Format"
+  },
+  "横式": {
+    "zh": "横式",
+    "ja": "横式",
+    "en": "Horizontal"
+  },
+  "竖式": {
+    "zh": "竖式",
+    "ja": "筆算（縦式）",
+    "en": "Vertical"
+  },
+  "描红格大小": {
+    "zh": "描红格大小",
+    "ja": "なぞりマスの大きさ",
+    "en": "Tracing grid size"
+  },
+  "附答案页": {
+    "zh": "附答案页",
+    "ja": "答えのページ付き",
+    "en": "Include answer key"
+  },
+  "姓名・日期栏": {
+    "zh": "姓名・日期栏",
+    "ja": "名前・日付欄",
+    "en": "Name & date line"
+  },
+  "🔀 换一套题": {
+    "zh": "🔀 换一套题",
+    "ja": "🔀 新しい問題",
+    "en": "🔀 New set"
+  },
+  "怎么用这张练习纸": {
+    "zh": "怎么用这张练习纸",
+    "ja": "このプリントの使い方",
+    "en": "How to use this worksheet"
+  },
+  "幼儿园大班到小学一年级，数学启蒙的核心是「数感」：先会数、会写数字，再理解加减。建议顺序是先用数字描红模式把0–9写顺（范字→浅色描红→空白格），再做10以内加减法，最后进阶到20以内（涉及进位退位）。每天一页、10分钟，比周末刷一叠更有效。题目每次随机生成且同一页尽量不重复，点「换一套题」即可刷新；答案页单独分页打印，家长批改不用自己算。": {
+    "zh": "幼儿园大班到小学一年级，数学启蒙的核心是「数感」：先会数、会写数字，再理解加减。建议顺序是先用数字描红模式把0–9写顺（范字→浅色描红→空白格），再做10以内加减法，最后进阶到20以内（涉及进位退位）。每天一页、10分钟，比周末刷一叠更有效。题目每次随机生成且同一页尽量不重复，点「换一套题」即可刷新；答案页单独分页打印，家长批改不用自己算。",
+    "ja": "年長から小学1年生の算数入門で大切なのは「数の感覚」です。まず数える・数字を書く、それから足し算と引き算へ。おすすめの順番は、数字なぞり書きで0〜9をすらすら書けるようにし（見本→うすい文字をなぞる→空白マス）、次に10までの計算、最後に繰り上がり・繰り下がりのある20まで。毎日1ページ・10分が、週末にまとめてやるより効果的です。問題は毎回ランダムに作られ、同じページ内ではなるべく重なりません。「新しい問題」で更新でき、答えは別ページに印刷されるので丸つけも簡単です。",
+    "en": "For kindergarten through first grade, the core of early math is number sense: first count and write numbers, then understand addition and subtraction. A good order is number tracing for 0–9 (model → light tracing → blank grid), then addition/subtraction within 10, and finally within 20 (with carrying and borrowing). One page a day for 10 minutes beats a weekend stack. Problems are generated randomly with as few repeats on a page as possible — click “New set” to refresh; the answer key prints on its own page so parents don't have to work it out."
+  },
+  "常见问题 FAQ": {
+    "zh": "常见问题 FAQ",
+    "ja": "よくある質問 FAQ",
+    "en": "Frequently asked questions (FAQ)"
+  },
+  "20以内加减法包括进位退位吗？": {
+    "zh": "20以内加减法包括进位退位吗？",
+    "ja": "20までの計算には繰り上がり・繰り下がりが含まれますか？",
+    "en": "Does within-20 include carrying and borrowing?"
+  },
+  "包括。加法结果不超过20、减法不出现负数，所以会出现如 8+7、15−6 这类需要进位退位的题。刚开始建议先练10以内。": {
+    "zh": "包括。加法结果不超过20、减法不出现负数，所以会出现如 8+7、15−6 这类需要进位退位的题。刚开始建议先练10以内。",
+    "ja": "含まれます。足し算の答えは20以下、引き算で負の数は出ないので、8+7 や 15−6 のような繰り上がり・繰り下がりの問題が出ます。最初は10までから始めるのがおすすめです。",
+    "en": "Yes. Sums stay at or below 20 and subtraction never goes negative, so you'll see problems like 8+7 and 15−6 that need carrying or borrowing. Start with within 10."
+  },
+  "题目会重复吗？": {
+    "zh": "题目会重复吗？",
+    "ja": "問題は重なりますか？",
+    "en": "Will problems repeat?"
+  },
+  "同一页内尽量不重复（程序去重）。但10以内纯加法的组合总数有限，题目数量设得太多时可能出现少量重复或实际题数少于设定值。": {
+    "zh": "同一页内尽量不重复（程序去重）。但10以内纯加法的组合总数有限，题目数量设得太多时可能出现少量重复或实际题数少于设定值。",
+    "ja": "同じページ内ではなるべく重ならないようにしています（プログラムで重複を除去）。ただし10までの足し算だけでは組み合わせの総数が限られるため、問題数を多く設定すると少し重なったり、実際の問題数が設定より少なくなったりすることがあります。",
+    "en": "Problems on the same page are de-duplicated as far as possible. But addition-only within 10 has a limited number of combinations, so with a very high problem count you may see a few repeats, or fewer problems than set."
+  },
+  "答案页可以不打印吗？": {
+    "zh": "答案页可以不打印吗？",
+    "ja": "答えのページを印刷しないことはできますか？",
+    "en": "Can I skip printing the answer key?"
+  },
+  "可以，取消勾选「附答案页」即可；或者在打印对话框里只选第一页。": {
+    "zh": "可以，取消勾选「附答案页」即可；或者在打印对话框里只选第一页。",
+    "ja": "できます。「答えのページ付き」のチェックを外すか、印刷ダイアログで1ページ目だけを選んでください。",
+    "en": "Yes — uncheck “Include answer key”, or select only the first page in the print dialog."
+  },
+  "竖式适合几岁？": {
+    "zh": "竖式适合几岁？",
+    "ja": "筆算（縦式）は何歳からですか？",
+    "en": "What age is the vertical format for?"
+  },
+  "竖式（笔算）一般小学一、二年级学进位退位时用；幼儿园阶段建议横式，先理解加减的含义。": {
+    "zh": "竖式（笔算）一般小学一、二年级学进位退位时用；幼儿园阶段建议横式，先理解加减的含义。",
+    "ja": "筆算は一般に小学1・2年生で繰り上がり・繰り下がりを学ぶときに使います。幼児期は横式で、まず足し算と引き算の意味を理解するのがおすすめです。",
+    "en": "Vertical (column) format is usually for grades 1–2, when children learn carrying and borrowing. For preschoolers, use the horizontal format and focus on what addition and subtraction mean."
+  },
+  "儿童奖励表・好习惯打卡表（贴纸集点表）": {
+    "zh": "儿童奖励表・好习惯打卡表（贴纸集点表）",
+    "ja": "ごほうび表・習慣チェック表（シール台紙）",
+    "en": "Kids Reward Chart & Habit Tracker (Sticker Chart)"
+  },
+  "刷牙、早睡、读书、练琴……把想养成的习惯写进去，生成一周或一个月的打卡表，打印贴在墙上。做到一天涂一颗星，集满换奖励——对幼儿比讲道理管用得多。": {
+    "zh": "刷牙、早睡、读书、练琴……把想养成的习惯写进去，生成一周或一个月的打卡表，打印贴在墙上。做到一天涂一颗星，集满换奖励——对幼儿比讲道理管用得多。",
+    "ja": "はみがき、早寝、読書、ピアノの練習……身につけたい習慣を書き込んで、1週間版または1ヶ月版のチェック表を作り、印刷して壁に貼りましょう。できたら1日1つ星を塗って、集まったらごほうびと交換。幼児には言葉で説明するよりずっと効果的です。",
+    "en": "Brushing teeth, early bedtime, reading, piano practice… write in the habits you want to build, generate a one-week or one-month chart, print it and stick it on the wall. Color a star each day it's done and trade a full row for a reward — far more effective for young kids than lectures."
+  },
+  "孩子名字": {
+    "zh": "孩子名字",
+    "ja": "お子さんの名前",
+    "en": "Child's name"
+  },
+  "如：小明": {
+    "zh": "如：小明",
+    "ja": "例：ゆい",
+    "en": "e.g. Emma"
+  },
+  "周期": {
+    "zh": "周期",
+    "ja": "期間",
+    "en": "Period"
+  },
+  "一周（7天）": {
+    "zh": "一周（7天）",
+    "ja": "1週間（7日）",
+    "en": "One week (7 days)"
+  },
+  "一月（31天）": {
+    "zh": "一月（31天）",
+    "ja": "1ヶ月（31日）",
+    "en": "One month (31 days)"
+  },
+  "打卡样式": {
+    "zh": "打卡样式",
+    "ja": "チェックの形",
+    "en": "Mark style"
+  },
+  "☆ 星星（涂色）": {
+    "zh": "☆ 星星（涂色）",
+    "ja": "☆ 星（ぬる）",
+    "en": "☆ Stars (color in)"
+  },
+  "☐ 方框（打勾）": {
+    "zh": "☐ 方框（打勾）",
+    "ja": "☐ 四角（チェック）",
+    "en": "☐ Boxes (tick)"
+  },
+  "○ 圆圈（贴纸）": {
+    "zh": "○ 圆圈（贴纸）",
+    "ja": "○ 丸（シール）",
+    "en": "○ Circles (stickers)"
+  },
+  "奖励目标": {
+    "zh": "奖励目标",
+    "ja": "ごほうび目標",
+    "en": "Reward goal"
+  },
+  "如：集满星星去动物园": {
+    "zh": "如：集满星星去动物园",
+    "ja": "例：星が集まったら動物園",
+    "en": "e.g. Zoo trip when the stars are full"
+  },
+  "预设习惯": {
+    "zh": "预设习惯",
+    "ja": "習慣プリセット",
+    "en": "Habit preset"
+  },
+  "中文预设": {
+    "zh": "中文预设",
+    "ja": "中国語プリセット",
+    "en": "Chinese preset"
+  },
+  "日本語プリセット": {
+    "zh": "日语预设",
+    "ja": "日本語プリセット",
+    "en": "Japanese preset"
+  },
+  "English preset": {
+    "zh": "英语预设",
+    "ja": "英語プリセット",
+    "en": "English preset"
+  },
+  "自定义（不覆盖）": {
+    "zh": "自定义（不覆盖）",
+    "ja": "カスタム（上書きしない）",
+    "en": "Custom (don't overwrite)"
+  },
+  "习惯清单（一行一个，可自由增减改名；行首可加 emoji 图标）": {
+    "zh": "习惯清单（一行一个，可自由增减改名；行首可加 emoji 图标）",
+    "ja": "習慣リスト（1行に1つ。自由に追加・削除・名前変更できます。行頭に絵文字アイコンも付けられます）",
+    "en": "Habit list (one per line; add, remove or rename freely; an emoji icon can go at the start of a line)"
+  },
+  "打卡表为什么管用": {
+    "zh": "打卡表为什么管用",
+    "ja": "チェック表が効く理由",
+    "en": "Why a habit chart works"
+  },
+  "3–7岁孩子对抽象的「要养成好习惯」没感觉，但对「今天星星涂上了没有」非常在意。打卡表把行为变成看得见的进度：每天固定时间（比如睡前）一起回顾、涂星，本身就是仪式感。建议习惯别贪多，3–5个足够；奖励目标写具体（去动物园、选一本绘本），比「表现好有奖励」有效。一周表适合刚开始或短期挑战（戒夜奶、自己穿衣服），一月表适合长期习惯（读书、练琴）。打印后贴在孩子够得着、看得见的地方，冰箱门和书桌前最好。": {
+    "zh": "3–7岁孩子对抽象的「要养成好习惯」没感觉，但对「今天星星涂上了没有」非常在意。打卡表把行为变成看得见的进度：每天固定时间（比如睡前）一起回顾、涂星，本身就是仪式感。建议习惯别贪多，3–5个足够；奖励目标写具体（去动物园、选一本绘本），比「表现好有奖励」有效。一周表适合刚开始或短期挑战（戒夜奶、自己穿衣服），一月表适合长期习惯（读书、练琴）。打印后贴在孩子够得着、看得见的地方，冰箱门和书桌前最好。",
+    "ja": "3〜7歳の子は「良い習慣を身につけよう」という抽象的な話にはピンときませんが、「今日の星は塗れたかな」にはとても敏感です。チェック表は行動を目に見える進み具合に変えます。毎日決まった時間（たとえば寝る前）に一緒に振り返って星を塗ること自体が儀式になります。習慣は欲張らず3〜5個で十分。ごほうび目標は具体的に（動物園に行く、絵本を1冊選ぶ）書くほうが、「いい子にしたらごほうび」より効きます。1週間版は始めたばかりの頃や短期チャレンジ（夜中のミルク卒業、自分で着替える）に、1ヶ月版は読書やピアノなど長期の習慣に。印刷したら子どもの手が届き、目に入る場所へ。冷蔵庫の扉や机の前がおすすめです。",
+    "en": "Children aged 3–7 don't respond to the abstract idea of “building good habits”, but they care a lot about whether today's star got colored. A chart turns behavior into visible progress: reviewing the day and coloring the star together at a set time (say, before bed) becomes a ritual in itself. Don't overload it — 3–5 habits is plenty; and make the reward concrete (a zoo trip, choosing a picture book) rather than “a reward for being good”. The one-week chart suits beginners and short challenges (dropping the night feed, dressing independently); the one-month chart suits long-term habits like reading or piano. Print it and put it where your child can reach and see it — the fridge door or in front of the desk works best."
+  },
+  "习惯可以自己改吗？": {
+    "zh": "习惯可以自己改吗？",
+    "ja": "習慣は自分で変えられますか？",
+    "en": "Can I edit the habits?"
+  },
+  "可以。清单里一行一个习惯，随意增减改名，行首加 emoji 图标孩子更容易认。预设只是起点。": {
+    "zh": "可以。清单里一行一个习惯，随意增减改名，行首加 emoji 图标孩子更容易认。预设只是起点。",
+    "ja": "できます。リストに1行1習慣で、自由に追加・削除・名前変更ができます。行頭に絵文字アイコンを付けると子どもが分かりやすくなります。プリセットは出発点にすぎません。",
+    "en": "Yes. One habit per line — add, remove or rename freely, and an emoji at the start of the line helps your child recognize it. The presets are just a starting point."
+  },
+  "一月表打印出来会不会太小？": {
+    "zh": "一月表打印出来会不会太小？",
+    "ja": "1ヶ月版は印刷すると小さくなりませんか？",
+    "en": "Will the one-month chart print too small?"
+  },
+  "一月表自动按横向（landscape）排版，31天格子在A4上每格约6.5mm，涂星或贴小贴纸都够用。打印时请选100%实际大小。": {
+    "zh": "一月表自动按横向（landscape）排版，31天格子在A4上每格约6.5mm，涂星或贴小贴纸都够用。打印时请选100%实际大小。",
+    "ja": "1ヶ月版は自動で横向き（landscape）にレイアウトされ、31日分のマスはA4で1マス約6.5mm。星を塗るにも小さなシールを貼るにも十分です。印刷時は実際のサイズ（100%）を選んでください。",
+    "en": "The one-month chart is laid out in landscape automatically; each of the 31 cells is about 6.5 mm on A4 — enough to color a star or stick a small sticker. Print at 100% (actual size)."
+  },
+  "几岁开始用打卡表合适？": {
+    "zh": "几岁开始用打卡表合适？",
+    "ja": "何歳からチェック表を使うのがよいですか？",
+    "en": "What age is a habit chart good for?"
+  },
+  "3岁左右能理解「涂星星」就可以开始，先从2–3个简单习惯（刷牙、收玩具）入手；小学生可以自己管理一月表。": {
+    "zh": "3岁左右能理解「涂星星」就可以开始，先从2–3个简单习惯（刷牙、收玩具）入手；小学生可以自己管理一月表。",
+    "ja": "「星を塗る」が分かる3歳ごろから始められます。まずははみがきやお片付けなど簡単な習慣を2〜3個から。小学生なら1ヶ月版を自分で管理できます。",
+    "en": "Around age 3, once a child understands “coloring the star”, is a good start — begin with 2–3 simple habits (brushing teeth, tidying toys). School-age kids can manage the one-month chart themselves."
+  },
+  "名字和习惯会上传吗？": {
+    "zh": "名字和习惯会上传吗？",
+    "ja": "名前や習慣は送信されますか？",
+    "en": "Are the name and habits uploaded?"
+  },
+  "不会。全部在浏览器里生成，不上传服务器。": {
+    "zh": "不会。全部在浏览器里生成，不上传服务器。",
+    "ja": "されません。すべてブラウザの中で生成され、サーバーには送られません。",
+    "en": "No. Everything is generated in your browser and never uploaded to a server."
+  },
+  "お支度ボード 無料テンプレート｜朝の支度・夜の支度チェック表": {
+    "zh": "晨间/晚间流程板 免费模板｜早晨准备・睡前准备打卡表",
+    "ja": "お支度ボード 無料テンプレート｜朝の支度・夜の支度チェック表",
+    "en": "Morning & Evening Routine Chart — Free Template | Getting-Ready Checklist"
+  },
+  "「早くして！」を減らす一番の近道は、やることを目に見える順番にすること。朝の支度・夜の支度を絵つきの手順カードにして印刷し、玄関や洗面所に貼るだけ。できたら丸にチェック（シールでもOK）。名前入り・手順は自由に書き換えられます。入園・入学準備にも。": {
+    "zh": "想少说「快点！」，最有效的办法是把要做的事按看得见的顺序排好。把早晨准备、睡前准备做成带图的步骤卡，打印贴在玄关或洗手间即可。做完在圆圈里打勾（贴贴纸也可以）。可加名字、步骤可自由改写。也适合入园入学准备。",
+    "ja": "「早くして！」を減らす一番の近道は、やることを目に見える順番にすること。朝の支度・夜の支度を絵つきの手順カードにして印刷し、玄関や洗面所に貼るだけ。できたら丸にチェック（シールでもOK）。名前入り・手順は自由に書き換えられます。入園・入学準備にも。",
+    "en": "The quickest way to say “hurry up!” less is to put what needs doing in a visible order. Turn morning and evening routines into picture step cards, print them, and stick them by the door or in the bathroom. Tick the circle when done (stickers work too). Add your child's name and edit every step freely. Great for kindergarten and school readiness."
+  },
+  "お子さんの名前": {
+    "zh": "孩子名字",
+    "ja": "お子さんの名前",
+    "en": "Child's name"
+  },
+  "例：はな": {
+    "zh": "如：小明",
+    "ja": "例：はな",
+    "en": "e.g. Emma"
+  },
+  "種類": {
+    "zh": "类型",
+    "ja": "種類",
+    "en": "Type"
+  },
+  "☀️ 朝の支度ボード": {
+    "zh": "☀️ 早晨流程板",
+    "ja": "☀️ 朝の支度ボード",
+    "en": "☀️ Morning routine board"
+  },
+  "🌙 夜の支度ボード": {
+    "zh": "🌙 睡前流程板",
+    "ja": "🌙 夜の支度ボード",
+    "en": "🌙 Evening routine board"
+  },
+  "🗓 1週間チェック表": {
+    "zh": "🗓 一周打卡表",
+    "ja": "🗓 1週間チェック表",
+    "en": "🗓 One-week check chart"
+  },
+  "チェック欄": {
+    "zh": "打卡栏",
+    "ja": "チェック欄",
+    "en": "Check column"
+  },
+  "○ 丸（シール・はんこ）": {
+    "zh": "○ 圆圈（贴纸・盖章）",
+    "ja": "○ 丸（シール・はんこ）",
+    "en": "○ Circle (sticker / stamp)"
+  },
+  "☆ 星（ぬる）": {
+    "zh": "☆ 星星（涂色）",
+    "ja": "☆ 星（ぬる）",
+    "en": "☆ Star (color in)"
+  },
+  "☐ 四角（チェック）": {
+    "zh": "☐ 方框（打勾）",
+    "ja": "☐ 四角（チェック）",
+    "en": "☐ Square (tick)"
+  },
+  "手順（1行に1つ、順番どおりに。行頭の絵文字は自由に変更できます）": {
+    "zh": "步骤（一行一个，按顺序排列。行首 emoji 可自由修改）",
+    "ja": "手順（1行に1つ、順番どおりに。行頭の絵文字は自由に変更できます）",
+    "en": "Steps (one per line, in order. The emoji at the start of each line can be changed freely)"
+  },
+  "お支度ボードの使い方": {
+    "zh": "流程板的使用方法",
+    "ja": "お支度ボードの使い方",
+    "en": "How to use the routine board"
+  },
+  "お支度ボードは、朝や夜にやることを「絵＋短い言葉＋順番」で見せるボードです。3〜6歳の子は、耳で聞いた指示よりも、目で見て確認できる手順のほうがずっと動きやすくなります。使い方は簡単で、印刷して子どもの目の高さ（玄関・洗面所・子ども部屋のドアなど）に貼り、終わった手順の丸にシールを貼る・はんこを押す・色をぬる、それだけです。「次は何だっけ？」と聞かれたら、答える代わりにボードを指さすのがコツ。自分で確認して動けた経験が、「自分でできた」という自信につながります。": {
+    "zh": "流程板是把早晨和晚上要做的事用「图＋短句＋顺序」呈现的板子。3〜6岁的孩子，比起听口头指令，看着确认步骤要容易行动得多。用法很简单：打印后贴在孩子眼睛的高度（玄关、洗手间、儿童房门等），做完一步就在圆圈里贴贴纸、盖章或涂色，就这样。孩子问「接下来是什么？」时，不要直接回答，而是指向板子——这是关键。自己确认、自己行动的经验，会变成「我自己做到了」的自信。",
+    "ja": "お支度ボードは、朝や夜にやることを「絵＋短い言葉＋順番」で見せるボードです。3〜6歳の子は、耳で聞いた指示よりも、目で見て確認できる手順のほうがずっと動きやすくなります。使い方は簡単で、印刷して子どもの目の高さ（玄関・洗面所・子ども部屋のドアなど）に貼り、終わった手順の丸にシールを貼る・はんこを押す・色をぬる、それだけです。「次は何だっけ？」と聞かれたら、答える代わりにボードを指さすのがコツ。自分で確認して動けた経験が、「自分でできた」という自信につながります。",
+    "en": "A routine board shows what to do in the morning and evening as picture + short words + order. Children aged 3–6 act far more easily on steps they can see and check than on spoken instructions. It's simple to use: print it, stick it at your child's eye level (entryway, bathroom, bedroom door), and put a sticker, stamp or color in the circle for each finished step. When they ask “what's next?”, point to the board instead of answering — that's the trick. Checking and moving on their own builds the confidence of “I did it myself”."
+  },
+  "手順は家庭の生活に合わせて自由に書き換えられます。幼稚園・保育園の朝なら「起きる→トイレ→顔を洗う→着替える→朝ごはん→歯みがき→かばんチェック→いってきます」、小学校入学前後は「ランドセルに教科書」「ハンカチ・ティッシュ」「水筒」などの持ち物チェックを足すと忘れ物が減ります。夜の支度は「明日の準備を先に終わらせる」のがポイントで、翌朝のバタバタがぐっと減ります。手順は多すぎると逆効果なので、まずは6〜8個から始めるのがおすすめです。": {
+    "zh": "步骤可按家庭生活自由改写。幼儿园、保育园的早晨可以是「起床→上厕所→洗脸→换衣服→吃早饭→刷牙→检查书包→我出发了」；小学入学前后加上「课本放进书包」「手帕・纸巾」「水壶」等物品检查，能减少忘带东西。睡前准备的要点是「先把明天的准备做完」，第二天早上的手忙脚乱会大为减少。步骤太多反而适得其反，建议先从6〜8个开始。",
+    "ja": "手順は家庭の生活に合わせて自由に書き換えられます。幼稚園・保育園の朝なら「起きる→トイレ→顔を洗う→着替える→朝ごはん→歯みがき→かばんチェック→いってきます」、小学校入学前後は「ランドセルに教科書」「ハンカチ・ティッシュ」「水筒」などの持ち物チェックを足すと忘れ物が減ります。夜の支度は「明日の準備を先に終わらせる」のがポイントで、翌朝のバタバタがぐっと減ります。手順は多すぎると逆効果なので、まずは6〜8個から始めるのがおすすめです。",
+    "en": "Edit the steps to fit your family's life. For a kindergarten morning: “wake up → toilet → wash face → get dressed → breakfast → brush teeth → bag check → off we go”. Around starting elementary school, adding item checks like “books in the school bag”, “handkerchief & tissues” and “water bottle” cuts down on forgotten things. For the evening, the key is finishing tomorrow's preparation first, which makes the next morning far less frantic. Too many steps backfires, so start with 6–8."
+  },
+  "入園・入学準備に": {
+    "zh": "用于入园・入学准备",
+    "ja": "入園・入学準備に",
+    "en": "For kindergarten & school readiness"
+  },
+  "入園・入学の前後は生活リズムが大きく変わり、朝の支度が一番の山場になります。入園の1〜2ヶ月前からお支度ボードで「朝の流れ」を体に覚えさせておくと、4月の新生活がスムーズです。名前入りにすると「自分のボード」という意識が強くなり、やる気も上がります。1週間チェック表モードは、毎日できたかどうかを記録する版で、ごほうびシール台紙として使えます。長く続けたい習慣づくりには": {
+    "zh": "入园入学前后生活节奏变化很大，早晨准备是最难的一关。提前1〜2个月用流程板让孩子把「早晨流程」记在身体里，4月的新生活就会顺利很多。加上名字后，「这是我的板子」的意识更强，积极性也更高。一周打卡表模式是记录每天是否做到的版本，可作奖励贴纸台纸。想长期养成的习惯，请用",
+    "ja": "入園・入学の前後は生活リズムが大きく変わり、朝の支度が一番の山場になります。入園の1〜2ヶ月前からお支度ボードで「朝の流れ」を体に覚えさせておくと、4月の新生活がスムーズです。名前入りにすると「自分のボード」という意識が強くなり、やる気も上がります。1週間チェック表モードは、毎日できたかどうかを記録する版で、ごほうびシール台紙として使えます。長く続けたい習慣づくりには",
+    "en": "Around starting kindergarten or school, daily rhythms change a lot and the morning routine becomes the biggest hurdle. Using a routine board for 1–2 months beforehand to learn the “morning flow” by heart makes the new life in April much smoother. Adding the child's name strengthens the sense that “this is my board” and boosts motivation. The one-week check chart mode records whether each day was done and works as a reward sticker sheet. For habits you want to keep up long-term, try the "
+  },
+  "習慣チェック表・ごほうびシール台紙": {
+    "zh": "习惯打卡表・奖励贴纸台纸",
+    "ja": "習慣チェック表・ごほうびシール台紙",
+    "en": "habit chart & reward sticker sheet"
+  },
+  "、名前の練習には": {
+    "zh": "，练习写名字请用",
+    "ja": "、名前の練習には",
+    "en": ", for name practice the "
+  },
+  "名前なぞり書きプリント": {
+    "zh": "姓名描红练习纸",
+    "ja": "名前なぞり書きプリント",
+    "en": "name tracing worksheet"
+  },
+  "、入園グッズの準備には": {
+    "zh": "，准备入园用品请用",
+    "ja": "、入園グッズの準備には",
+    "en": ", and for kindergarten supplies the "
+  },
+  "入園準備パック": {
+    "zh": "入园准备包",
+    "ja": "入園準備パック",
+    "en": "kindergarten readiness pack"
+  },
+  "もあわせてどうぞ。": {
+    "zh": "，也请一并使用。",
+    "ja": "もあわせてどうぞ。",
+    "en": " as well."
+  },
+  "よくある質問 FAQ": {
+    "zh": "常见问题 FAQ",
+    "ja": "よくある質問 FAQ",
+    "en": "Frequently asked questions (FAQ)"
+  },
+  "何歳から使えますか？": {
+    "zh": "几岁开始可以用？",
+    "ja": "何歳から使えますか？",
+    "en": "From what age can it be used?"
+  },
+  "絵を見て「次はこれ」が分かる3歳ごろから使えます。文字が読めなくても絵文字アイコンで判断できるようにしてあるので、入園前から大丈夫です。小学生には持ち物チェック中心の内容に書き換えてください。": {
+    "zh": "从能看着图明白「接下来是这个」的3岁左右就可以用。即使不识字也能靠 emoji 图标判断，入园前也没问题。小学生请改写成以物品检查为主的内容。",
+    "ja": "絵を見て「次はこれ」が分かる3歳ごろから使えます。文字が読めなくても絵文字アイコンで判断できるようにしてあるので、入園前から大丈夫です。小学生には持ち物チェック中心の内容に書き換えてください。",
+    "en": "From around age 3, when a child can look at a picture and tell “this is next”. The emoji icons work even before they can read, so it's fine before kindergarten. For elementary schoolers, rewrite it around item checks."
+  },
+  "手順は変えられますか？": {
+    "zh": "步骤可以修改吗？",
+    "ja": "手順は変えられますか？",
+    "en": "Can I change the steps?"
+  },
+  "はい。手順の欄は1行に1つ、自由に増減・並び替え・書き換えができます。行頭の絵文字も好きなものに変えられます。朝・夜・1週間チェックを切り替えると、その種類の定番手順が入ります（書き換えた内容は上書きされるので、切り替え前にコピーをおすすめします）。": {
+    "zh": "可以。步骤栏一行一个，可自由增减、排序、改写。行首 emoji 也可换成喜欢的。切换早晨／睡前／一周打卡时，会填入该类型的标准步骤（改写的内容会被覆盖，建议切换前先复制保存）。",
+    "ja": "はい。手順の欄は1行に1つ、自由に増減・並び替え・書き換えができます。行頭の絵文字も好きなものに変えられます。朝・夜・1週間チェックを切り替えると、その種類の定番手順が入ります（書き換えた内容は上書きされるので、切り替え前にコピーをおすすめします）。",
+    "en": "Yes. One step per line — add, remove, reorder and rewrite freely, and change the leading emoji to whatever you like. Switching between morning, evening and one-week check loads that type's standard steps (your edits will be overwritten, so copy them first)."
+  },
+  "毎日チェックする版はありますか？": {
+    "zh": "有每天打卡的版本吗？",
+    "ja": "毎日チェックする版はありますか？",
+    "en": "Is there a version for daily checking?"
+  },
+  "「1週間チェック表」モードが、曜日ごとにできたかどうかを記録する版です。1ヶ月単位で続けたい場合は": {
+    "zh": "「一周打卡表」模式就是按星期记录是否做到的版本。想以一个月为单位坚持的话，请用",
+    "ja": "「1週間チェック表」モードが、曜日ごとにできたかどうかを記録する版です。1ヶ月単位で続けたい場合は",
+    "en": "The “one-week check chart” mode records each day of the week. To keep it up for a whole month, use the one-month version of the "
+  },
+  "習慣チェック表": {
+    "zh": "习惯打卡表",
+    "ja": "習慣チェック表",
+    "en": "habit chart"
+  },
+  "の1ヶ月版をご利用ください。": {
+    "zh": "的一月版。",
+    "ja": "の1ヶ月版をご利用ください。",
+    "en": "."
+  },
+  "印刷のコツは？": {
+    "zh": "打印有什么窍门？",
+    "ja": "印刷のコツは？",
+    "en": "Any printing tips?"
+  },
+  "A4・実際のサイズ（100%）で印刷してください。「ページに合わせる」を選ぶと小さくなります。毎日使うものなので、クリアファイルに入れるかラミネートすると長持ちし、ホワイトボードマーカーで書いて消す使い方もできます。": {
+    "zh": "请用 A4、实际大小（100%）打印。选「适合页面」会变小。每天都要用，装进透明文件袋或过塑更耐用，也可以用白板笔写了再擦。",
+    "ja": "A4・実際のサイズ（100%）で印刷してください。「ページに合わせる」を選ぶと小さくなります。毎日使うものなので、クリアファイルに入れるかラミネートすると長持ちし、ホワイトボードマーカーで書いて消す使い方もできます。",
+    "en": "Print on A4 at actual size (100%). “Fit to page” will shrink it. Since it's used every day, a clear file or lamination makes it last, and you can write on it with a whiteboard marker and wipe it clean."
+  },
+  "名前や手順は送信されますか？": {
+    "zh": "名字和步骤会被发送吗？",
+    "ja": "名前や手順は送信されますか？",
+    "en": "Are the name and steps sent anywhere?"
+  },
+  "されません。すべてブラウザの中で生成され、サーバーには送られません。": {
+    "zh": "不会。全部在浏览器里生成，不会发送到服务器。",
+    "ja": "されません。すべてブラウザの中で生成され、サーバーには送られません。",
+    "en": "No. Everything is generated in your browser and never sent to a server."
+  },
+  "入园入学准备包（免费打印组合包）": {
+    "zh": "入园入学准备包（免费打印组合包）",
+    "ja": "入園・入学準備パック（無料印刷セット）",
+    "en": "Kindergarten Readiness Pack (Free Printable Set)"
+  },
+  "输入孩子名字，一次打印整套入园准备材料：物品清单（日本版含上履き・給食袋等入园用品）、自我介绍卡、名字描红、数字 1–10 描红、三语情绪表达卡、给老师的话卡。共 6 页，分页打印，免费样本全套可用。": {
+    "zh": "输入孩子名字，一次打印整套入园准备材料：物品清单（日本版含上履き・給食袋等入园用品）、自我介绍卡、名字描红、数字 1–10 描红、三语情绪表达卡、给老师的话卡。共 6 页，分页打印，免费样本全套可用。",
+    "ja": "お子さんの名前を入れるだけで、入園準備の印刷物をまとめて作れます。持ち物リスト（日本版は上履き・給食袋など園用品入り）、自己紹介カード、名前なぞり書き、数字1〜10のなぞり書き、三言語の気持ちカード、先生への連絡カード。全6ページ、ページごとに印刷でき、無料サンプルとして全ページ使えます。",
+    "en": "Type your child's name once and print the whole kindergarten readiness set: a supplies checklist (the Japanese edition includes uwabaki indoor shoes, lunch bags and other kindergarten items), an all-about-me card, name tracing, number 1–10 tracing, trilingual feelings cards, and a note-to-teacher card. Six pages in total, printed page by page — the free sample is fully usable."
+  },
+  "如：小明 / ゆい / Emma": {
+    "zh": "如：小明 / ゆい / Emma",
+    "ja": "例：ゆい / 小明 / Emma",
+    "en": "e.g. Emma / ゆい / 小明"
+  },
+  "年龄": {
+    "zh": "年龄",
+    "ja": "年齢",
+    "en": "Age"
+  },
+  "如：4": {
+    "zh": "如：4",
+    "ja": "例：4",
+    "en": "e.g. 4"
+  },
+  "喜欢的东西": {
+    "zh": "喜欢的东西",
+    "ja": "好きなもの",
+    "en": "Favorite things"
+  },
+  "如：恐龙 / ねこ / trains": {
+    "zh": "如：恐龙 / ねこ / trains",
+    "ja": "例：ねこ / 恐龙 / trains",
+    "en": "e.g. trains / ねこ / 恐龙"
+  },
+  "清单版本": {
+    "zh": "清单版本",
+    "ja": "リストの版",
+    "en": "Checklist edition"
+  },
+  "日本版（入園準備）": {
+    "zh": "日本版（入園準備）",
+    "ja": "日本版（入園準備）",
+    "en": "Japanese edition (kindergarten supplies)"
+  },
+  "中文通用版": {
+    "zh": "中文通用版",
+    "ja": "中国語・汎用版",
+    "en": "Chinese (general)"
+  },
+  "English (general)": {
+    "zh": "英语通用版",
+    "ja": "英語・汎用版",
+    "en": "English (general)"
+  },
+  "入园准备包里有什么": {
+    "zh": "入园准备包里有什么",
+    "ja": "入園準備パックの内容",
+    "en": "What's inside the readiness pack"
+  },
+  "清单里的物品和我家幼儿园要求的不一样怎么办？": {
+    "zh": "清单里的物品和我家幼儿园要求的不一样怎么办？",
+    "ja": "リストの持ち物がうちの園の指定と違う場合は？",
+    "en": "What if the checklist doesn't match our kindergarten's list?"
+  },
+  "清单是常见用品的参考汇总，各园要求不同，请以园方发的入园须知为准。打印后可以手写增删；日本版特意标了上履き・給食袋等容易漏的日本园特有物品。": {
+    "zh": "清单是常见用品的参考汇总，各园要求不同，请以园方发的入园须知为准。打印后可以手写增删；日本版特意标了上履き・給食袋等容易漏的日本园特有物品。",
+    "ja": "リストはよくある用品の参考まとめです。園ごとに指定が違うので、園から配られる入園案内を優先してください。印刷後に手書きで追加・削除もできます。日本版では、上履き・給食袋など忘れやすい日本の園特有の用品を特に入れています。",
+    "en": "The checklist is a reference roundup of common items; every kindergarten differs, so follow the guidance your school sends. You can add or cross out items by hand after printing. The Japanese edition deliberately includes easy-to-miss Japan-specific items like uwabaki indoor shoes and lunch bags."
+  },
+  "名字描红支持哪种文字？": {
+    "zh": "名字描红支持哪种文字？",
+    "ja": "名前なぞり書きはどの文字に対応していますか？",
+    "en": "Which scripts does name tracing support?"
+  },
+  "中文名自动进田字格，英文名上四线三格（基线标红），假名进十字格。混排名字按字符逐个进格。想要更细的尺寸与行数控制，可以用本站的姓名描红生成器单独做。": {
+    "zh": "中文名自动进田字格，英文名上四线三格（基线标红），假名进十字格。混排名字按字符逐个进格。想要更细的尺寸与行数控制，可以用本站的姓名描红生成器单独做。",
+    "ja": "中国語の名前は自動で田字格に、英語の名前は4線（ベースラインは赤）に、かなは十字マスに入ります。混ざった名前は1文字ずつマスに入ります。サイズや行数を細かく調整したい場合は、当サイトの名前なぞり書き生成ツールで別に作れます。",
+    "en": "Chinese names go into tianzige grids, English names onto four-line paper (baseline in red), and kana into cross-grid cells. Mixed names are placed character by character. For finer control of size and rows, use this site's name tracing generator separately."
+  },
+  "这是免费的吗？完整包什么时候有？": {
+    "zh": "这是免费的吗？完整包什么时候有？",
+    "ja": "無料ですか？完全版はいつ出ますか？",
+    "en": "Is it free? When will the full pack be available?"
+  },
+  "本页 6 页整套免费打印。分龄完整包（更多主题练习与活动页）还在计划中，上线前不会收费，也没有假的购买按钮——现在看到的都能直接打。": {
+    "zh": "本页 6 页整套免费打印。分龄完整包（更多主题练习与活动页）还在计划中，上线前不会收费，也没有假的购买按钮——现在看到的都能直接打。",
+    "ja": "このページの6ページは全て無料で印刷できます。年齢別の完全版（テーマ練習や活動ページを増やしたもの）は計画中で、公開前に課金したり、偽の購入ボタンを置いたりはしません。今見えているものは全てそのまま印刷できます。",
+    "en": "All six pages here print free. The fuller age-by-age pack (more themed practice and activity pages) is still in the works; there will be no charge before it launches and no fake buy buttons — everything you see now can be printed as is."
+  },
+  "孩子名字会上传吗？": {
+    "zh": "孩子名字会上传吗？",
+    "ja": "お子さんの名前は送信されますか？",
+    "en": "Is my child's name uploaded?"
+  },
+  "不会。全部在浏览器里生成，不上传服务器。打印时请选「实际大小 / 100%」，格子尺寸才准确。": {
+    "zh": "不会。全部在浏览器里生成，不上传服务器。打印时请选「实际大小 / 100%」，格子尺寸才准确。",
+    "ja": "されません。すべてブラウザの中で生成され、サーバーには送られません。印刷時は「実際のサイズ / 100%」を選ぶとマスの大きさが正確になります。",
+    "en": "No. Everything is generated in your browser and never uploaded. Print at “actual size / 100%” so the grid sizes stay accurate."
+  },
+  "Weekly Print Club 每周主题练习包": {
+    "zh": "Weekly Print Club 每周主题练习包",
+    "ja": "Weekly Print Club 週間テーマプリントパック",
+    "en": "Weekly Print Club — Weekly Themed Printable Pack"
+  },
+  "不用自己想这周练什么：一个主题、三语同练。首期主题「Animals 动物」共 5 页——英文单词四线描红、中文汉字田字格描红、日语假名十字格描红、观察任务单、成果展示卡。输入孩子名字，整包打印。": {
+    "zh": "不用自己想这周练什么：一个主题、三语同练。首期主题「Animals 动物」共 5 页——英文单词四线描红、中文汉字田字格描红、日语假名十字格描红、观察任务单、成果展示卡。输入孩子名字，整包打印。",
+    "ja": "今週なにを練習するか、自分で考えなくて大丈夫。1つのテーマを三言語で練習します。第1弾テーマ「どうぶつ Animals」は全5ページ——英単語の4線なぞり、中国語漢字の田字格なぞり、日本語かなの十字マスなぞり、観察ミッション、成果カード。お子さんの名前を入れて、まとめて印刷できます。",
+    "en": "No need to decide what to practice this week: one theme, practiced in three languages. Our first theme, “Animals”, has five pages — English words traced on four-line paper, Chinese characters in tianzige grids, Japanese kana in cross-grid cells, an observation mission sheet, and a completion card. Enter your child's name and print the whole pack."
+  },
+  "本周日期": {
+    "zh": "本周日期",
+    "ja": "今週の日付",
+    "en": "This week's dates"
+  },
+  "如：12月15日–12月21日": {
+    "zh": "如：12月15日–12月21日",
+    "ja": "例：12月15日〜12月21日",
+    "en": "e.g. Dec 15 – Dec 21"
+  },
+  "Weekly Print Club 是什么": {
+    "zh": "Weekly Print Club 是什么",
+    "ja": "Weekly Print Club とは",
+    "en": "What is the Weekly Print Club?"
+  },
+  "每周都会更新新主题吗？": {
+    "zh": "每周都会更新新主题吗？",
+    "ja": "毎週新しいテーマに更新されますか？",
+    "en": "Will there be a new theme every week?"
+  },
+  "这是计划中的节奏：首期 Animals 先上线验证，后续主题（食物、颜色与形状、季节节日等）陆续追加。页面结构已预留换主题，更新时本页内容会直接换新一期。": {
+    "zh": "这是计划中的节奏：首期 Animals 先上线验证，后续主题（食物、颜色与形状、季节节日等）陆续追加。页面结构已预留换主题，更新时本页内容会直接换新一期。",
+    "ja": "それが計画しているペースです。第1弾 Animals をまず公開して様子を見て、続くテーマ（食べ物、色と形、季節と行事など）を順次追加します。ページはテーマ交換に対応した作りで、更新時はこのページが新しい号に切り替わります。",
+    "en": "That's the planned rhythm: the first Animals pack is live to test the waters, and later themes (food, colors and shapes, seasons and festivals, and more) will be added over time. The page is built for theme swaps, so when it updates this page becomes the new issue."
+  },
+  "只想练一种语言，可以只打一页吗？": {
+    "zh": "只想练一种语言，可以只打一页吗？",
+    "ja": "1つの言語だけ練習したい場合、1ページだけ印刷できますか？",
+    "en": "Can I print just one page for one language?"
+  },
+  "可以。打印对话框里选择需要的页码即可，每页都是独立完整的练习。": {
+    "zh": "可以。打印对话框里选择需要的页码即可，每页都是独立完整的练习。",
+    "ja": "できます。印刷ダイアログで必要なページ番号を選んでください。各ページは独立した完結した練習になっています。",
+    "en": "Yes. Just select the page you need in the print dialog — every page is a complete practice sheet on its own."
+  },
+  "完整合集包要收费吗？": {
+    "zh": "完整合集包要收费吗？",
+    "ja": "完全な合集パックは有料ですか？",
+    "en": "Will the full collection pack cost money?"
+  },
+  "整季/整年主题合集包在计划中，尚未上线，也没有预售按钮。当前这一包整套免费，先打先练。": {
+    "zh": "整季/整年主题合集包在计划中，尚未上线，也没有预售按钮。当前这一包整套免费，先打先练。",
+    "ja": "シーズン／年間テーマ合集パックは計画中で、まだ公開されておらず、予約販売のボタンもありません。今のこのパックは全ページ無料なので、まず印刷して練習してください。",
+    "en": "A season-long / year-long theme collection is in the works but not yet available, and there is no pre-order button. This pack is completely free — print it and start practicing."
+  },
+  "名字会上传吗？": {
+    "zh": "名字会上传吗？",
+    "ja": "名前は送信されますか？",
+    "en": "Is the name uploaded?"
+  },
+  "不会。全部在浏览器里生成。打印时请选「实际大小 / 100%」，格子尺寸才准确。": {
+    "zh": "不会。全部在浏览器里生成。打印时请选「实际大小 / 100%」，格子尺寸才准确。",
+    "ja": "されません。すべてブラウザの中で生成されます。印刷時は「実際のサイズ / 100%」を選ぶとマスの大きさが正確になります。",
+    "en": "No. Everything is generated in your browser. Print at “actual size / 100%” so the grid sizes stay accurate."
+  },
+  "孩子的多语言护照（免费样本 3 页）": {
+    "zh": "孩子的多语言护照（免费样本 3 页）",
+    "ja": "子どもの多言語パスポート（無料サンプル3ページ）",
+    "en": "My Child's Multilingual Passport (Free 3-Page Sample)"
+  },
+  "给同时接触中文、日语、英语的孩子一本自己的「语言探索护照」：封面写上名字，「我的语言」页勾选会说的语言、对照第一批单词，学习印章页集 ABC / 漢字 / ひらがな 成就章。打印对折装订，就是一本成长记录小册子。": {
+    "zh": "给同时接触中文、日语、英语的孩子一本自己的「语言探索护照」：封面写上名字，「我的语言」页勾选会说的语言、对照第一批单词，学习印章页集 ABC / 漢字 / ひらがな 成就章。打印对折装订，就是一本成长记录小册子。",
+    "ja": "中国語・日本語・英語に同時に触れるお子さんに、自分だけの「ことば探検パスポート」を。表紙に名前を書き、「わたしの言葉」ページで話せる言葉にチェックして最初の単語を見比べ、学習スタンプページで ABC / 漢字 / ひらがな の達成スタンプを集めます。印刷して二つ折りに綴じれば、成長記録の小冊子になります。",
+    "en": "Give a child growing up with Chinese, Japanese and English their own “language explorer passport”: write their name on the cover, tick the languages they speak and compare a first set of words on the “My Languages” page, and collect ABC / 漢字 / ひらがな achievement stamps on the stamp page. Print, fold and bind it into a little record booklet of their growth."
+  },
+  "出生年份": {
+    "zh": "出生年份",
+    "ja": "生まれた年",
+    "en": "Birth year"
+  },
+  "如：2022": {
+    "zh": "如：2022",
+    "ja": "例：2022",
+    "en": "e.g. 2022"
+  },
+  "多语言护照是什么": {
+    "zh": "多语言护照是什么",
+    "ja": "多言語パスポートとは",
+    "en": "What is the multilingual passport?"
+  },
+  "样本只有 3 页，完整版有什么？": {
+    "zh": "样本只有 3 页，完整版有什么？",
+    "ja": "サンプルは3ページだけですか？完全版には何がありますか？",
+    "en": "The sample is only 3 pages — what's in the full version?"
+  },
+  "完整版计划包含更多单词对照页、节日页、去过的国家页和作品页，做成 12 页左右的小册子。尚未上线，也没有预售——样本先打印装订起来用。": {
+    "zh": "完整版计划包含更多单词对照页、节日页、去过的国家页和作品页，做成 12 页左右的小册子。尚未上线，也没有预售——样本先打印装订起来用。",
+    "ja": "完全版には単語対照ページ、行事ページ、行った国のページ、作品ページなどを増やし、12ページほどの小冊子にする計画です。まだ公開されておらず、予約販売もありません。まずはサンプルを印刷して綴じて使ってください。",
+    "en": "The full version is planned to add more word-comparison pages, festival pages, countries-visited pages and artwork pages, as a booklet of about 12 pages. It isn't out yet and there's no pre-order — print and bind the sample first."
+  },
+  "怎么装订成小册子？": {
+    "zh": "怎么装订成小册子？",
+    "ja": "小冊子に綴じる方法は？",
+    "en": "How do I bind it into a booklet?"
+  },
+  "3 页按顺序打印，对折后在折线处订两颗订书钉，或用针线简单线装。想更耐用可以先过塑封面页，或装进透明文件袋。": {
+    "zh": "3 页按顺序打印，对折后在折线处订两颗订书钉，或用针线简单线装。想更耐用可以先过塑封面页，或装进透明文件袋。",
+    "ja": "3ページを順番に印刷し、二つ折りにして折り目にホッチキスを2か所打つか、針と糸で簡単に綴じてください。長持ちさせたい場合は表紙をラミネートするか、クリアファイルに入れるのもおすすめです。",
+    "en": "Print the three pages in order, fold them in half, and put two staples along the fold — or stitch simply with needle and thread. For durability, laminate the cover or slip it into a clear file."
+  },
+  "印章格怎么用？": {
+    "zh": "印章格怎么用？",
+    "ja": "スタンプ欄はどう使いますか？",
+    "en": "How do the stamp circles work?"
+  },
+  "孩子达成一项（认全 ABC、会写 10 个汉字、读完第一本小故事）就在圆圈里盖章、贴星星贴纸或画个笑脸，并写上日期。仪式感比奖励本身更重要。": {
+    "zh": "孩子达成一项（认全 ABC、会写 10 个汉字、读完第一本小故事）就在圆圈里盖章、贴星星贴纸或画个笑脸，并写上日期。仪式感比奖励本身更重要。",
+    "ja": "お子さんが1つ達成したら（ABCを全部覚えた、漢字を10個書けるようになった、最初の小さな物語を読み終えた）、丸の中にスタンプを押す・星シールを貼る・笑顔を描いて、日付を書きましょう。ごほうびそのものより、儀式感が大切です。",
+    "en": "When your child achieves something (knows the whole ABC, can write 10 Chinese characters, finishes a first little story), stamp the circle, add a star sticker or draw a smiley, and write the date. The ritual matters more than the reward itself."
+  },
+  "不会。全部在浏览器里生成，不上传服务器。打印时请选「实际大小 / 100%」。": {
+    "zh": "不会。全部在浏览器里生成，不上传服务器。打印时请选「实际大小 / 100%」。",
+    "ja": "されません。すべてブラウザの中で生成され、サーバーには送られません。印刷時は「実際のサイズ / 100%」を選んでください。",
+    "en": "No. Everything is generated in your browser and never uploaded. Print at “actual size / 100%”."
+  },
+  "幼儿涂色画": {
+    "zh": "幼儿涂色画",
+    "ja": "幼児の塗り絵",
+    "en": "Coloring Pages for Toddlers"
+  },
+  "塗り絵 / Coloring Pages": {
+    "zh": "涂色画 / Coloring Pages",
+    "ja": "塗り絵 / Coloring Pages",
+    "en": "Coloring Pages / 塗り絵"
+  },
+  "为 2–5 岁幼儿设计的大轮廓粗线稿，区域大、好涂、不容易涂出界。选一张打印，或整套一次打印装订成涂色册。线稿均为本站原创绘制。": {
+    "zh": "为 2–5 岁幼儿设计的大轮廓粗线稿，区域大、好涂、不容易涂出界。选一张打印，或整套一次打印装订成涂色册。线稿均为本站原创绘制。",
+    "ja": "2〜5歳向けにデザインした、大きな輪郭と太い線の塗り絵です。塗る範囲が広く、はみ出しにくいのが特長。1枚選んで印刷しても、全て印刷して塗り絵ブックに綴じてもOK。線画はすべて当サイトのオリジナルです。",
+    "en": "Bold outlines and big areas designed for ages 2–5 — easy to color and hard to go outside the lines. Print one page, or print the whole set and bind it into a coloring book. All line art is original to this site."
+  },
+  "选择图案": {
+    "zh": "选择图案",
+    "ja": "絵柄を選ぶ",
+    "en": "Choose a picture"
+  },
+  "印名字栏": {
+    "zh": "印名字栏",
+    "ja": "名前欄を印刷",
+    "en": "Print name line"
+  },
+  "涂色对幼儿有什么好处": {
+    "zh": "涂色对幼儿有什么好处",
+    "ja": "塗り絵が幼児に良い理由",
+    "en": "Why coloring is good for young children"
+  },
+  "涂色练习手部小肌肉和手眼协调，是握笔写字的前置训练；大区域、粗轮廓的设计让低龄孩子容易获得「涂满了」的成就感。建议用粗蜡笔或可水洗彩笔，纸张选稍厚的（100g 以上）不容易透色。": {
+    "zh": "涂色练习手部小肌肉和手眼协调，是握笔写字的前置训练；大区域、粗轮廓的设计让低龄孩子容易获得「涂满了」的成就感。建议用粗蜡笔或可水洗彩笔，纸张选稍厚的（100g 以上）不容易透色。",
+    "ja": "塗り絵は手の小さな筋肉と手と目の協調を鍛え、鉛筆を持って書く前の準備になります。広い範囲と太い輪郭のデザインで、小さな子でも「塗り終わった」という達成感を得やすくなっています。太いクレヨンや水で落とせるペンがおすすめで、紙は少し厚め（100g以上）だと裏写りしにくくなります。",
+    "en": "Coloring exercises the small hand muscles and hand–eye coordination — a stepping stone to holding a pencil and writing. Big areas and bold outlines let young children easily feel the satisfaction of “I filled it in”. Thick crayons or washable markers work best, on slightly thicker paper (100 gsm or more) so colors don't bleed through."
+  },
+  "可以整套打印吗？": {
+    "zh": "可以整套打印吗？",
+    "ja": "全て印刷できますか？",
+    "en": "Can I print the whole set?"
+  },
+  "图案选「全部」即可，每张一页。打印后用订书机装订就是一本涂色册。": {
+    "zh": "图案选「全部」即可，每张一页。打印后用订书机装订就是一本涂色册。",
+    "ja": "絵柄で「全部」を選べば、1枚につき1ページで印刷できます。印刷後にホッチキスで綴じれば塗り絵ブックになります。",
+    "en": "Choose “All” for the picture and each one prints on its own page. Staple them together and you have a coloring book."
+  },
+  "可以在幼儿园/教室里用吗？": {
+    "zh": "可以在幼儿园/教室里用吗？",
+    "ja": "幼稚園や教室で使えますか？",
+    "en": "Can I use these in a kindergarten or classroom?"
+  },
+  "可以，家庭和教室使用都免费。请不要把线稿打包转售。": {
+    "zh": "可以，家庭和教室使用都免费。请不要把线稿打包转售。",
+    "ja": "できます。家庭でも教室でも無料です。線画をまとめて転売することはお控えください。",
+    "en": "Yes — free for both home and classroom use. Please don't bundle and resell the line art."
+  },
+  "会有更多图案吗？": {
+    "zh": "会有更多图案吗？",
+    "ja": "絵柄は増えますか？",
+    "en": "Will there be more pictures?"
+  },
+  "会，季节主题（圣诞、万圣节、樱花）和交通工具、动物系列都在开发计划中。": {
+    "zh": "会，季节主题（圣诞、万圣节、樱花）和交通工具、动物系列都在开发计划中。",
+    "ja": "はい。季節テーマ（クリスマス、ハロウィン、桜）や乗り物、動物シリーズを開発計画に入れています。",
+    "en": "Yes — seasonal themes (Christmas, Halloween, cherry blossoms) plus vehicle and animal series are in the development plan."
+  },
+  "识字闪卡生成器": {
+    "zh": "识字闪卡生成器",
+    "ja": "文字フラッシュカード生成ツール",
+    "en": "Flashcard Maker for Early Readers"
+  },
+  "选一套预设或自己输入内容，打印后沿虚线裁开就是闪卡。建议用稍厚的纸（120g 以上）或打印后过塑，更耐用。": {
+    "zh": "选一套预设或自己输入内容，打印后沿虚线裁开就是闪卡。建议用稍厚的纸（120g 以上）或打印后过塑，更耐用。",
+    "ja": "プリセットを選ぶか自分で内容を入力し、印刷して点線に沿って切ればフラッシュカードの完成です。少し厚めの紙（120g以上）を使うか、印刷後にラミネートすると長持ちします。",
+    "en": "Pick a preset or type your own content, print, and cut along the dashed lines to make flashcards. Slightly thicker paper (120 gsm or more), or laminating after printing, makes them last longer."
+  },
+  "卡片类型": {
+    "zh": "卡片类型",
+    "ja": "カードの種類",
+    "en": "Card type"
+  },
+  "ABC 字母卡（单词+图）": {
+    "zh": "ABC 字母卡（单词+图）",
+    "ja": "ABCカード（単語＋絵）",
+    "en": "ABC letter cards (word + picture)"
+  },
+  "数字卡 1–20": {
+    "zh": "数字卡 1–20",
+    "ja": "数字カード 1〜20",
+    "en": "Number cards 1–20"
+  },
+  "拼音声母韵母卡": {
+    "zh": "拼音声母韵母卡",
+    "ja": "ピンイン声母・韻母カード",
+    "en": "Pinyin initial & final cards"
+  },
+  "あいうえお カード": {
+    "zh": "あいうえお 假名卡",
+    "ja": "あいうえお カード",
+    "en": "Hiragana (aiueo) cards"
+  },
+  "自定义（正面|背面）": {
+    "zh": "自定义（正面|背面）",
+    "ja": "カスタム（表|裏）",
+    "en": "Custom (front|back)"
+  },
+  "每页张数": {
+    "zh": "每页张数",
+    "ja": "1ページの枚数",
+    "en": "Cards per page"
+  },
+  "4 张（大卡）": {
+    "zh": "4 张（大卡）",
+    "ja": "4枚（大きなカード）",
+    "en": "4 cards (large)"
+  },
+  "6 张": {
+    "zh": "6 张",
+    "ja": "6枚",
+    "en": "6 cards"
+  },
+  "8 张": {
+    "zh": "8 张",
+    "ja": "8枚",
+    "en": "8 cards"
+  },
+  "12 张（小卡）": {
+    "zh": "12 张（小卡）",
+    "ja": "12枚（小さなカード）",
+    "en": "12 cards (small)"
+  },
+  "自定义内容（每行一张：正面|背面，背面可空）": {
+    "zh": "自定义内容（每行一张：正面|背面，背面可空）",
+    "ja": "カスタム内容（1行に1枚：表|裏、裏は空でもOK）",
+    "en": "Custom content (one card per line: front|back; the back may be left empty)"
+  },
+  "猫|cat 🐱\n狗|dog 🐶\n苹果|apple 🍎": {
+    "zh": "猫|cat 🐱\n狗|dog 🐶\n苹果|apple 🍎",
+    "ja": "猫|cat 🐱\n犬|dog 🐶\nりんご|apple 🍎",
+    "en": "cat|猫 🐱\ndog|狗 🐶\napple|苹果 🍎"
+  },
+  "闪卡怎么用效果好": {
+    "zh": "闪卡怎么用效果好",
+    "ja": "フラッシュカードの効果的な使い方",
+    "en": "How to use flashcards well"
+  },
+  "幼儿识字闪卡重在「短时、高频、游戏化」：每次 3–5 分钟，先从孩子认识的图开始（比如 ABC 卡先认图再认字母），答对就夸、答错直接告诉答案不纠缠。把卡片藏起来找、配对、排顺序，比坐着认读更有效。": {
+    "zh": "幼儿识字闪卡重在「短时、高频、游戏化」：每次 3–5 分钟，先从孩子认识的图开始（比如 ABC 卡先认图再认字母），答对就夸、答错直接告诉答案不纠缠。把卡片藏起来找、配对、排顺序，比坐着认读更有效。",
+    "ja": "幼児向け文字フラッシュカードのポイントは「短く、頻繁に、ゲーム感覚で」。1回3〜5分、まずは子どもが知っている絵から始め（ABCカードなら絵を覚えてから文字へ）、正解したら褒め、間違えたら答えをそのまま教えて引きずらないこと。カードを隠して探す、ペアを合わせる、順番に並べるなど、座って読むより遊びながらのほうが効果的です。",
+    "en": "Early-literacy flashcards work best short, often, and as a game: 3–5 minutes at a time, starting from pictures your child already knows (with ABC cards, the picture first, then the letter). Praise correct answers; for wrong ones, just give the answer and move on. Hiding cards to find, matching pairs, and putting them in order all beat sitting still and reading aloud."
+  },
+  "双面打印对齐吗？": {
+    "zh": "双面打印对齐吗？",
+    "ja": "両面印刷で位置は合いますか？",
+    "en": "Does double-sided printing line up?"
+  },
+  "当前版本是单面版式（正面大字、背面内容印在卡片下方），裁开后折叠或贴在硬卡纸上即可。双面镜像对齐版在开发计划中。": {
+    "zh": "当前版本是单面版式（正面大字、背面内容印在卡片下方），裁开后折叠或贴在硬卡纸上即可。双面镜像对齐版在开发计划中。",
+    "ja": "現在の版は片面レイアウトです（表の大きな文字と、裏の内容をカードの下部に印刷）。切った後に折るか、厚紙に貼ってください。両面ミラー位置合わせ版は開発計画中です。",
+    "en": "The current version uses a single-sided layout (big front text, with the back content printed below it on the card). Cut them out, then fold or glue onto card stock. A double-sided mirror-aligned version is in the development plan."
+  },
+  "可以做自己的单词卡吗？": {
+    "zh": "可以做自己的单词卡吗？",
+    "ja": "自分の単語カードを作れますか？",
+    "en": "Can I make my own word cards?"
+  },
+  "选「自定义」，每行写「正面|背面」，例如「apple|苹果 🍎」。做 JLPT 单词卡、汉字卡、九九乘法卡都可以。": {
+    "zh": "选「自定义」，每行写「正面|背面」，例如「apple|苹果 🍎」。做 JLPT 单词卡、汉字卡、九九乘法卡都可以。",
+    "ja": "「カスタム」を選び、1行に「表|裏」と書いてください。例：「apple|りんご 🍎」。JLPT単語カード、漢字カード、九九カードなども作れます。",
+    "en": "Choose “Custom” and write one “front|back” per line, for example “apple|苹果 🍎”. JLPT word cards, kanji/hanzi cards and times-table cards all work."
+  },
+  "卡片大小怎么选？": {
+    "zh": "卡片大小怎么选？",
+    "ja": "カードの大きさはどう選べばよいですか？",
+    "en": "How do I choose the card size?"
+  },
+  "2–3 岁用每页 4 张的大卡，好抓握；4 岁以上 8 张；做单词卡随身带用 12 张小卡。": {
+    "zh": "2–3 岁用每页 4 张的大卡，好抓握；4 岁以上 8 张；做单词卡随身带用 12 张小卡。",
+    "ja": "2〜3歳には1ページ4枚の大きなカードが持ちやすくておすすめ。4歳以上は8枚、持ち歩く単語カードには12枚の小さなカードが便利です。",
+    "en": "For ages 2–3, the large 4-per-page cards are easy to hold; age 4 and up can use 8 per page; for word cards to carry around, the small 12-per-page size works well."
+  }
+}
