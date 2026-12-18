@@ -5,9 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ひらがな・カタカナ練習プリント無料｜幼児3歳・4歳・5歳 なぞり書き 50音 全46字 年長〜小学1年生 A4印刷</title>
 <meta name="description" content="ひらがな・カタカナのなぞり書きプリントを無料で作成・印刷。五十音表から選ぶか名前を自由入力、お手本→うすい字→空白マス、十字補助線つき、縦書き・横書き対応。日语假名练习纸生成器。Hiragana &amp; katakana tracing worksheets, all 46 kana, free printable PDF.">
-<link rel="stylesheet" href="assets/style.css?v=20261218h">
+<link rel="canonical" href="https://it-chen.github.io/printable-tools/japanese.html">
+<meta property="og:title" content="ひらがな・カタカナ練習プリント無料｜幼児3歳・4歳・5歳 なぞり書き 50音 全46字 年長〜小学1年生 A4印刷">
+<meta property="og:description" content="ひらがな・カタカナのなぞり書きプリントを無料で作成・印刷。五十音表から選ぶか名前を自由入力、お手本→うすい字→空白マス、十字補助線つき、縦書き・横書き対応。日语假名练习纸生成器。Hiragana &amp; katakana tracing worksheets, all 46 kana, free printable PDF.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://it-chen.github.io/printable-tools/japanese.html">
+<meta name="theme-color" content="#FAF7F0">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="assets/style.css?v=20261219a">
 </head>
 <body>
+<a class="skip-link" href="#main">跳到主要内容</a>
 <header class="site no-print"><div class="wrap">
   <a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true">印</span><span data-i18n="siteName">Little Paper World</span></a>
   <nav class="main">
@@ -51,7 +59,7 @@
   </div>
 </div></header>
 
-<div class="wrap"><main class="tool">
+<div class="wrap"><main id="main" class="tool">
   <p class="crumb no-print"><a href="index.html">Little Paper World</a><span aria-hidden="true">／</span><span data-i18n="grpWrite">写字练习</span></p>
   <h1 class="no-print">あ ひらがな・カタカナ練習プリント（全46字）</h1>
   <p class="lede no-print">五十音の行を選ぶか、お子さんの名前などを自由入力してください。1字ごとに「お手本 → うすい字（なぞり書き）→ 空白マス」の順に並びます。十字の補助線つきで、マスの大きさはmm単位で調整できます。</p>
@@ -111,38 +119,84 @@
   </span>
 </div></footer>
 
-<script src="assets/app.js?v=20261218h"></script>
+<script src="assets/app.js?v=20261219a"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
+  function ci(v, min, max, def) { return PT.clampInt ? PT.clampInt(v, min, max, def) : (function (n) { return isNaN(n) ? def : Math.min(max, Math.max(min, n)); })(parseInt(v, 10)); }
+  function num(id, min, max, def) { var el = $(id), v = ci(el.value, min, max, def); if (el.value.trim() !== "" && parseInt(el.value, 10) !== v) el.value = v; return v; }
+  function db(fn) { return PT.debounce ? PT.debounce(fn, 150) : (function () { var t; return function () { var s = this, a = arguments; clearTimeout(t); t = setTimeout(function () { fn.apply(s, a); }, 150); }; })(); }
   var PRESETS = {
     "hira-basic": "あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをん",
     "kata-basic": "アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン",
     "hira-daku": "がぎぐげござじずぜぞだぢづでどばびぶべぼぱぴぷぺぽゃゅょっ"
   };
   function render() {
-    var size = parseInt($("size").value, 10);
-    var traces = Math.max(0, parseInt($("traces").value, 10) || 0);
-    var blanks = Math.max(0, parseInt($("blanks").value, 10) || 0);
+    var size = ci($("size").value, 14, 34, 22);
+    var traces = num("traces", 0, 8, 2);
+    var blanks = num("blanks", 0, 8, 3);
     $("sizeVal").textContent = size;
     var preset = $("preset").value;
-    var text = preset === "custom" ? $("customText").value.replace(/\s/g, "") : PRESETS[preset];
-    var chars = Array.from(text || "あ");
+    $("customText").disabled = preset !== "custom";
+    var text = preset === "custom" ? $("customText").value.slice(0, 40).replace(/\s/g, "") : PRESETS[preset];
+    var chars = Array.from(text || "");
     var head = "";
     if ($("showHead").checked) {
       head = '<div class="sheet-head"><span>' + PT.t("name") + '：<span class="fill"></span></span>' +
         '<span>' + PT.t("date") + '：<span class="fill"></span></span></div>';
     }
-    var body = chars.map(function (ch) {
-      var row = '<div class="cell-row">' + PT.cell("cross", size, ch, 1);
-      for (var i = 0; i < traces; i++) row += PT.cell("cross", size, ch, 0.28);
-      for (var j = 0; j < blanks; j++) row += PT.cell("cross", size, "", 1);
-      return row + "</div>";
-    }).join("");
-    $("sheet").innerHTML = head + '<div class="jp-sheet' + ($("vertical").checked ? " vertical" : "") + '">' + body + "</div>";
+    var perRow = 1 + traces + blanks;
+    if ($("vertical").checked) {
+      /* Vertical: columns of perRow cells, <=7 columns per page, and shrink
+         the cell if needed so a column (height) and 7 columns (width,
+         incl. 4mm gaps) both fit one A4 page (190 x ~255mm usable). */
+      var eff = Math.min(size, Math.floor(255 / perRow), Math.floor((190 + 4) / 7) - 4);
+      eff = Math.max(10, eff);
+      var colsPerPage = Math.max(1, Math.min(7, Math.floor((190 + 4) / (eff + 4))));
+      var cols = chars.length ? chars.map(function (ch) {
+        var col = '<div class="cell-row">' + PT.cell("cross", eff, ch, 1);
+        for (var i = 0; i < traces; i++) col += PT.cell("cross", eff, ch, 0.28);
+        for (var j = 0; j < blanks; j++) col += PT.cell("cross", eff, "", 1);
+        return col + "</div>";
+      }) : [0,1,2,3,4,5,6].map(function () {
+        var col = '<div class="cell-row">';
+        var n = Math.max(1, Math.floor(255 / eff));
+        for (var i = 0; i < n; i++) col += PT.cell("cross", eff, "", 1);
+        return col + "</div>";
+      });
+      var pages = [];
+      for (var p = 0; p < cols.length; p += colsPerPage) {
+        var last = p + colsPerPage >= cols.length;
+        pages.push('<div class="jp-sheet vertical" style="page-break-after:' +
+          (last ? "auto" : "always") + '">' + cols.slice(p, p + colsPerPage).join("") + "</div>");
+      }
+      $("sheet").innerHTML = head + pages.join("");
+      return;
+    }
+    /* Horizontal: shrink cell so 1+traces+blanks never wraps (190mm). */
+    var effH = chars.length ? Math.max(10, Math.min(size, Math.floor(190 / perRow))) : size;
+    var body;
+    if (!chars.length) { /* blank template */
+      var colsB = Math.max(1, Math.floor(190 / size));
+      var rowsB = Math.max(1, Math.floor(260 / (size + 3)));
+      body = "";
+      for (var r = 0; r < rowsB; r++) {
+        body += '<div class="cell-row">';
+        for (var c = 0; c < colsB; c++) body += PT.cell("cross", size, "", 1);
+        body += "</div>";
+      }
+    } else {
+      body = chars.map(function (ch) {
+        var row = '<div class="cell-row">' + PT.cell("cross", effH, ch, 1);
+        for (var i = 0; i < traces; i++) row += PT.cell("cross", effH, ch, 0.28);
+        for (var j = 0; j < blanks; j++) row += PT.cell("cross", effH, "", 1);
+        return row + "</div>";
+      }).join("");
+    }
+    $("sheet").innerHTML = head + '<div class="jp-sheet">' + body + "</div>";
   }
   ["preset","customText","size","traces","blanks","vertical","showHead"].forEach(function (id) {
-    $(id).addEventListener("input", render); $(id).addEventListener("change", render);
+    $(id).addEventListener("input", render);
   });
   document.addEventListener("pt-lang-change", render);
   $("printBtn").addEventListener("click", function () { PT.printSheet("A4", "portrait"); });

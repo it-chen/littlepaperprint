@@ -5,9 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>田字格打印模板免费下载｜空白田字格生字簿・米字格 汉字描红字帖生成器 A4 PDF</title>
 <meta name="description" content="免费在线生成田字格练字纸：输入汉字或生字词表，自动排成范字+描红+空格临写，田字格/米字格/回宫格/方格可选，格子大小按毫米精确调整，A4打印，保存PDF免费下载。输入框清空即生成空白田字格生字簿模板。适合一年级生字练习、幼小衔接练字。Chinese character tianzige practice sheet generator.">
-<link rel="stylesheet" href="assets/style.css?v=20261218h">
+<link rel="canonical" href="https://it-chen.github.io/printable-tools/tianzige.html">
+<meta property="og:title" content="田字格打印模板免费下载｜空白田字格生字簿・米字格 汉字描红字帖生成器 A4 PDF">
+<meta property="og:description" content="免费在线生成田字格练字纸：输入汉字或生字词表，自动排成范字+描红+空格临写，田字格/米字格/回宫格/方格可选，格子大小按毫米精确调整，A4打印，保存PDF免费下载。输入框清空即生成空白田字格生字簿模板。适合一年级生字练习、幼小衔接练字。Chinese character tianzige practice sheet generator.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://it-chen.github.io/printable-tools/tianzige.html">
+<meta name="theme-color" content="#FAF7F0">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="assets/style.css?v=20261219a">
 </head>
 <body>
+<a class="skip-link" href="#main">跳到主要内容</a>
 <header class="site no-print"><div class="wrap">
   <a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true">印</span><span data-i18n="siteName">Little Paper World</span></a>
   <nav class="main">
@@ -51,7 +59,7 @@
   </div>
 </div></header>
 
-<div class="wrap"><main class="tool">
+<div class="wrap"><main id="main" class="tool">
   <p class="crumb no-print"><a href="index.html">Little Paper World</a><span aria-hidden="true">／</span><span data-i18n="grpWrite">写字练习</span></p>
   <h1 class="no-print">田 田字格打印模板（免费生成）</h1>
   <p class="lede no-print">输入要练的汉字（孩子的姓名、本周生字、古诗都可以），每个字自动排成「范字 → 浅色描红 → 空格临写」。格子大小按毫米设定，打印出来用尺子量就是设定的尺寸。</p>
@@ -59,7 +67,7 @@
   <section class="panel no-print" data-font-picker>
     <div class="controls">
       <label class="field wide">练字内容（空格和标点会被忽略）
-        <textarea id="text">永和九年岁在癸丑</textarea></label>
+        <textarea id="text" maxlength="500">永和九年岁在癸丑</textarea></label>
       <label class="field">格子类型<select id="gridType">
         <option value="tian">田字格</option><option value="mi">米字格</option>
         <option value="hui">回宫格</option><option value="fang">方格</option>
@@ -111,29 +119,34 @@
   </span>
 </div></footer>
 
-<script src="assets/app.js?v=20261218h"></script>
+<script src="assets/app.js?v=20261219a"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
+  function ci(v, min, max, def) { return PT.clampInt ? PT.clampInt(v, min, max, def) : (function (n) { return isNaN(n) ? def : Math.min(max, Math.max(min, n)); })(parseInt(v, 10)); }
+  function num(id, min, max, def) { var el = $(id), v = ci(el.value, min, max, def); if (el.value.trim() !== "" && parseInt(el.value, 10) !== v) el.value = v; return v; }
+  function db(fn) { return PT.debounce ? PT.debounce(fn, 150) : (function () { var t; return function () { var s = this, a = arguments; clearTimeout(t); t = setTimeout(function () { fn.apply(s, a); }, 150); }; })(); }
   function render() {
     var type = $("gridType").value;
-    var size = parseInt($("size").value, 10);
-    var opacity = parseInt($("opacity").value, 10) / 100;
-    var repeats = Math.max(0, parseInt($("repeats").value, 10) || 0);
-    var blanks = Math.max(0, parseInt($("blanks").value, 10) || 0);
+    var size = ci($("size").value, 12, 32, 20);
+    var opacity = ci($("opacity").value, 8, 60, 25) / 100;
+    var repeats = num("repeats", 0, 12, 4);
+    var blanks = num("blanks", 0, 12, 3);
     $("sizeVal").textContent = size;
     $("opVal").textContent = Math.round(opacity * 100);
-    var chars = Array.from($("text").value.replace(/[\s，。、；：？！·…—「」『』（）()《》〈〉""'']/g, ""));
+    var chars = Array.from($("text").value.slice(0, 500).replace(/[\s，。、；：？！·…—「」『』（）()《》〈〉""'']/g, ""));
     var html = "";
     if ($("showHead").checked) {
       html += '<div class="sheet-head"><span>' + PT.t("name") + '：<span class="fill"></span></span>' +
         '<span>' + PT.t("className") + '：<span class="fill"></span></span>' +
         '<span>' + PT.t("date") + '：<span class="fill"></span></span></div>';
     }
-    if (!chars.length) { /* blank template */
-      for (var r = 0; r < 8; r++) {
+    if (!chars.length) { /* blank template sized to one A4 page (190mm wide) */
+      var cols = Math.max(1, Math.floor(190 / size));
+      var rows = Math.max(1, Math.floor(260 / (size + 3)));
+      for (var r = 0; r < rows; r++) {
         html += '<div class="cell-row">';
-        for (var c = 0; c < 10; c++) html += PT.cell(type, size, "", 1);
+        for (var c = 0; c < cols; c++) html += PT.cell(type, size, "", 1);
         html += "</div>";
       }
       $("sheet").innerHTML = html;
@@ -148,9 +161,11 @@
     });
     $("sheet").innerHTML = html;
   }
-  ["text","gridType","size","opacity","repeats","blanks","showHead"].forEach(function (id) {
-    $(id).addEventListener("input", render); $(id).addEventListener("change", render);
+  var renderDb = db(render);
+  ["gridType","size","opacity","repeats","blanks","showHead"].forEach(function (id) {
+    $(id).addEventListener("input", render);
   });
+  $("text").addEventListener("input", renderDb);
   document.addEventListener("pt-lang-change", render);
   $("printBtn").addEventListener("click", function () { PT.printSheet("A4", "portrait"); });
   PT.onReady(render);

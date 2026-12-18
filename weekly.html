@@ -5,7 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>每周练习包・儿童主题打印包 Weekly Printable Pack for Kids 週間プリント 無料</title>
 <meta name="description" content="Weekly Print Club 每周主题练习包，首期主题 Animals 动物：同一主题三语练习——英文单词四线描红（cat/dog/rabbit）、中文汉字田字格描红（猫狗兔鸟鱼）、日语假名十字格描红（ねこ・いぬ・うさぎ）、观察任务单、成果展示卡，免费分页打印。Weekly printable pack for kids, trilingual animal worksheets. 週間プリント・動物テーマのなぞり書きパック無料。">
-<link rel="stylesheet" href="assets/style.css?v=20261218h">
+<link rel="canonical" href="https://it-chen.github.io/printable-tools/weekly.html">
+<meta property="og:title" content="每周练习包・儿童主题打印包 Weekly Printable Pack for Kids 週間プリント 無料">
+<meta property="og:description" content="Weekly Print Club 每周主题练习包，首期主题 Animals 动物：同一主题三语练习——英文单词四线描红（cat/dog/rabbit）、中文汉字田字格描红（猫狗兔鸟鱼）、日语假名十字格描红（ねこ・いぬ・うさぎ）、观察任务单、成果展示卡，免费分页打印。Weekly printable pack for kids, trilingual animal worksheets. 週間プリント・動物テーマのなぞり書きパック無料。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://it-chen.github.io/printable-tools/weekly.html">
+<meta name="theme-color" content="#FAF7F0">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="assets/style.css?v=20261219a">
 <style>
   .pp-page{page-break-after:always;padding-bottom:4mm}
   .pp-page:last-child{page-break-after:auto}
@@ -30,6 +37,7 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">跳到主要内容</a>
 <header class="site no-print"><div class="wrap">
   <a class="logo" href="index.html"><span class="logo-mark">印</span>Little Paper World</a>
   <nav class="main">
@@ -73,7 +81,7 @@
   </div>
 </div></header>
 
-<div class="wrap"><main class="tool">
+<div class="wrap"><main id="main" class="tool">
   <p class="crumb no-print"><a href="index.html">Little Paper World</a><span aria-hidden="true">／</span><span data-i18n="grpPacks">主题包</span></p>
   <h1 class="no-print">Weekly Print Club 每周主题练习包</h1>
   <p class="lede no-print">不用自己想这周练什么：一个主题、三语同练。首期主题「Animals 动物」共 5 页——英文单词四线描红、中文汉字田字格描红、日语假名十字格描红、观察任务单、成果展示卡。输入孩子名字，整包打印。</p>
@@ -124,7 +132,7 @@
   </span>
 </div></footer>
 
-<script src="assets/app.js?v=20261218h"></script>
+<script src="assets/app.js?v=20261219a"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -151,7 +159,9 @@
 
   function eline(text, opacity) {
     var h = 21, third = h / 3;
-    var html = '<div class="eline" style="height:' + h + 'mm">';
+    /* .pp-word adds 7mm below; 3.5mm here makes the total group gap
+       10.5mm = 1.5 cell heights (cell = h/3 = 7mm). */
+    var html = '<div class="eline" style="height:' + h + 'mm;margin-bottom:3.5mm">';
     html += '<div class="guide" style="top:0"></div>';
     html += '<div class="guide mid" style="top:' + third.toFixed(2) + 'mm"></div>';
     html += '<div class="guide base red" style="top:' + (third * 2).toFixed(2) + 'mm"></div>';
@@ -170,9 +180,11 @@
     return s + "</div>";
   }
 
-  function page(title, sub, body) {
+  function page(title, sub, body, headName) {
     return '<div class="pp-page"><p class="pp-kicker">Weekly Print Club ' + THEME.issue +
-      " · " + THEME.title + '</p><h2 class="pp-title">' + title + '</h2><hr class="pp-rule">' +
+      " · " + THEME.title + "</p>" +
+      (headName ? '<div class="sheet-head"><span>' + headName + "</span></div>" : "") +
+      '<h2 class="pp-title">' + title + '</h2><hr class="pp-rule">' +
       (sub ? '<p class="pp-sub">' + sub + "</p>" : "") + body +
       '<p class="pp-foot">Little Paper World · Weekly Print Club</p></div>';
   }
@@ -188,7 +200,8 @@
         w.zh + " · " + w.ja + "</p>" + eline(w.en + "   " + w.en, 0.35) + "</div>";
     }).join("");
     html += page("English Words — Trace the Animals",
-      "Trace each word on the lines. The red line is where letters sit.", en);
+      "Trace each word on the lines. The red line is where letters sit.", en,
+      name ? PT.esc(name) : PT.t("name") + '：<span class="fill"></span>');
 
     /* 2 Chinese */
     var zh = THEME.words.map(function (w) {
@@ -236,7 +249,7 @@
   }
 
   ["childName", "weekLabel"].forEach(function (id) {
-    $(id).addEventListener("input", render); $(id).addEventListener("change", render);
+    $(id).addEventListener("input", render);
   });
   $("printBtn").addEventListener("click", function () { PT.printSheet("A4", "portrait"); });
   PT.onReady(render);

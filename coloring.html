@@ -5,9 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ぬりえ無料プリント幼児2歳・3歳・4歳｜幼儿涂色画打印大轮廓10種 Toddler Coloring Pages Printable</title>
 <meta name="description" content="免费幼儿涂色画：猫、鱼、汽车、房子、苹果、星星、电车、蝴蝶、恐龙、火箭，大轮廓粗线条适合2-5岁，单张或整套打印。幼児向け塗り絵無料印刷。Free toddler coloring pages.">
-<link rel="stylesheet" href="assets/style.css?v=20261218h">
+<link rel="canonical" href="https://it-chen.github.io/printable-tools/coloring.html">
+<meta property="og:title" content="ぬりえ無料プリント幼児2歳・3歳・4歳｜幼儿涂色画打印大轮廓10種 Toddler Coloring Pages Printable">
+<meta property="og:description" content="免费幼儿涂色画：猫、鱼、汽车、房子、苹果、星星、电车、蝴蝶、恐龙、火箭，大轮廓粗线条适合2-5岁，单张或整套打印。幼児向け塗り絵無料印刷。Free toddler coloring pages.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://it-chen.github.io/printable-tools/coloring.html">
+<meta name="theme-color" content="#FAF7F0">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="assets/style.css?v=20261219a">
 </head>
 <body>
+<a class="skip-link" href="#main">跳到主要内容</a>
 <header class="site no-print"><div class="wrap">
   <a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true">印</span><span data-i18n="siteName">Little Paper World</span></a>
   <nav class="main">
@@ -51,7 +59,7 @@
   </div>
 </div></header>
 
-<div class="wrap"><main class="tool">
+<div class="wrap"><main id="main" class="tool">
   <p class="crumb no-print"><a href="index.html">Little Paper World</a><span aria-hidden="true">／</span><span data-i18n="grpPacks">主题包</span></p>
   <h1 class="no-print">幼儿涂色画 <small style="color:var(--muted);font-size:15px">塗り絵 / Coloring Pages</small></h1>
   <p class="lede no-print">为 2–5 岁幼儿设计的大轮廓粗线稿，区域大、好涂、不容易涂出界。选一张打印，或整套一次打印装订成涂色册。线稿均为本站原创绘制。</p>
@@ -98,13 +106,13 @@
   </span>
 </div></footer>
 
-<script src="assets/app.js?v=20261218h"></script>
+<script src="assets/app.js?v=20261219a"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var S = 'fill="none" stroke="#111" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"';
   var F = 'fill="#fff" stroke="#111" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"';
-  function svg(inner) { return '<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">' + inner + "</svg>"; }
+  function svg(inner) { return '<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">' + inner + "</svg>"; }
 
   var ART = [
     { id: "cat", zh: "小猫", ja: "ねこ", en: "Cat", art: svg(
@@ -192,7 +200,7 @@
     }).join("");
   }
   ["pick", "showName"].forEach(function (id) {
-    $(id).addEventListener("input", render); $(id).addEventListener("change", render);
+    $(id).addEventListener("input", render);
   });
   document.addEventListener("pt-lang-change", render);
   $("printBtn").addEventListener("click", function () { PT.printSheet("A4", "portrait"); });

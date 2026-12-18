@@ -1,11 +1,18 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta name="utf-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>加减法练习题生成器｜10以内・20以内口算题免费打印 附答案 幼小衔接</title>
 <meta name="description" content="免费生成幼儿数学练习纸：10以内、20以内加减法（横式/竖式、附答案页），0-9数字描红大格。每次随机出题不重复，打印即练。Math worksheets for kids printable, addition subtraction within 10/20. 足し算・引き算プリント無料（10まで・20まで）答えつき、幼児・年長・小学1年生。数字なぞり書きも。">
-<link rel="stylesheet" href="assets/style.css?v=20261218h">
+<link rel="canonical" href="https://it-chen.github.io/printable-tools/math.html">
+<meta property="og:title" content="加减法练习题生成器｜10以内・20以内口算题免费打印 附答案 幼小衔接">
+<meta property="og:description" content="免费生成幼儿数学练习纸：10以内、20以内加减法（横式/竖式、附答案页），0-9数字描红大格。每次随机出题不重复，打印即练。Math worksheets for kids printable, addition subtraction within 10/20. 足し算・引き算プリント無料（10まで・20まで）答えつき、幼児・年長・小学1年生。数字なぞり書きも。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://it-chen.github.io/printable-tools/math.html">
+<meta name="theme-color" content="#FAF7F0">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="assets/style.css?v=20261219a">
 <style>
   .math-page{page-break-after:always}
   .math-page:last-child{page-break-after:auto}
@@ -21,6 +28,7 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">跳到主要内容</a>
 <header class="site no-print"><div class="wrap">
   <a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true">印</span><span data-i18n="siteName">Little Paper World</span></a>
   <nav class="main">
@@ -64,7 +72,7 @@
   </div>
 </div></header>
 
-<div class="wrap"><main class="tool">
+<div class="wrap"><main id="main" class="tool">
   <p class="crumb no-print"><a href="index.html">Little Paper World</a><span aria-hidden="true">／</span><span data-i18n="grpLife">生活习惯</span></p>
   <h1 class="no-print">幼儿数学练习纸（加减法・数字描红）</h1>
   <p class="lede no-print">10以内 / 20以内加减法随机出题，横式竖式可选，附答案页方便家长批改；也有0–9数字描红大格。每次点「换一套题」都是新题，免费打印、不用注册。</p>
@@ -137,10 +145,13 @@
   </span>
 </div></footer>
 
-<script src="assets/app.js?v=20261218h"></script>
+<script src="assets/app.js?v=20261219a"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
+  function ci(v, min, max, def) { return PT.clampInt ? PT.clampInt(v, min, max, def) : (function (n) { return isNaN(n) ? def : Math.min(max, Math.max(min, n)); })(parseInt(v, 10)); }
+  function num(id, min, max, def) { var el = $(id), v = ci(el.value, min, max, def); if (el.value.trim() !== "" && parseInt(el.value, 10) !== v) el.value = v; return v; }
+  function db(fn) { return PT.debounce ? PT.debounce(fn, 150) : (function () { var t; return function () { var s = this, a = arguments; clearTimeout(t); t = setTimeout(function () { fn.apply(s, a); }, 150); }; })(); }
 
   /* GEN-START: pure problem generation (unit-tested with node) */
   function genProblems(range, ops, count, rand) {
@@ -192,9 +203,15 @@
 
   function render() {
     var lang = PT.lang(), t = TITLES[lang] || TITLES.en;
-    $("sizeVal").textContent = $("size").value;
-    if ($("mode").value === "trace") {
-      var size = parseInt($("size").value, 10);
+    var trace = $("mode").value === "trace";
+    /* Disable controls that do not apply to the current mode. */
+    ["range", "ops", "count", "format", "answerPage"].forEach(function (id) { $(id).disabled = trace; });
+    $("regenBtn").disabled = trace;
+    $("size").disabled = !trace;
+    var size = ci($("size").value, 14, 30, 20);
+    $("sizeVal").textContent = size;
+    if (trace) {
+      size = Math.min(size, Math.floor(190 / 7)); /* 7 cells/row must not wrap */
       var rows = "0123456789".split("").map(function (d) {
         var row = '<div class="num-row">' + PT.cell("fang", size, d, 1);
         for (var i = 0; i < 2; i++) row += PT.cell("fang", size, d, 0.25);
@@ -218,16 +235,17 @@
   }
 
   function regenerate() {
-    var count = Math.min(60, Math.max(4, parseInt($("count").value, 10) || 20));
+    var count = num("count", 4, 60, 20);
     problems = genProblems(parseInt($("range").value, 10), $("ops").value, count);
     render();
   }
 
   ["mode", "format", "size", "answerPage", "showHead"].forEach(function (id) {
-    $(id).addEventListener("input", render); $(id).addEventListener("change", render);
+    $(id).addEventListener("input", render);
   });
+  var regenDb = db(regenerate);
   ["range", "ops", "count"].forEach(function (id) {
-    $(id).addEventListener("change", regenerate);
+    $(id).addEventListener("input", regenDb);
   });
   $("regenBtn").addEventListener("click", regenerate);
   document.addEventListener("pt-lang-change", render);

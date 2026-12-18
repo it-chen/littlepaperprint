@@ -5,7 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>拼音田字格打印模板免费下载｜一年级看拼音写词语・生字描红 A4 PDF</title>
 <meta name="description" content="免费生成拼音田字格打印模板：一年级常用生字带拼音预设（96字），也可自定义输入「字 拼音」（支持 mao1 数字声调自动转调号），上方拼音格+下方田字格，范字→描红→空格；看拼音写词语模式只显示拼音、汉字格留空。A4打印保存PDF，幼小衔接、一年级语文练习适用。">
-<link rel="stylesheet" href="assets/style.css?v=20261218h">
+<link rel="canonical" href="https://it-chen.github.io/printable-tools/pinyin-tianzige.html">
+<meta property="og:title" content="拼音田字格打印模板免费下载｜一年级看拼音写词语・生字描红 A4 PDF">
+<meta property="og:description" content="免费生成拼音田字格打印模板：一年级常用生字带拼音预设（96字），也可自定义输入「字 拼音」（支持 mao1 数字声调自动转调号），上方拼音格+下方田字格，范字→描红→空格；看拼音写词语模式只显示拼音、汉字格留空。A4打印保存PDF，幼小衔接、一年级语文练习适用。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://it-chen.github.io/printable-tools/pinyin-tianzige.html">
+<meta name="theme-color" content="#FAF7F0">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="assets/style.css?v=20261219a">
 <style>
   .py-unit{display:flex;flex-direction:column;flex:0 0 auto}
   .py-strip{position:relative;border:1px solid #8a94a6;border-bottom:none;box-sizing:border-box;
@@ -16,6 +23,7 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">跳到主要内容</a>
 <header class="site no-print"><div class="wrap">
   <a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true">印</span><span data-i18n="siteName">Little Paper World</span></a>
   <nav class="main">
@@ -59,7 +67,7 @@
   </div>
 </div></header>
 
-<div class="wrap"><main class="tool">
+<div class="wrap"><main id="main" class="tool">
   <p class="crumb no-print"><a href="index.html">Little Paper World</a><span aria-hidden="true">／</span><span data-i18n="grpWrite">写字练习</span></p>
   <h1 class="no-print">拼音田字格打印模板（免费生成）</h1>
   <p class="lede no-print">上方拼音格、下方田字格，一年级生字练习的标准版式。点「一年级常用生字」直接用 96 个带拼音的预设字，或自己输入「字 拼音」——拼音写成 māo 或 mao1 都可以，数字声调会自动转成调号。</p>
@@ -67,7 +75,7 @@
   <section class="panel no-print" data-font-picker>
     <div class="controls">
       <label class="field wide">生字与拼音（每组「字 拼音」，空格或换行分隔，如：猫 mao1 狗 gǒu）
-        <textarea id="text" rows="4"></textarea></label>
+        <textarea id="text" rows="4" maxlength="2000"></textarea></label>
       <label class="field">模式<select id="mode">
         <option value="trace">范字描红（拼音+汉字）</option>
         <option value="write">看拼音写词语（只给拼音）</option>
@@ -120,10 +128,13 @@
   </span>
 </div></footer>
 
-<script src="assets/app.js?v=20261218h"></script>
+<script src="assets/app.js?v=20261219a"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
+  function ci(v, min, max, def) { return PT.clampInt ? PT.clampInt(v, min, max, def) : (function (n) { return isNaN(n) ? def : Math.min(max, Math.max(min, n)); })(parseInt(v, 10)); }
+  function num(id, min, max, def) { var el = $(id), v = ci(el.value, min, max, def); if (el.value.trim() !== "" && parseInt(el.value, 10) !== v) el.value = v; return v; }
+  function db(fn) { return PT.debounce ? PT.debounce(fn, 150) : (function () { var t; return function () { var s = this, a = arguments; clearTimeout(t); t = setTimeout(function () { fn.apply(s, a); }, 150); }; })(); }
 
   /* 一年级常用生字预设（96字，拼音逐字核对，避开多音字） */
   var PRESET = [
@@ -179,24 +190,26 @@
   }
 
   function render() {
-    var size = parseInt($("size").value, 10);
-    var opacity = parseInt($("opacity").value, 10) / 100;
-    var repeats = Math.max(0, parseInt($("repeats").value, 10) || 0);
-    var blanks = Math.max(0, parseInt($("blanks").value, 10) || 0);
+    var size = ci($("size").value, 14, 28, 20);
+    var opacity = ci($("opacity").value, 8, 60, 25) / 100;
+    var repeats = num("repeats", 0, 10, 3);
+    var blanks = num("blanks", 0, 10, 2);
     var mode = $("mode").value;
     $("sizeVal").textContent = size;
     $("opVal").textContent = Math.round(opacity * 100);
-    var pairs = parse($("text").value);
+    var pairs = parse($("text").value.slice(0, 2000)).slice(0, 200);
     var html = "";
     if ($("showHead").checked) {
       html += '<div class="sheet-head"><span>' + PT.t("name") + '：<span class="fill"></span></span>' +
         '<span>' + PT.t("className") + '：<span class="fill"></span></span>' +
         '<span>' + PT.t("date") + '：<span class="fill"></span></span></div>';
     }
-    if (!pairs.length) { /* blank template: rows of empty units */
-      for (var r = 0; r < 6; r++) {
+    if (!pairs.length) { /* blank template sized to one A4 page (190mm wide) */
+      var cols = Math.max(1, Math.floor(190 / size));
+      var rows = Math.max(1, Math.floor(260 / (size * 1.45 + 3)));
+      for (var r = 0; r < rows; r++) {
         html += '<div class="cell-row">';
-        for (var c = 0; c < 8; c++) html += unit(size, "", "", 1);
+        for (var c = 0; c < cols; c++) html += unit(size, "", "", 1);
         html += "</div>";
       }
     } else {
@@ -217,17 +230,30 @@
     $("sheet").innerHTML = html;
   }
 
-  ["text","mode","size","opacity","repeats","blanks","showHead"].forEach(function (id) {
-    $(id).addEventListener("input", render); $(id).addEventListener("change", render);
+  var renderDb = db(render);
+  ["mode","size","opacity","repeats","blanks","showHead"].forEach(function (id) {
+    $(id).addEventListener("input", render);
   });
+  $("text").addEventListener("input", renderDb);
   $("presetBtn").addEventListener("click", function () {
+    var cur = $("text").value.trim();
+    var known = [PRESET.join("\n"), PRESET.slice(0, 12).join("\n")];
+    if (cur && known.indexOf(cur) < 0) {
+      var msg = { zh: "当前内容已被修改，载入预设会覆盖它。确定继续吗？",
+                  ja: "現在の内容は編集されています。プリセットで上書きしますか？",
+                  en: "Your current text has been edited. Replace it with the preset?" }[PT.lang()] ||
+                "Replace your edited text with the preset?";
+      if (!window.confirm(msg)) return;
+    }
     $("text").value = PRESET.join("\n");
     render();
   });
   document.addEventListener("pt-lang-change", render);
   $("printBtn").addEventListener("click", function () { PT.printSheet("A4", "portrait"); });
-  $("text").value = PRESET.slice(0, 12).join("\n");
-  PT.onReady(render);
+  PT.onReady(function () {
+    if (!$("text").value.trim()) $("text").value = PRESET.slice(0, 12).join("\n");
+    render();
+  });
 })();
 </script>
 </body>

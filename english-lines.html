@@ -5,9 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>英文字帖生成器｜四线三格练习纸・空白四线三格 A4打印 PDF 免费</title>
 <meta name="description" content="免费生成英文四线三格练习纸：输入字母、单词或句子，范写+描红+空白行，行高按毫米调整，第三线（基线）可标红，不输入内容即可打印空白四线三格纸，A4打印保存PDF。Free four-line handwriting worksheet generator.">
-<link rel="stylesheet" href="assets/style.css?v=20261218h">
+<link rel="canonical" href="https://it-chen.github.io/printable-tools/english-lines.html">
+<meta property="og:title" content="英文字帖生成器｜四线三格练习纸・空白四线三格 A4打印 PDF 免费">
+<meta property="og:description" content="免费生成英文四线三格练习纸：输入字母、单词或句子，范写+描红+空白行，行高按毫米调整，第三线（基线）可标红，不输入内容即可打印空白四线三格纸，A4打印保存PDF。Free four-line handwriting worksheet generator.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://it-chen.github.io/printable-tools/english-lines.html">
+<meta name="theme-color" content="#FAF7F0">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="assets/style.css?v=20261219a">
 </head>
 <body>
+<a class="skip-link" href="#main">跳到主要内容</a>
 <header class="site no-print"><div class="wrap">
   <a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true">印</span><span data-i18n="siteName">Little Paper World</span></a>
   <nav class="main">
@@ -51,7 +59,7 @@
   </div>
 </div></header>
 
-<div class="wrap"><main class="tool">
+<div class="wrap"><main id="main" class="tool">
   <p class="crumb no-print"><a href="index.html">Little Paper World</a><span aria-hidden="true">／</span><span data-i18n="grpWrite">写字练习</span></p>
   <h1 class="no-print">Aa 英文字帖・四线三格练习纸</h1>
   <p class="lede no-print">每行输入一个练习单元（字母组、单词或句子），自动排成「范写一行 → 描红若干行 → 空白行临写」。留空内容则生成整页空白四线三格纸。</p>
@@ -59,7 +67,7 @@
   <section class="panel no-print" data-font-picker>
     <div class="controls">
       <label class="field wide">练习内容（一行一个）
-        <textarea id="text">Aa Bb Cc Dd
+        <textarea id="text" maxlength="2000">Aa Bb Cc Dd
 apple banana cat dog
 I can write English.</textarea></label>
       <label class="field">行高（四线总高）<span id="hVal">15</span> mm
@@ -109,14 +117,29 @@ I can write English.</textarea></label>
   </span>
 </div></footer>
 
-<script src="assets/app.js?v=20261218h"></script>
+<script src="assets/app.js?v=20261219a"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
-  function lineRow(text, heightMm, opacity, redBase) {
+  function ci(v, min, max, def) { return PT.clampInt ? PT.clampInt(v, min, max, def) : (function (n) { return isNaN(n) ? def : Math.min(max, Math.max(min, n)); })(parseInt(v, 10)); }
+  function num(id, min, max, def) { var el = $(id), v = ci(el.value, min, max, def); if (el.value.trim() !== "" && parseInt(el.value, 10) !== v) el.value = v; return v; }
+  function db(fn) { return PT.debounce ? PT.debounce(fn, 150) : (function () { var t; return function () { var s = this, a = arguments; clearTimeout(t); t = setTimeout(function () { fn.apply(s, a); }, 150); }; })(); }
+  /* Estimate text width (mm) and shrink font so a line never overflows the sheet. */
+  function fitFont(text, fontMm, availMm) {
+    var w = 0;
+    Array.from(text).forEach(function (c) {
+      w += /[iljI.,'’|]/.test(c) ? 0.28 : /[mwMW]/.test(c) ? 0.88 : c === " " ? 0.32 : /[^\x00-\xff]/.test(c) ? 1 : 0.56;
+    });
+    var est = w * fontMm * 1.04;
+    return est > availMm ? Math.max(3.5, fontMm * availMm / est) : fontMm;
+  }
+  function lineRow(text, heightMm, opacity, redBase, last) {
     var third = heightMm / 3;
-    var fontMm = (heightMm * 0.62).toFixed(1);
-    var html = '<div class="eline" style="height:' + heightMm + 'mm">';
+    var fontMm = fitFont(text || "", heightMm * 0.62, 186).toFixed(1);
+    /* Group gap = 1.5 cell heights (0.5 x total height) so each 4-line
+       group reads as a unit; no gap after the last row. */
+    var gap = last ? 0 : (heightMm * 0.5).toFixed(1);
+    var html = '<div class="eline" style="height:' + heightMm + "mm;margin-bottom:" + gap + 'mm">';
     html += '<div class="guide" style="top:0"></div>';
     html += '<div class="guide mid" style="top:' + third.toFixed(2) + 'mm"></div>';
     html += '<div class="guide base' + (redBase ? " red" : "") + '" style="top:' + (third * 2).toFixed(2) + 'mm"></div>';
@@ -130,35 +153,39 @@ I can write English.</textarea></label>
     return html + "</div>";
   }
   function render() {
-    var h = parseInt($("height").value, 10);
-    var opacity = parseInt($("opacity").value, 10) / 100;
-    var copies = Math.max(0, parseInt($("copies").value, 10) || 0);
-    var blanks = Math.max(0, parseInt($("blanks").value, 10) || 0);
+    var h = ci($("height").value, 9, 24, 15);
+    var opacity = ci($("opacity").value, 10, 70, 30) / 100;
+    var copies = num("copies", 0, 8, 2);
+    var blanks = num("blanks", 0, 8, 1);
     var red = $("redBase").checked;
     $("hVal").textContent = h;
     $("opVal").textContent = Math.round(opacity * 100);
-    var lines = $("text").value.split(/\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+    var lines = $("text").value.slice(0, 2000).split(/\n/).map(function (s) { return s.trim(); }).filter(Boolean).slice(0, 60);
     var html = "";
     if ($("showHead").checked) {
       html += '<div class="sheet-head"><span>' + PT.t("name") + '：<span class="fill"></span></span>' +
         '<span>' + PT.t("date") + '：<span class="fill"></span></span></div>';
     }
+    var totalRows = lines.length ? lines.length * (1 + copies + blanks)
+                                 : Math.max(1, blanks + copies + 1);
+    var rowIdx = 0;
+    function row(text, op) { return lineRow(text, h, op, red, ++rowIdx >= totalRows); }
     if (!lines.length) {
-      var n = Math.max(1, blanks + copies + 1);
-      for (var i = 0; i < n; i++) html += lineRow("", h, 1, red);
+      for (var i = 0; i < totalRows; i++) html += row("", 1);
     } else {
       lines.forEach(function (line) {
-        html += lineRow(line, h, 1, red);
-        for (var i = 0; i < copies; i++) html += lineRow(line, h, opacity, red);
-        for (var j = 0; j < blanks; j++) html += lineRow("", h, 1, red);
-        html += '<div style="height:4mm"></div>';
+        html += row(line, 1);
+        for (var i = 0; i < copies; i++) html += row(line, opacity);
+        for (var j = 0; j < blanks; j++) html += row("", 1);
       });
     }
     $("sheet").innerHTML = html;
   }
-  ["text","height","opacity","copies","blanks","redBase","showHead"].forEach(function (id) {
-    $(id).addEventListener("input", render); $(id).addEventListener("change", render);
+  var renderDb = db(render);
+  ["height","opacity","copies","blanks","redBase","showHead"].forEach(function (id) {
+    $(id).addEventListener("input", render);
   });
+  $("text").addEventListener("input", renderDb);
   document.addEventListener("pt-lang-change", render);
   $("printBtn").addEventListener("click", function () { PT.printSheet("A4", "portrait"); });
   PT.onReady(render);

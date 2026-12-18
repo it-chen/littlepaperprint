@@ -5,9 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Name Tracing Worksheet Generator Free Printable｜名前練習プリント作成 無料｜名字描红生成器免费打印</title>
 <meta name="description" content="免费生成姓名描红练习纸：英文名四线三格描红（name tracing worksheet generator, free printable, with blue and red / blue-red-blue lines option 蓝红蓝三色线可选）、中文名田字格描红、日语名ひらがな・漢字なぞり書き（名前 なぞり書き プリント）。输入名字即可，描红深浅、重复行数、A4/Letter 可调，打印或保存 PDF。适合幼儿园、幼小衔接练写自己的名字。">
-<link rel="stylesheet" href="assets/style.css?v=20261218h">
+<link rel="canonical" href="https://it-chen.github.io/printable-tools/name-tracing.html">
+<meta property="og:title" content="Name Tracing Worksheet Generator Free Printable｜名前練習プリント作成 無料｜名字描红生成器免费打印">
+<meta property="og:description" content="免费生成姓名描红练习纸：英文名四线三格描红（name tracing worksheet generator, free printable, with blue and red / blue-red-blue lines option 蓝红蓝三色线可选）、中文名田字格描红、日语名ひらがな・漢字なぞり書き（名前 なぞり書き プリント）。输入名字即可，描红深浅、重复行数、A4/Letter 可调，打印或保存 PDF。适合幼儿园、幼小衔接练写自己的名字。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://it-chen.github.io/printable-tools/name-tracing.html">
+<meta name="theme-color" content="#FAF7F0">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="assets/style.css?v=20261219a">
 </head>
 <body>
+<a class="skip-link" href="#main">跳到主要内容</a>
 <header class="site no-print"><div class="wrap">
   <a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true">印</span><span data-i18n="siteName">Little Paper World</span></a>
   <nav class="main">
@@ -51,16 +59,16 @@
   </div>
 </div></header>
 
-<div class="wrap"><main class="tool">
+<div class="wrap"><main id="main" class="tool">
   <p class="crumb no-print"><a href="index.html">Little Paper World</a><span aria-hidden="true">／</span><span data-i18n="grpWrite">写字练习</span></p>
   <h1 class="no-print">名字描红生成器（姓名描红） <small style="color:var(--muted);font-size:15px">Name Tracing / 名前なぞり書き</small></h1>
   <p class="lede no-print">输入孩子的名字，生成一整页姓名描红练习纸：英文名用四线三格、中文名用田字格、日语名用十字格。范字一行、浅色描红若干行、最后留空白行自己写——入园入学前练写自己的名字，三种语言一页搞定。</p>
 
   <section class="panel no-print" data-font-picker>
-    <div class="mode-toggle" role="tablist" aria-label="Name language">
-      <button type="button" data-mode="en" class="active">English name</button>
-      <button type="button" data-mode="zh">中文姓名</button>
-      <button type="button" data-mode="ja">日本語の名前</button>
+    <div class="mode-toggle" role="group" aria-label="Name language">
+      <button type="button" data-mode="en" class="active" aria-pressed="true">English name</button>
+      <button type="button" data-mode="zh" aria-pressed="false">中文姓名</button>
+      <button type="button" data-mode="ja" aria-pressed="false">日本語の名前</button>
     </div>
     <div class="controls">
       <label class="field wide"><span id="nameLabel">Name / 姓名 / 名前</span>
@@ -122,10 +130,23 @@
   </span>
 </div></footer>
 
-<script src="assets/app.js?v=20261218h"></script>
+<script src="assets/app.js?v=20261219a"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
+  function ci(v, min, max, def) { return PT.clampInt ? PT.clampInt(v, min, max, def) : (function (n) { return isNaN(n) ? def : Math.min(max, Math.max(min, n)); })(parseInt(v, 10)); }
+  function num(id, min, max, def) { var el = $(id), v = ci(el.value, min, max, def); if (el.value.trim() !== "" && parseInt(el.value, 10) !== v) el.value = v; return v; }
+  function db(fn) { return PT.debounce ? PT.debounce(fn, 150) : (function () { var t; return function () { var s = this, a = arguments; clearTimeout(t); t = setTimeout(function () { fn.apply(s, a); }, 150); }; })(); }
+  function setPage(p, o) { if (PT.setPage) PT.setPage(p, o); }
+  /* Estimate text width (mm) and shrink font so a line never overflows the sheet. */
+  function fitFont(text, fontMm, availMm) {
+    var w = 0;
+    Array.from(text).forEach(function (c) {
+      w += /[iljI.,'’|]/.test(c) ? 0.28 : /[mwMW]/.test(c) ? 0.88 : c === " " ? 0.32 : /[^\x00-\xff]/.test(c) ? 1 : 0.56;
+    });
+    var est = w * fontMm * 1.04;
+    return est > availMm ? Math.max(3.5, fontMm * availMm / est) : fontMm;
+  }
   var mode = "en";
   var DEFAULTS = { en: "Emma", zh: "陈小舟", ja: "やまだはな" };
   /* Labels follow the interface language, not the name mode. */
@@ -140,10 +161,11 @@
     $("sizeLabel").textContent = L.size;
   }
 
-  function lineRow(text, heightMm, opacity) {
+  function lineRow(text, heightMm, opacity, last) {
     var third = heightMm / 3;
-    var fontMm = (heightMm * 0.62).toFixed(1);
-    var html = '<div class="eline" style="height:' + heightMm + 'mm">';
+    var fontMm = fitFont(text || "", heightMm * 0.62, 186).toFixed(1);
+    var gap = last ? 0 : (heightMm * 0.5).toFixed(1); /* 1.5 cell heights between groups */
+    var html = '<div class="eline" style="height:' + heightMm + "mm;margin-bottom:" + gap + 'mm">';
     var brb = $("lineColor").value === "blueredblue";
     var cTop = brb ? "#2563eb" : "", cMid = brb ? "#dc2626" : "", cBase = brb ? "#2563eb" : "";
     html += '<div class="guide" style="top:0' + (cTop ? ";border-top-color:" + cTop : "") + '"></div>';
@@ -170,39 +192,47 @@
   }
 
   function render() {
-    var size = parseInt($("size").value, 10);
-    var opacity = parseInt($("opacity").value, 10) / 100;
-    var copies = Math.max(0, parseInt($("copies").value, 10) || 0);
-    var blanks = Math.max(0, parseInt($("blanks").value, 10) || 0);
+    var size = ci($("size").value, 12, 30, 18);
+    var opacity = ci($("opacity").value, 10, 70, 30) / 100;
+    var copies = num("copies", 0, 10, 3);
+    var blanks = num("blanks", 0, 10, 2);
     $("sizeVal").textContent = size;
     $("opVal").textContent = Math.round(opacity * 100);
     $("sheet").className = "sheet" + ($("paper").value === "Letter" ? " letter" : "");
-    var name = $("nameInput").value.trim() || DEFAULTS[mode];
+    setPage($("paper").value, "portrait");
+    var name = $("nameInput").value.slice(0, 24).trim();
     var html = "";
     if ($("showHead").checked) {
-      html += '<div class="sheet-head"><span>' + PT.esc(name) + '</span>' +
+      html += '<div class="sheet-head"><span>' +
+        (name ? PT.esc(name) : PT.t("name") + '：<span class="fill"></span>') + '</span>' +
         '<span>' + PT.t("date") + '：<span class="fill"></span></span></div>';
     }
     var i, j;
     if (mode === "en") {
       var text = name;
-      if ($("repeatAcross").checked) {
+      if (name && $("repeatAcross").checked) {
         var reps = Math.max(1, Math.min(6, Math.floor(26 / Math.max(3, name.length + 2))));
         text = new Array(reps + 1).join(name + "   ").trim();
       }
-      html += lineRow(text, size, 1);
-      for (i = 0; i < copies; i++) html += lineRow(text, size, opacity);
-      for (j = 0; j < blanks; j++) html += lineRow("", size, 1);
+      var totalRows = 1 + copies + blanks, rowIdx = 0;
+      var row = function (t, op) { return lineRow(t, size, op, ++rowIdx >= totalRows); };
+      html += row(text, 1);
+      for (i = 0; i < copies; i++) html += row(text, opacity);
+      for (j = 0; j < blanks; j++) html += row("", 1);
     } else {
       var chars = Array.from(name.replace(/\s+/g, ""));
-      if (!chars.length) chars = Array.from(DEFAULTS[mode]);
       var type = mode === "zh" ? "tian" : "cross";
       if (mode === "ja" && $("reading").value.trim()) {
         html += '<div style="font-size:5mm;color:#444;margin-bottom:2mm">' + PT.esc($("reading").value.trim()) + "</div>";
       }
-      html += cellRow(chars, type, size, 1);
-      for (i = 0; i < copies; i++) html += cellRow(chars, type, size, opacity);
-      for (j = 0; j < blanks; j++) html += blankCellRow(chars.length, type, size);
+      if (!chars.length) { /* blank template */
+        var colsB = Math.max(1, Math.min(8, Math.floor(190 / size)));
+        for (i = 0; i < 1 + copies + blanks; i++) html += blankCellRow(colsB, type, size);
+      } else {
+        html += cellRow(chars, type, size, 1);
+        for (i = 0; i < copies; i++) html += cellRow(chars, type, size, opacity);
+        for (j = 0; j < blanks; j++) html += blankCellRow(chars.length, type, size);
+      }
     }
     $("sheet").innerHTML = html;
   }
@@ -212,9 +242,11 @@
     mode = next;
     var btns = document.querySelectorAll(".mode-toggle button");
     for (var i = 0; i < btns.length; i++) {
-      btns[i].classList.toggle("active", btns[i].getAttribute("data-mode") === mode);
+      var on = btns[i].getAttribute("data-mode") === mode;
+      btns[i].classList.toggle("active", on);
+      btns[i].setAttribute("aria-pressed", on ? "true" : "false");
     }
-    if (!prev || prev === DEFAULTS.en || prev === DEFAULTS.zh || prev === DEFAULTS.ja) {
+    if (prev === DEFAULTS.en || prev === DEFAULTS.zh || prev === DEFAULTS.ja) {
       $("nameInput").value = DEFAULTS[mode];
     }
     refreshLabels();
@@ -229,11 +261,11 @@
     modeBtns[k].addEventListener("click", function () { setMode(this.getAttribute("data-mode")); });
   }
   ["nameInput","reading","size","opacity","copies","blanks","paper","repeatAcross","showHead","lineColor"].forEach(function (id) {
-    $(id).addEventListener("input", render); $(id).addEventListener("change", render);
+    $(id).addEventListener("input", render);
   });
   document.addEventListener("pt-lang-change", function () { refreshLabels(); render(); });
   $("printBtn").addEventListener("click", function () { PT.printSheet($("paper").value, "portrait"); });
-  PT.onReady(function () { setMode("en"); });
+  PT.onReady(function () { var l = PT.lang(); setMode(l === "zh" || l === "ja" ? l : "en"); });
 })();
 </script>
 </body>

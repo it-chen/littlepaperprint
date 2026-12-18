@@ -5,7 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>お支度ボード 無料テンプレート印刷｜朝の支度・夜の支度チェック表 幼児・入園準備</title>
 <meta name="description" content="お支度ボードの無料テンプレートをそのまま印刷。朝の支度（起きる・着替え・朝ごはん・歯みがき・持ち物チェック）と夜の支度を絵つき手順カードで表示、名前入り・手順の自由編集・1週間チェック表にも対応。入園・入学準備に、登録不要・ブラウザで作成。">
-<link rel="stylesheet" href="assets/style.css?v=20261218h">
+<link rel="canonical" href="https://it-chen.github.io/printable-tools/oshitaku.html">
+<meta property="og:title" content="お支度ボード 無料テンプレート印刷｜朝の支度・夜の支度チェック表 幼児・入園準備">
+<meta property="og:description" content="お支度ボードの無料テンプレートをそのまま印刷。朝の支度（起きる・着替え・朝ごはん・歯みがき・持ち物チェック）と夜の支度を絵つき手順カードで表示、名前入り・手順の自由編集・1週間チェック表にも対応。入園・入学準備に、登録不要・ブラウザで作成。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://it-chen.github.io/printable-tools/oshitaku.html">
+<meta name="theme-color" content="#FAF7F0">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="assets/style.css?v=20261219a">
 <style>
   .oshi-title{text-align:center;font-size:24px;font-weight:700;margin:0 0 2mm;color:#111}
   .oshi-sub{text-align:center;font-size:14px;color:#444;margin:0 0 6mm}
@@ -24,6 +31,7 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">跳到主要内容</a>
 <header class="site no-print"><div class="wrap">
   <a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true">印</span><span data-i18n="siteName">Little Paper World</span></a>
   <nav class="main">
@@ -67,7 +75,7 @@
   </div>
 </div></header>
 
-<div class="wrap"><main class="tool">
+<div class="wrap"><main id="main" class="tool">
   <p class="crumb no-print"><a href="index.html">Little Paper World</a><span aria-hidden="true">／</span><span data-i18n="grpLife">生活习惯</span></p>
   <h1 class="no-print">お支度ボード 無料テンプレート｜朝の支度・夜の支度チェック表</h1>
   <p class="lede no-print">「早くして！」を減らす一番の近道は、やることを目に見える順番にすること。朝の支度・夜の支度を絵つきの手順カードにして印刷し、玄関や洗面所に貼るだけ。できたら丸にチェック（シールでもOK）。名前入り・手順は自由に書き換えられます。入園・入学準備にも。</p>
@@ -89,8 +97,9 @@
     </div>
     <div class="controls" style="margin-top:12px">
       <label class="field wide">手順（1行に1つ、順番どおりに。行頭の絵文字は自由に変更できます）
-        <textarea id="steps" rows="8"></textarea></label>
+        <textarea id="steps" rows="8" maxlength="1200"></textarea></label>
     </div>
+    <div class="notice" id="truncNotice" role="status" style="display:none"></div>
     <p class="privacy" data-i18n="privacy"></p>
   </section>
 
@@ -136,10 +145,14 @@
   </span>
 </div></footer>
 
-<script src="assets/app.js?v=20261218h"></script>
+<script src="assets/app.js?v=20261219a"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
+  function ci(v, min, max, def) { return PT.clampInt ? PT.clampInt(v, min, max, def) : (function (n) { return isNaN(n) ? def : Math.min(max, Math.max(min, n)); })(parseInt(v, 10)); }
+  function num(id, min, max, def) { var el = $(id), v = ci(el.value, min, max, def); if (el.value.trim() !== "" && parseInt(el.value, 10) !== v) el.value = v; return v; }
+  function db(fn) { return PT.debounce ? PT.debounce(fn, 150) : (function () { var t; return function () { var s = this, a = arguments; clearTimeout(t); t = setTimeout(function () { fn.apply(s, a); }, 150); }; })(); }
+  function setPage(p, o) { if (PT.setPage) PT.setPage(p, o); }
   var PRESETS = {
     morning: {
       title: "あさの お支度ボード", sub: "じゅんばんに できたら ○に シールをはろう！",
@@ -168,12 +181,31 @@
     return { icon: "⭐", text: line };
   }
 
+  var TRUNC = {
+    zh: "步骤超过 12 行，只显示前 12 行。",
+    ja: "12行を超えているため、最初の12行だけ表示しています。",
+    en: "More than 12 steps — only the first 12 are shown."
+  };
+  var CONFIRM = {
+    zh: "步骤已被修改，切换种类会覆盖它。确定继续吗？",
+    ja: "手順は編集されています。種類を変えると上書きされます。続けますか？",
+    en: "Your steps have been edited. Switching type will replace them. Continue?"
+  };
+  function isPresetText(v) {
+    return Object.keys(PRESETS).some(function (k) { return PRESETS[k].steps.join("\n") === v.trim(); });
+  }
   function render() {
     var mode = $("mode").value, P = PRESETS[mode] || PRESETS.morning;
     var mark = MARKS[$("mark").value] || "○";
-    var steps = $("steps").value.split("\n").map(function (s) { return s.trim(); })
-      .filter(Boolean).slice(0, 12);
-    if (!steps.length) steps = P.steps;
+    setPage("A4", mode === "week" ? "landscape" : "portrait");
+    var allSteps = $("steps").value.slice(0, 1200).split("\n").map(function (s) { return s.trim(); })
+      .filter(Boolean);
+    var steps = allSteps.slice(0, 12);
+    var tn = $("truncNotice");
+    tn.style.display = allSteps.length > 12 ? "block" : "none";
+    tn.textContent = allSteps.length > 12 ? "⚠️ " + (TRUNC[PT.lang()] || TRUNC.en) : "";
+    if (!steps.length) steps = mode === "week" ? ["", "", "", "", "", "", ""]
+                                               : ["", "", "", "", "", "", "", ""]; /* blank template */
     var name = $("childName").value.trim();
     var title = (name ? PT.esc(name) + "の " : "") + P.title;
     var html = '<div class="oshi-title">' + title + '</div>' +
@@ -184,7 +216,7 @@
       WEEK.forEach(function (d) { html += "<th>" + d + "</th>"; });
       html += "</tr>";
       steps.forEach(function (s) {
-        html += '<tr><td class="hname">' + PT.esc(s) + "</td>";
+        html += '<tr><td class="hname" style="white-space:normal;word-break:break-word;max-width:70mm">' + PT.esc(s) + "</td>";
         for (var i = 0; i < 7; i++) {
           html += '<td class="mark" style="width:15mm;height:15mm;font-size:9mm">' + mark + "</td>";
         }
@@ -194,10 +226,10 @@
     } else {
       html += '<div class="oshi-grid">';
       steps.forEach(function (s, i) {
-        var p = splitIcon(s);
+        var p = s ? splitIcon(s) : { icon: "", text: "" };
         html += '<div class="oshi-card"><div class="oshi-num">' + (i + 1) + "</div>" +
           '<div class="oshi-icon">' + PT.esc(p.icon) + "</div>" +
-          '<div class="oshi-text">' + PT.esc(p.text) + "</div>" +
+          '<div class="oshi-text" style="word-break:break-word">' + PT.esc(p.text) + "</div>" +
           '<div class="oshi-check">' + mark + "</div></div>";
       });
       html += "</div>";
@@ -209,19 +241,31 @@
     sheet.innerHTML = html;
   }
 
-  $("mode").addEventListener("change", function () {
+  var prevMode = $("mode").value;
+  $("mode").addEventListener("input", function () {
     var P = PRESETS[$("mode").value];
-    if (P) $("steps").value = P.steps.join("\n");
+    if (P) {
+      var cur = $("steps").value;
+      if (cur.trim() && !isPresetText(cur) &&
+          !window.confirm(CONFIRM[PT.lang()] || CONFIRM.en)) {
+        $("mode").value = prevMode;
+        return;
+      }
+      $("steps").value = P.steps.join("\n");
+    }
+    prevMode = $("mode").value;
     render();
   });
-  ["childName", "mark", "steps"].forEach(function (id) {
-    $(id).addEventListener("input", render); $(id).addEventListener("change", render);
+  var renderDb = db(render);
+  ["childName", "mark"].forEach(function (id) {
+    $(id).addEventListener("input", render);
   });
+  $("steps").addEventListener("input", renderDb);
   $("printBtn").addEventListener("click", function () {
     PT.printSheet("A4", $("mode").value === "week" ? "landscape" : "portrait");
   });
   PT.onReady(function () {
-    $("steps").value = PRESETS.morning.steps.join("\n");
+    if (!$("steps").value.trim()) $("steps").value = PRESETS.morning.steps.join("\n");
     render();
   });
 })();

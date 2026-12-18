@@ -5,9 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alphabet Flashcards Printable Free PDF｜ABC字母卡・拼音卡打印｜あいうえおカード フラッシュカード印刷</title>
 <meta name="description" content="免费生成识字闪卡并打印：ABC字母卡（带单词和图）、数字卡、拼音声母韵母卡、あいうえお卡，也可自定义正反面内容，带裁剪线。Alphabet flashcards printable free PDF, ABC picture cards with cut lines, pinyin cards.">
-<link rel="stylesheet" href="assets/style.css?v=20261218h">
+<link rel="canonical" href="https://it-chen.github.io/printable-tools/flashcards.html">
+<meta property="og:title" content="Alphabet Flashcards Printable Free PDF｜ABC字母卡・拼音卡打印｜あいうえおカード フラッシュカード印刷">
+<meta property="og:description" content="免费生成识字闪卡并打印：ABC字母卡（带单词和图）、数字卡、拼音声母韵母卡、あいうえお卡，也可自定义正反面内容，带裁剪线。Alphabet flashcards printable free PDF, ABC picture cards with cut lines, pinyin cards.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://it-chen.github.io/printable-tools/flashcards.html">
+<meta name="theme-color" content="#FAF7F0">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="assets/style.css?v=20261219a">
 </head>
 <body>
+<a class="skip-link" href="#main">跳到主要内容</a>
 <header class="site no-print"><div class="wrap">
   <a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true">印</span><span data-i18n="siteName">Little Paper World</span></a>
   <nav class="main">
@@ -51,7 +59,7 @@
   </div>
 </div></header>
 
-<div class="wrap"><main class="tool">
+<div class="wrap"><main id="main" class="tool">
   <p class="crumb no-print"><a href="index.html">Little Paper World</a><span aria-hidden="true">／</span><span data-i18n="grpPacks">主题包</span></p>
   <h1 class="no-print">识字闪卡生成器</h1>
   <p class="lede no-print">选一套预设或自己输入内容，打印后沿虚线裁开就是闪卡。建议用稍厚的纸（120g 以上）或打印后过塑，更耐用。</p>
@@ -72,7 +80,7 @@
         <option value="12">12 张（小卡）</option>
       </select></label>
       <label class="field wide">自定义内容（每行一张：正面|背面，背面可空）
-        <textarea id="customText" placeholder="猫|cat 🐱&#10;狗|dog 🐶&#10;苹果|apple 🍎"></textarea></label>
+        <textarea id="customText" maxlength="4000" placeholder="猫|cat 🐱&#10;狗|dog 🐶&#10;苹果|apple 🍎"></textarea></label>
       <button class="btn" id="printBtn" data-i18n="print">打印 / 保存 PDF</button>
     </div>
     <p class="privacy" data-i18n="privacy"></p>
@@ -111,10 +119,13 @@
   </span>
 </div></footer>
 
-<script src="assets/app.js?v=20261218h"></script>
+<script src="assets/app.js?v=20261219a"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
+  function ci(v, min, max, def) { return PT.clampInt ? PT.clampInt(v, min, max, def) : (function (n) { return isNaN(n) ? def : Math.min(max, Math.max(min, n)); })(parseInt(v, 10)); }
+  function num(id, min, max, def) { var el = $(id), v = ci(el.value, min, max, def); if (el.value.trim() !== "" && parseInt(el.value, 10) !== v) el.value = v; return v; }
+  function db(fn) { return PT.debounce ? PT.debounce(fn, 150) : (function () { var t; return function () { var s = this, a = arguments; clearTimeout(t); t = setTimeout(function () { fn.apply(s, a); }, 150); }; })(); }
   var ABC = [
     ["A a","Apple","🍎"],["B b","Banana","🍌"],["C c","Cat","🐱"],["D d","Dog","🐶"],
     ["E e","Elephant","🐘"],["F f","Fish","🐟"],["G g","Grape","🍇"],["H h","Hat","🎩"],
@@ -150,18 +161,24 @@
       return { front: s, emoji: "", back: PINYIN.indexOf(s) < 23 ? "声母" : "韵母" };
     });
     if (p === "aiueo") return AIUEO.map(function (r) { return { front: r[0], emoji: "", back: r[1] + (r[2] ? " · " + r[2] : "") }; });
-    return $("customText").value.split(/\n/).map(function (line) { return line.trim(); }).filter(Boolean)
+    return $("customText").value.slice(0, 4000).split(/\n/).map(function (line) { return line.trim(); }).filter(Boolean)
+      .slice(0, 200)
       .map(function (line) {
         var parts = line.split("|");
-        return { front: (parts[0] || "").trim(), emoji: "", back: (parts[1] || "").trim() };
+        return { front: (parts[0] || "").trim(), emoji: "", back: parts.slice(1).join("|").trim() };
       });
   }
   var LAYOUT = { 4: [2, 2], 6: [2, 3], 8: [2, 4], 12: [3, 4] };
   function render() {
-    var per = parseInt($("perPage").value, 10);
+    $("customText").disabled = $("preset").value !== "custom";
+    var per = ci($("perPage").value, 4, 12, 8);
+    if (!LAYOUT[per]) per = 8;
     var cols = LAYOUT[per][0];
     var list = cards();
-    if (!list.length) list = [{ front: "?", emoji: "", back: "在上方输入内容" }];
+    if (!list.length) {
+      var hint = { zh: "在上方输入内容", ja: "上に内容を入力してください", en: "Type your cards above" }[PT.lang()] || "Type your cards above";
+      list = [{ front: "?", emoji: "", back: hint }];
+    }
     var html = "";
     for (var i = 0; i < list.length; i += per) {
       html += '<div class="fc-page" style="grid-template-columns:repeat(' + cols + ',1fr)">';
@@ -176,9 +193,12 @@
     }
     $("sheet").innerHTML = html;
   }
-  ["preset","perPage","customText"].forEach(function (id) {
-    $(id).addEventListener("input", render); $(id).addEventListener("change", render);
+  var renderDb = db(render);
+  ["preset","perPage"].forEach(function (id) {
+    $(id).addEventListener("input", render);
   });
+  $("customText").addEventListener("input", renderDb);
+  document.addEventListener("pt-lang-change", render);
   $("printBtn").addEventListener("click", function () { PT.printSheet("A4", "portrait"); });
   PT.onReady(render);
 })();

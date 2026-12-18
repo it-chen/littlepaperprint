@@ -1,11 +1,18 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta name="utf-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>儿童奖励表免费打印｜好习惯打卡表・贴纸集点表 Reward Chart &amp; Sticker Chart Printable｜お支度ボード・朝の支度表 無料</title>
 <meta name="description" content="免费定制儿童奖励表、好习惯打卡表、贴纸集点表：刷牙、早睡、读书等习惯自由增减，一周/一月打卡格，星星贴纸或勾选样式，带孩子名字和奖励目标，打印贴墙上。Free printable reward chart, sticker chart and chore chart for kids. お支度ボード・朝の支度表 無料テンプレート、ごほうびシール台紙。">
-<link rel="stylesheet" href="assets/style.css?v=20261218h">
+<link rel="canonical" href="https://it-chen.github.io/printable-tools/habit-chart.html">
+<meta property="og:title" content="儿童奖励表免费打印｜好习惯打卡表・贴纸集点表 Reward Chart &amp; Sticker Chart Printable｜お支度ボード・朝の支度表 無料">
+<meta property="og:description" content="免费定制儿童奖励表、好习惯打卡表、贴纸集点表：刷牙、早睡、读书等习惯自由增减，一周/一月打卡格，星星贴纸或勾选样式，带孩子名字和奖励目标，打印贴墙上。Free printable reward chart, sticker chart and chore chart for kids. お支度ボード・朝の支度表 無料テンプレート、ごほうびシール台紙。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://it-chen.github.io/printable-tools/habit-chart.html">
+<meta name="theme-color" content="#FAF7F0">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="assets/style.css?v=20261219a">
 <style>
   .habit-title{text-align:center;font-size:22px;font-weight:700;margin:0 0 2mm;color:#111}
   .habit-sub{text-align:center;font-size:14px;color:#444;margin:0 0 5mm}
@@ -19,6 +26,7 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">跳到主要内容</a>
 <header class="site no-print"><div class="wrap">
   <a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true">印</span><span data-i18n="siteName">Little Paper World</span></a>
   <nav class="main">
@@ -62,7 +70,7 @@
   </div>
 </div></header>
 
-<div class="wrap"><main class="tool">
+<div class="wrap"><main id="main" class="tool">
   <p class="crumb no-print"><a href="index.html">Little Paper World</a><span aria-hidden="true">／</span><span data-i18n="grpLife">生活习惯</span></p>
   <h1 class="no-print">儿童奖励表・好习惯打卡表（贴纸集点表）</h1>
   <p class="lede no-print">刷牙、早睡、读书、练琴……把想养成的习惯写进去，生成一周或一个月的打卡表，打印贴在墙上。做到一天涂一颗星，集满换奖励——对幼儿比讲道理管用得多。</p>
@@ -90,8 +98,9 @@
     </div>
     <div class="controls" style="margin-top:12px">
       <label class="field wide">习惯清单（一行一个，可自由增减改名；行首可加 emoji 图标）
-        <textarea id="habits" rows="6"></textarea></label>
+        <textarea id="habits" rows="6" maxlength="1200"></textarea></label>
     </div>
+    <div class="notice" id="truncNotice" role="status" style="display:none"></div>
     <p class="privacy" data-i18n="privacy"></p>
   </section>
 
@@ -133,10 +142,14 @@
   </span>
 </div></footer>
 
-<script src="assets/app.js?v=20261218h"></script>
+<script src="assets/app.js?v=20261219a"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
+  function ci(v, min, max, def) { return PT.clampInt ? PT.clampInt(v, min, max, def) : (function (n) { return isNaN(n) ? def : Math.min(max, Math.max(min, n)); })(parseInt(v, 10)); }
+  function num(id, min, max, def) { var el = $(id), v = ci(el.value, min, max, def); if (el.value.trim() !== "" && parseInt(el.value, 10) !== v) el.value = v; return v; }
+  function db(fn) { return PT.debounce ? PT.debounce(fn, 150) : (function () { var t; return function () { var s = this, a = arguments; clearTimeout(t); t = setTimeout(function () { fn.apply(s, a); }, 150); }; })(); }
+  function setPage(p, o) { if (PT.setPage) PT.setPage(p, o); }
   var PRESETS = {
     zh: ["🪥 刷牙", "🌙 早睡", "📚 读书", "🎹 练琴", "🏃 运动", "🧸 收玩具"],
     ja: ["🪥 はみがき", "🌙 早寝", "📚 読書", "🎹 ピアノ練習", "🏃 運動", "🧸 お片付け"],
@@ -149,14 +162,32 @@
   };
   var MARKS = { star: "☆", check: "☐", circle: "○" };
 
+  var TRUNC = {
+    zh: "习惯超过 12 行，只显示前 12 行。",
+    ja: "12行を超えているため、最初の12行だけ表示しています。",
+    en: "More than 12 habits — only the first 12 are shown."
+  };
+  var CONFIRM = {
+    zh: "习惯清单已被修改，载入预设会覆盖它。确定继续吗？",
+    ja: "リストは編集されています。プリセットで上書きしますか？",
+    en: "Your list has been edited. Replace it with the preset?"
+  };
+  function isPresetText(v) {
+    return Object.keys(PRESETS).some(function (k) { return PRESETS[k].join("\n") === v.trim(); });
+  }
   function render() {
     var lang = PT.lang(), L = LABELS[lang] || LABELS.en;
     var month = $("period").value === "month";
     var days = month ? 31 : 7;
     var mark = MARKS[$("mark").value] || "☆";
-    var habits = $("habits").value.split("\n").map(function (s) { return s.trim(); })
-      .filter(Boolean).slice(0, 12);
-    if (!habits.length) habits = PRESETS[lang] || PRESETS.en;
+    setPage("A4", month ? "landscape" : "portrait");
+    var allHabits = $("habits").value.slice(0, 1200).split("\n").map(function (s) { return s.trim(); })
+      .filter(Boolean);
+    var habits = allHabits.slice(0, 12);
+    var tn = $("truncNotice");
+    tn.style.display = allHabits.length > 12 ? "block" : "none";
+    tn.textContent = allHabits.length > 12 ? "⚠️ " + (TRUNC[lang] || TRUNC.en) : "";
+    if (!habits.length) habits = ["", "", "", "", "", "", "", ""]; /* blank template */
     var cellMm = month ? 6.5 : 16;
     var fontMm = month ? 4.5 : 10;
 
@@ -170,7 +201,7 @@
     }
     html += "</tr>";
     habits.forEach(function (h) {
-      html += '<tr><td class="hname">' + PT.esc(h) + "</td>";
+      html += '<tr><td class="hname" style="white-space:normal;word-break:break-word;max-width:60mm">' + PT.esc(h) + "</td>";
       for (var i = 0; i < days; i++) {
         html += '<td class="mark" style="width:' + cellMm + "mm;height:" + cellMm +
           "mm;font-size:" + fontMm + 'mm">' + mark + "</td>";
@@ -188,21 +219,44 @@
     sheet.innerHTML = html;
   }
 
-  $("preset").addEventListener("change", function () {
+  var prevPreset = $("preset").value;
+  $("preset").addEventListener("input", function () {
     var v = $("preset").value;
-    if (PRESETS[v]) $("habits").value = PRESETS[v].join("\n");
+    if (PRESETS[v]) {
+      var cur = $("habits").value;
+      if (cur.trim() && !isPresetText(cur) &&
+          !window.confirm(CONFIRM[PT.lang()] || CONFIRM.en)) {
+        $("preset").value = prevPreset;
+        return;
+      }
+      $("habits").value = PRESETS[v].join("\n");
+    }
+    prevPreset = v;
     render();
   });
-  ["childName", "period", "mark", "reward", "habits"].forEach(function (id) {
-    $(id).addEventListener("input", render); $(id).addEventListener("change", render);
+  var renderDb = db(render);
+  ["childName", "period", "mark", "reward"].forEach(function (id) {
+    $(id).addEventListener("input", render);
   });
-  document.addEventListener("pt-lang-change", render);
+  $("habits").addEventListener("input", renderDb);
+  document.addEventListener("pt-lang-change", function () {
+    /* Refresh preset language only if the list is still an untouched preset. */
+    var lang = PT.lang();
+    if (PRESETS[lang] && isPresetText($("habits").value)) {
+      $("preset").value = lang; prevPreset = lang;
+      $("habits").value = PRESETS[lang].join("\n");
+    }
+    render();
+  });
   $("printBtn").addEventListener("click", function () {
     PT.printSheet("A4", $("period").value === "month" ? "landscape" : "portrait");
   });
   PT.onReady(function () {
     var lang = PT.lang();
-    if (PRESETS[lang]) { $("preset").value = lang; $("habits").value = PRESETS[lang].join("\n"); }
+    if (PRESETS[lang] && !$("habits").value.trim()) {
+      $("preset").value = lang; prevPreset = lang;
+      $("habits").value = PRESETS[lang].join("\n");
+    }
     render();
   });
 })();

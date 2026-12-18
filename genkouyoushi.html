@@ -5,7 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>原稿用紙テンプレート無料印刷｜400字詰め・200字詰め PDF 縦書き・横書き 作文・読書感想文</title>
 <meta name="description" content="原稿用紙を無料で作成・印刷。400字詰め（20×20）・200字詰め（20×10）、縦書き・横書き、ます目の大きさ調整、文章の流し込み・なぞり書き対応。空白の原稿用紙テンプレートとしても使えます。日本語作文格纸生成器，可打印400字/200字原稿纸。">
-<link rel="stylesheet" href="assets/style.css?v=20261218h">
+<link rel="canonical" href="https://it-chen.github.io/printable-tools/genkouyoushi.html">
+<meta property="og:title" content="原稿用紙テンプレート無料印刷｜400字詰め・200字詰め PDF 縦書き・横書き 作文・読書感想文">
+<meta property="og:description" content="原稿用紙を無料で作成・印刷。400字詰め（20×20）・200字詰め（20×10）、縦書き・横書き、ます目の大きさ調整、文章の流し込み・なぞり書き対応。空白の原稿用紙テンプレートとしても使えます。日本語作文格纸生成器，可打印400字/200字原稿纸。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://it-chen.github.io/printable-tools/genkouyoushi.html">
+<meta name="theme-color" content="#FAF7F0">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="assets/style.css?v=20261219a">
 <style>
   .genkou-page{page-break-after:always;margin-bottom:8mm}
   .genkou-page:last-child{page-break-after:auto;margin-bottom:0}
@@ -22,6 +29,7 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">跳到主要内容</a>
 <header class="site no-print"><div class="wrap">
   <a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true">印</span><span data-i18n="siteName">Little Paper World</span></a>
   <nav class="main">
@@ -65,12 +73,12 @@
   </div>
 </div></header>
 
-<div class="wrap"><main class="tool">
+<div class="wrap"><main id="main" class="tool">
   <p class="crumb no-print"><a href="index.html">Little Paper World</a><span aria-hidden="true">／</span><span data-i18n="grpWrite">写字练习</span></p>
   <h1 class="no-print">原稿用紙ジェネレーター（400字詰め・200字詰め）</h1>
   <p class="lede no-print">空白の原稿用紙テンプレートとして印刷するだけでも、文章を流し込んで清書・なぞり書き用にするのも自由自在。縦書き・横書き、ます目の大きさ（mm）も調整できます。登録不要・無料・透かしなし。</p>
 
-  <section class="panel no-print">
+  <section class="panel no-print" data-font-picker>
     <div class="controls">
       <label class="field">形式<select id="format">
         <option value="400">400字詰め（20字×20行）</option>
@@ -90,7 +98,7 @@
     </div>
     <div class="controls" style="margin-top:12px">
       <label class="field wide">文章を流し込む（空欄なら空白の原稿用紙になります。改行＝段落）
-        <textarea id="bodyText" rows="4" placeholder="ここに作文や手紙の文章を貼り付けてください。1マスに1文字ずつ入ります。"></textarea></label>
+        <textarea id="bodyText" rows="4" maxlength="8000" placeholder="ここに作文や手紙の文章を貼り付けてください。1マスに1文字ずつ入ります。"></textarea></label>
     </div>
     <p class="privacy" data-i18n="privacy"></p>
   </section>
@@ -103,6 +111,8 @@
     <p data-lang-block="ja">段落の最初を1マス空ける設定は初期状態でオンです。句読点や小さい「ゃ・ゅ・ょ・っ」が行の先頭に来てしまう場合は、前のマスにぶら下げる簡易処理を行います。ただし、行末に開き括弧が来る場合の追い出しなど、完全な禁則処理には未対応です。学校提出用の清書では、印刷後に目視で確認してください。</p>
     <h2 data-lang-block="zh">中文说明</h2>
     <p data-lang-block="zh">这是日本原稿用紙（作文格纸）生成器：400字詰め为20字×20行，200字詰め为20字×10行，支持縦書き（竖排、从右到左）和横書き。留空直接打印就是空白作文纸模板；粘贴文章则自动一字一格排版，还可切换成浅色描红模式给孩子临摹。在日华人家庭给孩子练日语作文、写読書感想文时很好用。打印请选100%实际大小。</p>
+    <h2 data-lang-block="en">Genkouyoushi (Japanese manuscript paper)</h2>
+    <p data-lang-block="en">Genkouyoushi is the grid paper used for Japanese school essays and book reports: one character per square, so length and paragraph structure are easy to see. Choose 400 squares (20 × 20) or 200 squares (20 × 10), vertical (top-to-bottom, right-to-left) or horizontal writing. Print it blank as a template, or paste your text and it flows into the grid automatically — switch on tracing mode for light-grey characters to copy. Print at 100% (actual size) on A4.</p>
     <h2>よくある質問 FAQ</h2>
     <details><summary>空白の原稿用紙だけ印刷できますか？</summary><p>できます。文章欄を空欄のまま印刷すれば、ます目だけのテンプレートになります。400字詰め・200字詰め、縦書き・横書きを選べます。</p></details>
     <details><summary>400字を超える文章はどうなりますか？</summary><p>自動で次のページに続きます。ページごとに題名・名前欄が付きます。印刷時はページ単位で改ページされます。</p></details>
@@ -132,10 +142,13 @@
   </span>
 </div></footer>
 
-<script src="assets/app.js?v=20261218h"></script>
+<script src="assets/app.js?v=20261219a"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
+  function ci(v, min, max, def) { return PT.clampInt ? PT.clampInt(v, min, max, def) : (function (n) { return isNaN(n) ? def : Math.min(max, Math.max(min, n)); })(parseInt(v, 10)); }
+  function num(id, min, max, def) { var el = $(id), v = ci(el.value, min, max, def); if (el.value.trim() !== "" && parseInt(el.value, 10) !== v) el.value = v; return v; }
+  function db(fn) { return PT.debounce ? PT.debounce(fn, 150) : (function () { var t; return function () { var s = this, a = arguments; clearTimeout(t); t = setTimeout(function () { fn.apply(s, a); }, 150); }; })(); }
   var HANG = "、。・：；？！）」』】〕〉》ゃゅょっぁぃぅぇぉャュョッァィゥェォー…‥";
 
   /* Flow text into lines of `cols` cells. Each cell: {ch, hang} where hang is a
@@ -168,7 +181,7 @@
     var vertical = $("direction").value === "vertical";
     var opacity = $("trace").checked ? 0.25 : 1;
     var fontMm = (size * 0.8).toFixed(1);
-    var lines = flowLines($("bodyText").value, cols, $("indent").checked);
+    var lines = flowLines($("bodyText").value.slice(0, 8000), cols, $("indent").checked);
     if (!lines.length) lines = [[]];
     var pages = [];
     for (var p = 0; p < lines.length; p += rows) pages.push(lines.slice(p, p + rows));
@@ -196,9 +209,11 @@
     }).join("");
   }
 
-  ["format", "direction", "size", "titleText", "nameText", "indent", "trace", "bodyText"].forEach(function (id) {
-    $(id).addEventListener("input", render); $(id).addEventListener("change", render);
+  var renderDb = db(render);
+  ["format", "direction", "size", "titleText", "nameText", "indent", "trace"].forEach(function (id) {
+    $(id).addEventListener("input", render);
   });
+  $("bodyText").addEventListener("input", renderDb);
   document.addEventListener("pt-lang-change", render);
   $("printBtn").addEventListener("click", function () { PT.printSheet("A4", "portrait"); });
   PT.onReady(render);

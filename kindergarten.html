@@ -5,7 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kindergarten Readiness Checklist Free Printable｜入园准备清单打印 入園準備チェックリスト・持ち物 無料</title>
 <meta name="description" content="免费入园入学准备打印包：输入孩子名字，一键生成入园准备清单（日本版含上履き・給食袋／中文版／英文版）、自我介绍卡、名字描红、数字1-10描红、情绪表达卡、给老师的话卡，分页打印。Kindergarten readiness printable pack with checklist, name tracing and feelings cards. 入園準備チェックリスト・自己紹介カード・名前なぞり書きをまとめて無料印刷。">
-<link rel="stylesheet" href="assets/style.css?v=20261218h">
+<link rel="canonical" href="https://it-chen.github.io/printable-tools/kindergarten.html">
+<meta property="og:title" content="Kindergarten Readiness Checklist Free Printable｜入园准备清单打印 入園準備チェックリスト・持ち物 無料">
+<meta property="og:description" content="免费入园入学准备打印包：输入孩子名字，一键生成入园准备清单（日本版含上履き・給食袋／中文版／英文版）、自我介绍卡、名字描红、数字1-10描红、情绪表达卡、给老师的话卡，分页打印。Kindergarten readiness printable pack with checklist, name tracing and feelings cards. 入園準備チェックリスト・自己紹介カード・名前なぞり書きをまとめて無料印刷。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://it-chen.github.io/printable-tools/kindergarten.html">
+<meta name="theme-color" content="#FAF7F0">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="assets/style.css?v=20261219a">
 <style>
   .pp-page{page-break-after:always;padding-bottom:4mm}
   .pp-page:last-child{page-break-after:auto}
@@ -34,6 +41,7 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">跳到主要内容</a>
 <header class="site no-print"><div class="wrap">
   <a class="logo" href="index.html"><span class="logo-mark">印</span>Little Paper World</a>
   <nav class="main">
@@ -77,7 +85,7 @@
   </div>
 </div></header>
 
-<div class="wrap"><main class="tool">
+<div class="wrap"><main id="main" class="tool">
   <p class="crumb no-print"><a href="index.html">Little Paper World</a><span aria-hidden="true">／</span><span data-i18n="grpPacks">主题包</span></p>
   <h1 class="no-print">入园入学准备包（免费打印组合包）</h1>
   <p class="lede no-print">输入孩子名字，一次打印整套入园准备材料：物品清单（日本版含上履き・給食袋等入园用品）、自我介绍卡、名字描红、数字 1–10 描红、三语情绪表达卡、给老师的话卡。共 6 页，分页打印，免费样本全套可用。</p>
@@ -85,7 +93,7 @@
   <section class="panel no-print">
     <div class="controls">
       <label class="field">孩子名字<input type="text" id="childName" maxlength="24" placeholder="如：小明 / ゆい / Emma"></label>
-      <label class="field">年龄<input type="text" id="age" maxlength="8" placeholder="如：4"></label>
+      <label class="field">年龄<input type="text" id="age" maxlength="8" inputmode="numeric" placeholder="如：4"></label>
       <label class="field">喜欢的东西<input type="text" id="favorite" maxlength="30" placeholder="如：恐龙 / ねこ / trains"></label>
       <label class="field">清单版本<select id="preset">
         <option value="jp">日本版（入園準備）</option>
@@ -134,10 +142,19 @@
   </span>
 </div></footer>
 
-<script src="assets/app.js?v=20261218h"></script>
+<script src="assets/app.js?v=20261219a"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
+  /* Estimate text width (mm) and shrink font so a line never overflows the sheet. */
+  function fitFont(text, fontMm, availMm) {
+    var w = 0;
+    Array.from(text).forEach(function (c) {
+      w += /[iljI.,'’|]/.test(c) ? 0.28 : /[mwMW]/.test(c) ? 0.88 : c === " " ? 0.32 : /[^\x00-\xff]/.test(c) ? 1 : 0.56;
+    });
+    var est = w * fontMm * 1.04;
+    return est > availMm ? Math.max(3.5, fontMm * availMm / est) : fontMm;
+  }
 
   var PACKS = {
     jp: {
@@ -208,16 +225,17 @@
     ["😴", "累了", "つかれた", "I'm tired"]
   ];
 
-  function eline(text, opacity) {
+  function eline(text, opacity, last) {
     var h = 24, third = h / 3;
-    var html = '<div class="eline" style="height:' + h + 'mm">';
+    var gap = last ? 0 : h * 0.5; /* 1.5 cell heights between 4-line groups */
+    var html = '<div class="eline" style="height:' + h + "mm;margin-bottom:" + gap + 'mm">';
     html += '<div class="guide" style="top:0"></div>';
     html += '<div class="guide mid" style="top:' + third.toFixed(2) + 'mm"></div>';
     html += '<div class="guide base red" style="top:' + (third * 2).toFixed(2) + 'mm"></div>';
     html += '<div class="guide" style="top:' + h + 'mm"></div>';
     if (text) {
       var bottom = (third - h * 0.13).toFixed(2);
-      html += '<div class="txt" style="font-size:15mm;bottom:' + bottom + 'mm;opacity:' + opacity + '">' +
+      html += '<div class="txt" style="font-size:' + fitFont(text, 15, 186).toFixed(1) + "mm;bottom:" + bottom + 'mm;opacity:' + opacity + '">' +
         PT.esc(text) + "</div>";
     }
     return html + "</div>";
@@ -227,7 +245,7 @@
     if (!name) name = "Name";
     var isLatin = /^[A-Za-z][A-Za-z '\-]*$/.test(name);
     if (isLatin) {
-      return eline(name, 1) + eline(name + "  " + name, 0.35) + eline(name + "  " + name, 0.18) + eline("", 1);
+      return eline(name, 1) + eline(name + "  " + name, 0.35) + eline(name + "  " + name, 0.18) + eline("", 1, true);
     }
     var chars = Array.from(name.replace(/\s+/g, "")).slice(0, 8);
     var kana = /[぀-ヿ]/.test(name);
@@ -305,10 +323,14 @@
   }
 
   ["childName", "age", "favorite", "preset"].forEach(function (id) {
-    $(id).addEventListener("input", render); $(id).addEventListener("change", render);
+    $(id).addEventListener("input", render);
   });
   $("printBtn").addEventListener("click", function () { PT.printSheet("A4", "portrait"); });
-  PT.onReady(render);
+  PT.onReady(function () {
+    var l = PT.lang();
+    $("preset").value = l === "ja" ? "jp" : l === "zh" ? "zh" : "en";
+    render();
+  });
 })();
 </script>
 </body>

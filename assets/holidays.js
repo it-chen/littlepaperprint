@@ -88,8 +88,10 @@
       map[key(year, m, d)] = { name: name, type: "holiday" };
       if (fixed) {
         var w = dow(year, m, d);
-        if (w === 6) { var f = addDays(year, m, d, -1); map[key(f[0], f[1], f[2])] = { name: name + " (observed)", type: "observed" }; }
-        if (w === 0) { var mo = addDays(year, m, d, 1); map[key(mo[0], mo[1], mo[2])] = { name: name + " (observed)", type: "observed" }; }
+        /* observed day belongs to its own calendar year (next Jan 1 on a
+           Saturday is handled below as this year's Dec 31) */
+        if (w === 6) { var f = addDays(year, m, d, -1); if (f[0] === year) map[key(f[0], f[1], f[2])] = { name: name + " (observed)", type: "observed" }; }
+        if (w === 0) { var mo = addDays(year, m, d, 1); if (mo[0] === year) map[key(mo[0], mo[1], mo[2])] = { name: name + " (observed)", type: "observed" }; }
       }
     }
     add(1, 1, "New Year's Day", true);
@@ -103,6 +105,10 @@
     add(11, 11, "Veterans Day", true);
     add(11, nthWeekday(year, 11, 4, 4), "Thanksgiving");
     add(12, 25, "Christmas Day", true);
+    /* Next New Year's Day on Saturday -> observed Fri Dec 31 this year */
+    if (dow(year + 1, 1, 1) === 6) {
+      map[key(year, 12, 31)] = { name: "New Year's Day (observed)", type: "observed" };
+    }
     return map;
   }
 

@@ -4,10 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>2027年カレンダー無料印刷 祝日入り｜2027日历打印带调休｜2027行事曆連假・補假｜Printable 2027 Calendar with Holidays</title>
-<meta name="description" content="2027年日历免费打印：2027 日本祝日・振替休日入りカレンダー印刷、中国2027法定节假日与调休（春节连休9天）、台湾2027行事曆國定假日與補假、US federal holidays 2027 printable calendar。月間カレンダー12枚・年間カレンダー1枚、周一或周日起始、A4/Letter、可加生日纪念日。台湾2027連假一覽・請假攻略见站内专页。">
-<link rel="stylesheet" href="assets/style.css?v=20261218h">
+<meta name="description" content="2027年日历免费打印：2027 日本祝日・振替休日入りカレンダー印刷、中国2027法定节假日与调休（春节连休9天）、台湾2027行事曆國定假日與補假、US federal holidays 2027 printable calendar。月間カレンダー（1か月または12か月、各月1ページ）、周一或周日起始、A4/Letter、可加生日纪念日。台湾2027連假一覽・請假攻略见站内专页。">
+<link rel="canonical" href="https://it-chen.github.io/printable-tools/calendar.html">
+<meta property="og:title" content="2027年カレンダー無料印刷 祝日入り｜2027日历打印带调休｜2027行事曆連假・補假｜Printable 2027 Calendar with Holidays">
+<meta property="og:description" content="2027年日历免费打印：2027 日本祝日・振替休日入りカレンダー印刷、中国2027法定节假日与调休（春节连休9天）、台湾2027行事曆國定假日與補假、US federal holidays 2027 printable calendar。月間カレンダー（1か月または12か月、各月1ページ）、周一或周日起始、A4/Letter、可加生日纪念日。台湾2027連假一覽・請假攻略见站内专页。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://it-chen.github.io/printable-tools/calendar.html">
+<meta name="theme-color" content="#FAF7F0">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="assets/style.css?v=20261219a">
 </head>
 <body>
+<a class="skip-link" href="#main">跳到主要内容</a>
 <header class="site no-print"><div class="wrap">
   <a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true">印</span><span data-i18n="siteName">Little Paper World</span></a>
   <nav class="main">
@@ -51,7 +59,7 @@
   </div>
 </div></header>
 
-<div class="wrap"><main class="tool cal-layout">
+<div class="wrap"><main id="main" class="tool cal-layout">
   <p class="crumb no-print"><a href="index.html">Little Paper World</a><span aria-hidden="true">／</span><span data-i18n="grpCalendar">日历假日</span></p>
   <h1 class="no-print">2027 节假日日历生成器 <small style="color:var(--muted);font-size:15px">2027 祝日カレンダー印刷 / 2027 Printable Calendar with Holidays</small></h1>
   <p class="lede clamp no-print">2027 年日历现在就能打印：日本 2027 祝日（含振替休日・国民の休日）、中国 2027 法定节假日与调休安排、台湾 2027 行事曆（國定假日與補假）、美国 2027 联邦假日，选地区即生成整年月历。日本与美国按法规规则计算、任意年份可用；中国调休、台湾補假按官方公布逐年录入（已含 2026、2027 年）。还可以把家人生日、纪念日写进日历格子里。</p>
@@ -74,10 +82,11 @@
       <label class="field check"><input type="checkbox" id="showNames" checked> 显示假日名称</label>
       <label class="field check"><input type="checkbox" id="shadeWeekend" checked> 周末底色</label>
       <label class="field wide">自定义日期（每行一个：2027-03-14 妈妈生日，或 03-14 妈妈生日 表示每年）
-        <textarea id="events" placeholder="03-14 妈妈生日&#10;2027-04-03 入园式"></textarea></label>
+        <textarea id="events" maxlength="4000" placeholder="03-14 妈妈生日&#10;2027-04-03 入园式"></textarea></label>
       <button class="btn" id="printBtn" data-i18n="print">打印 / 保存 PDF</button>
     </div>
-    <div class="notice" id="dataNotice"></div>
+    <div class="notice" id="dataNotice" role="status"></div>
+    <div class="notice" id="eventNotice" role="status" style="display:none"></div>
     <p class="privacy" data-i18n="privacy"></p>
   </section>
 
@@ -129,11 +138,15 @@
   </span>
 </div></footer>
 
-<script src="assets/app.js?v=20261218h"></script>
-<script src="assets/holidays.js?v=20261218h"></script>
+<script src="assets/app.js?v=20261219a"></script>
+<script src="assets/holidays.js?v=20261219a"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
+  function ci(v, min, max, def) { return PT.clampInt ? PT.clampInt(v, min, max, def) : (function (n) { return isNaN(n) ? def : Math.min(max, Math.max(min, n)); })(parseInt(v, 10)); }
+  function num(id, min, max, def) { var el = $(id), v = ci(el.value, min, max, def); if (el.value.trim() !== "" && parseInt(el.value, 10) !== v) el.value = v; return v; }
+  function db(fn) { return PT.debounce ? PT.debounce(fn, 150) : (function () { var t; return function () { var s = this, a = arguments; clearTimeout(t); t = setTimeout(function () { fn.apply(s, a); }, 150); }; })(); }
+  function setPage(p, o) { if (PT.setPage) PT.setPage(p, o); }
   var MONTH_NAMES = {
     zh: ["1月","2月","3月","4月","5月","6月","7月","8月","9月","10月","11月","12月"],
     ja: ["1月","2月","3月","4月","5月","6月","7月","8月","9月","10月","11月","12月"],
@@ -144,38 +157,103 @@
     ja: ["日","月","火","水","木","金","土"],
     en: ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"]
   };
-  for (var m = 1; m <= 12; m++) {
-    var o = document.createElement("option"); o.value = m; o.textContent = m + " 月";
-    $("startMonth").appendChild(o);
+  var startMonthLang = "";
+  function buildStartMonths() {
+    var lang = PT.lang();
+    if (lang === startMonthLang && $("startMonth").options.length) return;
+    startMonthLang = lang;
+    var cur = $("startMonth").value || "1";
+    $("startMonth").innerHTML = "";
+    for (var m = 1; m <= 12; m++) {
+      var o = document.createElement("option"); o.value = m;
+      o.textContent = MONTH_NAMES[lang][m - 1];
+      $("startMonth").appendChild(o);
+    }
+    $("startMonth").value = cur;
   }
 
   function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function daysIn(y, mo) { return new Date(Date.UTC(y, mo, 0)).getUTCDate(); }
   function parseEvents() {
-    var map = {};
-    $("events").value.split(/\n/).forEach(function (line) {
+    var map = {}, invalid = [];
+    $("events").value.slice(0, 4000).split(/\n/).forEach(function (line, idx) {
       line = line.trim(); if (!line) return;
       var mm = line.match(/^(\d{4})-(\d{1,2})-(\d{1,2})\s+(.+)$/);
-      if (mm) { (map[mm[1] + "-" + pad(+mm[2]) + "-" + pad(+mm[3])] = map[mm[1] + "-" + pad(+mm[2]) + "-" + pad(+mm[3])] || []).push(mm[4]); return; }
+      if (mm) {
+        var y = +mm[1], mo = +mm[2], d = +mm[3];
+        if (mo < 1 || mo > 12 || d < 1 || d > daysIn(y, mo)) { invalid.push(idx + 1); return; }
+        var k = y + "-" + pad(mo) + "-" + pad(d);
+        (map[k] = map[k] || []).push(mm[4]); return;
+      }
       mm = line.match(/^(\d{1,2})-(\d{1,2})\s+(.+)$/);
-      if (mm) { (map["*" + pad(+mm[1]) + "-" + pad(+mm[2])] = map["*" + pad(+mm[1]) + "-" + pad(+mm[2])] || []).push(mm[3]); }
+      if (mm) {
+        var mo2 = +mm[1], d2 = +mm[2];
+        /* Yearly events: validate against a leap year so 02-29 is allowed. */
+        if (mo2 < 1 || mo2 > 12 || d2 < 1 || d2 > daysIn(2024, mo2)) { invalid.push(idx + 1); return; }
+        var k2 = "*" + pad(mo2) + "-" + pad(d2);
+        (map[k2] = map[k2] || []).push(mm[3]); return;
+      }
+      invalid.push(idx + 1);
     });
-    return map;
+    return { map: map, invalid: invalid };
   }
 
+  var MSG = {
+    zh: {
+      missing: function (years, region) {
+        return "⚠️ " + years + " 年的" + (region === "CN" ? "中国调休" : "台湾國定假日") +
+          "安排尚未录入（官方公布后更新），该年份不标注假日。你可以把假期写进「自定义日期」。";
+      },
+      invalid: function (lines) { return "⚠️ 自定义日期第 " + lines + " 行格式或日期无效，已忽略（格式：2027-03-14 名称，或 03-14 名称）。"; },
+      more: function (n) { return "+" + n + " 条"; }
+    },
+    ja: {
+      missing: function (years, region) {
+        return "⚠️ " + years + "年の" + (region === "CN" ? "中国の調休" : "台湾の祝日") +
+          "はまだ未収録です（公式発表後に更新）。その年は祝日を表示しません。「カスタム日付」に書き込むこともできます。";
+      },
+      invalid: function (lines) { return "⚠️ カスタム日付の " + lines + " 行目は形式または日付が無効なため無視しました（形式：2027-03-14 名前、または 03-14 名前）。"; },
+      more: function (n) { return "他" + n + "件"; }
+    },
+    en: {
+      missing: function (years, region) {
+        return "⚠️ " + (region === "CN" ? "China make-up workdays" : "Taiwan holidays") + " for " + years +
+          " are not entered yet (updated after the official announcement), so no holidays are marked for that year. You can add them under custom dates.";
+      },
+      invalid: function (lines) { return "⚠️ Custom date line(s) " + lines + " are invalid and were ignored (format: 2027-03-14 Name, or 03-14 Name)."; },
+      more: function (n) { return "+" + n + " more"; }
+    }
+  };
+
+  var lastParamKey = "", lastNavKey = "", lastNavLang = "";
   function render() {
-    var year = parseInt($("year").value, 10) || 2027;
-    var startMonth = parseInt($("startMonth").value, 10);
-    var months = parseInt($("months").value, 10);
+    buildStartMonths();
+    var year = ci($("year").value, 1900, 2200, 2027);
+    var startMonth = ci($("startMonth").value, 1, 12, 1);
+    var months = ci($("months").value, 1, 12, 12);
     var region = $("region").value;
-    var weekStart = parseInt($("weekStart").value, 10);
+    var weekStart = ci($("weekStart").value, 0, 1, 1);
     var showNames = $("showNames").checked;
     var shade = $("shadeWeekend").checked;
     var lang = PT.lang();
-    var events = parseEvents();
+    var parsed = parseEvents();
+    var events = parsed.map;
+    var msg = MSG[lang] || MSG.en;
 
     var sheet = $("sheet");
     sheet.className = "sheet" + ($("paper").value === "Letter" ? " letter" : "") +
       ($("orientation").value === "landscape" ? " landscape" : "");
+    setPage($("paper").value, $("orientation").value);
+
+    /* Parameter changes jump back to the first month. */
+    var paramKey = [year, startMonth, months, region, weekStart,
+                    $("paper").value, $("orientation").value].join("|");
+    if (lastParamKey && paramKey !== lastParamKey) $("sheetWrap").scrollTop = 0;
+    lastParamKey = paramKey;
+
+    var en = $("eventNotice");
+    en.style.display = parsed.invalid.length ? "block" : "none";
+    en.textContent = parsed.invalid.length ? msg.invalid(parsed.invalid.join(", ")) : "";
 
     /* data notice for curated regions */
     var notice = $("dataNotice");
@@ -188,8 +266,7 @@
     }
     if (missing.length) {
       notice.style.display = "block";
-      notice.textContent = "⚠️ " + missing.join("、") + " 年的" + (region === "CN" ? "中国调休" : "台湾國定假日") +
-        "安排尚未录入（官方公布后更新），该年份不标注假日。你可以把假期写进「自定义日期」。";
+      notice.textContent = msg.missing(missing.join(lang === "en" ? ", " : "、"), region);
     } else notice.style.display = "none";
 
     var holidayCache = {};
@@ -235,7 +312,16 @@
           var inner = '<span class="dnum">' + dayNum + "</span>" + badge;
           if (h && showNames) inner += '<div class="hname">' + PT.esc(h.name) + "</div>";
           var evs = (events[k] || []).concat(events["*" + pad(mo) + "-" + pad(dayNum)] || []);
-          evs.forEach(function (e) { inner += '<div class="ev">• ' + PT.esc(e) + "</div>"; });
+          var maxEv = (h && showNames) ? 2 : 3;
+          var evStyle = (evs.length > 1 || evs.some(function (e) { return e.length > 20; })) ? ' style="font-size:9px;line-height:1.25;word-break:break-word"'
+                                       : ' style="word-break:break-word"';
+          evs.slice(0, maxEv).forEach(function (e) {
+            inner += '<div class="ev"' + evStyle + ">• " + PT.esc(e) + "</div>";
+          });
+          if (evs.length > maxEv) {
+            inner += '<div class="ev" style="font-size:9px;color:#888">' +
+              msg.more(evs.length - maxEv) + "</div>";
+          }
           html += '<td class="' + cls.join(" ") + '">' + inner + "</td>";
         }
         html += "</tr>";
@@ -243,32 +329,50 @@
       html += "</table></div>";
     }
     sheet.innerHTML = html;
-    var nav = $("monthNav"); nav.innerHTML = "";
-    if (months > 1) {
-      for (var j = 0; j < months; j++) {
+    var navKey = months > 1 ? year + "-" + startMonth + "-" + months : "";
+    var nav = $("monthNav");
+    if (navKey !== lastNavKey) {
+      lastNavKey = navKey; lastNavLang = lang;
+      nav.innerHTML = "";
+      if (months > 1) {
+        for (var j = 0; j < months; j++) {
+          var yy = year + Math.floor((startMonth - 1 + j) / 12);
+          var mm2 = ((startMonth - 1 + j) % 12) + 1;
+          (function (yy, mm2) {
+            var b = document.createElement("button"); b.type = "button";
+            b.textContent = yy + " " + MONTH_NAMES[lang][mm2 - 1];
+            b.addEventListener("click", function () {
+              var t = document.getElementById("cal-" + yy + "-" + pad(mm2));
+              var wrap = $("sheetWrap"); if (!t || !wrap) return;
+              /* Rect-based landing: exact under preview zoom (offsetTop is
+                 unzoomed in some browsers, which undershot December).
+                 Bottom spacer padding lets the last month reach the top. */
+              var top = wrap.scrollTop +
+                (t.getBoundingClientRect().top - wrap.getBoundingClientRect().top) - 14;
+              wrap.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+            });
+            nav.appendChild(b);
+          })(yy, mm2);
+        }
+      }
+    } else if (lang !== lastNavLang) {
+      lastNavLang = lang;
+      Array.prototype.forEach.call(nav.children, function (b, j) {
         var yy = year + Math.floor((startMonth - 1 + j) / 12);
         var mm2 = ((startMonth - 1 + j) % 12) + 1;
-        (function (yy, mm2) {
-          var b = document.createElement("button"); b.type = "button";
-          b.textContent = yy + " " + MONTH_NAMES[lang][mm2 - 1];
-          b.addEventListener("click", function () {
-            var t = document.getElementById("cal-" + yy + "-" + pad(mm2));
-            var wrap = $("sheetWrap"); if (!t || !wrap) return;
-            /* Rect-based landing: exact under preview zoom (offsetTop is
-               unzoomed in some browsers, which undershot December).
-               Bottom spacer padding lets the last month reach the top. */
-            var top = wrap.scrollTop +
-              (t.getBoundingClientRect().top - wrap.getBoundingClientRect().top) - 14;
-            wrap.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
-          });
-          nav.appendChild(b);
-        })(yy, mm2);
-      }
+        b.textContent = yy + " " + MONTH_NAMES[lang][mm2 - 1];
+      });
     }
   }
 
-  ["year","startMonth","months","region","weekStart","paper","orientation","showNames","shadeWeekend","events"]
-    .forEach(function (id) { $(id).addEventListener("input", render); $(id).addEventListener("change", render); });
+  var renderDb = db(render);
+  ["year","startMonth","months","region","weekStart","paper","orientation","showNames","shadeWeekend"]
+    .forEach(function (id) { $(id).addEventListener("input", render); });
+  $("events").addEventListener("input", renderDb);
+  $("year").addEventListener("blur", function () {
+    $("year").value = ci($("year").value, 1900, 2200, 2027);
+    render();
+  });
   document.addEventListener("pt-lang-change", render);
   $("printBtn").addEventListener("click", function () { PT.printSheet($("paper").value, $("orientation").value); });
   PT.onReady(render);
