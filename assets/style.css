@@ -50,7 +50,10 @@ nav.main{display:flex;gap:6px;margin-left:auto}
   background:var(--card);border:1px solid var(--line);border-radius:4px;box-shadow:var(--shadow-paper);
   opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .16s,transform .16s,visibility .16s}
 .nav-panel::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
-.nav-group:hover .nav-panel,.nav-group:focus-within .nav-panel{opacity:1;visibility:visible;transform:none}
+.nav-group:hover .nav-panel,.nav-group:focus-within .nav-panel,.nav-group.open .nav-panel{opacity:1;visibility:visible;transform:none}
+.nav-group.open .nav-group-label{color:var(--accent);background:var(--accent-soft)}
+.nav-group.open .nav-group-label i{transform:rotate(225deg) translateY(-1px)}
+.nav-group.suppress:hover .nav-panel,.nav-group.suppress:focus-within .nav-panel{opacity:0;visibility:hidden;transform:translateY(6px)}
 .nav-panel a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:3px;
   font-size:14.5px;color:var(--ink-2);transition:background .13s,color .13s}
 .nav-panel a::before{content:"";width:5px;height:5px;flex:0 0 auto;background:var(--line-strong);transform:rotate(45deg)}
@@ -81,10 +84,11 @@ nav.main{display:flex;gap:6px;margin-left:auto}
 .hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
 .hero-btn{display:inline-block;text-decoration:none}
 .btn.hero-btn{width:auto}
-.axis{display:flex;flex-wrap:wrap;margin:44px 0 0;border-top:1px solid var(--line)}
-.axis span{padding:13px 20px 13px 0;margin-right:20px;font-size:13px;font-weight:600;
-  letter-spacing:.05em;color:var(--ink-2);border-right:1px solid var(--line)}
-.axis span:last-child{border-right:0}
+.axis{display:grid;grid-template-columns:1fr 1fr;margin:44px 0 0;border-top:1px solid var(--line)}
+.axis span{padding:13px 16px 13px 0;font-size:13px;font-weight:600;white-space:nowrap;
+  letter-spacing:.05em;color:var(--ink-2);border-bottom:1px solid var(--line)}
+.axis span:nth-child(odd){border-right:1px solid var(--line)}
+.axis span:nth-child(even){padding-left:18px}
 .axis b{font-family:var(--serif);color:var(--accent);font-size:16px;margin-right:8px;font-weight:700}
 .hero-collage{position:relative;height:440px}
 .spec{position:absolute;background:#fff;border:1px solid var(--line);border-radius:2px;
@@ -100,8 +104,10 @@ nav.main{display:flex;gap:6px;margin-left:auto}
   background:linear-gradient(rgba(47,95,179,.45),rgba(47,95,179,.45)) 0 12% /100% 1px no-repeat,
              linear-gradient(rgba(47,95,179,.45),rgba(47,95,179,.45)) 0 58% /100% 1px dashed,
              linear-gradient(rgba(200,64,42,.6),rgba(200,64,42,.6)) 0 96% /100% 1.6px no-repeat}
-.spec-lines em:nth-child(2){color:rgba(28,36,48,.32)} .spec-lines em:nth-child(3){color:transparent}
-.spec-cal{right:8%;bottom:2%;width:238px;transform:rotate(-2deg);z-index:4;display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.spec-lines em:nth-child(2){color:rgba(28,36,48,.34)} .spec-lines em:nth-child(3){color:rgba(28,36,48,.16)}
+.spec-lines::after{content:"☆ ☆ ☆";display:block;margin-top:10px;text-align:right;
+  font-size:17px;letter-spacing:.35em;color:var(--accent)}
+.spec-cal{right:0;bottom:9%;width:238px;transform:rotate(-2deg);z-index:4;display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
 .spec-cal b{grid-column:1/-1;font-family:var(--serif);font-size:24px;letter-spacing:.14em;margin-bottom:4px}
 .spec-cal b::after{content:" 暦";color:var(--accent);font-size:16px}
 .spec-cal i{aspect-ratio:1;border:1px solid var(--line);background:var(--paper)}
@@ -112,7 +118,7 @@ nav.main{display:flex;gap:6px;margin-left:auto}
   background:linear-gradient(rgba(28,36,48,.18),rgba(28,36,48,.18)) center/100% 1px no-repeat,
              linear-gradient(90deg,rgba(28,36,48,.18),rgba(28,36,48,.18)) center/1px 100% no-repeat}
 .spec-kana span:nth-child(3){color:rgba(28,36,48,.25)}
-.spec-seal{position:absolute;right:2%;bottom:34%;z-index:6;width:52px;height:52px;display:flex;align-items:center;justify-content:center;
+.spec-seal{position:absolute;right:1%;bottom:40%;z-index:6;width:52px;height:52px;display:flex;align-items:center;justify-content:center;
   background:var(--accent);color:#FFF8EE;font-family:var(--serif);font-size:28px;font-weight:700;border-radius:4px;
   transform:rotate(-8deg);box-shadow:inset 0 0 0 2px rgba(255,248,238,.4),0 10px 24px rgba(200,64,42,.35)}
 
@@ -152,6 +158,7 @@ nav.main{display:flex;gap:6px;margin-left:auto}
 .card.large h2{font-size:24px}
 .card.large p{font-size:14.5px;max-width:34em}
 .season-card .icon{height:104px}
+#gridWrite .card:last-child,#gridLife .card:last-child{grid-column:span 2}
 .season-card.wide{flex-direction:row}
 .season-card.wide .icon{width:240px;height:auto;flex:0 0 auto;border-bottom:0;border-right:1px solid var(--line)}
 /* specimen patterns keyed by destination */
@@ -277,7 +284,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;
 .related-links a:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
 footer.site{border-top:1px solid var(--line);padding:30px 0 38px;color:var(--muted);
   font-size:13px;margin-top:24px}
-footer.site .wrap{display:flex;align-items:center;flex-wrap:wrap;gap:8px 0}
+footer.site .wrap{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px}
 .footer-links{margin-left:auto;display:inline-flex;gap:22px;flex-wrap:wrap}
 .footer-links a{color:var(--muted)}
 .footer-links a:hover{color:var(--accent)}
@@ -311,6 +318,7 @@ footer.site .wrap{display:flex;align-items:center;flex-wrap:wrap;gap:8px 0}
   .axis span{padding-right:14px;margin-right:14px}
   .grid{grid-template-columns:1fr}
   .card.large{grid-column:span 1}
+  #gridWrite .card:last-child,#gridLife .card:last-child{grid-column:span 1}
   .card.large .icon{height:132px}
   .home-sec{padding-top:40px}
   main.tool{padding:36px 0 48px}

@@ -151,7 +151,54 @@
     }
   };
 
+  /* Grouped nav dropdowns: hover opens (CSS); click pins/unpins.
+     Esc, outside click and scroll close. .suppress keeps a just-closed
+     panel hidden while the pointer is still hovering it, until mouseleave. */
+  function initNav() {
+    var groups = document.querySelectorAll(".nav-group");
+    function close(g, suppress) {
+      g.classList.remove("open");
+      if (suppress) g.classList.add("suppress");
+      var label = g.querySelector(".nav-group-label");
+      if (label) label.setAttribute("aria-expanded", "false");
+    }
+    function closeAll(except, suppress) {
+      for (var i = 0; i < groups.length; i++) {
+        if (groups[i] !== except) close(groups[i], suppress && groups[i].matches(":hover"));
+      }
+    }
+    for (var i = 0; i < groups.length; i++) {
+      (function (g) {
+        var label = g.querySelector(".nav-group-label");
+        if (!label) return;
+        label.setAttribute("aria-expanded", "false");
+        label.addEventListener("click", function () {
+          if (g.classList.contains("open")) { close(g, true); label.blur(); }
+          else {
+            closeAll(g, true);
+            g.classList.remove("suppress");
+            g.classList.add("open");
+            label.setAttribute("aria-expanded", "true");
+          }
+        });
+        g.addEventListener("mouseleave", function () { g.classList.remove("suppress"); });
+      })(groups[i]);
+    }
+    document.addEventListener("click", function (e) {
+      if (!e.target.closest || !e.target.closest(".nav-group")) closeAll(null, true);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        closeAll(null, true);
+        if (document.activeElement && document.activeElement.closest &&
+            document.activeElement.closest(".nav-group")) document.activeElement.blur();
+      }
+    });
+    window.addEventListener("scroll", function () { closeAll(null, true); }, { passive: true });
+  }
+
   PT.onReady(function () {
+    initNav();
     var btns = document.querySelectorAll(".lang-toggle button");
     for (var i = 0; i < btns.length; i++) {
       btns[i].addEventListener("click", function () { applyLang(this.getAttribute("data-lang")); });
