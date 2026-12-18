@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Name Tracing Worksheet Generator Free Printable｜名前練習プリント作成 無料｜名字描红生成器免费打印</title>
 <meta name="description" content="免费生成姓名描红练习纸：英文名四线三格描红（name tracing worksheet generator, free printable, with blue and red / blue-red-blue lines option 蓝红蓝三色线可选）、中文名田字格描红、日语名ひらがな・漢字なぞり書き（名前 なぞり書き プリント）。输入名字即可，描红深浅、重复行数、A4/Letter 可调，打印或保存 PDF。适合幼儿园、幼小衔接练写自己的名字。">
-<link rel="stylesheet" href="assets/style.css?v=20261218f">
+<link rel="stylesheet" href="assets/style.css?v=20261218g">
 </head>
 <body>
 <header class="site no-print"><div class="wrap">
@@ -56,7 +56,7 @@
   <h1 class="no-print">名字描红生成器（姓名描红） <small style="color:var(--muted);font-size:15px">Name Tracing / 名前なぞり書き</small></h1>
   <p class="lede no-print">输入孩子的名字，生成一整页姓名描红练习纸：英文名用四线三格、中文名用田字格、日语名用十字格。范字一行、浅色描红若干行、最后留空白行自己写——入园入学前练写自己的名字，三种语言一页搞定。</p>
 
-  <section class="panel no-print">
+  <section class="panel no-print" data-font-picker>
     <div class="mode-toggle" role="tablist" aria-label="Name language">
       <button type="button" data-mode="en" class="active">English name</button>
       <button type="button" data-mode="zh">中文姓名</button>
@@ -122,17 +122,23 @@
   </span>
 </div></footer>
 
-<script src="assets/app.js?v=20261218f"></script>
+<script src="assets/app.js?v=20261218g"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var mode = "en";
   var DEFAULTS = { en: "Emma", zh: "陈小舟", ja: "やまだはな" };
+  /* Labels follow the interface language, not the name mode. */
   var LABELS = {
-    en: { name: "Child's name", size: "Line height" },
-    zh: { name: "孩子姓名", size: "格子边长" },
-    ja: { name: "お子さんの名前", size: "マスの大きさ" }
+    en: { name: "Child's name", size: "Line height / cell size" },
+    zh: { name: "孩子姓名", size: "行高 / 格子边长" },
+    ja: { name: "お子さんの名前", size: "行の高さ / マスの大きさ" }
   };
+  function refreshLabels() {
+    var L = LABELS[PT.lang()] || LABELS.en;
+    $("nameLabel").textContent = L.name;
+    $("sizeLabel").textContent = L.size;
+  }
 
   function lineRow(text, heightMm, opacity) {
     var third = heightMm / 3;
@@ -211,8 +217,7 @@
     if (!prev || prev === DEFAULTS.en || prev === DEFAULTS.zh || prev === DEFAULTS.ja) {
       $("nameInput").value = DEFAULTS[mode];
     }
-    $("nameLabel").textContent = LABELS[mode].name;
-    $("sizeLabel").textContent = LABELS[mode].size;
+    refreshLabels();
     $("readingField").style.display = mode === "ja" ? "" : "none";
     $("repeatField").style.display = mode === "en" ? "" : "none";
     $("lineColorField").style.display = mode === "en" ? "" : "none";
@@ -226,7 +231,7 @@
   ["nameInput","reading","size","opacity","copies","blanks","paper","repeatAcross","showHead","lineColor"].forEach(function (id) {
     $(id).addEventListener("input", render); $(id).addEventListener("change", render);
   });
-  document.addEventListener("pt-lang-change", render);
+  document.addEventListener("pt-lang-change", function () { refreshLabels(); render(); });
   $("printBtn").addEventListener("click", function () { PT.printSheet($("paper").value, "portrait"); });
   PT.onReady(function () { setMode("en"); });
 })();
