@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://it-chen.github.io/printable-tools/calendar.html">
 <meta name="theme-color" content="#FAF7F0">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="assets/style.css?v=20261219a">
+<link rel="stylesheet" href="assets/style.css?v=20261219b">
 </head>
 <body>
 <a class="skip-link" href="#main">跳到主要内容</a>
@@ -138,8 +138,8 @@
   </span>
 </div></footer>
 
-<script src="assets/app.js?v=20261219a"></script>
-<script src="assets/holidays.js?v=20261219a"></script>
+<script src="assets/app.js?v=20261219b"></script>
+<script src="assets/holidays.js?v=20261219b"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -286,7 +286,16 @@
       var rows = Math.ceil(cells / 7);
       var hol = holidaysFor(y);
 
-      html += '<div class="cal-month" id="cal-' + y + '-' + pad(mo) + '"><h2>' + y + " " + MONTH_NAMES[lang][mo - 1] + '</h2><table class="cal"><tr>';
+      /* Row height fills the printed page: content height = paper height
+         minus 2x10mm @page margins; reserve 26mm for month title (11.3mm)
+         + weekday header (8.9mm) + safety. Screen preview uses the same
+         height (fitSheets zooms to fit), so preview matches print. */
+      var paperH = $("paper").value === "Letter" ? 279.4 : 297;
+      var paperW = $("paper").value === "Letter" ? 215.9 : 210;
+      var contentH = ($("orientation").value === "landscape" ? paperW : paperH) - 20;
+      var rowH = Math.floor((contentH - 26) / rows * 10) / 10;
+      html += '<div class="cal-month" id="cal-' + y + '-' + pad(mo) +
+        '" style="--cal-row-h:' + rowH + 'mm"><h2>' + y + " " + MONTH_NAMES[lang][mo - 1] + '</h2><table class="cal"><tr>';
       for (var d = 0; d < 7; d++) {
         var wd = (weekStart + d) % 7;
         html += '<th class="' + (wd === 0 ? "sun" : wd === 6 ? "sat" : "") + '">' + DOW_NAMES[lang][wd] + "</th>";

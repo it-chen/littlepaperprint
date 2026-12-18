@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://it-chen.github.io/printable-tools/name-tracing.html">
 <meta name="theme-color" content="#FAF7F0">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="assets/style.css?v=20261219a">
+<link rel="stylesheet" href="assets/style.css?v=20261219b">
 </head>
 <body>
 <a class="skip-link" href="#main">跳到主要内容</a>
@@ -75,9 +75,9 @@
         <input type="text" id="nameInput" value="Emma" maxlength="24"></label>
       <label class="field" id="readingField" style="display:none">ふりがな（任意）
         <input type="text" id="reading" value="" maxlength="24" placeholder="やまだ はな"></label>
-      <label class="field"><span id="sizeLabel">行高</span> <span id="sizeVal">18</span> mm
+      <label class="field"><span class="flabel"><span id="sizeLabel">行高</span> <span id="sizeVal">18</span> mm</span>
         <input type="range" id="size" min="12" max="30" step="1" value="18"></label>
-      <label class="field">描红深浅 <span id="opVal">30</span>%
+      <label class="field"><span class="flabel">描红深浅 <span id="opVal">30</span>%</span>
         <input type="range" id="opacity" min="10" max="70" step="1" value="30"></label>
       <label class="field">描红行数<input type="number" id="copies" value="3" min="0" max="10" style="width:70px"></label>
       <label class="field">空白行数<input type="number" id="blanks" value="2" min="0" max="10" style="width:70px"></label>
@@ -130,7 +130,7 @@
   </span>
 </div></footer>
 
-<script src="assets/app.js?v=20261219a"></script>
+<script src="assets/app.js?v=20261219b"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
