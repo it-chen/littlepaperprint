@@ -1594,7 +1594,9 @@
       });
     }
     var ledeBox = main.querySelector(".lede-box") || main.querySelector(".lede");
-    if (ledeBox && ledeBox.parentNode === main) main.insertBefore(strip, ledeBox.nextSibling);
+    /* Human sentence first: guide sits directly under the title, before
+       the long SEO lede (which stays clamped below it). */
+    if (ledeBox && ledeBox.parentNode === main) main.insertBefore(strip, ledeBox);
     else main.insertBefore(strip, main.firstChild);
     var preview = main.querySelector(".tool-preview,.cal-preview");
     if (preview && preview.parentNode === main) main.insertBefore(next, preview.nextSibling);
@@ -1614,6 +1616,13 @@
     document.body.appendChild(bar);
     render();
     document.addEventListener("pt-lang-change", render);
+    /* Guide/next/canvas-note insertion pushes the preview down after the
+       initial fitSheets pass; refit so the calendar first month still
+       fits the viewport (and after language switches change heights). */
+    if (window.requestAnimationFrame) requestAnimationFrame(fitSheets);
+    document.addEventListener("pt-lang-change", function () {
+      if (window.requestAnimationFrame) requestAnimationFrame(fitSheets);
+    });
   }
 
   PT.onReady(function () {

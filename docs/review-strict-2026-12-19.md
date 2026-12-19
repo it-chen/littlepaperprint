@@ -75,3 +75,12 @@ JP2027 16祝日+1振替=17、全年休120、3連休6回、GW5連休；CN2027 休
 5. 语言 URL 隔离：本轮不迁移，评估写入 docs/i18n-url-isolation-eval-2026-12-20.md——终局选 /ja/ /zh/ /en/ 烘焙生成（TEXT_I18N 作词库），等域名拍板后与换域名同批做。
 自审：预设值全部落在现有控件合法域（select 选项/数值范围逐项核对）、极端输入不新增入口、i18n 新文案全三语（PAGE_GUIDE/GUIDE_UI/GUIDE_TAGS + DICT secMore）、打印隐藏 guide/next/canvas-note/悬浮条、桌面 grid 行位与移动 order 同步调整防重叠。
 未验证：真实浏览器预设点击成品观感、移动悬浮条与预览适宽、首页小卡行观感（parent 验收）。
+
+## 实测回归修复（?v=20261219n，2026-12-20，未 push）
+1920×959 实测五处：
+1. 左面板右列截断+横滚、name 模式按钮只剩黑白条：根因 `.controls` 双列布局改纵向时继承 `flex-wrap:wrap`，面板限高后控件 wrap 成第二列溢出右缘；mode-toggle 在面板 flex 列中被 shrink。修：split 下 controls `flex-wrap:nowrap;overflow-x:hidden`、面板子项不 shrink（仅 controls 滚动）、field/select `min-width:0`、mode 按钮省略号兜底。面板内宽 276px、模式钮约 92px/个。
+2. 日历首屏整月破：guide 注入在 fitSheets 初算之后、未重算缩放，预览被顶下折叠线。修：initPageGuide 后 rAF refit + 语言切换 refit；guide 紧凑化（句 16px、标签 24px、预设卡横排 54px 高、desc 桌面隐藏）。数值：预览顶约 530px、可用高 417px、zoom 0.490、整月 550×389px 首屏完整。
+3. 用途句位置：guide 改插标题正下方、lede 之前（grid row 3/4、移动 order 同步），lede 桌面 clamp 1 行。
+4. 画布：底色 #EDEBE4→#D9D5C9、网格加深、纸影加深（打印去影）；打印提示小方框改圆形 i 图标。
+5. 下一步卡太远：预览框 max-height 799px→min(600px,100dvh-190px)，next margin 26→16，紧贴预览。
+验证：node --check app/holidays、本地 http 抽查 200、布局数值计算如上。未验证：真实浏览器五处观感（parent 验收）。

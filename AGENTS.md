@@ -55,7 +55,7 @@ sitemap.xml / robots.txt
 
 - 每个工具页结构：`<head>` 标题/meta 含目标关键词 → header（四组下拉导航 + 三语切换，移动端汉堡抽屉+手风琴，复制现有页的）→ `.panel.no-print` 控制区 → `.sheet-wrap > .sheet` 预览/打印区 → `.doc.no-print` 说明正文 + FAQ → footer → `assets/app.js` + 页内脚本。
 - 桌面双列：calendar 用 `main.tool.cal-layout`、habit-chart/name-tracing 用 `main.tool.tool-split`（左控制 320px 面板限高内滚、打印钮 `.panel-cta` 粘底，右预览）；新工具页优先沿用 tool-split。面板不要 `position:sticky` 浮到全宽 doc 上（2026-12-18 实测遮挡）。
-- 控制区统一规范：单行控件 `--control-h:42px` 等高、label 上置、range 标签用 `.flabel` 包裹（允许换行，禁止 nowrap 溢出撞字）、select 窄屏省略号 + title 全文（app.js 自动同步）。
+- 控制区统一规范：双列面板 `.controls` 必须 `flex-wrap:nowrap`（纵向 wrap 会生成溢出第二列，2026-12-20 实测截断）；单行控件 `--control-h:42px` 等高、label 上置、range 标签用 `.flabel` 包裹（允许换行，禁止 nowrap 溢出撞字）、select 窄屏省略号 + title 全文（app.js 自动同步）。
 - 打印：只有 `.sheet` 区域进纸。控制区、说明、导航一律加 `no-print`。纸张/方向用 `PT.printSheet(paper, orientation)` 设置 `@page`。
 - 尺寸一律用 mm 单位写进 inline style，保证打印物理尺寸准确。
 - 用户输入只在浏览器内处理，页面上要明示（`data-i18n="privacy"`）。不许加任何把用户输入发到服务器的功能。
