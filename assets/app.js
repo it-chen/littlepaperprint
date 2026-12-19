@@ -20,6 +20,8 @@
       name: "姓名", date: "日期", className: "班级",
       fontLabel: "字体", fontDefault: "默认（系统字体）", fontLoadLocal: "读取本机全部字体", fontLoading: "正在读取...", fontManual: "手动输入字体名", fontWeight: "字重", fontLight: "细", fontNormal: "标准", fontBold: "粗", fontUnsupported: "此浏览器不支持读取本机字体（Chrome/Edge 可用），请用预设或手动输入字体名。", fontDenied: "未获得字体读取许可，请用预设或手动输入字体名。", fontLoaded: "已读取本机字体，可在下拉中选择。", fontLocalGroup: "本机字体", fontPresetGroup: "常用预设",
       navLabel: "主导航", navMenu: "菜单", previewLabel: "打印预览", zoomFit: "适宽", ledeMore: "展开说明", ledeLess: "收起",
+      shareLink: "复制分享链接", shareCopied: "链接已复制，可直接发给家长或老师。", shareFailed: "复制失败，请手动复制地址栏链接。",
+      notesTitle: "备忘", weekCol: "周",
       footerNote: "免费 · 免注册 · 无水印。节假日数据请以各国官方公布为准。"
     },
     ja: {
@@ -38,6 +40,8 @@
       name: "名前", date: "日付", className: "クラス",
       fontLabel: "フォント", fontDefault: "デフォルト（システム）", fontLoadLocal: "端末の全フォントを読み込む", fontLoading: "読み込み中...", fontManual: "フォント名を手入力", fontWeight: "太さ", fontLight: "細い", fontNormal: "標準", fontBold: "太い", fontUnsupported: "このブラウザは端末フォントの読み込みに未対応です（Chrome/Edge対応）。プリセットか手入力をご利用ください。", fontDenied: "フォント読み込みが許可されませんでした。プリセットか手入力をご利用ください。", fontLoaded: "端末フォントを読み込みました。リストから選べます。", fontLocalGroup: "端末フォント", fontPresetGroup: "プリセット",
       navLabel: "メインナビゲーション", navMenu: "メニュー", previewLabel: "印刷プレビュー", zoomFit: "幅に合わせる", ledeMore: "続きを読む", ledeLess: "閉じる",
+      shareLink: "共有リンクをコピー", shareCopied: "リンクをコピーしました。そのまま共有できます。", shareFailed: "コピーできませんでした。URL欄からコピーしてください。",
+      notesTitle: "メモ", weekCol: "週",
       footerNote: "無料・登録不要・透かしなし。祝日は各国の公式発表をご確認ください。"
     },
     en: {
@@ -56,6 +60,8 @@
       name: "Name", date: "Date", className: "Class",
       fontLabel: "Font", fontDefault: "Default (system)", fontLoadLocal: "Load all local fonts", fontLoading: "Loading...", fontManual: "Type a font name", fontWeight: "Weight", fontLight: "Light", fontNormal: "Regular", fontBold: "Bold", fontUnsupported: "This browser cannot list local fonts (Chrome/Edge can). Use a preset or type a font name.", fontDenied: "Font access was not granted. Use a preset or type a font name.", fontLoaded: "Local fonts loaded — pick one from the list.", fontLocalGroup: "Local fonts", fontPresetGroup: "Presets",
       navLabel: "Main navigation", navMenu: "Menu", previewLabel: "Print preview", zoomFit: "Fit width", ledeMore: "Read more", ledeLess: "Show less",
+      shareLink: "Copy share link", shareCopied: "Link copied — ready to share.", shareFailed: "Copy failed. Please copy the URL from the address bar.",
+      notesTitle: "Notes", weekCol: "W",
       footerNote: "Free · No sign-up · No watermark. Always confirm holidays against official announcements."
     }
   };
@@ -217,8 +223,8 @@
        type: tian （田字格） | mi （米字格） | hui （回宫格） | fang （方格） | cross （十字） */
     cellSVG: function (type) {
       var s = '<svg viewBox="0 0 100 100" preserveAspectRatio="none">' +
-        '<rect x="1" y="1" width="98" height="98" fill="none" stroke="#8a94a6" stroke-width="1.6"/>';
-      var dash = 'stroke="#c3cad6" stroke-width="1" stroke-dasharray="4 3"';
+        '<rect x="1" y="1" width="98" height="98" fill="none" stroke="var(--grid-outer,#8a94a6)" stroke-width="1.6"/>';
+      var dash = 'stroke="var(--grid-dash,#c3cad6)" stroke-width="1" stroke-dasharray="4 3"';
       if (type === "tian" || type === "mi" || type === "cross") {
         s += '<line x1="50" y1="0" x2="50" y2="100" ' + dash + '/>' +
              '<line x1="0" y1="50" x2="100" y2="50" ' + dash + '/>';
@@ -231,6 +237,78 @@
         s += '<rect x="18" y="18" width="64" height="64" fill="none" ' + dash + '/>';
       }
       return s + "</svg>";
+    },
+    /* Graduated fading opacity across tracing rows (index 0..total-1).
+       First row starts slightly stronger than baseOpacity, fading smoothly to ~10-12%. */
+    fadeOpacity: function (baseOpacity, index, total) {
+      if (total <= 1) return Math.round(baseOpacity * 100) / 100;
+      var hi = Math.min(0.65, Math.max(baseOpacity * 1.45, baseOpacity + 0.14));
+      var lo = Math.max(0.08, Math.min(baseOpacity * 0.45, 0.16));
+      var val = hi - (hi - lo) * (index / (total - 1));
+      return Math.round(val * 100) / 100;
+    },
+    /* Stateless URL share helper: restores query params on load and copies
+       current configuration URL on button click (never sends data to a server). */
+    initShare: function (btnId, statusId, getParams, applyParams) {
+      try {
+        var qs = window.location.search;
+        if (qs && qs.length > 1 && typeof URLSearchParams === "function") {
+          var sp = new URLSearchParams(qs);
+          if (applyParams) applyParams(sp);
+        }
+      } catch (e) {}
+      var btn = document.getElementById(btnId);
+      var statusEl = statusId ? document.getElementById(statusId) : null;
+      if (!btn) return;
+      var timer = null;
+      function setMsg(text) {
+        if (!statusEl) return;
+        statusEl.textContent = text;
+        statusEl.style.display = text ? "block" : "none";
+        clearTimeout(timer);
+        if (text) timer = setTimeout(function () { statusEl.style.display = "none"; }, 3500);
+      }
+      btn.addEventListener("click", function () {
+        var url = window.location.href.split("#")[0];
+        try {
+          if (typeof URLSearchParams === "function" && getParams) {
+            var params = getParams() || {};
+            var sp2 = new URLSearchParams();
+            Object.keys(params).forEach(function (k) {
+              var v = params[k];
+              if (v !== undefined && v !== null && String(v) !== "") sp2.set(k, String(v));
+            });
+            var base = window.location.href.split("?")[0].split("#")[0];
+            var str = sp2.toString();
+            url = str ? base + "?" + str : base;
+            if (window.history && window.history.replaceState) {
+              window.history.replaceState(null, "", url);
+            }
+          }
+        } catch (e) {}
+        function fallbackCopy() {
+          try {
+            var ta = document.createElement("textarea");
+            ta.value = url;
+            ta.setAttribute("readonly", "");
+            ta.style.cssText = "position:fixed;left:-9999px;top:0";
+            document.body.appendChild(ta);
+            ta.select();
+            var ok = document.execCommand("copy");
+            document.body.removeChild(ta);
+            setMsg(PT.t(ok ? "shareCopied" : "shareFailed"));
+          } catch (err) {
+            setMsg(PT.t("shareFailed"));
+          }
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(function () {
+            setMsg(PT.t("shareCopied"));
+          }, fallbackCopy);
+        } else {
+          fallbackCopy();
+        }
+      });
     },
     /* One practice cell: size in mm, char (may be ""), opacity 0..1 */
     cell: function (type, sizeMm, ch, opacity) {

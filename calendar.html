@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://it-chen.github.io/printable-tools/calendar.html">
 <meta name="theme-color" content="#FAF7F0">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="assets/style.css?v=20261219e">
+<link rel="stylesheet" href="assets/style.css?v=20261219f">
 </head>
 <body>
 <a class="skip-link" href="#main">跳到主要内容</a>
@@ -68,25 +68,42 @@
     <div class="controls">
       <label class="field">年份 Year<input type="number" id="year" value="2027" min="1900" max="2200" style="width:100px"></label>
       <label class="field">起始月 Start month<select id="startMonth"></select></label>
-      <label class="field">月数 Months<select id="months"><option value="1">1 个月</option><option value="12" selected>12 个月（整年）</option></select></label>
-      <label class="field">节假日地区 Holidays<select id="region">
+      <label class="field">月数 Months<select id="months">
+        <option value="1">1 个月</option>
+        <option value="12" selected>12 个月（每页一月）</option>
+        <option value="year">全年 1 页总览</option>
+      </select></label>
+      <label class="field">主假日地区 Primary Holidays<select id="region">
         <option value="JP">🇯🇵 日本（祝日）</option>
         <option value="CN">🇨🇳 中国（法定+调休）</option>
         <option value="TW">🇹🇼 台湾（國定假日+補假）</option>
         <option value="US">🇺🇸 United States (federal)</option>
         <option value="NONE">无 / None</option>
       </select></label>
+      <label class="field">叠加副地区 Overlay Region<select id="region2">
+        <option value="NONE">不叠加 / None</option>
+        <option value="CN">🇨🇳 中国（法定+调休）</option>
+        <option value="JP">🇯🇵 日本（祝日）</option>
+        <option value="TW">🇹🇼 台湾（國定假日+補假）</option>
+        <option value="US">🇺🇸 United States (federal)</option>
+      </select></label>
       <label class="field">每周起始 Week starts<select id="weekStart"><option value="1">周一 Mon</option><option value="0">周日 Sun</option></select></label>
       <label class="field">纸张 Paper<select id="paper"><option value="A4">A4</option><option value="Letter">Letter</option></select></label>
       <label class="field">方向 Orientation<select id="orientation"><option value="landscape">横版 Landscape</option><option value="portrait">竖版 Portrait</option></select></label>
       <label class="field check"><input type="checkbox" id="showNames" checked> 显示假日名称</label>
       <label class="field check"><input type="checkbox" id="shadeWeekend" checked> 周末底色</label>
+      <label class="field check"><input type="checkbox" id="showWeekNum"> 显示周数 (W)</label>
+      <label class="field check"><input type="checkbox" id="showNotes"> 右侧备忘栏</label>
       <label class="field wide">自定义日期（每行一个：2027-03-14 妈妈生日，或 03-14 妈妈生日 表示每年）
         <textarea id="events" maxlength="4000" placeholder="03-14 妈妈生日&#10;2027-04-03 入园式"></textarea></label>
     </div>
     <div class="notice" id="dataNotice" role="status"></div>
     <div class="notice" id="eventNotice" role="status" style="display:none"></div>
-    <div class="panel-cta"><button class="btn" id="printBtn" data-i18n="print">打印 / 保存 PDF</button></div>
+    <div class="panel-cta">
+      <button class="btn" id="printBtn" data-i18n="print">打印 / 保存 PDF</button>
+      <button class="btn secondary share-btn" type="button" id="shareBtn" data-i18n="shareLink">复制分享链接</button>
+      <p class="share-status" id="shareStatus" role="status"></p>
+    </div>
     <p class="privacy" data-i18n="privacy"></p>
   </section>
 
@@ -138,8 +155,8 @@
   </span>
 </div></footer>
 
-<script src="assets/app.js?v=20261219e"></script>
-<script src="assets/holidays.js?v=20261219e"></script>
+<script src="assets/app.js?v=20261219f"></script>
+<script src="assets/holidays.js?v=20261219f"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -174,6 +191,13 @@
 
   function pad(n) { return (n < 10 ? "0" : "") + n; }
   function daysIn(y, mo) { return new Date(Date.UTC(y, mo, 0)).getUTCDate(); }
+  function isoWeek(y, mo, d) {
+    var dt = new Date(Date.UTC(y, mo - 1, d));
+    var dayNum = dt.getUTCDay() || 7;
+    dt.setUTCDate(dt.getUTCDate() + 4 - dayNum);
+    var yearStart = new Date(Date.UTC(dt.getUTCFullYear(), 0, 1));
+    return Math.ceil((((dt - yearStart) / 86400000) + 1) / 7);
+  }
   function parseEvents() {
     var map = {}, invalid = [];
     $("events").value.slice(0, 4000).split(/\n/).forEach(function (line, idx) {
@@ -225,20 +249,30 @@
     }
   };
 
+  var REGION_SHORT = { JP: "JP", CN: "CN", TW: "TW", US: "US" };
   var lastParamKey = "", lastNavKey = "", lastNavLang = "";
   function render() {
     buildStartMonths();
     var year = ci($("year").value, 1900, 2200, 2027);
     var startMonth = ci($("startMonth").value, 1, 12, 1);
-    var months = ci($("months").value, 1, 12, 12);
+    var monthsMode = $("months").value;
+    var isYearPage = monthsMode === "year";
+    var months = isYearPage ? 12 : ci(monthsMode, 1, 12, 12);
     var region = $("region").value;
+    var region2 = $("region2").value;
+    if (region2 === region) region2 = "NONE";
     var weekStart = ci($("weekStart").value, 0, 1, 1);
     var showNames = $("showNames").checked;
     var shade = $("shadeWeekend").checked;
+    var showWeekNum = $("showWeekNum").checked;
+    var showNotes = $("showNotes").checked;
     var lang = PT.lang();
     var parsed = parseEvents();
     var events = parsed.map;
     var msg = MSG[lang] || MSG.en;
+
+    $("showWeekNum").disabled = isYearPage;
+    $("showNotes").disabled = isYearPage;
 
     var sheet = $("sheet");
     sheet.className = "sheet" + ($("paper").value === "Letter" ? " letter" : "") +
@@ -246,7 +280,7 @@
     setPage($("paper").value, $("orientation").value);
 
     /* Parameter changes jump back to the first month. */
-    var paramKey = [year, startMonth, months, region, weekStart,
+    var paramKey = [year, startMonth, monthsMode, region, region2, weekStart,
                     $("paper").value, $("orientation").value].join("|");
     if (lastParamKey && paramKey !== lastParamKey) $("sheetWrap").scrollTop = 0;
     lastParamKey = paramKey;
@@ -255,27 +289,90 @@
     en.style.display = parsed.invalid.length ? "block" : "none";
     en.textContent = parsed.invalid.length ? msg.invalid(parsed.invalid.join(", ")) : "";
 
-    /* data notice for curated regions */
+    /* data notice for curated regions (primary + overlay) */
     var notice = $("dataNotice");
-    var missing = [];
-    if (region === "CN" || region === "TW") {
+    var noticeLines = [];
+    [region, region2].forEach(function (reg) {
+      if (reg !== "CN" && reg !== "TW") return;
+      var missing = [];
       for (var i = 0; i < months; i++) {
         var y = year + Math.floor((startMonth - 1 + i) / 12);
-        if (!Holidays.hasCurated(region, y) && missing.indexOf(y) < 0) missing.push(y);
+        if (!Holidays.hasCurated(reg, y) && missing.indexOf(y) < 0) missing.push(y);
       }
-    }
-    if (missing.length) {
+      if (missing.length) noticeLines.push(msg.missing(missing.join(lang === "en" ? ", " : "、"), reg));
+    });
+    if (noticeLines.length) {
       notice.style.display = "block";
-      notice.textContent = msg.missing(missing.join(lang === "en" ? ", " : "、"), region);
+      notice.textContent = noticeLines.join(" ");
     } else notice.style.display = "none";
 
-    var holidayCache = {};
+    var holidayCache = {}, holidayCache2 = {};
     function holidaysFor(y) {
       if (!holidayCache[y]) holidayCache[y] = region === "NONE" ? {} : Holidays.get(region, y);
       return holidayCache[y];
     }
+    function holidaysFor2(y) {
+      if (!holidayCache2[y]) holidayCache2[y] = region2 === "NONE" ? {} : Holidays.get(region2, y);
+      return holidayCache2[y];
+    }
 
     var html = "";
+    if (isYearPage) {
+      var endY = year + Math.floor((startMonth - 1 + 11) / 12);
+      var rangeTxt = endY > year ? year + "–" + endY : String(year);
+      var subParts = [];
+      if (region !== "NONE") subParts.push(REGION_SHORT[region]);
+      if (region2 !== "NONE") subParts.push(REGION_SHORT[region2]);
+      html += '<h2 class="cal-year-head">' + rangeTxt +
+        (subParts.length ? '<span class="cal-year-sub">' + subParts.join(" + ") + "</span>" : "") +
+        '</h2><div class="cal-year-grid">';
+      for (var mi = 0; mi < 12; mi++) {
+        var ym = year + Math.floor((startMonth - 1 + mi) / 12);
+        var mom = ((startMonth - 1 + mi) % 12) + 1;
+        var fd = new Date(Date.UTC(ym, mom - 1, 1)).getUTCDay();
+        var ld = (fd - weekStart + 7) % 7;
+        var dim = new Date(Date.UTC(ym, mom, 0)).getUTCDate();
+        var rws = Math.ceil((ld + dim) / 7);
+        var hm1 = holidaysFor(ym), hm2 = holidaysFor2(ym);
+        html += '<div class="cal-mini"><h3>' + (endY > year ? ym + " " : "") + MONTH_NAMES[lang][mom - 1] + '</h3><table class="cal-mini-t"><tr>';
+        for (var dm = 0; dm < 7; dm++) {
+          var wdm = (weekStart + dm) % 7;
+          html += '<th class="' + (wdm === 0 ? "sun" : wdm === 6 ? "sat" : "") + '">' + DOW_NAMES[lang][wdm] + "</th>";
+        }
+        html += "</tr>";
+        for (var rm = 0; rm < rws; rm++) {
+          html += "<tr>";
+          for (var cm = 0; cm < 7; cm++) {
+            var dn = rm * 7 + cm - ld + 1;
+            var wdm2 = (weekStart + cm) % 7;
+            if (dn < 1 || dn > dim) { html += '<td class="other"></td>'; continue; }
+            var km = ym + "-" + pad(mom) + "-" + pad(dn);
+            var h1m = hm1[km], h2m = hm2[km];
+            var cmCls = [];
+            if (wdm2 === 0) cmCls.push("sun"); if (wdm2 === 6) cmCls.push("sat");
+            if (shade && (wdm2 === 0 || wdm2 === 6)) cmCls.push("shade");
+            if (h1m && h1m.type !== "work") cmCls.push("holiday");
+            else if (h1m && h1m.type === "work") cmCls.push("workday");
+            else if (h2m && h2m.type !== "work") cmCls.push("holiday-2");
+            else if (h2m && h2m.type === "work") cmCls.push("workday");
+            html += '<td class="' + cmCls.join(" ") + '">' + dn + "</td>";
+          }
+          html += "</tr>";
+        }
+        html += "</table></div>";
+      }
+      html += "</div>";
+      var legParts = [];
+      if (region !== "NONE") legParts.push('<span><i style="background:#ffe4e1"></i>' + REGION_SHORT[region] + "</span>");
+      if (region2 !== "NONE") legParts.push('<span><i style="background:#e0f7fa"></i>' + REGION_SHORT[region2] + "</span>");
+      if (region === "CN" || region2 === "CN") legParts.push('<span><i style="background:#fff1d6"></i>班</span>');
+      if (legParts.length) html += '<div class="cal-year-legend">' + legParts.join("") + "</div>";
+      sheet.innerHTML = html;
+      $("monthNav").innerHTML = "";
+      lastNavKey = "year";
+      return;
+    }
+
     for (var i = 0; i < months; i++) {
       var y = year + Math.floor((startMonth - 1 + i) / 12);
       var mo = ((startMonth - 1 + i) % 12) + 1;
@@ -285,17 +382,17 @@
       var cells = lead + daysInMonth;
       var rows = Math.ceil(cells / 7);
       var hol = holidaysFor(y);
+      var hol2 = holidaysFor2(y);
 
-      /* Row height fills the printed page: content height = paper height
-         minus 2x10mm @page margins; reserve 26mm for month title (11.3mm)
-         + weekday header (8.9mm) + safety. Screen preview uses the same
-         height (fitSheets zooms to fit), so preview matches print. */
       var paperH = $("paper").value === "Letter" ? 279.4 : 297;
       var paperW = $("paper").value === "Letter" ? 215.9 : 210;
       var contentH = ($("orientation").value === "landscape" ? paperW : paperH) - 20;
       var rowH = Math.floor((contentH - 26) / rows * 10) / 10;
       html += '<div class="cal-month" id="cal-' + y + '-' + pad(mo) +
-        '" style="--cal-row-h:' + rowH + 'mm"><h2>' + y + " " + MONTH_NAMES[lang][mo - 1] + '</h2><table class="cal"><tr>';
+        '" style="--cal-row-h:' + rowH + 'mm"><h2>' + y + " " + MONTH_NAMES[lang][mo - 1] + '</h2>';
+      if (showNotes) html += '<div class="cal-body-row"><div class="cal-table-wrap">';
+      html += '<table class="cal"><tr>';
+      if (showWeekNum) html += '<th class="wnum-h">' + PT.t("weekCol") + "</th>";
       for (var d = 0; d < 7; d++) {
         var wd = (weekStart + d) % 7;
         html += '<th class="' + (wd === 0 ? "sun" : wd === 6 ? "sat" : "") + '">' + DOW_NAMES[lang][wd] + "</th>";
@@ -303,25 +400,38 @@
       html += "</tr>";
       for (var r = 0; r < rows; r++) {
         html += "<tr>";
+        if (showWeekNum) {
+          var sampleDay = Math.min(daysInMonth, Math.max(1, r * 7 - lead + 4));
+          html += '<td class="wnum">W' + isoWeek(y, mo, sampleDay) + "</td>";
+        }
         for (var c = 0; c < 7; c++) {
           var dayNum = r * 7 + c - lead + 1;
           var wd2 = (weekStart + c) % 7;
           if (dayNum < 1 || dayNum > daysInMonth) { html += '<td class="other"></td>'; continue; }
           var k = y + "-" + pad(mo) + "-" + pad(dayNum);
           var h = hol[k];
+          var h2 = hol2[k];
           var cls = [];
           if (wd2 === 0) cls.push("sun"); if (wd2 === 6) cls.push("sat");
           if (shade && (wd2 === 0 || wd2 === 6)) cls.push("shade");
           if (h && h.type !== "work") cls.push("holiday");
-          if (h && h.type === "work") cls.push("workday");
+          else if (h && h.type === "work") cls.push("workday");
+          else if (h2 && h2.type !== "work") cls.push("holiday-2");
+          else if (h2 && h2.type === "work") cls.push("workday");
           var badge = "";
           if (h && h.type === "off") badge = '<span class="badge off">休</span>';
           if (h && h.type === "work") badge = '<span class="badge work">班</span>';
           if (h && h.type === "makeup") badge = '<span class="badge makeup">補</span>';
           var inner = '<span class="dnum">' + dayNum + "</span>" + badge;
           if (h && showNames) inner += '<div class="hname">' + PT.esc(h.name) + "</div>";
+          if (h2 && showNames) {
+            var b2 = '<span class="badge r2">' + REGION_SHORT[region2] + "</span>";
+            inner += '<div class="hname hname-2">' + b2 + " " + PT.esc(h2.name) + "</div>";
+          } else if (h2 && !showNames) {
+            inner += '<span class="badge r2">' + REGION_SHORT[region2] + "</span>";
+          }
           var evs = (events[k] || []).concat(events["*" + pad(mo) + "-" + pad(dayNum)] || []);
-          var maxEv = (h && showNames) ? 2 : 3;
+          var maxEv = (h && showNames) || (h2 && showNames) ? 2 : 3;
           var evStyle = (evs.length > 1 || evs.some(function (e) { return e.length > 20; })) ? ' style="font-size:9px;line-height:1.25;word-break:break-word"'
                                        : ' style="word-break:break-word"';
           evs.slice(0, maxEv).forEach(function (e) {
@@ -335,7 +445,13 @@
         }
         html += "</tr>";
       }
-      html += "</table></div>";
+      html += "</table>";
+      if (showNotes) {
+        html += '</div><aside class="cal-notes"><h3>' + PT.t("notesTitle") + "</h3>";
+        for (var nl = 0; nl < 14; nl++) html += '<div class="note-line"></div>';
+        html += "</aside></div>";
+      }
+      html += "</div>";
     }
     sheet.innerHTML = html;
     var navKey = months > 1 ? year + "-" + startMonth + "-" + months : "";
@@ -384,7 +500,7 @@
   }
 
   var renderDb = db(render);
-  ["year","startMonth","months","region","weekStart","paper","orientation","showNames","shadeWeekend"]
+  ["year","startMonth","months","region","region2","weekStart","paper","orientation","showNames","shadeWeekend","showWeekNum","showNotes"]
     .forEach(function (id) { $(id).addEventListener("input", render); });
   $("events").addEventListener("input", renderDb);
   $("year").addEventListener("blur", function () {
@@ -393,7 +509,36 @@
   });
   document.addEventListener("pt-lang-change", render);
   $("printBtn").addEventListener("click", function () { PT.printSheet($("paper").value, $("orientation").value); });
-  PT.onReady(render);
+  PT.onReady(function () {
+    if (PT.initShare) {
+      PT.initShare("shareBtn", "shareStatus", function () {
+        return {
+          y: $("year").value, sm: $("startMonth").value, m: $("months").value,
+          r: $("region").value, r2: $("region2").value !== "NONE" ? $("region2").value : "",
+          ws: $("weekStart").value, p: $("paper").value, o: $("orientation").value,
+          sn: $("showNames").checked ? "1" : "0", sw: $("shadeWeekend").checked ? "1" : "0",
+          wn: $("showWeekNum").checked ? "1" : "0", nt: $("showNotes").checked ? "1" : "0",
+          ev: $("events").value.trim()
+        };
+      }, function (sp) {
+        buildStartMonths();
+        if (sp.has("y")) $("year").value = ci(sp.get("y"), 1900, 2200, 2027);
+        if (sp.has("sm")) $("startMonth").value = ci(sp.get("sm"), 1, 12, 1);
+        if (sp.has("m") && ["1","12","year"].indexOf(sp.get("m")) >= 0) $("months").value = sp.get("m");
+        if (sp.has("r") && ["JP","CN","TW","US","NONE"].indexOf(sp.get("r")) >= 0) $("region").value = sp.get("r");
+        if (sp.has("r2") && ["JP","CN","TW","US","NONE"].indexOf(sp.get("r2")) >= 0) $("region2").value = sp.get("r2");
+        if (sp.has("ws")) $("weekStart").value = sp.get("ws") === "0" ? "0" : "1";
+        if (sp.has("p")) $("paper").value = sp.get("p") === "Letter" ? "Letter" : "A4";
+        if (sp.has("o")) $("orientation").value = sp.get("o") === "portrait" ? "portrait" : "landscape";
+        if (sp.has("sn")) $("showNames").checked = sp.get("sn") !== "0";
+        if (sp.has("sw")) $("shadeWeekend").checked = sp.get("sw") !== "0";
+        if (sp.has("wn")) $("showWeekNum").checked = sp.get("wn") === "1";
+        if (sp.has("nt")) $("showNotes").checked = sp.get("nt") === "1";
+        if (sp.has("ev")) $("events").value = sp.get("ev").slice(0, 4000);
+      });
+    }
+    render();
+  });
 })();
 </script>
 </body>
