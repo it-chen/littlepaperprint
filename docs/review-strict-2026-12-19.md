@@ -84,3 +84,8 @@ JP2027 16祝日+1振替=17、全年休120、3連休6回、GW5連休；CN2027 休
 4. 画布：底色 #EDEBE4→#D9D5C9、网格加深、纸影加深（打印去影）；打印提示小方框改圆形 i 图标。
 5. 下一步卡太远：预览框 max-height 799px→min(600px,100dvh-190px)，next margin 26→16，紧贴预览。
 验证：node --check app/holidays、本地 http 抽查 200、布局数值计算如上。未验证：真实浏览器五处观感（parent 验收）。
+
+## 面板固定区遮挡修复（?v=20261219o，2026-12-20，未 push）
+实测：name-tracing 初始 Tracing rows 标签下半被底部固定 Print 区切、滚动后 Class set 复选框被顶部固定模式按钮区切。根源：split 面板为 flex 列（顶部 mode-toggle 固定 + 中间 .controls 内滚 + 底部 .panel-cta 固定），滚动内容在内滚区上下边缘硬切，观感如被固定区遮挡；.controls 原 padding-bottom 16px、无 scroll-padding，末项/焦点跳转贴边。
+修（全站 cal-layout/tool-split 15 页同受益）：.controls 加 scroll-padding-top 16px/bottom 36px、padding-top 6px/bottom 36px（首尾控件可完整滚离固定区）、padding-left 2px（复选框/焦点描边不贴边裁切）、padding-right 8px；.field 加 scroll-margin-top/bottom 同值（键盘焦点/程序滚动不贴固定区）；加 local/scroll 背景滚动阴影——仅当固定区下还有内容时出现，提示可滚而非遮挡。移动端面板不内滚、CTA 静态，不受影响；打印未动。
+验证：node --check app/holidays 过、本地 http 22 页+assets 全 200、CSS 括号平衡、?v= 45 处 bump 旧版 0 残留。未验证：真实浏览器 name-tracing 初始/滚动后标签完整观感与滚动阴影（parent 验收）。

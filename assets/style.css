@@ -992,3 +992,30 @@ html.pt-ink .sheet{filter:grayscale(1);
   font-family:var(--serif);font-style:italic;font-size:12px;font-weight:700;
   color:var(--card);background:var(--ink-2);border:0;box-shadow:none}
 @media print{.sheet{box-shadow:none}}
+
+/* ---------- panel fixed-zone slicing fix (2026-12-20, ?v=20261219o) ----------
+   Split panel = fixed mode-toggle (top) + scrolling .controls + fixed
+   .panel-cta (bottom). Controls scrolling under those fixed zones were
+   hard-sliced at the scroll viewport edges (Tracing rows label cut by
+   the Print bar on load; Class set checkbox cut by the mode buttons
+   after scrolling), reading as overlap. Give the scroll area
+   scroll-padding + head/tail padding so any control can scroll fully
+   clear of both fixed zones, field scroll-margins for focus jumps,
+   a 2px left inset so checkbox/focus outlines are never clipped, and
+   scroll shadows that appear only while more content sits under a
+   fixed zone. Applies to every cal-layout/tool-split panel. */
+@media screen and (min-width:1024px){
+  main.tool.cal-layout>.panel>.controls,main.tool.tool-split>.panel>.controls{
+    scroll-padding-top:16px;scroll-padding-bottom:36px;
+    padding-top:6px;padding-bottom:36px;padding-left:2px;padding-right:8px;
+    background:
+      linear-gradient(var(--card) 30%,rgba(255,253,248,0)) center top,
+      linear-gradient(rgba(255,253,248,0),var(--card) 70%) center bottom,
+      radial-gradient(farthest-side at 50% 0,rgba(28,36,48,.20),rgba(28,36,48,0)) center top,
+      radial-gradient(farthest-side at 50% 100%,rgba(28,36,48,.20),rgba(28,36,48,0)) center bottom;
+    background-repeat:no-repeat;
+    background-size:100% 30px,100% 30px,100% 12px,100% 12px;
+    background-attachment:local,local,scroll,scroll}
+  main.tool.cal-layout .controls .field,main.tool.tool-split .controls .field{
+    scroll-margin-top:16px;scroll-margin-bottom:36px}
+}
