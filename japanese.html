@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://it-chen.github.io/printable-tools/japanese.html">
 <meta name="theme-color" content="#FAF7F0">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="assets/style.css?v=20261219h">
+<link rel="stylesheet" href="assets/style.css?v=20261219i">
 </head>
 <body>
 <a class="skip-link" href="#main">跳到主要内容</a>
@@ -77,7 +77,8 @@
       <label class="field"><span class="flabel">マスの大きさ <span id="sizeVal">22</span> mm</span>
         <input type="range" id="size" min="14" max="34" step="1" value="22"></label>
       <label class="field">なぞりマス数<input type="number" id="traces" value="2" min="0" max="8" style="width:70px"></label>
-      <label class="field">空白マス数<input type="number" id="blanks" value="3" min="0" max="8" style="width:70px"></label>
+      <label class="field">空白マス数<input type="number" id="blanks" value="5" min="0" max="12" style="width:70px"></label>
+      <label class="field check"><input type="checkbox" id="fillRow" checked> 行末まで空白マスで埋める</label>
       <label class="field check"><input type="checkbox" id="vertical"> 縦書き（右から左）</label>
       <label class="field check"><input type="checkbox" id="showHead" checked> 名前・日付欄</label>
       <button class="btn" id="printBtn" data-i18n="print">印刷 / PDF保存</button>
@@ -119,7 +120,7 @@
   </span>
 </div></footer>
 
-<script src="assets/app.js?v=20261219h"></script>
+<script src="assets/app.js?v=20261219i"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -134,7 +135,14 @@
   function render() {
     var size = ci($("size").value, 14, 34, 22);
     var traces = num("traces", 0, 8, 2);
-    var blanks = num("blanks", 0, 8, 3);
+    var blanks = num("blanks", 0, 12, 5);
+    var fillRow = $("fillRow").checked;
+    var vertical = $("vertical").checked;
+    if (fillRow && !vertical) {
+      blanks = Math.max(0, Math.floor(190 / size) - 1 - traces);
+      $("blanks").value = blanks;
+    }
+    $("blanks").disabled = fillRow && !vertical;
     $("sizeVal").textContent = size;
     var preset = $("preset").value;
     $("customText").disabled = preset !== "custom";
@@ -195,7 +203,7 @@
     }
     $("sheet").innerHTML = head + '<div class="jp-sheet">' + body + "</div>";
   }
-  ["preset","customText","size","traces","blanks","vertical","showHead"].forEach(function (id) {
+  ["preset","customText","size","traces","blanks","fillRow","vertical","showHead"].forEach(function (id) {
     $(id).addEventListener("input", render);
   });
   document.addEventListener("pt-lang-change", render);

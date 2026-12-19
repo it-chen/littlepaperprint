@@ -295,21 +295,56 @@ input[type=range]:focus-visible,input[type=checkbox]:focus-visible,input[type=ra
 .sheet.landscape{width:297mm;min-height:210mm}
 .sheet.letter.landscape{width:279.4mm;min-height:215.9mm}
 @media screen{
-  /* Subtle dashed page-break guide every physical paper height so users immediately see overflow. */
-  .sheet{background-image:repeating-linear-gradient(to bottom,transparent 0,transparent calc(297mm - 1px),rgba(200,64,42,.38) calc(297mm - 1px),rgba(200,64,42,.38) 297mm)}
-  .sheet.letter{background-image:repeating-linear-gradient(to bottom,transparent 0,transparent calc(279.4mm - 1px),rgba(200,64,42,.38) calc(279.4mm - 1px),rgba(200,64,42,.38) 279.4mm)}
-  .sheet.landscape{background-image:repeating-linear-gradient(to bottom,transparent 0,transparent calc(210mm - 1px),rgba(200,64,42,.38) calc(210mm - 1px),rgba(200,64,42,.38) 210mm)}
-  .sheet.letter.landscape{background-image:repeating-linear-gradient(to bottom,transparent 0,transparent calc(215.9mm - 1px),rgba(200,64,42,.38) calc(215.9mm - 1px),rgba(200,64,42,.38) 215.9mm)}
-  .sheet:has(.cal-month),.sheet:has(.sheet-page){background-image:none}
-  .cal-month+.cal-month{margin-top:8mm;padding-top:6mm;border-top:1.5px dashed var(--line-strong)}
-  .sheet-page{min-height:277mm}
-  .sheet.letter .sheet-page{min-height:259.4mm}
-  .sheet.landscape .sheet-page{min-height:190mm}
-  .sheet.letter.landscape .sheet-page{min-height:195.9mm}
-  .cal-month{min-height:277mm}
-  .sheet.letter .cal-month{min-height:259.4mm}
-  .sheet.landscape .cal-month{min-height:190mm}
-  .sheet.letter.landscape .cal-month{min-height:195.9mm}
+  /* Desk gap + subtle 3D shadow strip between physical pages so multi-page sheets
+     clearly read as separate pieces of paper (screen only; print resets below). */
+  .sheet{background-image:repeating-linear-gradient(to bottom,
+    transparent 0,
+    transparent calc(297mm - 6px),
+    rgba(28,36,48,.16) calc(297mm - 6px),
+    rgba(28,36,48,.07) calc(297mm - 4px),
+    var(--paper-2) calc(297mm - 4px),
+    var(--paper-2) calc(297mm + 4px),
+    rgba(28,36,48,.10) calc(297mm + 4px),
+    transparent calc(297mm + 6px))}
+  .sheet.letter{background-image:repeating-linear-gradient(to bottom,
+    transparent 0,
+    transparent calc(279.4mm - 6px),
+    rgba(28,36,48,.16) calc(279.4mm - 6px),
+    rgba(28,36,48,.07) calc(279.4mm - 4px),
+    var(--paper-2) calc(279.4mm - 4px),
+    var(--paper-2) calc(279.4mm + 4px),
+    rgba(28,36,48,.10) calc(279.4mm + 4px),
+    transparent calc(279.4mm + 6px))}
+  .sheet.landscape{background-image:repeating-linear-gradient(to bottom,
+    transparent 0,
+    transparent calc(210mm - 6px),
+    rgba(28,36,48,.16) calc(210mm - 6px),
+    rgba(28,36,48,.07) calc(210mm - 4px),
+    var(--paper-2) calc(210mm - 4px),
+    var(--paper-2) calc(210mm + 4px),
+    rgba(28,36,48,.10) calc(210mm + 4px),
+    transparent calc(210mm + 6px))}
+  .sheet.letter.landscape{background-image:repeating-linear-gradient(to bottom,
+    transparent 0,
+    transparent calc(215.9mm - 6px),
+    rgba(28,36,48,.16) calc(215.9mm - 6px),
+    rgba(28,36,48,.07) calc(215.9mm - 4px),
+    var(--paper-2) calc(215.9mm - 4px),
+    var(--paper-2) calc(215.9mm + 4px),
+    rgba(28,36,48,.10) calc(215.9mm + 4px),
+    transparent calc(215.9mm + 6px))}
+  .sheet:has(.cal-month),.sheet:has(.sheet-page){background-image:none;padding:0;background:transparent;box-shadow:none}
+  .cal-month,.sheet-page{background:#fff;padding:10mm;
+    box-shadow:0 1px 2px rgba(28,36,48,.08),0 14px 32px rgba(28,36,48,.16)}
+  .cal-month+.cal-month,.sheet-page+.sheet-page{margin-top:8mm;border-top:0;padding-top:10mm}
+  .sheet-page{min-height:297mm}
+  .sheet.letter .sheet-page{min-height:279.4mm}
+  .sheet.landscape .sheet-page{min-height:210mm}
+  .sheet.letter.landscape .sheet-page{min-height:215.9mm}
+  .cal-month{min-height:297mm}
+  .sheet.letter .cal-month{min-height:279.4mm}
+  .sheet.landscape .cal-month{min-height:210mm}
+  .sheet.letter.landscape .cal-month{min-height:215.9mm}
 }
 .sheet-head{display:flex;justify-content:space-between;gap:20px;font-size:14px;margin-bottom:6mm;color:#333}
 .sheet-head .fill{border-bottom:1px solid #999;min-width:38mm;display:inline-block;height:1.2em;vertical-align:bottom}
@@ -516,7 +551,7 @@ footer.site .wrap{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px}
 /* calendar */
 .sheet-page{page-break-after:always}
 .sheet-page:last-child{page-break-after:auto}
-@media screen{.sheet-page+.sheet-page{margin-top:10mm;padding-top:6mm;border-top:1.5px dashed var(--line-strong)}}
+@media screen{.sheet-page+.sheet-page{margin-top:8mm;padding-top:10mm;border-top:0}}
 .cal-month{page-break-after:always}
 .cal-month:last-child{page-break-after:auto}
 .cal-month h2{text-align:center;margin:0 0 4mm;font-size:22px;line-height:1.25}

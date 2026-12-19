@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://it-chen.github.io/printable-tools/tianzige.html">
 <meta name="theme-color" content="#FAF7F0">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="assets/style.css?v=20261219h">
+<link rel="stylesheet" href="assets/style.css?v=20261219i">
 </head>
 <body>
 <a class="skip-link" href="#main">跳到主要内容</a>
@@ -77,7 +77,8 @@
       <label class="field"><span class="flabel">描红深浅 <span id="opVal">25</span>%</span>
         <input type="range" id="opacity" min="8" max="60" step="1" value="25"></label>
       <label class="field">每字描红格数<input type="number" id="repeats" value="4" min="0" max="12" style="width:70px"></label>
-      <label class="field">末尾空格数<input type="number" id="blanks" value="3" min="0" max="12" style="width:70px"></label>
+      <label class="field">末尾空格数<input type="number" id="blanks" value="4" min="0" max="12" style="width:70px"></label>
+      <label class="field check"><input type="checkbox" id="fillRow" checked> 空格补满整行</label>
       <label class="field">格线配色 Theme<select id="gridTheme">
         <option value="standard">标准 Standard</option>
         <option value="green">护眼绿 Eye-care Green</option>
@@ -127,7 +128,7 @@
   </span>
 </div></footer>
 
-<script src="assets/app.js?v=20261219h"></script>
+<script src="assets/app.js?v=20261219i"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -139,7 +140,11 @@
     var size = ci($("size").value, 12, 32, 20);
     var opacity = ci($("opacity").value, 8, 60, 25) / 100;
     var repeats = num("repeats", 0, 12, 4);
-    var blanks = num("blanks", 0, 12, 3);
+    var blanks = num("blanks", 0, 12, 4);
+    var fillRow = $("fillRow").checked;
+    var rowBlanks = fillRow ? Math.max(0, Math.floor(190 / size) - 1 - repeats) : blanks;
+    $("blanks").disabled = fillRow;
+    if (fillRow) $("blanks").value = rowBlanks;
     var theme = $("gridTheme").value;
     var fade = $("fadeOut").checked;
     $("sheet").className = "sheet" + (theme !== "standard" ? " theme-" + theme : "");
@@ -170,13 +175,13 @@
         var op = (fade && PT.fadeOpacity) ? PT.fadeOpacity(opacity, i, repeats) : opacity;
         html += PT.cell(type, size, ch, op);
       }
-      for (var j = 0; j < blanks; j++) html += PT.cell(type, size, "", 1);
+      for (var j = 0; j < rowBlanks; j++) html += PT.cell(type, size, "", 1);
       html += "</div>";
     });
     $("sheet").innerHTML = html;
   }
   var renderDb = db(render);
-  ["gridType","size","opacity","repeats","blanks","showHead","gridTheme","fadeOut"].forEach(function (id) {
+  ["gridType","size","opacity","repeats","blanks","fillRow","showHead","gridTheme","fadeOut"].forEach(function (id) {
     $(id).addEventListener("input", render);
   });
   $("text").addEventListener("input", renderDb);
