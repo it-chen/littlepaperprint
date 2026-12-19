@@ -289,11 +289,28 @@ input[type=range]:focus-visible,input[type=checkbox]:focus-visible,input[type=ra
     linear-gradient(90deg,rgba(28,36,48,.045) 1px,transparent 1px),
     var(--paper-2);
   background-size:28px 28px,28px 28px,auto}
-.sheet{background:#fff;margin:0 auto;padding:10mm;width:210mm;min-height:120mm;color:#111;
+.sheet{background:#fff;margin:0 auto;padding:10mm;width:210mm;min-height:297mm;color:#111;
   box-shadow:0 1px 2px rgba(28,36,48,.08),0 16px 40px rgba(28,36,48,.16)}
-.sheet.letter{width:216mm}
-.sheet.landscape{width:297mm}
-.sheet.letter.landscape{width:279mm}
+.sheet.letter{width:215.9mm;min-height:279.4mm}
+.sheet.landscape{width:297mm;min-height:210mm}
+.sheet.letter.landscape{width:279.4mm;min-height:215.9mm}
+@media screen{
+  /* Subtle dashed page-break guide every physical paper height so users immediately see overflow. */
+  .sheet{background-image:repeating-linear-gradient(to bottom,transparent 0,transparent calc(297mm - 1px),rgba(200,64,42,.38) calc(297mm - 1px),rgba(200,64,42,.38) 297mm)}
+  .sheet.letter{background-image:repeating-linear-gradient(to bottom,transparent 0,transparent calc(279.4mm - 1px),rgba(200,64,42,.38) calc(279.4mm - 1px),rgba(200,64,42,.38) 279.4mm)}
+  .sheet.landscape{background-image:repeating-linear-gradient(to bottom,transparent 0,transparent calc(210mm - 1px),rgba(200,64,42,.38) calc(210mm - 1px),rgba(200,64,42,.38) 210mm)}
+  .sheet.letter.landscape{background-image:repeating-linear-gradient(to bottom,transparent 0,transparent calc(215.9mm - 1px),rgba(200,64,42,.38) calc(215.9mm - 1px),rgba(200,64,42,.38) 215.9mm)}
+  .sheet:has(.cal-month),.sheet:has(.sheet-page){background-image:none}
+  .cal-month+.cal-month{margin-top:8mm;padding-top:6mm;border-top:1.5px dashed var(--line-strong)}
+  .sheet-page{min-height:277mm}
+  .sheet.letter .sheet-page{min-height:259.4mm}
+  .sheet.landscape .sheet-page{min-height:190mm}
+  .sheet.letter.landscape .sheet-page{min-height:195.9mm}
+  .cal-month{min-height:277mm}
+  .sheet.letter .cal-month{min-height:259.4mm}
+  .sheet.landscape .cal-month{min-height:190mm}
+  .sheet.letter.landscape .cal-month{min-height:195.9mm}
+}
 .sheet-head{display:flex;justify-content:space-between;gap:20px;font-size:14px;margin-bottom:6mm;color:#333}
 .sheet-head .fill{border-bottom:1px solid #999;min-width:38mm;display:inline-block;height:1.2em;vertical-align:bottom}
 
@@ -435,7 +452,8 @@ footer.site .wrap{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px}
     background:transparent;font:inherit;font-size:13px;font-weight:600;color:var(--accent);cursor:pointer}
   .lede-toggle:hover{text-decoration:underline}
   .lede-toggle[hidden]{display:none}
-  .sheet-tools{display:flex;justify-content:flex-end;margin:0 0 8px}
+  .sheet-tools{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 8px}
+  .sheet-paper-badge{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.03em;white-space:nowrap}
   .sheet-zoom-group{display:inline-flex;border:1px solid var(--line-strong);border-radius:3px;
     overflow:hidden;background:var(--card)}
   .sheet-zoom-group button{display:inline-flex;align-items:center;justify-content:center;
@@ -596,7 +614,8 @@ table.cal-mini-t td.other{background:#fafafa}
   .wrap{max-width:none;padding:0}
   main.tool{padding:0}
   .sheet-wrap{overflow:visible;max-height:none;padding:0;border:0;background:none}
-  .sheet{box-shadow:none;margin:0;padding:0;width:auto !important;min-height:0;zoom:1 !important;
+  .sheet{box-shadow:none;margin:0;padding:0;width:auto !important;min-height:0 !important;zoom:1 !important;
+    background:#fff !important;background-image:none !important;
     -webkit-print-color-adjust:exact;print-color-adjust:exact}
   .sheet>*:last-child{margin-bottom:0 !important}
   @page{margin:10mm}

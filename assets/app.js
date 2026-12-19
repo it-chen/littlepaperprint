@@ -471,6 +471,17 @@
   /* Preview fit-to-screen: zoom .sheet down so the whole paper width fits
      its container (no horizontal scroll) on every tool page. Screen only —
      @media print forces zoom:1, and beforeprint resets it too. */
+  function paperBadgeText(sheet, lang) {
+    if (!sheet) return "";
+    var isLetter = sheet.classList.contains("letter");
+    var isLand = sheet.classList.contains("landscape");
+    var orient = lang === "ja" ? (isLand ? "横" : "縦") :
+                 lang === "en" ? (isLand ? "Landscape" : "Portrait") :
+                                 (isLand ? "横版" : "竖版");
+    var size = isLetter ? (isLand ? "279×216 mm" : "216×279 mm") :
+                          (isLand ? "297×210 mm" : "210×297 mm");
+    return (isLetter ? "Letter " : "A4 ") + orient + " · " + size;
+  }
   function refreshZoomBtn(wrap, lang) {
     var ctrl = wrap.__ptZoomCtrl;
     if (!ctrl) return;
@@ -480,6 +491,7 @@
     ctrl.fit.setAttribute("aria-pressed", !actual ? "true" : "false");
     ctrl.actual.classList.toggle("active", actual);
     ctrl.actual.setAttribute("aria-pressed", actual ? "true" : "false");
+    if (ctrl.badge) ctrl.badge.textContent = paperBadgeText(wrap.querySelector(".sheet"), lang);
   }
   function fitSheets() {
     var wraps = document.querySelectorAll(".sheet-wrap");
@@ -518,6 +530,9 @@
         }
       }
       sheet.style.zoom = String(Math.max(0.2, scale));
+      if (wrap.__ptZoomCtrl && wrap.__ptZoomCtrl.badge) {
+        wrap.__ptZoomCtrl.badge.textContent = paperBadgeText(sheet, currentLang());
+      }
     }
   }
   function initFitSheets() {
@@ -531,6 +546,9 @@
         if (wrap.__ptZoomCtrl || !wrap.parentNode) return;
         var bar = document.createElement("div");
         bar.className = "sheet-tools no-print";
+        var badge = document.createElement("span");
+        badge.className = "sheet-paper-badge";
+        bar.appendChild(badge);
         var grp = document.createElement("div");
         grp.className = "sheet-zoom-group";
         grp.setAttribute("role", "group");
@@ -545,7 +563,7 @@
         grp.appendChild(actBtn);
         bar.appendChild(grp);
         wrap.parentNode.insertBefore(bar, wrap);
-        wrap.__ptZoomCtrl = { fit: fitBtn, actual: actBtn };
+        wrap.__ptZoomCtrl = { fit: fitBtn, actual: actBtn, badge: badge };
         refreshZoomBtn(wrap, currentLang());
         function setZoomMode(actual) {
           wrap.setAttribute("data-zoom-mode", actual ? "actual" : "fit");
