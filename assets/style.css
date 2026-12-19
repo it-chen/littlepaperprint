@@ -524,9 +524,19 @@ footer.site .wrap{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px}
   main.tool.tool-split>.lede,main.tool.tool-split>.lede-box{grid-row:3;margin-bottom:14px}
   /* panel is bounded to viewport height with internal scroll so print CTA stays visible
      above the fold and never overlaps the full-width .doc row below. */
+  /* Panel is a flex column: only .controls scrolls, the CTA bar is a
+     static footer. A sticky CTA inside a scrolling panel overlays the
+     control scrolling under it and slices labels in half. */
   main.tool.cal-layout>.panel,main.tool.tool-split>.panel{grid-column:1;grid-row:4;align-self:start;
-    margin-bottom:0;max-height:max(420px,calc(100dvh - 330px));overflow-y:auto;
-    overscroll-behavior:contain;scrollbar-gutter:stable}
+    margin-bottom:0;max-height:max(420px,calc(100dvh - 330px));
+    display:flex;flex-direction:column;overflow:hidden}
+  main.tool.cal-layout>.panel>.controls,main.tool.tool-split>.panel>.controls{
+    flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;
+    scrollbar-gutter:stable;padding-bottom:16px;padding-right:4px}
+  main.tool.cal-layout>.panel>.panel-cta,main.tool.tool-split>.panel>.panel-cta{
+    position:static;flex:0 0 auto;margin:12px -22px 0}
+  main.tool.cal-layout>.panel>.notice,main.tool.tool-split>.panel>.notice,
+  main.tool.cal-layout>.panel>.privacy,main.tool.tool-split>.panel>.privacy{flex:0 0 auto}
   main.tool.cal-layout>.cal-preview,main.tool.tool-split>.tool-preview{grid-column:2;grid-row:4;min-width:0}
   main.tool.cal-layout>.doc,main.tool.tool-split>.doc{grid-row:5}
   main.tool.cal-layout>.related,main.tool.tool-split>.related{grid-row:6}
