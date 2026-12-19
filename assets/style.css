@@ -33,7 +33,7 @@ body{overflow-x:clip}
 
 /* ---------- header + grouped nav ---------- */
 header.site{position:sticky;top:0;z-index:30;
-  background:rgba(250,247,240,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  background:var(--paper);
   border-bottom:1px solid var(--line)}
 header.site .wrap{display:flex;align-items:center;gap:34px;padding-top:14px;padding-bottom:14px}
 .logo{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-family:var(--serif);flex:0 0 auto;
@@ -217,7 +217,7 @@ main.tool h1 small{display:block;margin-top:6px;font-family:var(--sans);font-wei
   font-size:11.5px;font-weight:700;line-height:1.4;letter-spacing:.1em;color:var(--muted)}
 /* range labels: value+unit must stay on the label line (flex column would
    otherwise stack each text run); .flabel wraps them as one flex item */
-.field .flabel{white-space:nowrap;line-height:1.4}
+.field .flabel{line-height:1.4;letter-spacing:.04em;overflow-wrap:break-word}
 .field input[type=text],.field input[type=number],.field input[type=email],
 .field input[type=search],.field input[type=tel],.field input[type=url],
 .field input[type=date],.field input[type=month],.field select,.field textarea{
@@ -227,7 +227,7 @@ main.tool h1 small{display:block;margin-top:6px;font-family:var(--sans);font-wei
 .field input[type=text],.field input[type=email],.field input[type=search],
 .field input[type=tel],.field input[type=url],.field input[type=date],
 .field input[type=month]{height:var(--control-h);width:208px;max-width:100%}
-.field select{height:var(--control-h);min-width:168px;max-width:100%}
+.field select{height:var(--control-h);min-width:168px;max-width:100%;padding-right:26px;text-overflow:ellipsis}
 /* number widths, three tiers; !important overrides legacy inline widths on tool pages */
 .field input[type=number]{height:var(--control-h);width:88px !important}
 .field input[type=number].w-num-sm{width:72px !important}
@@ -411,7 +411,8 @@ footer.site .wrap{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px}
   .field input[type=text],.field input[type=number],.field input[type=email],
   .field input[type=search],.field input[type=tel],.field input[type=url],
   .field input[type=date],.field input[type=month],.field select,.field textarea{font-size:16px}
-  .controls .field{flex:1 1 150px}
+  .controls .field{flex:1 1 164px}
+  .controls .field select{padding-left:10px;padding-right:24px}
   .controls .field.wide{flex-basis:100%}
   .controls .field input[type=text],.controls .field select,
   .controls .field input[type=number]{width:100% !important}

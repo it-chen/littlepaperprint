@@ -24,3 +24,20 @@ JP2027 16祝日+1振替=17、全年休120、3連休6回、GW5連休；CN2027 休
 
 ## 需真实浏览器复核
 390px header/nav 面板、平板 header、控制区等高实测、四线组距观感、打印预览（12月日历多页、english 默认、japanese 竖版大格、徽章颜色）、键盘 Tab 焦点、iOS 输入放大、预览 100% 切换、字体授权弹窗。
+
+## 他人 review 更新（2026-12-19 上午，资源 ?v=20261219c）+ 后续修复（?v=20261219d）
+
+用户换人 review 后代码更新一遍并已上线，本地已同步远程最新版。更新内容：
+- 移动端导航：2×2 网格改为汉堡抽屉 + 手风琴分组，header 一行放下 logo/三语切换/汉堡钮。
+- 双列布局推广：habit-chart、name-tracing 加 `tool-split`（与 calendar 的 `cal-layout` 同构，左控制 320px / 右预览），面板限高内部滚动、打印按钮 `.panel-cta` 粘面板底常驻，不再遮挡下方 doc。
+- calendar 月份跳转当前月 `active` 高亮 + `aria-current`；预览框无内滚时跳转改整页滚动。
+- lede 两行截断改为点击展开（`.lede-toggle`）；预览缩放切换改分段按钮组（适宽/100%）。
+- 首页 axis 区去框简化；privacy 三语标题改实义（不再是「中文/日本語/English」）。
+- name-tracing「一行重复写满」全模式可用（中文/日文十字格也整行重复），模式钮文案缩短、页眉冒号随语言。
+
+窄屏（780px 竖屏）真实浏览器验收结论：汉堡抽屉在、顶栏不裁切、卡片单列对齐、无横向滚动、预览整张装下、月份跳转可用——移动端基本项已验；桌面双列（tool-split/cal-layout）待宽屏复核。
+
+验收新抓三处，本次修复（?v=20261219d）：
+1. name-tracing 滑杆标签撞字：`.flabel` 原 `white-space:nowrap`，英文长标签溢出压到相邻字段。改允许换行 + 字距收窄，全站 11 处 range 标签同受益。
+2. 下拉框文字截断（habit「One week (7 da」、name「Standard (red b」）：窄屏字段 flex-basis 150→164px、select 内边距收紧 + `text-overflow:ellipsis`，app.js 新增 select `title` 同步完整选项文案（切换/换语言时更新），截断时悬停/长按可读全文。
+3. 顶栏半透明滚动透字：header 背景 rgba .92 + blur 改为不透明 `var(--paper)`。

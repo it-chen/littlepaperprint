@@ -748,8 +748,27 @@
     }
   }
 
+  /* Keep select title = full selected text so narrow-screen ellipsis stays readable */
+  function initSelectTitles() {
+    var sels = document.querySelectorAll("select");
+    function sync(sel) {
+      var o = sel.options[sel.selectedIndex];
+      if (o) sel.title = o.textContent.trim();
+    }
+    for (var i = 0; i < sels.length; i++) {
+      (function (sel) {
+        sync(sel);
+        sel.addEventListener("change", function () { sync(sel); });
+        document.addEventListener("pt-lang-change", function () {
+          setTimeout(function () { sync(sel); }, 0);
+        });
+      })(sels[i]);
+    }
+  }
+
   PT.onReady(function () {
     initNav();
+    initSelectTitles();
     initLedeToggles();
     initFontPicker();
     initFitSheets();
