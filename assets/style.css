@@ -69,7 +69,7 @@ nav.main{display:flex;gap:6px;margin-left:auto}
 .lang-toggle{display:flex;border:1px solid var(--line-strong);border-radius:3px;overflow:hidden;background:var(--card);flex:0 0 auto}
 .lang-toggle button{display:inline-flex;align-items:center;justify-content:center;
   min-height:40px;border:0;background:transparent;padding:0 13px;cursor:pointer;
-  font:inherit;font-size:12.5px;letter-spacing:.04em;color:var(--muted);transition:background .15s,color .15s}
+  font:inherit;font-size:12.5px;letter-spacing:.04em;color:var(--ink-2);transition:background .15s,color .15s}
 .lang-toggle button+button{border-left:1px solid var(--line)}
 .lang-toggle button:hover{color:var(--ink)}
 .lang-toggle button.active,.lang-toggle button.active:hover{background:var(--ink);color:var(--paper)}
@@ -277,7 +277,7 @@ input[type=range]:focus-visible,input[type=checkbox]:focus-visible,input[type=ra
   overflow:hidden;background:var(--card);margin-bottom:22px;flex-wrap:wrap}
 .mode-toggle button{display:inline-flex;align-items:center;justify-content:center;
   min-height:var(--control-h);border:0;background:transparent;padding:8px 22px;cursor:pointer;
-  font:inherit;font-size:14px;font-weight:600;color:var(--muted);transition:background .15s,color .15s}
+  font:inherit;font-size:14px;font-weight:600;color:var(--ink-2);white-space:nowrap;transition:background .15s,color .15s}
 .mode-toggle button+button{border-left:1px solid var(--line)}
 .mode-toggle button:hover{color:var(--ink)}
 .mode-toggle button.active{background:var(--ink);color:var(--paper)}
@@ -440,7 +440,7 @@ footer.site .wrap{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px}
     overflow:hidden;background:var(--card)}
   .sheet-zoom-group button{display:inline-flex;align-items:center;justify-content:center;
     min-height:34px;border:0;background:transparent;padding:0 12px;cursor:pointer;
-    font:inherit;font-size:12.5px;font-weight:600;color:var(--muted);transition:background .15s,color .15s}
+    font:inherit;font-size:12.5px;font-weight:600;color:var(--ink-2);transition:background .15s,color .15s}
   .sheet-zoom-group button+button{border-left:1px solid var(--line)}
   .sheet-zoom-group button:hover{color:var(--ink)}
   .sheet-zoom-group button.active,.sheet-zoom-group button.active:hover{background:var(--ink);color:var(--paper)}
@@ -493,6 +493,9 @@ footer.site .wrap{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px}
 
 /* ================= sheet internals (functional — unchanged) ================= */
 /* calendar */
+.sheet-page{page-break-after:always}
+.sheet-page:last-child{page-break-after:auto}
+@media screen{.sheet-page+.sheet-page{margin-top:10mm;padding-top:6mm;border-top:1.5px dashed var(--line-strong)}}
 .cal-month{page-break-after:always}
 .cal-month:last-child{page-break-after:auto}
 .cal-month h2{text-align:center;margin:0 0 4mm;font-size:22px;line-height:1.25}
@@ -565,9 +568,11 @@ table.cal td{border:1px solid #bbb;vertical-align:top;height:var(--cal-row-h,24m
 }
 
 /* ---------- practice-font picker (screen only controls) ---------- */
-.font-picker{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:end;width:100%}
-.font-picker .fp-select{max-width:260px}
-.font-picker label.field .fp-manual{width:176px}
+.font-picker{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;align-items:end;width:100%}
+.font-picker label.field{min-width:0}
+.font-picker .fp-select,.font-picker .fp-weight{width:100%;min-width:0}
+.font-picker label.field .fp-manual{width:100%}
+.font-picker .fp-load{grid-column:1/-1}
 .font-picker .fp-load{padding:8px 18px;font-size:14px}
 .font-picker .fp-load:disabled{opacity:.45;cursor:not-allowed;transform:none}
 .font-picker .fp-hint{flex:1 1 100%;margin:0;font-size:12.5px;color:var(--muted);line-height:1.6}

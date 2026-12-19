@@ -501,8 +501,8 @@
   },
   "中文姓名": {
     "zh": "中文姓名",
-    "ja": "中国語の名前",
-    "en": "Chinese name"
+    "ja": "中国語",
+    "en": "Chinese"
   },
   "日本語の名前": {
     "zh": "日语名字",
@@ -613,11 +613,6 @@
     "zh": "可以给全班每个孩子各生成一页吗？",
     "ja": "クラス全員分を1人1ページずつ作れますか？",
     "en": "Can I generate one page for every child in the class?"
-  },
-  "目前一次生成一个名字，改名字后重新打印即可。全班名单批量生成在开发计划中。": {
-    "zh": "目前一次生成一个名字，改名字后重新打印即可。全班名单批量生成在开发计划中。",
-    "ja": "現在は1回に1つの名前までで、名前を変えて印刷し直してください。クラス名簿からの一括生成は開発予定です。",
-    "en": "For now it generates one name at a time — change the name and print again. Batch generation from a class list is on the roadmap."
   },
   "描红太淡/太深怎么办？": {
     "zh": "描红太淡/太深怎么办？",
@@ -778,5 +773,20 @@
     "zh": "句读点・小写假名・闭括号落到行首时的悬挂有简易支持。行尾开括号推出等完整禁则处理尚不支持，提交用誊清请打印后确认。",
     "ja": "句読点・小書き仮名・閉じ括弧が行頭に来る場合のぶら下げは簡易対応しています。行末の開き括弧の追い出しなど完全な禁則処理は未対応なので、提出用清書では印刷後の確認をお願いします。",
     "en": "Hanging treatment for punctuation, small kana and closing brackets at line start is supported in a simple form. Full kinsoku processing, such as pushing out opening brackets at line end, is not supported, so please check fair copies for submission after printing."
+  },
+  "班级批量（老师用）": {
+    "zh": "班级批量（老师用）",
+    "ja": "クラス一括（先生用）",
+    "en": "Class set (for teachers)"
+  },
+  "全班名单（一行一个名字，最多 40 人）": {
+    "zh": "全班名单（一行一个名字，最多 40 人）",
+    "ja": "名簿（1行に1人、最大40人）",
+    "en": "Class list (one name per line, up to 40)"
+  },
+  "可以。勾选「班级批量（老师用）」，把全班名单一行一个粘贴进去（最多 40 人），每人自动生成一页，点打印一次全部打出。名单只在浏览器本地处理，不上传。": {
+    "zh": "可以。勾选「班级批量（老师用）」，把全班名单一行一个粘贴进去（最多 40 人），每人自动生成一页，点打印一次全部打出。名单只在浏览器本地处理，不上传。",
+    "ja": "できます。「クラス一括（先生用）」にチェックして名簿を1行に1人ずつ貼り付けると（最大40人）、1人1ページ自動作成され、印刷ボタンでまとめて印刷できます。名簿はブラウザ内だけで処理され、アップロードされません。",
+    "en": "Yes. Tick \"Class set (for teachers)\", paste the class list one name per line (up to 40), and one page is generated per child — print once to get them all. The list is processed only in your browser and never uploaded."
   }
 }

@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Name Tracing Worksheet Generator Free Printable｜名前練習プリント作成 無料｜名字描红生成器免费打印</title>
-<meta name="description" content="免费生成姓名描红练习纸：英文名四线三格描红（name tracing worksheet generator, free printable, with blue and red / blue-red-blue lines option 蓝红蓝三色线可选）、中文名田字格描红、日语名ひらがな・漢字なぞり書き（名前 なぞり書き プリント）。输入名字即可，描红深浅、重复行数、A4/Letter 可调，打印或保存 PDF。适合幼儿园、幼小衔接练写自己的名字。">
+<meta name="description" content="免费生成姓名描红练习纸：英文名四线三格描红（name tracing worksheet generator, free printable, with blue and red / blue-red-blue lines option 蓝红蓝三色线可选）、中文名田字格描红、日语名ひらがな・漢字なぞり書き（名前 なぞり書き プリント）。输入名字即可，描红深浅、重复行数、A4/Letter 可调，打印或保存 PDF。适合幼儿园、幼小衔接练写自己的名字；老师可粘贴全班名单批量生成、每人一页（class set name tracing for teachers）。">
 <link rel="canonical" href="https://it-chen.github.io/printable-tools/name-tracing.html">
 <meta property="og:title" content="Name Tracing Worksheet Generator Free Printable｜名前練習プリント作成 無料｜名字描红生成器免费打印">
-<meta property="og:description" content="免费生成姓名描红练习纸：英文名四线三格描红（name tracing worksheet generator, free printable, with blue and red / blue-red-blue lines option 蓝红蓝三色线可选）、中文名田字格描红、日语名ひらがな・漢字なぞり書き（名前 なぞり書き プリント）。输入名字即可，描红深浅、重复行数、A4/Letter 可调，打印或保存 PDF。适合幼儿园、幼小衔接练写自己的名字。">
+<meta property="og:description" content="免费生成姓名描红练习纸：英文名四线三格描红（name tracing worksheet generator, free printable, with blue and red / blue-red-blue lines option 蓝红蓝三色线可选）、中文名田字格描红、日语名ひらがな・漢字なぞり書き（名前 なぞり書き プリント）。输入名字即可，描红深浅、重复行数、A4/Letter 可调，打印或保存 PDF。适合幼儿园、幼小衔接练写自己的名字；老师可粘贴全班名单批量生成、每人一页（class set name tracing for teachers）。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://it-chen.github.io/printable-tools/name-tracing.html">
 <meta name="theme-color" content="#FAF7F0">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="assets/style.css?v=20261219d">
+<link rel="stylesheet" href="assets/style.css?v=20261219e">
 </head>
 <body>
 <a class="skip-link" href="#main">跳到主要内容</a>
@@ -88,7 +88,11 @@
       </select></label>
       <label class="field check" id="repeatField"><input type="checkbox" id="repeatAcross" checked> 一行重复写满</label>
       <label class="field check"><input type="checkbox" id="showHead" checked> 页眉（日期）</label>
+      <label class="field check"><input type="checkbox" id="batchMode"> 班级批量（老师用）</label>
+      <label class="field wide" id="classField" style="display:none">全班名单（一行一个名字，最多 40 人）
+        <textarea id="classNames" rows="6" maxlength="2000" placeholder="Emma&#10;Liam&#10;Sophia"></textarea></label>
     </div>
+    <div class="notice" id="batchNotice" role="status"></div>
     <div class="panel-cta"><button class="btn" id="printBtn" data-i18n="print">打印 / 保存 PDF</button></div>
     <p class="privacy" data-i18n="privacy"></p>
   </section>
@@ -104,7 +108,7 @@
     <p data-lang-block="ja">お子さんの名前（ひらがな・カタカナ・漢字）を入力すると、お手本→うすい字なぞり→空白マスの順に並んだ練習プリントができます。ふりがなも入れられます。入園・入学前に自分の名前を書く練習にどうぞ。書き順の段階表示は今後の対応予定です（現在はお手本と十字補助線のみ）。</p>
     <h2>常见问题 FAQ</h2>
     <details><summary>名字会被上传吗？</summary><p>不会。练习纸完全在你的浏览器里生成，名字不会发送到任何服务器，刷新页面即消失。</p></details>
-    <details><summary>可以给全班每个孩子各生成一页吗？</summary><p>目前一次生成一个名字，改名字后重新打印即可。全班名单批量生成在开发计划中。</p></details>
+    <details><summary>可以给全班每个孩子各生成一页吗？</summary><p>可以。勾选「班级批量（老师用）」，把全班名单一行一个粘贴进去（最多 40 人），每人自动生成一页，点打印一次全部打出。名单只在浏览器本地处理，不上传。</p></details>
     <details><summary>描红太淡/太深怎么办？</summary><p>调「描红深浅」：刚开始用 40–50%，能独立写后逐步调到 15% 左右，最后只留范字和空白行。打印时缩放选「实际大小 / 100%」。</p></details>
     <details><summary>中文名带拼音、日语名带書き順吗？</summary><p>拼音注音和日语書き順段階表示都在开发计划中；现在中文名是田字格范字+描红，日语名可填ふりがな显示在练习纸上方。</p></details>
   </section>
@@ -130,7 +134,7 @@
   </span>
 </div></footer>
 
-<script src="assets/app.js?v=20261219d"></script>
+<script src="assets/app.js?v=20261219e"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -191,16 +195,19 @@
     return html + "</div>";
   }
 
-  function render() {
-    var size = ci($("size").value, 12, 30, 18);
-    var opacity = ci($("opacity").value, 10, 70, 30) / 100;
-    var copies = num("copies", 0, 10, 3);
-    var blanks = num("blanks", 0, 10, 2);
-    $("sizeVal").textContent = size;
-    $("opVal").textContent = Math.round(opacity * 100);
-    $("sheet").className = "sheet" + ($("paper").value === "Letter" ? " letter" : "");
-    setPage($("paper").value, "portrait");
-    var name = $("nameInput").value.slice(0, 24).trim();
+  var BATCH_MAX = 40;
+  var BATCH_TEXT = {
+    zh: { count: function (n) { return "班级批量：共 " + n + " 页（每人一页），点打印一次全部打出。"; },
+          over: function (n) { return "名单共 " + n + " 人，超过上限，只生成前 " + BATCH_MAX + " 页。"; },
+          empty: "班级批量已开启：把全班名单一行一个粘贴到名单框，每人生成一页。" },
+    ja: { count: function (n) { return "クラス一括：全 " + n + " ページ（1人1ページ）。印刷ボタンでまとめて印刷できます。"; },
+          over: function (n) { return "名簿は " + n + " 人で上限を超えるため、最初の " + BATCH_MAX + " ページだけ作成します。"; },
+          empty: "クラス一括が有効です：名簿を1行に1人ずつ貼り付けると、1人1ページ作成します。" },
+    en: { count: function (n) { return "Class set: " + n + " pages (one per child). Print once to get them all."; },
+          over: function (n) { return "The list has " + n + " names, over the limit — only the first " + BATCH_MAX + " pages are generated."; },
+          empty: "Class set is on: paste the class list, one name per line, to generate one page per child." }
+  };
+  function pageHtml(name, size, opacity, copies, blanks) {
     var html = "";
     if ($("showHead").checked) {
       var colon = PT.lang() === "en" ? ": " : "：";
@@ -223,11 +230,11 @@
     } else {
       var chars = Array.from(name.replace(/\s+/g, ""));
       var type = mode === "zh" ? "tian" : "cross";
-      if (mode === "ja" && $("reading").value.trim()) {
+      if (mode === "ja" && !$("batchMode").checked && $("reading").value.trim()) {
         html += '<div style="font-size:5mm;color:#444;margin-bottom:2mm">' + PT.esc($("reading").value.trim()) + "</div>";
       }
       var colsMax = Math.max(1, Math.floor(190 / size));
-      if (!chars.length) { /* blank template */
+      if (!chars.length) {
         var colsB = Math.max(1, Math.min(8, colsMax));
         for (i = 0; i < 1 + copies + blanks; i++) html += blankCellRow(colsB, type, size);
       } else {
@@ -242,7 +249,40 @@
         for (j = 0; j < blanks; j++) html += blankCellRow(rowChars.length, type, size);
       }
     }
-    $("sheet").innerHTML = html;
+    return html;
+  }
+
+  function render() {
+    var size = ci($("size").value, 12, 30, 18);
+    var opacity = ci($("opacity").value, 10, 70, 30) / 100;
+    var copies = num("copies", 0, 10, 3);
+    var blanks = num("blanks", 0, 10, 2);
+    $("sizeVal").textContent = size;
+    $("opVal").textContent = Math.round(opacity * 100);
+    $("sheet").className = "sheet" + ($("paper").value === "Letter" ? " letter" : "");
+    setPage($("paper").value, "portrait");
+    var batch = $("batchMode").checked;
+    $("classField").style.display = batch ? "" : "none";
+    $("nameInput").disabled = batch;
+    var notice = $("batchNotice"), T = BATCH_TEXT[PT.lang()] || BATCH_TEXT.en;
+    if (!batch) {
+      notice.style.display = "none";
+      $("sheet").innerHTML = pageHtml($("nameInput").value.slice(0, 24).trim(), size, opacity, copies, blanks);
+      return;
+    }
+    var names = $("classNames").value.slice(0, 2000).split(/\r?\n/)
+      .map(function (x) { return x.trim().slice(0, 24); })
+      .filter(function (x) { return x.length; });
+    if (!names.length) {
+      notice.textContent = T.empty; notice.style.display = "block";
+      $("sheet").innerHTML = pageHtml("", size, opacity, copies, blanks);
+      return;
+    }
+    notice.textContent = names.length > BATCH_MAX ? T.over(names.length) : T.count(names.length);
+    notice.style.display = "block";
+    $("sheet").innerHTML = names.slice(0, BATCH_MAX).map(function (n) {
+      return '<div class="sheet-page">' + pageHtml(n, size, opacity, copies, blanks) + "</div>";
+    }).join("");
   }
 
   function setMode(next) {
@@ -268,7 +308,7 @@
   for (var k = 0; k < modeBtns.length; k++) {
     modeBtns[k].addEventListener("click", function () { setMode(this.getAttribute("data-mode")); });
   }
-  ["nameInput","reading","size","opacity","copies","blanks","paper","repeatAcross","showHead","lineColor"].forEach(function (id) {
+  ["nameInput","reading","size","opacity","copies","blanks","paper","repeatAcross","showHead","lineColor","batchMode","classNames"].forEach(function (id) {
     $(id).addEventListener("input", render);
   });
   document.addEventListener("pt-lang-change", function () { refreshLabels(); render(); });

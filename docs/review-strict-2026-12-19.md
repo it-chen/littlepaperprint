@@ -41,3 +41,15 @@ JP2027 16祝日+1振替=17、全年休120、3連休6回、GW5連休；CN2027 休
 1. name-tracing 滑杆标签撞字：`.flabel` 原 `white-space:nowrap`，英文长标签溢出压到相邻字段。改允许换行 + 字距收窄，全站 11 处 range 标签同受益。
 2. 下拉框文字截断（habit「One week (7 da」、name「Standard (red b」）：窄屏字段 flex-basis 150→164px、select 内边距收紧 + `text-overflow:ellipsis`，app.js 新增 select `title` 同步完整选项文案（切换/换语言时更新），截断时悬停/长按可读全文。
 3. 顶栏半透明滚动透字：header 背景 rgba .92 + blur 改为不透明 `var(--paper)`。
+
+## 每日循环补跑（2026-12-19 11:04，资源 ?v=20261219e，未 push）
+
+冻结解除后补跑。做了：
+1. 验收小瑕疵三处 + 全站同类扫：mode-toggle 按钮 `white-space:nowrap`（「Chinese name」折两行根源）且译名缩短为 Chinese/中国語；非激活 toggle 字色 `--muted`→`--ink-2`（mode/lang/sheet-zoom 三处同步，日文界面「英語」太淡同类）；字体选择器改两列等宽 grid（Font/Weight 下拉等宽、手动框同宽、读取按钮整行），六个写字页同受益。
+2. v1.0 Teacher Kit 班级批量上线（name-tracing 内置）：勾选「班级批量（老师用）」粘贴名单（一行一个、最多 40 人、每名截 24 字、textarea maxlength 2000），每人一页 `.sheet-page` 分页（末页 auto 防空白页、屏幕虚线分隔），英/中/日三模式与蓝红蓝/字体/字重全兼容；空名单/超限/页数三语 notice；批量时单名框禁用、ふりがな不套用到全班；FAQ 与首页卡片、meta 同步改实（不再说「开发计划中」）。
+3. i18n：新增 2 条 + FAQ 答案改写，TEXT_I18N 由 i18n-parts 重新合并（735 条，三语齐全断言过）。
+
+严格自审八角度：视觉（toggle/等宽已修）、交互（批量开关状态、名单解析去空行/截断模拟过）、i18n（735 条完整性）、打印（sheet-page 分页规则核对、print 段未动）、SEO（meta/FAQ/首页卡片同步、死链 0、sitemap 齐）、无障碍（notice role=status、按钮 aria-pressed 原有）、性能（40 页 DOM 量级可控、fitSheets 仅按宽缩放不压扁长预览）、数据（本轮无假日数据改动）。node --check 全过（app/holidays+22 页内脚本）、本地 http 全 200。
+
+未验证（需 parent 真实浏览器）：批量 40 页打印预览分页与末页无空白、窄屏 mode-toggle 三钮一行、字体两列 grid 在 tool-split 窄面板观感、日文界面 toggle 字色。
+下一版候选：oshitaku 补强 ＞ 台湾注音 / US long weekends；app.js 按语言拆分；i18n 校验脚本。
