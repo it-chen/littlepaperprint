@@ -471,6 +471,33 @@
   /* Preview fit-to-screen: zoom .sheet down so the whole paper width fits
      its container (no horizontal scroll) on every tool page. Screen only —
      @media print forces zoom:1, and beforeprint resets it too. */
+  function sheetPageMm(sheet) {
+    var isLetter = sheet.classList.contains("letter");
+    var isLand = sheet.classList.contains("landscape");
+    return isLetter ? (isLand ? { w: 279.4, h: 215.9 } : { w: 215.9, h: 279.4 })
+                    : (isLand ? { w: 297, h: 210 } : { w: 210, h: 297 });
+  }
+  function snapSheetPages(sheet) {
+    if (!sheet) return 1;
+    var explicitPages = sheet.querySelectorAll(".cal-month, .sheet-page").length;
+    if (explicitPages > 0) {
+      sheet.style.minHeight = "";
+      return explicitPages;
+    }
+    var dims = sheetPageMm(sheet);
+    var prevZoom = sheet.style.zoom;
+    sheet.style.zoom = "1";
+    sheet.style.minHeight = dims.h + "mm";
+    /* Convert physical mm height to CSS px using the actual rendered width ratio */
+    var naturalW = sheet.offsetWidth;
+    var pxPerMm = naturalW ? (naturalW / dims.w) : (96 / 25.4);
+    var pageHPx = dims.h * pxPerMm;
+    var contentH = sheet.scrollHeight;
+    var pages = Math.max(1, Math.ceil((contentH - 2) / pageHPx));
+    sheet.style.minHeight = (pages * dims.h) + "mm";
+    sheet.style.zoom = prevZoom;
+    return pages;
+  }
   function paperBadgeText(sheet, lang) {
     if (!sheet) return "";
     var isLetter = sheet.classList.contains("letter");
@@ -480,7 +507,9 @@
                                  (isLand ? "横版" : "竖版");
     var size = isLetter ? (isLand ? "279×216 mm" : "216×279 mm") :
                           (isLand ? "297×210 mm" : "210×297 mm");
-    return (isLetter ? "Letter " : "A4 ") + orient + " · " + size;
+    var pages = sheet.__ptPageCount || 1;
+    var pgLabel = pages > 1 ? (" · " + pages + (lang === "en" ? " pages" : lang === "ja" ? "ページ" : " 页")) : "";
+    return (isLetter ? "Letter " : "A4 ") + orient + " · " + size + pgLabel;
   }
   function refreshZoomBtn(wrap, lang) {
     var ctrl = wrap.__ptZoomCtrl;
@@ -500,10 +529,15 @@
       if (!sheet) continue;
       if (wrap.getAttribute("data-zoom-mode") === "actual") {
         sheet.style.zoom = "1"; /* actual size: allow horizontal scroll */
+        sheet.__ptPageCount = snapSheetPages(sheet);
+        if (wrap.__ptZoomCtrl && wrap.__ptZoomCtrl.badge) {
+          wrap.__ptZoomCtrl.badge.textContent = paperBadgeText(sheet, currentLang());
+        }
         continue;
       }
       sheet.style.marginLeft = "";
       sheet.style.zoom = "1";
+      sheet.__ptPageCount = snapSheetPages(sheet);
       var cs = window.getComputedStyle(wrap);
       var padX = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
       /* bottom padding may be a large scroll spacer (calendar), so only
@@ -595,7 +629,10 @@
     }
     window.addEventListener("beforeprint", function () {
       var sheets = document.querySelectorAll(".sheet-wrap .sheet");
-      for (var i = 0; i < sheets.length; i++) sheets[i].style.zoom = "1";
+      for (var i = 0; i < sheets.length; i++) {
+        sheets[i].style.zoom = "1";
+        sheets[i].style.minHeight = "";
+      }
     });
     window.addEventListener("afterprint", fitSheets);
   }
