@@ -53,3 +53,9 @@ JP2027 16祝日+1振替=17、全年休120、3連休6回、GW5連休；CN2027 休
 
 未验证（需 parent 真实浏览器）：批量 40 页打印预览分页与末页无空白、窄屏 mode-toggle 三钮一行、字体两列 grid 在 tool-split 窄面板观感、日文界面 toggle 字色。
 下一版候选：oshitaku 补强 ＞ 台湾注音 / US long weekends；app.js 按语言拆分；i18n 校验脚本。
+
+## 四条标准补齐（?v=20261219k，2026-12-20）
+远程他人更新至 20261219j：移动汉堡抽屉、tool-split 双列（habit/name）、面板内滚打印粘底、月份 active、lede 展开、四页 shareBtn 短键 URL 分享等。
+本次补齐：1) 工作台布局推广全部 15 工具页（tool-split/cal-layout），移动端预览前置首屏可见；2) 打印全页核对，修分页子页 margin/padding 叠加、break-inside 缺口、about/contact/privacy 标题打印；3) 通用状态层：控件 localStorage 持久化+URL 参数优先还原、复制配置链接（11 页新增，四页已有 shareBtn）、彩色/黑白省墨切换、纸面页脚极淡小字每页、恢复值校验 clamp；privacy 三语同步。
+未验证：真实浏览器注入控件观感、40 页打印分页、页脚满页溢出、grayscale 打印、剪贴板。
+规则修正（用户 2026-12-20）：【可选优化建议】不再等确认——与 ChatGPT/Gemini 讨论过且有价值的，主动执行（主人翁精神）；报告末尾仍附建议并标注已讨论/将主动执行。花钱/域名/删除/账号安全仍停等拍板。

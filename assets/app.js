@@ -21,6 +21,8 @@
       fontLabel: "字体", fontDefault: "默认（系统字体）", fontLoadLocal: "读取本机全部字体", fontLoading: "正在读取...", fontManual: "手动输入字体名", fontWeight: "字重", fontLight: "细", fontNormal: "标准", fontBold: "粗", fontUnsupported: "此浏览器不支持读取本机字体（Chrome/Edge 可用），请用预设或手动输入字体名。", fontDenied: "未获得字体读取许可，请用预设或手动输入字体名。", fontLoaded: "已读取本机字体，可在下拉中选择。", fontLocalGroup: "本机字体", fontPresetGroup: "常用预设",
       navLabel: "主导航", navMenu: "菜单", previewLabel: "打印预览", zoomFit: "适宽", ledeMore: "展开说明", ledeLess: "收起",
       shareLink: "复制分享链接", shareCopied: "链接已复制，可直接发给家长或老师。", shareFailed: "复制失败，请手动复制地址栏链接。",
+      configLink: "复制配置链接", inkSaver: "省墨（黑白）",
+      shareTooLong: "链接已复制，但内容太长，只包含部分设置。",
       notesTitle: "备忘", weekCol: "周",
       footerNote: "免费 · 免注册 · 无水印。节假日数据请以各国官方公布为准。"
     },
@@ -41,6 +43,8 @@
       fontLabel: "フォント", fontDefault: "デフォルト（システム）", fontLoadLocal: "端末の全フォントを読み込む", fontLoading: "読み込み中...", fontManual: "フォント名を手入力", fontWeight: "太さ", fontLight: "細い", fontNormal: "標準", fontBold: "太い", fontUnsupported: "このブラウザは端末フォントの読み込みに未対応です（Chrome/Edge対応）。プリセットか手入力をご利用ください。", fontDenied: "フォント読み込みが許可されませんでした。プリセットか手入力をご利用ください。", fontLoaded: "端末フォントを読み込みました。リストから選べます。", fontLocalGroup: "端末フォント", fontPresetGroup: "プリセット",
       navLabel: "メインナビゲーション", navMenu: "メニュー", previewLabel: "印刷プレビュー", zoomFit: "幅に合わせる", ledeMore: "続きを読む", ledeLess: "閉じる",
       shareLink: "共有リンクをコピー", shareCopied: "リンクをコピーしました。そのまま共有できます。", shareFailed: "コピーできませんでした。URL欄からコピーしてください。",
+      configLink: "設定リンクをコピー", inkSaver: "インク節約（白黒）",
+      shareTooLong: "リンクをコピーしましたが、長い内容は一部含まれていません。",
       notesTitle: "メモ", weekCol: "週",
       footerNote: "無料・登録不要・透かしなし。祝日は各国の公式発表をご確認ください。"
     },
@@ -61,6 +65,8 @@
       fontLabel: "Font", fontDefault: "Default (system)", fontLoadLocal: "Load all local fonts", fontLoading: "Loading...", fontManual: "Type a font name", fontWeight: "Weight", fontLight: "Light", fontNormal: "Regular", fontBold: "Bold", fontUnsupported: "This browser cannot list local fonts (Chrome/Edge can). Use a preset or type a font name.", fontDenied: "Font access was not granted. Use a preset or type a font name.", fontLoaded: "Local fonts loaded — pick one from the list.", fontLocalGroup: "Local fonts", fontPresetGroup: "Presets",
       navLabel: "Main navigation", navMenu: "Menu", previewLabel: "Print preview", zoomFit: "Fit width", ledeMore: "Read more", ledeLess: "Show less",
       shareLink: "Copy share link", shareCopied: "Link copied — ready to share.", shareFailed: "Copy failed. Please copy the URL from the address bar.",
+      configLink: "Copy settings link", inkSaver: "Ink saver (B&W)",
+      shareTooLong: "Link copied, but some long settings were left out.",
       notesTitle: "Notes", weekCol: "W",
       footerNote: "Free · No sign-up · No watermark. Always confirm holidays against official announcements."
     }
@@ -970,6 +976,320 @@
     }
   }
 
+  /* ---------- generic tool defaults: state sync + ink saver ----------
+     Auto-applies to every tool page with .panel + .sheet; no per-page code.
+     - Panel controls (input/select/textarea with id) persist to
+       localStorage key "pt-state:<pathname>" on change, local only.
+     - On load, URL query params (control id = param name, ink=0|1) win
+       over saved state. If the URL carries any non-tracking params, saved
+       control state is skipped entirely so a shared link (including the
+       older short-key share links on some pages) is never overwritten by
+       this device's older settings; the ink preference still applies
+       unless the URL sets ink explicitly.
+     - Restore is deferred one tick so page onReady defaults (language
+       presets, fill-if-empty text, short-key share params) run first and
+       restored values win over them.
+     - Values are validated before applying (select/radio option exists,
+       number/range clamped to min/max, checkbox boolean, text capped);
+       invalid values are ignored, never throw.
+     - "Copy settings link" encodes only values that differ from the page
+       defaults, caps each value and the total URL length, and reports
+       when long values (e.g. class lists) had to be left out. Pages that
+       already ship their own #shareBtn keep it; no duplicate is injected.
+     - Ink saver toggles html.pt-ink (CSS grayscales .sheet on screen and
+       in print). The class lives on <html>, not .sheet, because several
+       pages reset sheet.className on every render. */
+  var STATE_MAX_VALUE = 500;   /* per-value cap for share-link params */
+  var STATE_MAX_URL = 1800;    /* total share-link length cap */
+  var STATE_MAX_TEXT = 20000;  /* per-value cap for local restore */
+
+  function validateStateValue(spec, raw) {
+    if (!spec || raw === undefined || raw === null) return undefined;
+    if (spec.kind === "checkbox") {
+      if (raw === true || raw === "1" || raw === "true") return true;
+      if (raw === false || raw === "0" || raw === "false") return false;
+      return undefined;
+    }
+    if (spec.kind === "select" || spec.kind === "radio") {
+      var v = String(raw);
+      return (spec.options || []).indexOf(v) >= 0 ? v : undefined;
+    }
+    if (spec.kind === "number" || spec.kind === "range") {
+      var n = parseFloat(raw);
+      if (!isFinite(n)) return undefined;
+      if (isFinite(spec.min)) n = Math.max(spec.min, n);
+      if (isFinite(spec.max)) n = Math.min(spec.max, n);
+      return String(Math.round(n * 1000) / 1000);
+    }
+    if (typeof raw !== "string" && typeof raw !== "number") return undefined;
+    var cap = spec.maxlength > 0 ? spec.maxlength : STATE_MAX_TEXT;
+    return String(raw).replace(/\0/g, "").slice(0, cap);
+  }
+  function mergeState(saved, url) {
+    var out = {}, k;
+    if (saved) for (k in saved) if (Object.prototype.hasOwnProperty.call(saved, k)) out[k] = saved[k];
+    if (url) for (k in url) if (Object.prototype.hasOwnProperty.call(url, k)) out[k] = url[k];
+    return out;
+  }
+  /* entries/defaults: {key: stringValue}. Returns {params, truncated}. */
+  function buildShareParams(entries, defaults, ink, baseLength) {
+    var params = {}, truncated = false;
+    var len = (baseLength || 0) + 1; /* "?" */
+    Object.keys(entries || {}).forEach(function (k) {
+      var v = String(entries[k]);
+      if (defaults && String(defaults[k]) === v) return;
+      if (v.length > STATE_MAX_VALUE) { truncated = true; return; }
+      var add = encodeURIComponent(k).length + 1 + encodeURIComponent(v).length + 1;
+      if (len + add > STATE_MAX_URL) { truncated = true; return; }
+      params[k] = v;
+      len += add;
+    });
+    params.ink = ink ? "1" : "0";
+    return { params: params, truncated: truncated };
+  }
+  PT.stateTools = {
+    validate: validateStateValue,
+    merge: mergeState,
+    buildShareParams: buildShareParams,
+    maxValue: STATE_MAX_VALUE,
+    maxUrl: STATE_MAX_URL
+  };
+
+  function initToolDefaults() {
+    var panel = document.querySelector(".panel");
+    var sheet = document.querySelector(".sheet");
+    if (!panel || !sheet || panel.__ptDefaults) return;
+    panel.__ptDefaults = true;
+
+    var SKIP_TYPES = { file: 1, password: 1, hidden: 1, button: 1, submit: 1, reset: 1, image: 1 };
+    var controls = []; /* {key, kind, els:[...], spec} */
+    var byKey = {};
+    Array.prototype.forEach.call(
+      panel.querySelectorAll("input[id], select[id], textarea[id]"),
+      function (el) {
+        if (el.hasAttribute("data-no-state")) return;
+        var tag = el.tagName.toLowerCase();
+        var type = tag === "input" ? (el.getAttribute("type") || "text").toLowerCase() : tag;
+        if (SKIP_TYPES[type]) return;
+        var kind = type === "checkbox" ? "checkbox"
+          : type === "radio" ? "radio"
+          : type === "range" ? "range"
+          : type === "number" ? "number"
+          : tag === "select" ? "select"
+          : tag === "textarea" ? "textarea" : "text";
+        var key = kind === "radio" ? (el.getAttribute("name") || el.id) : el.id;
+        if (byKey[key]) { byKey[key].els.push(el); return; }
+        var entry = { key: key, kind: kind, els: [el], spec: { kind: kind } };
+        byKey[key] = entry;
+        controls.push(entry);
+      });
+    controls.forEach(function (c) {
+      var el = c.els[0];
+      if (c.kind === "select") {
+        c.spec.options = Array.prototype.map.call(el.options, function (o) { return o.value; });
+      } else if (c.kind === "radio") {
+        c.spec.options = c.els.map(function (r) { return r.value; });
+      } else if (c.kind === "number" || c.kind === "range") {
+        c.spec.min = parseFloat(el.getAttribute("min"));
+        c.spec.max = parseFloat(el.getAttribute("max"));
+      } else if (c.kind === "text" || c.kind === "textarea") {
+        c.spec.maxlength = parseInt(el.getAttribute("maxlength"), 10) || 0;
+      }
+    });
+
+    function readValue(c) { /* storage form: boolean for checkbox, string else */
+      if (c.kind === "checkbox") return !!c.els[0].checked;
+      if (c.kind === "radio") {
+        for (var i = 0; i < c.els.length; i++) if (c.els[i].checked) return c.els[i].value;
+        return "";
+      }
+      return c.els[0].value;
+    }
+    function stringValue(c) {
+      var v = readValue(c);
+      return c.kind === "checkbox" ? (v ? "1" : "0") : String(v);
+    }
+    function snapshotStrings() {
+      var out = {};
+      controls.forEach(function (c) { out[c.key] = stringValue(c); });
+      return out;
+    }
+    var defaults = snapshotStrings();
+
+    var storageKey = "pt-state:" + window.location.pathname;
+    function loadSaved() {
+      try {
+        var s = JSON.parse(localStorage.getItem(storageKey) || "null");
+        if (s && typeof s === "object" && s.values && typeof s.values === "object") return s;
+      } catch (e) {}
+      return null;
+    }
+    var inkOn = false;
+    var suppressSave = false;
+    function applyInk(on) {
+      inkOn = !!on;
+      document.documentElement.classList.toggle("pt-ink", inkOn);
+      if (inkInput) inkInput.checked = inkOn;
+    }
+    function save() {
+      if (suppressSave) return;
+      var values = {};
+      controls.forEach(function (c) { values[c.key] = readValue(c); });
+      try {
+        var json = JSON.stringify({ v: 1, values: values, ink: inkOn });
+        if (json.length <= 120000) localStorage.setItem(storageKey, json);
+      } catch (e) {}
+    }
+    var saveDebounced = debounce(save, 300);
+    panel.addEventListener("input", saveDebounced);
+    panel.addEventListener("change", saveDebounced);
+
+    /* injected controls: ink toggle (+ settings link unless page has one) */
+    var box = document.createElement("div");
+    box.className = "pt-defaults no-print";
+    var inkLabel = document.createElement("label");
+    inkLabel.className = "field check pt-ink-toggle";
+    var inkInput = document.createElement("input");
+    inkInput.type = "checkbox";
+    inkInput.setAttribute("data-no-state", "");
+    var inkText = document.createElement("span");
+    inkText.setAttribute("data-i18n", "inkSaver");
+    inkText.textContent = PT.t("inkSaver");
+    inkLabel.appendChild(inkInput);
+    inkLabel.appendChild(inkText);
+    box.appendChild(inkLabel);
+    inkInput.addEventListener("change", function () {
+      applyInk(inkInput.checked);
+      save();
+    });
+
+    var statusEl = null;
+    if (!panel.querySelector("#shareBtn")) {
+      var shareBtn = document.createElement("button");
+      shareBtn.type = "button";
+      shareBtn.className = "btn secondary share-btn pt-config-btn";
+      shareBtn.setAttribute("data-i18n", "configLink");
+      shareBtn.textContent = PT.t("configLink");
+      statusEl = document.createElement("p");
+      statusEl.className = "share-status pt-config-status";
+      statusEl.setAttribute("role", "status");
+      box.appendChild(shareBtn);
+      box.appendChild(statusEl);
+      var statusTimer = null;
+      function setStatus(text) {
+        statusEl.textContent = text;
+        statusEl.style.display = text ? "block" : "none";
+        clearTimeout(statusTimer);
+        if (text) statusTimer = setTimeout(function () { statusEl.style.display = "none"; }, 4000);
+      }
+      shareBtn.addEventListener("click", function () {
+        var base = window.location.href.split("?")[0].split("#")[0];
+        var built = buildShareParams(snapshotStrings(), defaults, inkOn, base.length);
+        var sp = new URLSearchParams();
+        Object.keys(built.params).forEach(function (k) { sp.set(k, built.params[k]); });
+        var url = base + "?" + sp.toString();
+        try {
+          if (window.history && window.history.replaceState) {
+            window.history.replaceState(null, "", url);
+          }
+        } catch (e) {}
+        function done(ok) {
+          setStatus(PT.t(!ok ? "shareFailed" : built.truncated ? "shareTooLong" : "shareCopied"));
+        }
+        function fallbackCopy() {
+          try {
+            var ta = document.createElement("textarea");
+            ta.value = url;
+            ta.setAttribute("readonly", "");
+            ta.style.cssText = "position:fixed;left:-9999px;top:0";
+            document.body.appendChild(ta);
+            ta.select();
+            var ok = document.execCommand("copy");
+            document.body.removeChild(ta);
+            done(ok);
+          } catch (err) { done(false); }
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(function () { done(true); }, fallbackCopy);
+        } else {
+          fallbackCopy();
+        }
+      });
+    }
+    var cta = panel.querySelector(".panel-cta");
+    var privacy = panel.querySelector(".privacy");
+    if (cta) cta.appendChild(box);
+    else if (privacy) panel.insertBefore(box, privacy);
+    else panel.appendChild(box);
+
+    /* restore (deferred: page onReady defaults/share run first) */
+    setTimeout(function () {
+      /* defaults stays the initial HTML snapshot: re-snapshotting here
+         would bake shared-link values into "defaults" and a re-copied
+         link would silently drop them. Language-preset fills therefore
+         appear in copied links, which keeps them exact for recipients. */
+      var saved = loadSaved();
+      var urlValues = {};
+      var hasConfigParams = false;
+      var urlInk = null;
+      try {
+        var sp = new URLSearchParams(window.location.search || "");
+        sp.forEach(function (v, k) {
+          if (/^utm_/i.test(k) || k === "fbclid" || k === "gclid" || k === "msclkid") return;
+          hasConfigParams = true;
+          if (k === "ink") urlInk = validateStateValue({ kind: "checkbox" }, v);
+          else if (byKey[k]) urlValues[k] = v;
+        });
+      } catch (e) {}
+      applyInk(urlInk !== null && urlInk !== undefined ? urlInk
+        : !!(saved && saved.ink === true));
+      var merged = mergeState(hasConfigParams ? null : (saved && saved.values), urlValues);
+      var changed = [];
+      suppressSave = true;
+      try {
+        controls.forEach(function (c) {
+          if (!Object.prototype.hasOwnProperty.call(merged, c.key)) return;
+          var v = validateStateValue(c.spec, merged[c.key]);
+          if (v === undefined) return;
+          var before = stringValue(c);
+          if (c.kind === "checkbox") c.els[0].checked = v;
+          else if (c.kind === "radio") {
+            c.els.forEach(function (r) { r.checked = r.value === v; });
+          } else c.els[0].value = v;
+          if (stringValue(c) !== before) changed.push(c);
+        });
+        if (changed.length) {
+          /* change on every changed control (select titles etc.), then
+             input on each changed non-select control (some handlers
+             regenerate data, e.g. math range/count, so one render event
+             is not always enough). Select input is dispatched only when
+             no text/textarea changed: preset selects (habit/oshitaku)
+             confirm + overwrite their list textarea on input, and when
+             the list itself was restored, any other control's render
+             already reads the select's restored value. */
+          changed.forEach(function (c) {
+            c.els.forEach(function (el) {
+              if (c.kind !== "radio" || el.checked) {
+                el.dispatchEvent(new Event("change", { bubbles: true }));
+              }
+            });
+          });
+          var hasText = changed.some(function (c) {
+            return c.kind === "text" || c.kind === "textarea";
+          });
+          changed.forEach(function (c) {
+            if (c.kind === "select" && hasText) return;
+            var el = c.kind === "radio"
+              ? (c.els.filter(function (r) { return r.checked; })[0] || c.els[0])
+              : c.els[0];
+            el.dispatchEvent(new Event("input", { bubbles: true }));
+          });
+        }
+      } catch (e) {}
+      suppressSave = false;
+    }, 0);
+  }
+
   PT.onReady(function () {
     initNav();
     initSelectTitles();
@@ -981,5 +1301,6 @@
       btns[i].addEventListener("click", function () { applyLang(this.getAttribute("data-lang")); });
     }
     applyLang(currentLang());
+    initToolDefaults();
   });
 })();

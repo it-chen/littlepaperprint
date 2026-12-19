@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://it-chen.github.io/printable-tools/flashcards.html">
 <meta name="theme-color" content="#FAF7F0">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="assets/style.css?v=20261219j">
+<link rel="stylesheet" href="assets/style.css?v=20261219k">
 </head>
 <body>
 <a class="skip-link" href="#main">跳到主要内容</a>
@@ -59,7 +59,7 @@
   </div>
 </div></header>
 
-<div class="wrap"><main id="main" class="tool">
+<div class="wrap"><main id="main" class="tool tool-split">
   <p class="crumb no-print"><a href="index.html">Little Paper World</a><span aria-hidden="true">／</span><span data-i18n="grpPacks">主题包</span></p>
   <h1 class="no-print">识字闪卡生成器</h1>
   <p class="lede no-print">选一套预设或自己输入内容，打印后沿虚线裁开就是闪卡。建议用稍厚的纸（120g 以上）或打印后过塑，更耐用。</p>
@@ -81,12 +81,14 @@
       </select></label>
       <label class="field wide">自定义内容（每行一张：正面|背面，背面可空）
         <textarea id="customText" maxlength="4000" placeholder="猫|cat 🐱&#10;狗|dog 🐶&#10;苹果|apple 🍎"></textarea></label>
+    </div>
+    <div class="panel-cta">
       <button class="btn" id="printBtn" data-i18n="print">打印 / 保存 PDF</button>
     </div>
     <p class="privacy" data-i18n="privacy"></p>
   </section>
 
-  <div class="sheet-wrap"><div class="sheet" id="sheet"></div></div>
+  <div class="tool-preview"><div class="sheet-wrap"><div class="sheet" id="sheet"></div></div></div>
 
   <section class="doc no-print">
     <h2>闪卡怎么用效果好</h2>
@@ -119,7 +121,7 @@
   </span>
 </div></footer>
 
-<script src="assets/app.js?v=20261219j"></script>
+<script src="assets/app.js?v=20261219k"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };

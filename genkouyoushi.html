@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://it-chen.github.io/printable-tools/genkouyoushi.html">
 <meta name="theme-color" content="#FAF7F0">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="assets/style.css?v=20261219j">
+<link rel="stylesheet" href="assets/style.css?v=20261219k">
 <style>
   .genkou-page{page-break-after:always;margin-bottom:8mm}
   .genkou-page:last-child{page-break-after:auto;margin-bottom:0}
@@ -73,7 +73,7 @@
   </div>
 </div></header>
 
-<div class="wrap"><main id="main" class="tool">
+<div class="wrap"><main id="main" class="tool tool-split">
   <p class="crumb no-print"><a href="index.html">Little Paper World</a><span aria-hidden="true">／</span><span data-i18n="grpWrite">写字练习</span></p>
   <h1 class="no-print">原稿用紙ジェネレーター（400字詰め・200字詰め）</h1>
   <p class="lede no-print">空白の原稿用紙テンプレートとして印刷するだけでも、文章を流し込んで清書・なぞり書き用にするのも自由自在。縦書き・横書き、ます目の大きさ（mm）も調整できます。登録不要・無料・透かしなし。</p>
@@ -94,16 +94,18 @@
       <label class="field">名前<input type="text" id="nameText" maxlength="20" placeholder="名前（空欄なら記入欄）"></label>
       <label class="field check"><input type="checkbox" id="indent" checked> 段落の最初は1マス空ける</label>
       <label class="field check"><input type="checkbox" id="trace"> なぞり書き（うすい字）</label>
-      <button class="btn" id="printBtn" data-i18n="print">🖨 印刷 / PDF保存</button>
     </div>
     <div class="controls" style="margin-top:12px">
       <label class="field wide">文章を流し込む（空欄なら空白の原稿用紙になります。改行＝段落）
         <textarea id="bodyText" rows="4" maxlength="8000" placeholder="ここに作文や手紙の文章を貼り付けてください。1マスに1文字ずつ入ります。"></textarea></label>
     </div>
+    <div class="panel-cta">
+      <button class="btn" id="printBtn" data-i18n="print">🖨 印刷 / PDF保存</button>
+    </div>
     <p class="privacy" data-i18n="privacy"></p>
   </section>
 
-  <div class="sheet-wrap"><div class="sheet" id="sheet"></div></div>
+  <div class="tool-preview"><div class="sheet-wrap"><div class="sheet" id="sheet"></div></div></div>
 
   <section class="doc no-print">
     <h2 data-lang-block="ja">原稿用紙の使い方</h2>
@@ -142,7 +144,7 @@
   </span>
 </div></footer>
 
-<script src="assets/app.js?v=20261219j"></script>
+<script src="assets/app.js?v=20261219k"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };

@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://it-chen.github.io/printable-tools/coloring.html">
 <meta name="theme-color" content="#FAF7F0">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="assets/style.css?v=20261219j">
+<link rel="stylesheet" href="assets/style.css?v=20261219k">
 </head>
 <body>
 <a class="skip-link" href="#main">跳到主要内容</a>
@@ -59,7 +59,7 @@
   </div>
 </div></header>
 
-<div class="wrap"><main id="main" class="tool">
+<div class="wrap"><main id="main" class="tool tool-split">
   <p class="crumb no-print"><a href="index.html">Little Paper World</a><span aria-hidden="true">／</span><span data-i18n="grpPacks">主题包</span></p>
   <h1 class="no-print">幼儿涂色画 <small style="color:var(--muted);font-size:15px">塗り絵 / Coloring Pages</small></h1>
   <p class="lede no-print">为 2–5 岁幼儿设计的大轮廓粗线稿，区域大、好涂、不容易涂出界。选一张打印，或整套一次打印装订成涂色册。线稿均为本站原创绘制。</p>
@@ -68,12 +68,14 @@
     <div class="controls">
       <label class="field">选择图案<select id="pick"></select></label>
       <label class="field check"><input type="checkbox" id="showName" checked> 印名字栏</label>
+    </div>
+    <div class="panel-cta">
       <button class="btn" id="printBtn" data-i18n="print">打印 / 保存 PDF</button>
     </div>
     <p class="privacy" data-i18n="privacy"></p>
   </section>
 
-  <div class="sheet-wrap"><div class="sheet" id="sheet"></div></div>
+  <div class="tool-preview"><div class="sheet-wrap"><div class="sheet" id="sheet"></div></div></div>
 
   <section class="doc no-print">
     <h2>涂色对幼儿有什么好处</h2>
@@ -106,7 +108,7 @@
   </span>
 </div></footer>
 
-<script src="assets/app.js?v=20261219j"></script>
+<script src="assets/app.js?v=20261219k"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };

@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://it-chen.github.io/printable-tools/passport.html">
 <meta name="theme-color" content="#FAF7F0">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="assets/style.css?v=20261219j">
+<link rel="stylesheet" href="assets/style.css?v=20261219k">
 <style>
   .pp-page{page-break-after:always;padding-bottom:4mm}
   .pp-page:last-child{page-break-after:auto}
@@ -92,7 +92,7 @@
   </div>
 </div></header>
 
-<div class="wrap"><main id="main" class="tool">
+<div class="wrap"><main id="main" class="tool tool-split">
   <p class="crumb no-print"><a href="index.html">Little Paper World</a><span aria-hidden="true">／</span><span data-i18n="grpPacks">主题包</span></p>
   <h1 class="no-print">孩子的多语言护照（免费样本 3 页）</h1>
   <p class="lede no-print">给同时接触中文、日语、英语的孩子一本自己的「语言探索护照」：封面写上名字，「我的语言」页勾选会说的语言、对照第一批单词，学习印章页集 ABC / 漢字 / ひらがな 成就章。打印对折装订，就是一本成长记录小册子。</p>
@@ -101,12 +101,14 @@
     <div class="controls">
       <label class="field">孩子名字<input type="text" id="childName" maxlength="24" placeholder="如：小明 / ゆい / Emma"></label>
       <label class="field">出生年份<input type="text" id="birthYear" maxlength="10" placeholder="如：2022"></label>
+    </div>
+    <div class="panel-cta">
       <button class="btn" id="printBtn" data-i18n="print">打印 / 保存 PDF</button>
     </div>
     <p class="privacy" data-i18n="privacy"></p>
   </section>
 
-  <div class="sheet-wrap"><div class="sheet" id="sheet"></div></div>
+  <div class="tool-preview"><div class="sheet-wrap"><div class="sheet" id="sheet"></div></div></div>
 
   <section class="doc no-print">
     <h2 data-lang-block="zh">多语言护照是什么</h2>
@@ -143,7 +145,7 @@
   </span>
 </div></footer>
 
-<script src="assets/app.js?v=20261219j"></script>
+<script src="assets/app.js?v=20261219k"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };

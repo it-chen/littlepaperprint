@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://it-chen.github.io/printable-tools/japanese.html">
 <meta name="theme-color" content="#FAF7F0">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="assets/style.css?v=20261219j">
+<link rel="stylesheet" href="assets/style.css?v=20261219k">
 </head>
 <body>
 <a class="skip-link" href="#main">跳到主要内容</a>
@@ -59,7 +59,7 @@
   </div>
 </div></header>
 
-<div class="wrap"><main id="main" class="tool">
+<div class="wrap"><main id="main" class="tool tool-split">
   <p class="crumb no-print"><a href="index.html">Little Paper World</a><span aria-hidden="true">／</span><span data-i18n="grpWrite">写字练习</span></p>
   <h1 class="no-print">あ ひらがな・カタカナ練習プリント（全46字）</h1>
   <p class="lede no-print">五十音の行を選ぶか、お子さんの名前などを自由入力してください。1字ごとに「お手本 → うすい字（なぞり書き）→ 空白マス」の順に並びます。十字の補助線つきで、マスの大きさはmm単位で調整できます。</p>
@@ -81,12 +81,14 @@
       <label class="field check"><input type="checkbox" id="fillRow" checked> 行末まで空白マスで埋める</label>
       <label class="field check"><input type="checkbox" id="vertical"> 縦書き（右から左）</label>
       <label class="field check"><input type="checkbox" id="showHead" checked> 名前・日付欄</label>
+    </div>
+    <div class="panel-cta">
       <button class="btn" id="printBtn" data-i18n="print">印刷 / PDF保存</button>
     </div>
     <p class="privacy" data-i18n="privacy"></p>
   </section>
 
-  <div class="sheet-wrap"><div class="sheet" id="sheet"></div></div>
+  <div class="tool-preview"><div class="sheet-wrap"><div class="sheet" id="sheet"></div></div></div>
 
   <section class="doc no-print">
     <h2>使い方とコツ</h2>
@@ -120,7 +122,7 @@
   </span>
 </div></footer>
 
-<script src="assets/app.js?v=20261219j"></script>
+<script src="assets/app.js?v=20261219k"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };

@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://it-chen.github.io/printable-tools/math.html">
 <meta name="theme-color" content="#FAF7F0">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="assets/style.css?v=20261219j">
+<link rel="stylesheet" href="assets/style.css?v=20261219k">
 <style>
   .math-page{page-break-after:always}
   .math-page:last-child{page-break-after:auto}
@@ -72,7 +72,7 @@
   </div>
 </div></header>
 
-<div class="wrap"><main id="main" class="tool">
+<div class="wrap"><main id="main" class="tool tool-split">
   <p class="crumb no-print"><a href="index.html">Little Paper World</a><span aria-hidden="true">／</span><span data-i18n="grpLife">生活习惯</span></p>
   <h1 class="no-print">幼儿数学练习纸（加减法・数字描红）</h1>
   <p class="lede no-print">10以内 / 20以内加减法随机出题，横式竖式可选，附答案页方便家长批改；也有0–9数字描红大格。每次点「换一套题」都是新题，免费打印、不用注册。</p>
@@ -102,12 +102,14 @@
       <label class="field check"><input type="checkbox" id="answerPage" checked> 附答案页</label>
       <label class="field check"><input type="checkbox" id="showHead" checked> 姓名・日期栏</label>
       <button class="btn ghost" id="regenBtn">🔀 换一套题</button>
+    </div>
+    <div class="panel-cta">
       <button class="btn" id="printBtn" data-i18n="print">🖨 打印 / 保存 PDF</button>
     </div>
     <p class="privacy" data-i18n="privacy"></p>
   </section>
 
-  <div class="sheet-wrap"><div class="sheet" id="sheet"></div></div>
+  <div class="tool-preview"><div class="sheet-wrap"><div class="sheet" id="sheet"></div></div></div>
 
   <section class="doc no-print">
     <h2 data-lang-block="zh">怎么用这张练习纸</h2>
@@ -145,7 +147,7 @@
   </span>
 </div></footer>
 
-<script src="assets/app.js?v=20261219j"></script>
+<script src="assets/app.js?v=20261219k"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };

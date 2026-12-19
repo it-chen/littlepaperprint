@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://it-chen.github.io/printable-tools/english-lines.html">
 <meta name="theme-color" content="#FAF7F0">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="assets/style.css?v=20261219j">
+<link rel="stylesheet" href="assets/style.css?v=20261219k">
 </head>
 <body>
 <a class="skip-link" href="#main">跳到主要内容</a>
@@ -59,7 +59,7 @@
   </div>
 </div></header>
 
-<div class="wrap"><main id="main" class="tool">
+<div class="wrap"><main id="main" class="tool tool-split">
   <p class="crumb no-print"><a href="index.html">Little Paper World</a><span aria-hidden="true">／</span><span data-i18n="grpWrite">写字练习</span></p>
   <h1 class="no-print">Aa 英文字帖・四线三格练习纸</h1>
   <p class="lede no-print">每行输入一个练习单元（字母组、单词或句子），自动排成「范写一行 → 描红若干行 → 空白行临写」。留空内容则生成整页空白四线三格纸。</p>
@@ -84,14 +84,16 @@ I can write English.</textarea></label>
       <label class="field check"><input type="checkbox" id="fadeOut"> 渐进淡出描红</label>
       <label class="field check"><input type="checkbox" id="redBase" checked> 第三线标红</label>
       <label class="field check"><input type="checkbox" id="showHead" checked> 页眉（姓名/日期）</label>
+    </div>
+    <div class="panel-cta">
       <button class="btn" id="printBtn" data-i18n="print">打印 / 保存 PDF</button>
       <button class="btn secondary share-btn" type="button" id="shareBtn" data-i18n="shareLink">复制分享链接</button>
+      <p class="share-status" id="shareStatus" role="status"></p>
     </div>
-    <p class="share-status" id="shareStatus" role="status"></p>
     <p class="privacy" data-i18n="privacy"></p>
   </section>
 
-  <div class="sheet-wrap"><div class="sheet" id="sheet"></div></div>
+  <div class="tool-preview"><div class="sheet-wrap"><div class="sheet" id="sheet"></div></div></div>
 
   <section class="doc no-print">
     <h2>四线三格的字母占格规则</h2>
@@ -125,7 +127,7 @@ I can write English.</textarea></label>
   </span>
 </div></footer>
 
-<script src="assets/app.js?v=20261219j"></script>
+<script src="assets/app.js?v=20261219k"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };

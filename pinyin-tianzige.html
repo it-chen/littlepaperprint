@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://it-chen.github.io/printable-tools/pinyin-tianzige.html">
 <meta name="theme-color" content="#FAF7F0">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="assets/style.css?v=20261219j">
+<link rel="stylesheet" href="assets/style.css?v=20261219k">
 <style>
   .py-unit{display:flex;flex-direction:column;flex:0 0 auto}
   .py-strip{position:relative;border:1px solid #8a94a6;border-bottom:none;box-sizing:border-box;
@@ -67,7 +67,7 @@
   </div>
 </div></header>
 
-<div class="wrap"><main id="main" class="tool">
+<div class="wrap"><main id="main" class="tool tool-split">
   <p class="crumb no-print"><a href="index.html">Little Paper World</a><span aria-hidden="true">／</span><span data-i18n="grpWrite">写字练习</span></p>
   <h1 class="no-print">拼音田字格打印模板（免费生成）</h1>
   <p class="lede no-print">上方拼音格、下方田字格，一年级生字练习的标准版式。点「一年级常用生字」直接用 96 个带拼音的预设字，或自己输入「字 拼音」——拼音写成 māo 或 mao1 都可以，数字声调会自动转成调号。</p>
@@ -89,12 +89,14 @@
       <label class="field check"><input type="checkbox" id="fillRow" checked> 空格补满整行</label>
       <label class="field check"><input type="checkbox" id="showHead" checked> 页眉（姓名/日期）</label>
       <button class="btn secondary" id="presetBtn" type="button">一年级常用生字（96字带拼音）</button>
+    </div>
+    <div class="panel-cta">
       <button class="btn" id="printBtn" data-i18n="print">打印 / 保存 PDF</button>
     </div>
     <p class="privacy" data-i18n="privacy"></p>
   </section>
 
-  <div class="sheet-wrap"><div class="sheet" id="sheet"></div></div>
+  <div class="tool-preview"><div class="sheet-wrap"><div class="sheet" id="sheet"></div></div></div>
 
   <section class="doc no-print">
     <h2>拼音田字格怎么用</h2>
@@ -129,7 +131,7 @@
   </span>
 </div></footer>
 
-<script src="assets/app.js?v=20261219j"></script>
+<script src="assets/app.js?v=20261219k"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
