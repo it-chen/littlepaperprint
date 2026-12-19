@@ -477,8 +477,78 @@
     return isLetter ? (isLand ? { w: 279.4, h: 215.9 } : { w: 215.9, h: 279.4 })
                     : (isLand ? { w: 297, h: 210 } : { w: 210, h: 297 });
   }
+  var isPaginating = false;
+  function paginatePreview(sheet) {
+    if (!sheet || isPaginating) return;
+    if (sheet.querySelector(".cal-month, .sheet-page, .jp-sheet.vertical")) return;
+    var container = sheet;
+    var jp = sheet.children.length <= 2 ? sheet.querySelector(":scope > .jp-sheet") : null;
+    if (jp) {
+      /* Unwrap horizontal .jp-sheet rows into pagination cleanly while preserving any .sheet-head */
+      container = jp;
+    }
+    var rows = Array.prototype.slice.call(container.children);
+    var hasPracticeRows = rows.some(function (el) {
+      return el.classList && (el.classList.contains("cell-row") || el.classList.contains("eline"));
+    });
+    if (!hasPracticeRows) return;
+    var dims = sheetPageMm(sheet);
+    var prevZoom = sheet.style.zoom;
+    sheet.style.zoom = "1";
+    var naturalW = sheet.offsetWidth;
+    var pxPerMm = naturalW ? (naturalW / dims.w) : (96 / 25.4);
+    var usableH = (dims.h - 20) * pxPerMm; /* real 10mm top header + 10mm bottom footer margin */
+    var items = Array.prototype.slice.call(sheet.children);
+    var units = [];
+    items.forEach(function (el) {
+      if (el === jp) {
+        Array.prototype.slice.call(jp.children).forEach(function (r) { units.push(r); });
+      } else {
+        units.push(el);
+      }
+    });
+    if (units.length < 2) { sheet.style.zoom = prevZoom; return; }
+    var heights = units.map(function (el) {
+      var cs = window.getComputedStyle(el);
+      return el.getBoundingClientRect().height + (parseFloat(cs.marginBottom) || 0);
+    });
+    var totalH = heights.reduce(function (a, b) { return a + b; }, 0);
+    if (totalH <= usableH + 1) {
+      /* Fits on a single page: keep untouched (real 10mm padding already on .sheet) */
+      sheet.style.zoom = prevZoom;
+      return;
+    }
+    /* Group rows into separate physical .sheet-page elements, each with real 10mm top/bottom padding */
+    isPaginating = true;
+    try {
+      var pages = [], curPage = [], curH = 0;
+      for (var i = 0; i < units.length; i++) {
+        var h = heights[i];
+        if (curPage.length > 0 && curH + h > usableH + 1) {
+          pages.push(curPage);
+          curPage = [units[i]];
+          curH = h;
+        } else {
+          curPage.push(units[i]);
+          curH += h;
+        }
+      }
+      if (curPage.length) pages.push(curPage);
+      sheet.innerHTML = "";
+      pages.forEach(function (grp) {
+        var p = document.createElement("div");
+        p.className = "sheet-page";
+        grp.forEach(function (el) { p.appendChild(el); });
+        sheet.appendChild(p);
+      });
+    } finally {
+      sheet.style.zoom = prevZoom;
+      setTimeout(function () { isPaginating = false; }, 0);
+    }
+  }
   function snapSheetPages(sheet) {
     if (!sheet) return 1;
+    paginatePreview(sheet);
     var explicitPages = sheet.querySelectorAll(".cal-month, .sheet-page").length;
     if (explicitPages > 0) {
       sheet.style.minHeight = "";
@@ -620,6 +690,7 @@
     });
     if (window.MutationObserver) {
       var mo = new MutationObserver(function () {
+        if (isPaginating) return;
         clearTimeout(t); t = setTimeout(fitSheets, 30);
       });
       var sheets = document.querySelectorAll(".sheet-wrap .sheet");
