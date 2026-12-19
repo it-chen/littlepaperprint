@@ -796,3 +796,136 @@ html.pt-ink .sheet{filter:grayscale(1);
   .sheet::after,.sheet>.sheet-page::after,.sheet>.cal-month::after{bottom:-5mm}
   .sheet>.genkou-page{margin-bottom:0 !important} /* screen page gap would spill in print */
 }
+
+/* ---------- guide strip + presets + next step (2026-12-20 review) ----------
+   Magazine-style trust layer above the workbench: one human sentence,
+   scene tags, one-tap preset cards with CSS thumbnails; next-step cards
+   after the preview close the print -> next-task loop. Screen only. */
+.guide-strip{margin:0 0 18px}
+.guide-line{font-family:var(--serif);font-size:17px;line-height:1.7;color:var(--ink);
+  margin:0 0 10px;max-width:760px}
+.guide-tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.guide-tag{display:inline-flex;align-items:center;min-height:28px;padding:3px 12px;
+  border:1px solid var(--line-strong);border-radius:999px;background:var(--card);
+  font-size:12.5px;font-weight:600;color:var(--ink-2);letter-spacing:.02em}
+.guide-presets-label{font-size:11.5px;font-weight:700;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.preset-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.preset-card{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;
+  background:var(--card);border:1px solid var(--line);border-radius:4px;padding:12px 14px;
+  font:inherit;cursor:pointer;box-shadow:0 1px 2px rgba(28,36,48,.04);
+  transition:border-color .15s,transform .15s,box-shadow .15s}
+.preset-card:hover{border-color:var(--accent);transform:translateY(-2px);
+  box-shadow:0 8px 20px rgba(28,36,48,.10)}
+.preset-thumb{display:block;width:100%;height:52px;border:1px solid var(--line);
+  border-radius:3px;background:#fff;overflow:hidden;margin-bottom:6px}
+.preset-thumb i{display:block;width:100%;height:100%}
+.gt-cal{background:
+  linear-gradient(var(--accent) 0 9px,transparent 9px),
+  repeating-linear-gradient(90deg,transparent 0 13.5%,rgba(28,36,48,.22) 13.5% calc(13.5% + 1px)),
+  repeating-linear-gradient(0deg,transparent 0 10px,rgba(28,36,48,.18) 10px 11px),#fff}
+.gt-grid{background:
+  linear-gradient(45deg,transparent 49.4%,rgba(200,64,42,.45) 49.4% 50.6%,transparent 50.6%),
+  linear-gradient(-45deg,transparent 49.4%,rgba(200,64,42,.45) 49.4% 50.6%,transparent 50.6%),
+  repeating-linear-gradient(90deg,transparent 0 24.6%,rgba(28,36,48,.35) 24.6% calc(24.6% + 1px)),
+  repeating-linear-gradient(0deg,transparent 0 24.6%,rgba(28,36,48,.35) 24.6% calc(24.6% + 1px)),#fff}
+.gt-lines{background:repeating-linear-gradient(0deg,
+  transparent 0 7px,rgba(91,132,196,.55) 7px 8px,
+  transparent 8px 15px,rgba(91,132,196,.35) 15px 16px,
+  transparent 16px 23px,rgba(217,45,32,.75) 23px 24.5px,
+  transparent 24.5px 34px),#fff}
+.gt-stars{display:flex !important;align-items:center;justify-content:center;
+  color:#E8A13A;font-size:20px;letter-spacing:6px;background:#FFF9EC}
+.gt-steps{background:
+  radial-gradient(circle at 14% 50%,var(--accent-soft) 0 11px,transparent 12px),
+  radial-gradient(circle at 38% 50%,#E4EDF7 0 11px,transparent 12px),
+  radial-gradient(circle at 62% 50%,#E7F2E4 0 11px,transparent 12px),
+  radial-gradient(circle at 86% 50%,#FFF3D6 0 11px,transparent 12px),#fff}
+.gt-mono{background:repeating-linear-gradient(0deg,
+  transparent 0 9px,rgba(28,36,48,.4) 9px 10px),#FAFAFA;filter:grayscale(1)}
+.preset-name{font-weight:700;font-size:14.5px;color:var(--ink);line-height:1.4}
+.preset-desc{font-size:12.5px;color:var(--muted);line-height:1.5}
+.preset-apply{font-size:12.5px;font-weight:700;color:var(--accent);margin-top:2px}
+.next-step{margin:26px 0 0}
+.next-step h2{font-family:var(--serif);font-size:19px;margin:0 0 12px;
+  display:flex;align-items:center;gap:12px}
+.next-step h2::before{content:"";flex:0 0 auto;width:8px;height:8px;
+  background:var(--accent);transform:rotate(45deg)}
+.next-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.next-card{display:flex;flex-direction:column;gap:3px;background:var(--card);
+  border:1px solid var(--line);border-radius:4px;padding:14px 16px;
+  transition:border-color .15s,transform .15s,box-shadow .15s}
+.next-card:hover{border-color:var(--accent);transform:translateY(-2px);
+  box-shadow:0 8px 20px rgba(28,36,48,.10)}
+.next-name{font-weight:700;font-size:15px;color:var(--ink)}
+.next-desc{font-size:13px;color:var(--muted);line-height:1.55}
+/* Canvas: neutral desk so the white sheet reads as the printed page. */
+.sheet-wrap{background:
+  linear-gradient(rgba(28,36,48,.05) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(28,36,48,.05) 1px,transparent 1px),
+  #EDEBE4;
+  background-size:28px 28px,28px 28px,auto}
+.canvas-note{font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--muted);
+  margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.canvas-note::before{content:"";flex:0 0 auto;width:14px;height:18px;background:#fff;
+  border:1px solid var(--line-strong);box-shadow:2px 2px 0 rgba(28,36,48,.14)}
+/* Desktop split: guide strip row 4, workbench row 5, next row 6. */
+@media screen and (min-width:1024px){
+  main.tool.cal-layout>.guide-strip,main.tool.tool-split>.guide-strip{grid-column:1/-1;grid-row:4}
+  main.tool.cal-layout>.panel,main.tool.tool-split>.panel{grid-row:5}
+  main.tool.cal-layout>.cal-preview,main.tool.tool-split>.tool-preview{grid-row:5}
+  main.tool.cal-layout>.next-step,main.tool.tool-split>.next-step{grid-column:1/-1;grid-row:6}
+  main.tool.cal-layout>.doc,main.tool.tool-split>.doc{grid-row:7}
+  main.tool.cal-layout>.related,main.tool.tool-split>.related{grid-row:8}
+}
+/* Stacked: guide before preview, next after preview, print bar fixed. */
+@media screen and (max-width:1023px){
+  main.tool.tool-split>.guide-strip{order:4}
+  main.tool.tool-split>.tool-preview{order:5}
+  main.tool.tool-split>.panel{order:6}
+  main.tool.tool-split>.next-step{order:7}
+  main.tool.tool-split>.doc{order:8}
+  main.tool.tool-split>.related{order:9}
+  main.tool.cal-layout{display:flex;flex-direction:column}
+  main.tool.cal-layout>.crumb{order:1}
+  main.tool.cal-layout>h1{order:2}
+  main.tool.cal-layout>.lede,main.tool.cal-layout>.lede-box{order:3}
+  main.tool.cal-layout>.guide-strip{order:4}
+  main.tool.cal-layout>.cal-preview{order:5;min-width:0}
+  main.tool.cal-layout>.panel{order:6;margin:16px 0 0}
+  main.tool.cal-layout>.next-step{order:7}
+  main.tool.cal-layout>.doc{order:8}
+  main.tool.cal-layout>.related{order:9}
+  main.tool.cal-layout .sheet-wrap{max-height:min(58dvh,620px);overscroll-behavior:contain}
+  .preset-row{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+.mobile-print-bar{display:none}
+@media screen and (max-width:640px){
+  .preset-row{grid-template-columns:1fr}
+  .preset-card{flex-direction:row;align-items:center;gap:12px;padding:10px 12px}
+  .preset-thumb{width:76px;height:44px;flex:0 0 auto;margin:0}
+  .preset-name{flex:1 1 auto}
+  .preset-desc{display:none}
+  .next-row{grid-template-columns:1fr}
+  .guide-line{font-size:15.5px}
+  /* Preview fits screen width (fitSheets zoom); print stays reachable. */
+  .mobile-print-bar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:40;
+    padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+    background:rgba(250,247,240,.96);border-top:1px solid var(--line-strong);
+    box-shadow:0 -6px 20px rgba(28,36,48,.12)}
+  .mobile-print-bar .btn{width:100%;min-height:50px;font-size:16px}
+  body:has(.mobile-print-bar){padding-bottom:84px}
+}
+/* Homepage: frozen edge tools demoted to a quiet small-card row. */
+.home-sec.more-sec{padding-top:8px}
+#gridMore{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#gridMore .card{flex-direction:row;align-items:center;opacity:.82}
+#gridMore .card .icon{width:64px;height:auto;min-height:64px;flex:0 0 auto;font-size:22px}
+#gridMore .card-body{padding:10px 14px}
+#gridMore .card h3{font-size:14.5px;margin:0 0 2px}
+#gridMore .card p{font-size:12.5px;margin:0}
+#gridMore .card .tags{display:none}
+@media (max-width:640px){#gridMore{grid-template-columns:1fr}}
+@media print{
+  .guide-strip,.next-step,.canvas-note,.mobile-print-bar{display:none !important}
+}

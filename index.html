@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://it-chen.github.io/printable-tools/">
 <meta name="theme-color" content="#FAF7F0">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="assets/style.css?v=20261219l">
+<link rel="stylesheet" href="assets/style.css?v=20261219m">
 <style>.footer-brand{font-weight:600}</style>
 </head>
 <body>
@@ -105,6 +105,11 @@
     <div class="grid" id="gridPacks"></div>
   </section>
 
+  <section class="home-sec more-sec">
+    <div class="sec-head"><span class="sec-no" aria-hidden="true">04</span><h2 data-i18n="secMore">更多小工具</h2><span class="sec-rule"></span></div>
+    <div id="gridMore"></div>
+  </section>
+
   <section class="doc about-doc">
     <h2 id="aboutTitle">为什么做这个站</h2>
     <p id="aboutText">网上的打印模板很多，但大多是单语言、绑定本国假日和本国练习纸。海外华人家庭、在日外国人家庭、国际学校家庭常常需要「本地的假日 + 母语的练习纸」，却找不到一站解决的地方。这里的每个工具都可定制（格子大小精确到毫米、内容自己输入、假日按官方安排标注），生成后直接打印或保存 PDF。</p>
@@ -121,7 +126,7 @@
   </span>
 </div></footer>
 
-<script src="assets/app.js?v=20261219l"></script>
+<script src="assets/app.js?v=20261219m"></script>
 <script>
 (function () {
   var TOOLS = [
@@ -215,7 +220,8 @@
   var SECTIONS = {
     gridWrite: ["name-tracing.html","tianzige.html","japanese.html","english-lines.html","pinyin-tianzige.html","genkouyoushi.html"],
     gridLife: ["math.html","habit-chart.html","oshitaku.html"],
-    gridPacks: ["kindergarten.html","weekly.html","passport.html","coloring.html","flashcards.html"]
+    gridPacks: ["kindergarten.html","weekly.html","passport.html"],
+    gridMore: ["coloring.html","flashcards.html"]
   };
   var SEASON = ["calendar-china-2027.html","calendar-japan-2027.html","calendar-taiwan-2027.html","calendar.html"];
   function card(t, lang, cls) {
@@ -238,7 +244,7 @@
     Object.keys(SECTIONS).forEach(function (id) {
       document.getElementById(id).innerHTML = SECTIONS[id]
         .map(byHref).filter(Boolean)
-        .map(function (t, i) { return card(t, lang, i === 0 ? "large" : ""); })
+        .map(function (t, i) { return card(t, lang, i === 0 && id !== "gridMore" ? "large" : ""); })
         .join("");
     });
   }

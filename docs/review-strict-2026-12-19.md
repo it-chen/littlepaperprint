@@ -66,3 +66,12 @@ JP2027 16祝日+1振替=17、全年休120、3連休6回、GW5連休；CN2027 休
 3. 分享链接不带省墨：PT.initShare 统一注入 ink=0|1（四页旧 shareBtn 全覆盖），通用复制链接原已带 ink；还原端通用层读 ?ink= 生效。
 4. 左栏底部固定栏切标签半行：桌面双列面板改 flex 列、仅 .controls 内滚、.panel-cta 改静态页脚不再覆盖滚动内容。
 验证：node --check app/holidays+22 页内脚本、本地 http 全 200、i18n 断言、持久化模拟。未验证：真实浏览器刷新保持与面板滚动观感（parent 验收）。
+
+## 外部 UI/UX+留存意见落实（?v=20261219m，2026-12-20，未 push）
+1. 首屏人话+场景标签+一键预设卡：核心 7 页（calendar/name-tracing/tianzige/habit-chart/oshitaku/english-lines/japanese）由 app.js PAGE_GUIDE 通用层注入——一句用途（serif 大字）、标签（A4/Letter·免注册无水印·便利店直打，三语）、2-3 张预设卡（CSS 缩略小样：日历/格子/四线/星星/流程/省墨，无外部图），点击套用现有控件并 dispatch input/change（select 先行防预设覆盖文本、省墨同步 pt-ink、状态持久化与分享链接照常）。name-tracing「整周计划」以同名 5 页批量实现。
+2. 预览画布：sheet-wrap 底色改中性浅灰 #EDEBE4+网格，纸张投影保留，画布上方加「白纸里的内容才会打印」注记（三语）；移动端预览适宽（fitSheets 原有）+ ≤640px 底部悬浮打印条（safe-area、body 留白、打印隐藏）。
+3. 下一步推荐闭环：7 页预览下方 next-step 卡（日历→oshitaku/习惯表、描红→入园包/奖励表、田字格→拼音/名字等，三语），与原 related 区并存（related 在 doc 后、next 紧贴预览）。
+4. 冻结边角降权：coloring/flashcards 移出首页主题包大卡区，降为 04「更多小工具」小卡行（不删页、导航保留）；核心工具权重不变。
+5. 语言 URL 隔离：本轮不迁移，评估写入 docs/i18n-url-isolation-eval-2026-12-20.md——终局选 /ja/ /zh/ /en/ 烘焙生成（TEXT_I18N 作词库），等域名拍板后与换域名同批做。
+自审：预设值全部落在现有控件合法域（select 选项/数值范围逐项核对）、极端输入不新增入口、i18n 新文案全三语（PAGE_GUIDE/GUIDE_UI/GUIDE_TAGS + DICT secMore）、打印隐藏 guide/next/canvas-note/悬浮条、桌面 grid 行位与移动 order 同步调整防重叠。
+未验证：真实浏览器预设点击成品观感、移动悬浮条与预览适宽、首页小卡行观感（parent 验收）。

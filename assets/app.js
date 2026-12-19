@@ -13,7 +13,7 @@
       navCalChina: "2027放假调休", navCalJapan: "2027日本祝日", navCalTaiwan: "2027台湾行事曆",
       seasonKicker: "季节主推 · 2027", seasonTitle: "新一年的日历，先贴上墙",
       seasonDesc: "放假、调休、連休、拼假——三地 2027 安排都整理好了，点开就能打印。",
-      secWrite: "练字，从自己的名字开始", secLife: "数学与每天的小习惯", secPacks: "入园与主题包",
+      secWrite: "练字，从自己的名字开始", secLife: "数学与每天的小习惯", secPacks: "入园与主题包", secMore: "更多小工具",
       navAbout: "关于", navContact: "联系", navPrivacy: "隐私政策", relatedTitle: "相关工具",
       print: "打印 / 保存 PDF",
       privacy: "所有内容都在你的浏览器里生成，不上传服务器。打印时请选「实际大小 / 100%」，不要选「适合页面」，格子尺寸才准确。",
@@ -35,7 +35,7 @@
       navCalChina: "2027中国祝日・調休", navCalJapan: "2027祝日カレンダー", navCalTaiwan: "2027台湾祝日",
       seasonKicker: "季節のおすすめ · 2027", seasonTitle: "新しい年のカレンダーを、壁に",
       seasonDesc: "祝日・連休・有給攻略まで、2027年の予定をまとめて印刷できます。",
-      secWrite: "書く練習は、自分の名前から", secLife: "算数と毎日の小さな習慣", secPacks: "入園準備とテーマパック",
+      secWrite: "書く練習は、自分の名前から", secLife: "算数と毎日の小さな習慣", secPacks: "入園準備とテーマパック", secMore: "その他のツール",
       navAbout: "このサイトについて", navContact: "お問い合わせ", navPrivacy: "プライバシー", relatedTitle: "関連ツール",
       print: "印刷 / PDF保存",
       privacy: "すべてブラウザ内で生成され、サーバーに送信されません。印刷時は「実際のサイズ / 100%」を選んでください（「用紙に合わせる」だとマスの大きさが変わります）。",
@@ -57,7 +57,7 @@
       navCalChina: "China Holidays 2027", navCalJapan: "Japan Holidays 2027", navCalTaiwan: "Taiwan Holidays 2027",
       seasonKicker: "In season · 2027", seasonTitle: "Pin the new year on the wall",
       seasonDesc: "Holidays, make-up workdays and long-weekend hacks for 2027 — ready to print.",
-      secWrite: "Writing practice, starting with their name", secLife: "Math & everyday habits", secPacks: "Starting school & print packs",
+      secWrite: "Writing practice, starting with their name", secLife: "Math & everyday habits", secPacks: "Starting school & print packs", secMore: "More little tools",
       navAbout: "About", navContact: "Contact", navPrivacy: "Privacy", relatedTitle: "Related tools",
       print: "Print / Save PDF",
       privacy: "Everything is generated in your browser and never uploaded. Print at “Actual size / 100%”, not “Fit to page”, so grid sizes stay exact.",
@@ -1317,6 +1317,305 @@
     }, 0);
   }
 
+
+  /* ---------- guide strip: plain-language intro + preset cards + next step ----------
+     External UI/UX review (2026-12-20): a tool page must not open as a cold
+     parameter form. Core pages get one human sentence, scene tags, and 2-3
+     one-tap preset cards (CSS thumbnails, no external images) above the
+     workbench, plus a "next step" recommendation after the preview so one
+     print leads to a connected task. All copy is trilingual here; preset
+     values only touch existing controls and dispatch the same events a user
+     edit would, so state persistence / share links keep working. */
+  var GUIDE_TAGS = {
+    zh: ["A4 / Letter", "免注册 · 无水印", "便利店也能打"],
+    ja: ["A4 / Letter", "登録不要・透かしなし", "コンビニ印刷OK"],
+    en: ["A4 / Letter", "No sign-up, no watermark", "Convenience-store friendly"]
+  };
+  var GUIDE_UI = {
+    zh: { presets: "一键套用，先看成品再微调", next: "打印完，接着做这个", apply: "套用",
+          canvas: "白纸里的内容才会打印出来", print: "打印 / 存 PDF" },
+    ja: { presets: "ワンタップで完成形を見てから調整", next: "印刷のあとは、こちらも", apply: "適用",
+          canvas: "白い紙の中だけが印刷されます", print: "印刷 / PDF保存" },
+    en: { presets: "One tap to a finished sheet, then tweak", next: "After printing, try this next", apply: "Apply",
+          canvas: "Only what's on the white paper prints", print: "Print / Save PDF" }
+  };
+  function G(zh, ja, en) { return { zh: zh, ja: ja, en: en }; }
+  var PAGE_GUIDE = {
+    "calendar.html": {
+      line: G("选好地区，一整年的假日、连休和调休就排好了，贴墙上全家都能看。",
+              "国を選ぶだけで、祝日・連休・振替出勤入りの1年カレンダーが完成。壁に貼って家族で共有。",
+              "Pick a country and get a full year with holidays and long weekends, ready to pin on the wall."),
+      presets: [
+        { thumb: "cal", name: G("2027 日本祝日全年", "2027 日本の祝日・1年分", "Japan 2027, full year"),
+          desc: G("横版月历 · 每月一页", "横向き・月ごとに1ページ", "Landscape, one month per page"),
+          values: { year: "2027", months: "12", region: "JP", region2: "NONE", orientation: "landscape", paper: "A4", showNames: true, shadeWeekend: true } },
+        { thumb: "cal", name: G("全年一页总览", "1年を1ページで一覧", "Whole year on one page"),
+          desc: G("贴冰箱门看连休", "冷蔵庫に貼って連休チェック", "For the fridge door"),
+          values: { year: "2027", months: "year", orientation: "landscape", paper: "A4", showNames: true } },
+        { thumb: "mono", name: G("极简省墨版", "省インク・モノクロ版", "Ink-saver B&W"),
+          desc: G("黑白打印也清楚", "白黒印刷でも見やすい", "Clear in black & white"),
+          values: { months: "12", orientation: "landscape", shadeWeekend: false }, ink: true }
+      ],
+      next: [
+        { href: "oshitaku.html", name: G("配一张晨间流程板", "朝の支度ボードも作る", "Add a morning routine board"),
+          desc: G("日历看日期，流程板管每天早上", "日付はカレンダー、朝は支度ボードで", "Calendar for dates, routine board for mornings") },
+        { href: "habit-chart.html", name: G("再做一张习惯打卡表", "ごほうびチェック表も", "Make a habit chart too"),
+          desc: G("刷牙、读书，集满星星换奖励", "歯みがき・読書、星を集めてごほうび", "Brush, read, earn stars") }
+      ]
+    },
+    "name-tracing.html": {
+      line: G("输入孩子的名字，就有一整页描红：先看范字，再描浅字，最后自己写。",
+              "名前を入れるだけで1ページ完成。お手本→なぞり→自分で書く、の順で練習できます。",
+              "Type a name, get a full page: model first, then tracing, then writing solo."),
+      presets: [
+        { thumb: "lines", name: G("入园准备版", "入園準備版", "Kindergarten-ready"),
+          desc: G("大格子 · 描红多、空白少", "大きなマス・なぞり多め", "Big cells, more tracing"),
+          values: { size: "24", copies: "4", blanks: "1", fadeOut: false, batchMode: false } },
+        { thumb: "lines", name: G("整周计划（5页）", "1週間分（5ページ）", "Whole week (5 pages)"),
+          desc: G("同一名字周一到周五各一页", "同じ名前を月〜金で1枚ずつ", "Same name, Mon-Fri pages"),
+          weekPlan: true },
+        { thumb: "mono", name: G("极简省墨版", "省インク版", "Ink-saver B&W"),
+          desc: G("黑白格线，家里打印机友好", "モノクロ罫線で家庭印刷向け", "Mono lines for home printers"),
+          values: { gridTheme: "mono", fadeOut: true }, ink: true }
+      ],
+      next: [
+        { href: "kindergarten.html", name: G("入园准备包整套打", "入園準備パック一式", "Print the readiness pack"),
+          desc: G("清单、数字、自我介绍卡共6页", "持ち物・数字・自己紹介カード全6ページ", "Checklist, numbers, intro card — 6 pages") },
+        { href: "habit-chart.html", name: G("配一张奖励打卡表", "ごほうび表とセットで", "Pair with a reward chart"),
+          desc: G("写完名字，贴一颗星", "書けたら星を1つ", "Finish a page, earn a star") }
+      ]
+    },
+    "tianzige.html": {
+      line: G("把要练的字打进去，范字、描红、空格临写自动排好，格子大小按毫米调。",
+              "練習したい漢字を入力すると、お手本・なぞり・空白マスが自動で並びます。",
+              "Type the characters to practise; model, tracing and blank cells are laid out for you."),
+      presets: [
+        { thumb: "grid", name: G("一年级大格子", "小学1年生・大マス", "Grade-1 big cells"),
+          desc: G("20mm 田字格，描红4遍", "20mm田字格・なぞり4回", "20mm cells, trace x4"),
+          values: { gridType: "tian", size: "20", repeats: "4", blanks: "4", fadeOut: false } },
+        { thumb: "grid", name: G("米字格进阶", "米字格でバランス練習", "Mizige for balance"),
+          desc: G("对角辅助线看结构", "対角線で字のバランス確認", "Diagonals show structure"),
+          values: { gridType: "mi", size: "18", repeats: "3", blanks: "6", fadeOut: true } },
+        { thumb: "mono", name: G("极简省墨版", "省インク版", "Ink-saver B&W"),
+          desc: G("黑白格线批量打", "モノクロでまとめて印刷", "Mono grid, print a stack"),
+          values: { gridTheme: "mono" }, ink: true }
+      ],
+      next: [
+        { href: "pinyin-tianzige.html", name: G("带拼音一起练", "ピンイン付きで練習", "Add pinyin practice"),
+          desc: G("一年级生字带拼音预设", "1年生の漢字にピンイン付き", "Grade-1 characters with pinyin") },
+        { href: "name-tracing.html", name: G("先练自己的名字", "まずは自分の名前から", "Start with their name"),
+          desc: G("孩子最愿意写的是自己名字", "一番書きたいのは自分の名前", "Kids love writing their own name") }
+      ]
+    },
+    "habit-chart.html": {
+      line: G("把刷牙、早睡、读书写进去，贴在冰箱上，做到一天涂一颗星。",
+              "歯みがき・早寝・読書を書いて冷蔵庫へ。できたら星を塗る、それだけです。",
+              "List brush-teeth, bedtime, reading — stick it on the fridge, colour a star a day."),
+      presets: [
+        { thumb: "stars", name: G("一周星星版", "1週間・星バージョン", "One week, stars"),
+          desc: G("刚开始先试一周", "まずは1週間から", "Start with a single week"),
+          values: { period: "week", mark: "star" } },
+        { thumb: "stars", name: G("一月打卡版", "1ヶ月チェック版", "Full month chart"),
+          desc: G("长期习惯看整月进度", "長期の習慣は1ヶ月で", "See a whole month of progress"),
+          values: { period: "month", mark: "check" } },
+        { thumb: "mono", name: G("极简省墨版", "省インク版", "Ink-saver B&W"),
+          desc: G("方框打勾，黑白也行", "四角にチェック、白黒OK", "Tick boxes, B&W friendly"),
+          values: { period: "week", mark: "check" }, ink: true }
+      ],
+      next: [
+        { href: "oshitaku.html", name: G("早上总拖拉？做流程板", "朝がバタバタなら支度ボード", "Chaotic mornings? Routine board"),
+          desc: G("起床到出门，图片顺序卡", "起床から出発まで絵カードで", "Picture steps from wake-up to door") },
+        { href: "calendar.html", name: G("配一张2027日历", "2027カレンダーとセット", "Pair with a 2027 calendar"),
+          desc: G("连休和打卡一起规划", "連休と習慣を一緒に計画", "Plan holidays and habits together") }
+      ]
+    },
+    "oshitaku.html": {
+      line: G("起床、洗脸、换衣、刷牙——把早上要做的事变成图片顺序卡，孩子自己照着做。",
+              "起きる・顔を洗う・着替える・歯を磨く。朝の支度を絵の順番カードにして、自分で進められます。",
+              "Wake up, wash, dress, brush — morning steps as picture cards kids can follow alone."),
+      presets: [
+        { thumb: "steps", name: G("朝の支度ボード", "朝の支度ボード", "Morning board"),
+          desc: G("起床到出门全流程", "起床から出発まで", "Wake-up to out the door"),
+          values: { mode: "morning", mark: "circle" } },
+        { thumb: "steps", name: G("夜の支度ボード", "夜の支度ボード", "Evening board"),
+          desc: G("洗澡、刷牙、睡觉前", "お風呂・歯みがき・就寝前", "Bath, brush, bedtime"),
+          values: { mode: "evening", mark: "star" } },
+        { thumb: "stars", name: G("1週間チェック表", "1週間チェック表", "Weekly check sheet"),
+          desc: G("做到了就贴贴纸", "できたらシールを貼る", "Sticker for every done step"),
+          values: { mode: "week", mark: "circle" } }
+      ],
+      next: [
+        { href: "habit-chart.html", name: G("再加一张奖励表", "ごほうび表も追加", "Add a reward chart"),
+          desc: G("流程做完，星星集满换奖励", "できたら星、集まったらごほうび", "Stars add up to a reward") },
+        { href: "kindergarten.html", name: G("入园准备包", "入園準備パック", "Kindergarten pack"),
+          desc: G("清单、名字、数字一整套", "持ち物・名前・数字のセット", "Checklist, name, numbers in one set") }
+      ]
+    },
+    "english-lines.html": {
+      line: G("输入单词或句子，生成四线三格描红纸，字母该占哪一格一眼看清。",
+              "単語や文を入力すると4線のなぞり書きプリントに。文字の高さが一目でわかります。",
+              "Type words or sentences; four-line guides show exactly where each letter sits."),
+      presets: [
+        { thumb: "lines", name: G("字母入门版", "アルファベット入門", "Alphabet starter"),
+          desc: G("Aa Bb Cc 大行高", "Aa Bb Cc・大きな行", "Aa Bb Cc, tall rows"),
+          values: { text: "Aa Bb Cc Dd Ee Ff Gg", height: "18", copies: "3", blanks: "1", redBase: true } },
+        { thumb: "lines", name: G("单词描红版", "単語なぞり版", "Word tracing"),
+          desc: G("常用词整行重复", "よく使う単語を繰り返し", "Common words, repeated rows"),
+          values: { text: "apple banana cat dog sun moon", height: "15", copies: "2", blanks: "2", fadeOut: true } },
+        { thumb: "mono", name: G("极简省墨版", "省インク版", "Ink-saver B&W"),
+          desc: G("黑白四线，批量打印", "モノクロ4線でまとめ印刷", "Mono lines, print a stack"),
+          values: { gridTheme: "mono", redBase: false }, ink: true }
+      ],
+      next: [
+        { href: "name-tracing.html", name: G("写自己的英文名", "英語の名前を書く", "Write their English name"),
+          desc: G("名字描红整页练习", "名前のなぞり書き1ページ", "A full page of their name") },
+        { href: "weekly.html", name: G("本周主题包", "今週のテーマパック", "Weekly theme pack"),
+          desc: G("英中日三语一周五张", "英・中・日で1週間分", "EN/ZH/JA, five sheets a week") }
+      ]
+    },
+    "japanese.html": {
+      line: G("ひらがな・カタカナ五十音，或输入想练的字，お手本→なぞり→空白一步步来。",
+              "五十音表から選ぶか、練習したい文字を自由入力。お手本→なぞり→空白の順で進めます。",
+              "Pick from the kana chart or type your own — model, tracing, then blank cells."),
+      presets: [
+        { thumb: "grid", name: G("ひらがな五十音", "ひらがな五十音", "Hiragana chart"),
+          desc: G("清音全表大格子", "清音すべて・大マス", "Full basic chart, big cells"),
+          values: { preset: "hira-basic", size: "24", traces: "2", blanks: "3", vertical: false } },
+        { thumb: "grid", name: G("カタカナ五十音", "カタカナ五十音", "Katakana chart"),
+          desc: G("外来语入门必备", "外来語の前にまずこれ", "Before loanwords, start here"),
+          values: { preset: "kata-basic", size: "24", traces: "2", blanks: "3", vertical: false } },
+        { thumb: "mono", name: G("竖版省墨版", "縦書き・省インク", "Vertical B&W"),
+          desc: G("竖排+黑白，接近学校作业", "縦書き白黒で学校プリント風", "Vertical, mono, school-style"),
+          values: { preset: "hira-basic", vertical: true }, ink: true }
+      ],
+      next: [
+        { href: "name-tracing.html", name: G("写自己的名字（日语）", "名前をひらがなで", "Their name in kana"),
+          desc: G("ふりがな付きも可能", "ふりがな付きも可能", "Furigana option included") },
+        { href: "oshitaku.html", name: G("お支度ボード", "お支度ボード", "Morning routine board"),
+          desc: G("入园入学的生活准备", "入園・入学の生活準備に", "Daily-life prep for school") }
+      ]
+    }
+  };
+
+  function guideThumb(kind) {
+    var inner = "";
+    if (kind === "cal") inner = '<i class="gt-cal"></i>';
+    else if (kind === "grid") inner = '<i class="gt-grid"></i>';
+    else if (kind === "lines") inner = '<i class="gt-lines"></i>';
+    else if (kind === "stars") inner = '<i class="gt-stars">★ ★ ★</i>';
+    else if (kind === "steps") inner = '<i class="gt-steps"></i>';
+    else inner = '<i class="gt-mono"></i>';
+    return '<span class="preset-thumb" aria-hidden="true">' + inner + "</span>";
+  }
+
+  function applyPreset(p) {
+    var values = {};
+    Object.keys(p.values || {}).forEach(function (k) { values[k] = p.values[k]; });
+    if (p.weekPlan) {
+      var nameEl = document.getElementById("nameInput");
+      var nm = (nameEl && nameEl.value.trim()) || "Emma";
+      values.batchMode = true;
+      values.classNames = [nm, nm, nm, nm, nm].join("\n");
+    }
+    /* Selects first (preset selects overwrite their list textarea on input),
+       then the rest, so explicit preset text always wins. */
+    var selects = [], rest = [];
+    Object.keys(values).forEach(function (id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      (el.tagName === "SELECT" ? selects : rest).push([el, values[id]]);
+    });
+    function setOne(pair) {
+      var el = pair[0], v = pair[1];
+      if (el.type === "checkbox") el.checked = !!v;
+      else el.value = v;
+      el.dispatchEvent(new Event("input", { bubbles: true }));
+      el.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+    selects.forEach(setOne);
+    rest.forEach(setOne);
+    if (typeof p.ink === "boolean") {
+      document.documentElement.classList.toggle("pt-ink", p.ink);
+      var inkBox = document.querySelector(".pt-ink-toggle input[type=checkbox]");
+      if (inkBox && inkBox.checked !== p.ink) {
+        inkBox.checked = p.ink;
+        inkBox.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+    }
+    var preview = document.querySelector(".tool-preview,.cal-preview");
+    if (preview && window.innerWidth < 1024) {
+      preview.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
+  function initPageGuide() {
+    var file = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+    var cfg = PAGE_GUIDE[file];
+    var main = document.querySelector("main.tool");
+    if (!cfg || !main) return;
+    var strip = document.createElement("section");
+    strip.className = "guide-strip no-print";
+    var next = document.createElement("section");
+    next.className = "next-step no-print";
+    var bar = document.createElement("div");
+    bar.className = "mobile-print-bar no-print";
+    function render() {
+      var lang = currentLang();
+      var ui = GUIDE_UI[lang] || GUIDE_UI.en;
+      var tags = (GUIDE_TAGS[lang] || GUIDE_TAGS.en).map(function (t) {
+        return '<span class="guide-tag">' + PT.esc(t) + "</span>";
+      }).join("");
+      strip.innerHTML =
+        '<p class="guide-line">' + PT.esc(cfg.line[lang] || cfg.line.en) + "</p>" +
+        '<div class="guide-tags">' + tags + "</div>" +
+        '<p class="guide-presets-label">' + PT.esc(ui.presets) + "</p>" +
+        '<div class="preset-row">' + cfg.presets.map(function (p, i) {
+          return '<button type="button" class="preset-card" data-preset="' + i + '">' +
+            guideThumb(p.thumb) +
+            '<span class="preset-name">' + PT.esc(p.name[lang] || p.name.en) + "</span>" +
+            '<span class="preset-desc">' + PT.esc(p.desc[lang] || p.desc.en) + "</span>" +
+            '<span class="preset-apply">' + PT.esc(ui.apply) + " →</span></button>";
+        }).join("") + "</div>";
+      Array.prototype.forEach.call(strip.querySelectorAll(".preset-card"), function (btn) {
+        btn.addEventListener("click", function () {
+          applyPreset(cfg.presets[Number(btn.getAttribute("data-preset"))]);
+        });
+      });
+      next.innerHTML = "<h2>" + PT.esc(ui.next) + '</h2><div class="next-row">' +
+        cfg.next.map(function (n) {
+          return '<a class="next-card" href="' + n.href + '"><span class="next-name">' +
+            PT.esc(n.name[lang] || n.name.en) + ' →</span><span class="next-desc">' +
+            PT.esc(n.desc[lang] || n.desc.en) + "</span></a>";
+        }).join("") + "</div>";
+      bar.innerHTML = '<button type="button" class="btn mobile-print-btn">' + PT.esc(ui.print) + "</button>";
+      bar.querySelector("button").addEventListener("click", function () {
+        var pb = document.getElementById("printBtn");
+        if (pb) pb.click();
+      });
+    }
+    var ledeBox = main.querySelector(".lede-box") || main.querySelector(".lede");
+    if (ledeBox && ledeBox.parentNode === main) main.insertBefore(strip, ledeBox.nextSibling);
+    else main.insertBefore(strip, main.firstChild);
+    var preview = main.querySelector(".tool-preview,.cal-preview");
+    if (preview && preview.parentNode === main) main.insertBefore(next, preview.nextSibling);
+    else main.appendChild(next);
+    /* Canvas note: tell the user only the white paper prints. */
+    var wrap = main.querySelector(".sheet-wrap");
+    if (wrap && wrap.parentNode) {
+      var note = document.createElement("p");
+      note.className = "canvas-note no-print";
+      var setNote = function () {
+        note.textContent = (GUIDE_UI[currentLang()] || GUIDE_UI.en).canvas;
+      };
+      setNote();
+      document.addEventListener("pt-lang-change", setNote);
+      wrap.parentNode.insertBefore(note, wrap);
+    }
+    document.body.appendChild(bar);
+    render();
+    document.addEventListener("pt-lang-change", render);
+  }
+
   PT.onReady(function () {
     initNav();
     initSelectTitles();
@@ -1329,5 +1628,6 @@
     }
     applyLang(currentLang());
     initToolDefaults();
+    initPageGuide();
   });
 })();
