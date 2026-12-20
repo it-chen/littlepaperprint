@@ -142,6 +142,7 @@ header.site.nav-open .nav-drawer-bars span:nth-child(3){transform:translateY(-5.
 .season-head p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.85}
 .season-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .season-grid .card.wide{grid-column:1/-1}
+.season-grid .season-card.span2{grid-column:span 2}
 .home-sec{padding:52px 0 6px}
 .sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:28px}
 .sec-no{font-family:var(--serif);font-size:15px;font-weight:700;color:var(--accent);letter-spacing:.1em}
@@ -406,6 +407,7 @@ footer.site .wrap{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px}
   .season-head{grid-template-columns:1fr}
   .axis span{white-space:normal}
   .season-grid{grid-template-columns:1fr}
+  .season-grid .season-card.span2{grid-column:span 1}
   .season-card.wide{flex-direction:column}
   .season-card.wide .icon{width:auto;height:104px;border-right:0;border-bottom:1px solid var(--line)}
   .grid{grid-template-columns:1fr 1fr}

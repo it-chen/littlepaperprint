@@ -12,7 +12,7 @@
       grpWrite: "写字练习", grpCalendar: "日历假日", grpLife: "生活习惯", grpPacks: "主题包",
       navCalChina: "2027放假调休", navCalJapan: "2027日本祝日", navCalTaiwan: "2027台湾行事曆", navCalUS: "2027美国假日",
       seasonKicker: "季节主推 · 2027", seasonTitle: "新一年的日历，先贴上墙",
-      seasonDesc: "放假、调休、連休、拼假——三地 2027 安排都整理好了，点开就能打印。",
+      seasonDesc: "放假、调休、連休、拼假——四地 2027 安排都整理好了，点开就能打印。",
       secWrite: "练字，从自己的名字开始", secLife: "数学与每天的小习惯", secPacks: "入园与主题包", secMore: "更多小工具",
       navAbout: "关于", navContact: "联系", navPrivacy: "隐私政策", relatedTitle: "相关工具",
       print: "打印 / 保存 PDF",

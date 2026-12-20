@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://it-chen.github.io/printable-tools/">
 <meta name="theme-color" content="#FAF7F0">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="assets/style.css?v=20261220a">
+<link rel="stylesheet" href="assets/style.css?v=20261220b">
 <style>.footer-brand{font-weight:600}</style>
 </head>
 <body>
@@ -86,7 +86,7 @@
     <div class="season-head">
       <p class="kicker" data-i18n="seasonKicker">季节主推 · 2027</p>
       <h2 data-i18n="seasonTitle">新一年的日历，先贴上墙</h2>
-      <p data-i18n="seasonDesc">放假、调休、連休、拼假——三地 2027 安排都整理好了，点开就能打印。</p>
+      <p data-i18n="seasonDesc">放假、调休、連休、拼假——四地 2027 安排都整理好了，点开就能打印。</p>
     </div>
     <div class="season-grid" id="seasonGrid"></div>
   </section>
@@ -127,7 +127,7 @@
   </span>
 </div></footer>
 
-<script src="assets/app.js?v=20261220a"></script>
+<script src="assets/app.js?v=20261220b"></script>
 <script>
 (function () {
   var TOOLS = [
@@ -244,7 +244,7 @@
     document.getElementById("aboutTitle").textContent = c.aboutT;
     document.getElementById("aboutText").textContent = c.about;
     document.getElementById("seasonGrid").innerHTML = SEASON.map(function (h, i) {
-      return card(byHref(h), lang, i === 3 ? "season-card wide" : "season-card");
+      return card(byHref(h), lang, i === 3 ? "season-card span2" : "season-card");
     }).join("");
     Object.keys(SECTIONS).forEach(function (id) {
       document.getElementById(id).innerHTML = SECTIONS[id]
