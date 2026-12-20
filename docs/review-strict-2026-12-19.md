@@ -89,3 +89,8 @@ JP2027 16祝日+1振替=17、全年休120、3連休6回、GW5連休；CN2027 休
 实测：name-tracing 初始 Tracing rows 标签下半被底部固定 Print 区切、滚动后 Class set 复选框被顶部固定模式按钮区切。根源：split 面板为 flex 列（顶部 mode-toggle 固定 + 中间 .controls 内滚 + 底部 .panel-cta 固定），滚动内容在内滚区上下边缘硬切，观感如被固定区遮挡；.controls 原 padding-bottom 16px、无 scroll-padding，末项/焦点跳转贴边。
 修（全站 cal-layout/tool-split 15 页同受益）：.controls 加 scroll-padding-top 16px/bottom 36px、padding-top 6px/bottom 36px（首尾控件可完整滚离固定区）、padding-left 2px（复选框/焦点描边不贴边裁切）、padding-right 8px；.field 加 scroll-margin-top/bottom 同值（键盘焦点/程序滚动不贴固定区）；加 local/scroll 背景滚动阴影——仅当固定区下还有内容时出现，提示可滚而非遮挡。移动端面板不内滚、CTA 静态，不受影响；打印未动。
 验证：node --check app/holidays 过、本地 http 22 页+assets 全 200、CSS 括号平衡、?v= 45 处 bump 旧版 0 残留。未验证：真实浏览器 name-tracing 初始/滚动后标签完整观感与滚动阴影（parent 验收）。
+
+## 每日循环（2026-12-20，?v=20261220a）
+本版：新增 calendar-us-2027.html（2027 美国联邦假日・9 长周末・PTO 攻略，英文主承接+中日段），四地区年份页齐。全站导航 navCalUS 三语、首页卡片+季节主推、calendar 内链、sitemap 同步。
+严格自审：数据由 holidays.js US 规则逐日算出并与 5 U.S.C. §6103/OPM 口径核对（11 假日、observed 4 日、9 长周末、圣诞请4休10 算术复核）；自抓两处导航漏加（台湾页 current 变体、新页自引用挡住批量脚本）已修、全站 23 页 navCalUS 齐；node --check app/holidays+全部页内脚本过；本地 http 全 200；死链 0（1 处 JS 模板假阳性）；?v= 47 处统一 20261220a、旧版 0 残留；FAQ 结构化数据与可见 FAQ 一致。
+未验证：真实浏览器新页观感与打印表分页（parent/线上验收）、窄屏、键盘、iOS 放大、40 页 Teacher Kit 分页（沿用未验证清单）。

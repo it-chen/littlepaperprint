@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://it-chen.github.io/printable-tools/">
 <meta name="theme-color" content="#FAF7F0">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="assets/style.css?v=20261219o">
+<link rel="stylesheet" href="assets/style.css?v=20261220a">
 <style>.footer-brand{font-weight:600}</style>
 </head>
 <body>
@@ -37,6 +37,7 @@
         <a href="calendar-china-2027.html" data-i18n="navCalChina">2027放假调休</a>
         <a href="calendar-japan-2027.html" data-i18n="navCalJapan">2027日本祝日</a>
         <a href="calendar-taiwan-2027.html" data-i18n="navCalTaiwan">2027台湾行事曆</a>
+        <a href="calendar-us-2027.html" data-i18n="navCalUS">2027美国假日</a>
       </div></div>
     <div class="nav-group">
       <button type="button" class="nav-group-label" aria-haspopup="true"><span data-i18n="grpLife">生活习惯</span><i aria-hidden="true"></i></button>
@@ -126,7 +127,7 @@
   </span>
 </div></footer>
 
-<script src="assets/app.js?v=20261219o"></script>
+<script src="assets/app.js?v=20261220a"></script>
 <script>
 (function () {
   var TOOLS = [
@@ -182,6 +183,10 @@
       zh: ["2027放假安排・调休拼假", "春节9天请4休13、国庆7天请1休8、全年5个调休日、休息117天，一览表可打印。", "2027放假安排 调休 拼假攻略"],
       ja: ["2027中国祝日・調休一覧", "春節9連休、国慶節7連休、振替出勤5日と有給攻略。", "中国 祝日 2027 調休 連休"],
       en: ["China Holidays 2027", "Spring Festival 9 days, National Day 7 days, 5 make-up workdays and leave hacks.", "China public holidays 2027 make-up workdays"] },
+    { href: "calendar-us-2027.html", icon: "US",
+      zh: ["2027美国联邦假日・长周末", "11个联邦假日、9个三天长周末、圣诞请4休10，observed补休日一览。", "2027美国假期 federal holidays long weekends"],
+      ja: ["2027年 米国連邦祝日・連休", "連邦祝日11日、3連休9回、クリスマス週は有給4日で10連休。", "アメリカ 祝日 2027 連休"],
+      en: ["US Federal Holidays 2027", "11 federal holidays, nine 3-day weekends, observed days and PTO hacks — 4 days off at Christmas makes 10.", "US federal holidays 2027 long weekends"] },
     { href: "kindergarten.html", icon: "園",
       zh: ["入园准备包", "入园入学前要练的都在一包里：物品清单、自我介绍卡、名字描红、数字1–10、情绪表达卡、给老师的话卡，6页整套打印。", "入园准备清单打印 kindergarten readiness checklist"],
       ja: ["入園準備パック", "入園・入学前に練習したいことが全部入り。名前・数字・持ち物チェックリスト・自己紹介カード、6ページセット。", "入園準備 チェックリスト 持ち物 無料"],
@@ -223,7 +228,7 @@
     gridPacks: ["kindergarten.html","weekly.html","passport.html"],
     gridMore: ["coloring.html","flashcards.html"]
   };
-  var SEASON = ["calendar-china-2027.html","calendar-japan-2027.html","calendar-taiwan-2027.html","calendar.html"];
+  var SEASON = ["calendar-china-2027.html","calendar-japan-2027.html","calendar-taiwan-2027.html","calendar-us-2027.html","calendar.html"];
   function card(t, lang, cls) {
     var v = t[lang] || t.en;
     return '<a class="card ' + cls + '" href="' + t.href + '"><div class="icon" aria-hidden="true">' + t.icon + '</div><div class="card-body"><h3>' +

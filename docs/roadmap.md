@@ -104,3 +104,8 @@
 - 理由：12-17 共识 v1.0；name tracing 是三市场已验证强需求，老师批量是竞品付费/留存点且本站免费差异化，复用现有引擎成本低；4 月入学季前就位。
 - 同轮小修：mode-toggle 按钮 nowrap+字色加深（全站 toggle 同步）、字体/字重下拉等宽网格、模式钮译名缩短（Chinese/中国語）。
 - 下一步候选：oshitaku 补强（纯图模式/年龄预设/URL 分享）＞ 台湾注音 / US long weekends；app.js 按语言拆分；i18n 校验脚本进流程。KanjiVG 与数学扩100以内冻结不变。
+
+## v1.2 2027美国联邦假日・长周末页（2026-12-20 每日循环）
+- 新页 calendar-us-2027.html：11 联邦假日+observed（6/18 Juneteenth、7/5 Independence、12/24 Christmas、12/31 New Year 2028）、9 个三天长周末表（可打印）、PTO 攻略（圣诞请4休10、Veterans/Thanksgiving 请1休4、Memorial/Labor 请4休9）、FAQ+结构化数据；数据依 5 U.S.C. §6103 与 OPM 日程、与 holidays.js 规则逐日核对一致。全站导航+首页卡片+季节主推+calendar 内链+sitemap 同步，资源 ?v=20261220a。
+- 理由：日历 12-1 月峰值内补齐四地区最后一块；英文市场最大、生成器已支持 US、模板现成成本最低；oshitaku 年龄预设/纯图模式按规则先与 ChatGPT/Gemini 讨论再推进（本轮 review 提问）。
+- 下一步候选：oshitaku 补强（讨论后）＞ 台湾注音；app.js 按语言拆分；i18n 校验脚本。KanjiVG/数学100/涂色/闪卡冻结不变。
