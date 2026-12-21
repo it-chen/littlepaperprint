@@ -175,3 +175,11 @@
 | en | US federal holidays 2027 / long weekends 2027 / observed holidays 2027 / PTO hacks 2027 | 英文主承接；11 联邦假日、9 个三天长周末、observed 6/18・7/5・12/24・12/31、圣诞请4休10 |
 | zh-CN | 2027美国假期 / 美国联邦假日 2027 | 在美华人长尾，页内中文段承接 |
 | ja | アメリカ 祝日 2027 連休 | 在美日本人长尾，页内日文段承接 |
+
+## お名前シール name-labels.html（v1.3，2026-12-21，三方 review 共识第 1 位）
+
+| 语言 | 词 | 备注 |
+|---|---|---|
+| ja | お名前シール 無料 テンプレート / 名前シール 印刷 入園 / お名前シール 入学準備 | 1–4月入園・入学季尖峰；日文主承接，4尺寸（大70×25/中50×18/小35×12/極小25×9mm）+普通紙剪貼/ラベル用紙双用法+クラス名簿モード |
+| zh-CN | 姓名贴打印 / 幼儿园姓名贴 / 小学姓名贴 打印 | 入园入学季（8–9月与1–2月）；页内中文段承接，班级名单模式对老师 |
+| en | name labels printable kids / printable name labels kindergarten / school supply name labels | 英文成熟类目，页内英文段承接；Letter 尺寸枚数已标注 |

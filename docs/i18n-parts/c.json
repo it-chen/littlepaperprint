@@ -963,5 +963,305 @@
   "zh": "空格补满整行",
   "ja": "行末まで空白マスで埋める",
   "en": "Fill the row with blank cells"
+ },
+ "跳到主要内容": {
+  "zh": "跳到主要内容",
+  "ja": "跳到主要内容",
+  "en": "Skip to main content"
+ },
+ "お名前シール 無料テンプレート｜名前シール印刷 入園・入学準備": {
+  "zh": "姓名贴免费模板｜幼儿园姓名贴打印 入园入学准备",
+  "ja": "お名前シール 無料テンプレート｜名前シール印刷 入園・入学準備",
+  "en": "Printable Name Labels for Kids — Free Template | Kindergarten & School Supplies"
+ },
+ "お名前シール・名前シール 無料テンプレート": {
+  "zh": "姓名贴免费模板（幼儿园・小学入学）",
+  "ja": "お名前シール・名前シール 無料テンプレート",
+  "en": "Printable Name Labels for Kids — Free Template"
+ },
+ "名前を入れるだけで、入園・入学グッズに貼るお名前シールが1枚まるごと完成。水筒・文具箱用の大きなサイズから、えんぴつ・クレヨン用の極小サイズまで4種類。普通紙に印刷して切って貼っても、ラベル用紙に印刷してもOK。クラス名簿から全員分を一度に作るモードもあります。": {
+  "zh": "输入孩子姓名，整页姓名贴就排好了：从水杯、文具盒用的大号，到铅笔、蜡笔用的极小号，共4种尺寸。普通纸打印剪贴，或打在标签纸上都可以；还有班级名单模式，老师可一次生成全班的。",
+  "ja": "名前を入れるだけで、入園・入学グッズに貼るお名前シールが1枚まるごと完成。水筒・文具箱用の大きなサイズから、えんぴつ・クレヨン用の極小サイズまで4種類。普通紙に印刷して切って貼っても、ラベル用紙に印刷してもOK。クラス名簿から全員分を一度に作るモードもあります。",
+  "en": "Type a name and get a full page of name labels for kindergarten and school supplies — four sizes from water bottles and pencil cases down to pencils and crayons. Print on plain paper to cut and stick, or on label paper. A class-list mode makes labels for the whole class at once."
+ },
+ "1人の名前を全面に": {
+  "zh": "一个名字铺满整页",
+  "ja": "1人の名前を全面に",
+  "en": "One name, full page"
+ },
+ "クラス名簿（全員分）": {
+  "zh": "班级名单（全班）",
+  "ja": "クラス名簿（全員分）",
+  "en": "Class list (everyone)"
+ },
+ "例：たなか はな": {
+  "zh": "例：王小明",
+  "ja": "例：たなか はな",
+  "en": "e.g. Emma Smith"
+ },
+ "クラス・組（任意・小さい文字）": {
+  "zh": "班级/组别（可选，小字）",
+  "ja": "クラス・組（任意・小さい文字）",
+  "en": "Class / group (optional, small text)"
+ },
+ "例：さくらぐみ": {
+  "zh": "例：小一班",
+  "ja": "例：さくらぐみ",
+  "en": "e.g. Class 1"
+ },
+ "名簿（1行に1人、最大40人）": {
+  "zh": "名单（一行一人，最多40人）",
+  "ja": "名簿（1行に1人、最大40人）",
+  "en": "Class list (one name per line, up to 40)"
+ },
+ "1人あたりの枚数": {
+  "zh": "每人枚数",
+  "ja": "1人あたりの枚数",
+  "en": "Labels per child"
+ },
+ "2枚": {
+  "zh": "2枚",
+  "ja": "2枚",
+  "en": "2 labels"
+ },
+ "4枚": {
+  "zh": "4枚",
+  "ja": "4枚",
+  "en": "4 labels"
+ },
+ "6枚": {
+  "zh": "6枚",
+  "ja": "6枚",
+  "en": "6 labels"
+ },
+ "10枚": {
+  "zh": "10枚",
+  "ja": "10枚",
+  "en": "10 labels"
+ },
+ "シールの大きさ": {
+  "zh": "标签尺寸",
+  "ja": "シールの大きさ",
+  "en": "Label size"
+ },
+ "大 70×25mm（水筒・文具箱）": {
+  "zh": "大 70×25mm（水杯・文具盒）",
+  "ja": "大 70×25mm（水筒・文具箱）",
+  "en": "Large 70×25mm (bottle, pencil case)"
+ },
+ "中 50×18mm（ノート・お道具箱）": {
+  "zh": "中 50×18mm（笔记本・收纳盒）",
+  "ja": "中 50×18mm（ノート・お道具箱）",
+  "en": "Medium 50×18mm (notebook, supply box)"
+ },
+ "小 35×12mm（えんぴつ・クレヨン）": {
+  "zh": "小 35×12mm（铅笔・蜡笔）",
+  "ja": "小 35×12mm（えんぴつ・クレヨン）",
+  "en": "Small 35×12mm (pencils, crayons)"
+ },
+ "極小 25×9mm（小さな文具）": {
+  "zh": "极小 25×9mm（小文具）",
+  "ja": "極小 25×9mm（小さな文具）",
+  "en": "XS 25×9mm (small stationery)"
+ },
+ "アイコン（任意）": {
+  "zh": "图标（可选）",
+  "ja": "アイコン（任意）",
+  "en": "Icon (optional)"
+ },
+ "なし": {
+  "zh": "无",
+  "ja": "なし",
+  "en": "None"
+ },
+ "🐰 うさぎ": {
+  "zh": "🐰 兔子",
+  "ja": "🐰 うさぎ",
+  "en": "🐰 Bunny"
+ },
+ "🐻 くま": {
+  "zh": "🐻 熊",
+  "ja": "🐻 くま",
+  "en": "🐻 Bear"
+ },
+ "🐱 ねこ": {
+  "zh": "🐱 猫",
+  "ja": "🐱 ねこ",
+  "en": "🐱 Cat"
+ },
+ "🐶 いぬ": {
+  "zh": "🐶 狗",
+  "ja": "🐶 いぬ",
+  "en": "🐶 Dog"
+ },
+ "🦁 ライオン": {
+  "zh": "🦁 狮子",
+  "ja": "🦁 ライオン",
+  "en": "🦁 Lion"
+ },
+ "🐼 パンダ": {
+  "zh": "🐼 熊猫",
+  "ja": "🐼 パンダ",
+  "en": "🐼 Panda"
+ },
+ "🌸 さくら": {
+  "zh": "🌸 樱花",
+  "ja": "🌸 さくら",
+  "en": "🌸 Sakura"
+ },
+ "⭐ ほし": {
+  "zh": "⭐ 星星",
+  "ja": "⭐ ほし",
+  "en": "⭐ Star"
+ },
+ "🚀 ロケット": {
+  "zh": "🚀 火箭",
+  "ja": "🚀 ロケット",
+  "en": "🚀 Rocket"
+ },
+ "🚗 くるま": {
+  "zh": "🚗 汽车",
+  "ja": "🚗 くるま",
+  "en": "🚗 Car"
+ },
+ "🍎 りんご": {
+  "zh": "🍎 苹果",
+  "ja": "🍎 りんご",
+  "en": "🍎 Apple"
+ },
+ "⚽ サッカー": {
+  "zh": "⚽ 足球",
+  "ja": "⚽ サッカー",
+  "en": "⚽ Soccer"
+ },
+ "🎀 リボン": {
+  "zh": "🎀 蝴蝶结",
+  "ja": "🎀 リボン",
+  "en": "🎀 Ribbon"
+ },
+ "🦖 きょうりゅう": {
+  "zh": "🦖 恐龙",
+  "ja": "🦖 きょうりゅう",
+  "en": "🦖 Dinosaur"
+ },
+ "🐳 くじら": {
+  "zh": "🐳 鲸鱼",
+  "ja": "🐳 くじら",
+  "en": "🐳 Whale"
+ },
+ "用紙": {
+  "zh": "纸张",
+  "ja": "用紙",
+  "en": "Paper"
+ },
+ "Letter（レター）": {
+  "zh": "Letter（信纸）",
+  "ja": "Letter（レター）",
+  "en": "Letter"
+ },
+ "形": {
+  "zh": "形状",
+  "ja": "形",
+  "en": "Shape"
+ },
+ "角丸": {
+  "zh": "圆角",
+  "ja": "角丸",
+  "en": "Rounded"
+ },
+ "四角": {
+  "zh": "直角",
+  "ja": "四角",
+  "en": "Square"
+ },
+ "背景色": {
+  "zh": "底色",
+  "ja": "背景色",
+  "en": "Background"
+ },
+ "白": {
+  "zh": "白色",
+  "ja": "白",
+  "en": "White"
+ },
+ "さくら色": {
+  "zh": "樱花粉",
+  "ja": "さくら色",
+  "en": "Sakura pink"
+ },
+ "レモン色": {
+  "zh": "柠檬黄",
+  "ja": "レモン色",
+  "en": "Lemon"
+ },
+ "ミント": {
+  "zh": "薄荷绿",
+  "ja": "ミント",
+  "en": "Mint"
+ },
+ "空色": {
+  "zh": "天空蓝",
+  "ja": "空色",
+  "en": "Sky blue"
+ },
+ "ラベンダー": {
+  "zh": "薰衣草紫",
+  "ja": "ラベンダー",
+  "en": "Lavender"
+ },
+ "ラベル用紙（シール用紙）にも印刷できますか？": {
+  "zh": "可以打在标签纸（不干胶）上吗？",
+  "ja": "ラベル用紙（シール用紙）にも印刷できますか？",
+  "en": "Can I print on label (sticker) paper?"
+ },
+ "A4・Letter対応のラベル用紙に印刷できますが、市販品は面付け（1枚の配置）が製品ごとに違います。まず普通紙に1枚試し刷りしてラベル用紙に重ね、点線の位置が合うか確認してください。合わない場合は、普通紙に印刷して点線に沿って切り、のりや両面テープで貼る方法が確実です。防水にしたい水筒などには、透明テープを上から貼ると長持ちします。": {
+  "zh": "可以打在 A4/Letter 标签纸上，但各品牌标签纸的排版（每张的分布）不一样。请先用普通纸试打一张，与标签纸重叠核对虚线位置是否对齐。对不齐时，用普通纸打印、沿虚线剪下、用胶水或双面胶粘贴最稳妥。水杯等怕水的物品，表面再贴一层透明胶带更防水耐用。",
+  "ja": "A4・Letter対応のラベル用紙に印刷できますが、市販品は面付け（1枚の配置）が製品ごとに違います。まず普通紙に1枚試し刷りしてラベル用紙に重ね、点線の位置が合うか確認してください。合わない場合は、普通紙に印刷して点線に沿って切り、のりや両面テープで貼る方法が確実です。防水にしたい水筒などには、透明テープを上から貼ると長持ちします。",
+  "en": "Yes, on A4/Letter label paper — but layouts differ by brand, so print one test sheet on plain paper first and hold it over the label sheet to check the dashed lines line up. If they don't, printing on plain paper, cutting along the dashed lines and gluing or taping is the reliable route. Clear tape over the top makes labels on water bottles water-resistant."
+ },
+ "サイズは正確ですか？": {
+  "zh": "尺寸准确吗？",
+  "ja": "サイズは正確ですか？",
+  "en": "Are the sizes exact?"
+ },
+ "シールの大きさはmm単位で指定しています。印刷時に「実際のサイズ／100%」を選べば（「用紙に合わせる」は選ばない）、定規で測って大70×25mm・中50×18mm・小35×12mm・極小25×9mmどおりになります。配置は四辺10mmの余白を前提にしています。": {
+  "zh": "标签尺寸按毫米精确设定。打印时选「实际大小/100%」（不要选「适合页面」），用尺量就是大70×25mm、中50×18mm、小35×12mm、极小25×9mm。排版按四边10mm页边距计算。",
+  "ja": "シールの大きさはmm単位で指定しています。印刷時に「実際のサイズ／100%」を選べば（「用紙に合わせる」は選ばない）、定規で測って大70×25mm・中50×18mm・小35×12mm・極小25×9mmどおりになります。配置は四辺10mmの余白を前提にしています。",
+  "en": "Label sizes are specified in exact millimetres. Print at “Actual size / 100%” (not “Fit to page”) and a ruler will confirm Large 70×25mm, Medium 50×18mm, Small 35×12mm, XS 25×9mm. The layout assumes 10mm margins on all sides."
+ },
+ "名前が長い場合はどうなりますか？": {
+  "zh": "名字很长怎么办？",
+  "ja": "名前が長い場合はどうなりますか？",
+  "en": "What if the name is long?"
+ },
+ "名前の長さに合わせて文字が自動で小さくなり、シールからはみ出しません。クラス・組の名前を小さい文字で2行目に入れることもできます。長い名前には大・中サイズがおすすめです。": {
+  "zh": "字号会按名字长度自动缩小，不会溢出标签。班级/组别可以作为第二行小字。名字较长时推荐用大号或中号。",
+  "ja": "名前の長さに合わせて文字が自動で小さくなり、シールからはみ出しません。クラス・組の名前を小さい文字で2行目に入れることもできます。長い名前には大・中サイズがおすすめです。",
+  "en": "The text shrinks automatically to fit the label, so long names never overflow. You can add the class or group as a smaller second line. Large or Medium works best for long names."
+ },
+ "クラス全員分を一度に作れますか？": {
+  "zh": "可以一次做全班的吗？",
+  "ja": "クラス全員分を一度に作れますか？",
+  "en": "Can I make labels for the whole class at once?"
+ },
+ "はい。「クラス名簿（全員分）」モードで名簿を貼り付ける（1行に1人、最大40人）と、1人あたり2・4・6・10枚ずつ全員分をまとめて作成できます。先生や保護者会の準備にどうぞ。": {
+  "zh": "可以。切换到「班级名单（全班）」模式，粘贴名单（一行一人，最多40人），每人生成2/4/6/10枚，一次做完全班。适合老师和家委会准备。",
+  "ja": "はい。「クラス名簿（全員分）」モードで名簿を貼り付ける（1行に1人、最大40人）と、1人あたり2・4・6・10枚ずつ全員分をまとめて作成できます。先生や保護者会の準備にどうぞ。",
+  "en": "Yes. Switch to “Class list” mode and paste the roster (one name per line, up to 40) to generate 2, 4, 6 or 10 labels per child in one go — handy for teachers and parent volunteers."
+ },
+ "名前は送信されますか？": {
+  "zh": "姓名会上传吗？",
+  "ja": "名前は送信されますか？",
+  "en": "Is the name uploaded?"
+ },
+ "Little Paper World": {
+  "zh": "Little Paper World",
+  "ja": "Little Paper World",
+  "en": "Little Paper World"
+ },
+ "／": {
+  "zh": "／",
+  "ja": "／",
+  "en": "／"
  }
 }
