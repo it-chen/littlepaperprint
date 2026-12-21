@@ -103,3 +103,4 @@ JP2027 16祝日+1振替=17、全年休120、3連休6回、GW5連休；CN2027 休
 未验证（需 parent 真实浏览器/线上）：新页视觉观感（大/中网格居中留白、guide 预设卡、窄屏面板与预览）、真实打印分页与虚线/底色实印、标签纸实物对位、键盘焦点遍历、iOS 放大、本机字体授权弹窗、40 页 Teacher Kit 分页（沿用清单）。极端长名在極小尺寸字号触底 2mm 后省略号截断（FAQ 已引导大/中尺寸）。
 下一版候选：oshitaku 补强（纯图模式/年龄预设，已讨论将主动执行）＞ 入园入学聚合包 F ＞ 台湾注音/课程表；i18n 校验脚本自动化（本轮验证脚本可入仓）。KanjiVG/数学100/涂色/闪卡冻结不变。
 线上验收修复（?v=20261221b）：真实浏览器发现 name-labels 左控制区被压成约55px——panel max-height 420px 内固定区（常显 infoNotice+空 notice+CTA+privacy）吃满。修全站：panel max-height 改 max(600px,100dvh-240px)、.controls min-height 240px、.notice:empty 隐藏；小尺寸标签文字垂直不居中（.nl-text 改 flex column 居中）。其余验收：导航/首页卡片/三语标题/输入改名/小尺寸95枚/班级模式/图标/英文无中文残留均正常。
+复核再修（?v=20261221c）：控制区高度已恢复（约220px、calendar/name-tracing 未受影响），但小尺寸+班级小字两行被裁——flex column 内 <br> 成额外 flex item 撑高。去掉 <br>，名字/小字字号上限再收（0.36h/0.20h）。

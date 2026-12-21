@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://it-chen.github.io/printable-tools/name-labels.html">
 <meta name="theme-color" content="#FAF7F0">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="assets/style.css?v=20261221b">
+<link rel="stylesheet" href="assets/style.css?v=20261221c">
 <style>
   .nl-grid{display:grid;gap:2mm;margin:0 auto}
   .nl-label{box-sizing:border-box;border:.35mm dashed #9aa3b2;display:flex;align-items:center;
@@ -206,7 +206,7 @@
   </span>
 </div></footer>
 
-<script src="assets/app.js?v=20261221b"></script>
+<script src="assets/app.js?v=20261221c"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -281,7 +281,7 @@
     var iconFont = Math.min(11, size.h * 0.52);
     var iconBox = icon ? iconFont * 1.05 + 1.5 : 0;
     var avail = size.w - 4 - iconBox; /* 2mm padding each side */
-    var nameFont = fitFont(item.name, avail, size.h * (hasSub ? 0.40 : 0.54), 2);
+    var nameFont = fitFont(item.name, avail, size.h * (hasSub ? 0.36 : 0.54), 2);
     var html = '<div class="nl-label' + (item.example ? " example" : "") +
       '" style="width:' + size.w + "mm;height:" + size.h + "mm;border-radius:" +
       radius + "mm;background:" + bg + '">';
@@ -293,8 +293,8 @@
       nameFont + 'mm">' + PT.esc(item.name) + "</span>";
     if (hasSub) {
       var subFont = fitFont(item.sub, avail,
-        Math.min(nameFont * 0.48, size.h * 0.24), 1.7);
-      html += '<br><span class="nl-sub" style="font-size:' + subFont +
+        Math.min(nameFont * 0.48, size.h * 0.20), 1.7);
+      html += '<span class="nl-sub" style="font-size:' + subFont +
         'mm">' + PT.esc(item.sub) + "</span>";
     }
     return html + "</span></div>";
