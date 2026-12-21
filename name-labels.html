@@ -12,14 +12,14 @@
 <meta property="og:url" content="https://it-chen.github.io/printable-tools/name-labels.html">
 <meta name="theme-color" content="#FAF7F0">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="assets/style.css?v=20261221a">
+<link rel="stylesheet" href="assets/style.css?v=20261221b">
 <style>
   .nl-grid{display:grid;gap:2mm;margin:0 auto}
   .nl-label{box-sizing:border-box;border:.35mm dashed #9aa3b2;display:flex;align-items:center;
     justify-content:center;gap:1.5mm;padding:0 2mm;overflow:hidden;color:#111;
     -webkit-print-color-adjust:exact;print-color-adjust:exact}
   .nl-icon{flex:0 0 auto;line-height:1}
-  .nl-text{flex:0 1 auto;min-width:0;text-align:center}
+  .nl-text{flex:0 1 auto;min-width:0;text-align:center;display:flex;flex-direction:column;justify-content:center;height:100%}
   .nl-name{font-weight:700;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .nl-sub{line-height:1.2;color:#444;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .nl-label.example .nl-name,.nl-label.example .nl-sub{color:#8a8f98}
@@ -206,7 +206,7 @@
   </span>
 </div></footer>
 
-<script src="assets/app.js?v=20261221a"></script>
+<script src="assets/app.js?v=20261221b"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };

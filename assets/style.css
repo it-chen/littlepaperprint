@@ -272,6 +272,7 @@ input[type=range]:focus-visible,input[type=checkbox]:focus-visible,input[type=ra
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line-strong);box-shadow:none}
 .btn.ghost:hover{border-color:var(--ink);background:var(--card)}
 .privacy{font-size:12.5px;color:var(--muted);margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line)}
+.notice:empty{display:none}
 .notice{background:#FBF3DF;border:1px solid #E4CF9A;border-radius:3px;padding:12px 16px;
   font-size:14px;margin-top:14px;display:none}
 .mode-toggle{display:inline-flex;max-width:100%;border:1px solid var(--line-strong);border-radius:3px;
@@ -530,10 +531,10 @@ footer.site .wrap{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px}
      static footer. A sticky CTA inside a scrolling panel overlays the
      control scrolling under it and slices labels in half. */
   main.tool.cal-layout>.panel,main.tool.tool-split>.panel{grid-column:1;grid-row:4;align-self:start;
-    margin-bottom:0;max-height:max(420px,calc(100dvh - 330px));
+    margin-bottom:0;max-height:max(600px,calc(100dvh - 240px));
     display:flex;flex-direction:column;overflow:hidden}
   main.tool.cal-layout>.panel>.controls,main.tool.tool-split>.panel>.controls{
-    flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;
+    flex:1 1 auto;min-height:240px;overflow-y:auto;overscroll-behavior:contain;
     scrollbar-gutter:stable;padding-bottom:16px;padding-right:4px}
   main.tool.cal-layout>.panel>.panel-cta,main.tool.tool-split>.panel>.panel-cta{
     position:static;flex:0 0 auto;margin:12px -22px 0}
