@@ -2,6 +2,17 @@
 
 给后续接手这个仓库的 agent（和人）看的正本。改代码、加工具、更新数据前先读完。
 
+## 多 agent 协作铁律（2026-12-23 用户定）
+
+本站与姊妹站 TestNihongo 均有多个 agent 在维护。**所有修改必须写进本 AGENTS.md**（改了什么、为什么、影响哪些文件/配置、验证结果），不写等于没改。动手前先读本文件并同步远程最新代码；改完同步更新本文件与相关 docs，再部署验证。禁止只改代码不留记录，禁止拿旧本地覆盖远程。
+
+## 变更记录（倒序，最新在上）
+
+- 2026-12-23：GA4 接入（属性 Little Paper Print，测量 ID `G-3VCE1RDM45`，全站 96 页 gtag，隐私页同步更新，实时报告已收数）；与 TestNihongo 双向互链（japanese 页正文链定级测试、全站页脚 Sister site，三语词库 `sisterSite`/`jlptTest`，重新生成 72 页后部署验证）。
+- 2026-12-23：域名 littlepaperprint.com 上线 Cloudflare Pages（项目 littlepaperprint，Direct Upload 105 文件，绑主域名+www，SSL Active）；Search Console 域名属性验证成功、sitemap 已提交（初次抓取失败疑 DNS 传播，待复查）。GitHub Pages 方案废弃。
+- 2026-12-23 用户方向修正：**不做入园聚合中心**，本站是打印站，横向铺「需要打印的场景」（日历/练习纸/姓名贴/作息表/清单/标签/证书/计划表等），每个场景一个可搜可打的工具页；kindergarten 页保留不升级为中心。
+- 2026-12-22：仓库改名 printable-tools→littlepaperprint；三语 URL 隔离 /zh/ /ja/ /en/ 上线（根模板+build-i18n.mjs 生成，严禁手改生成文件）；v1.4 oshitaku 年龄预设+纯图模式；v1.3 姓名贴页；v1.2 美国 2027 日历页。
+
 ## 产品定位
 
 多国多语言可定制打印工具站。核心差异化是**三轴独立**：
@@ -21,7 +32,7 @@
 - 纯静态站，**无构建步骤**。plain HTML/CSS/JS，相对路径，必须同时能在 `file://` 和 GitHub Pages 子路径（`/printable-tools/`）下工作。
 - **不许引入外部 CDN 依赖**（离线可用、无授权意外、加载快）。字体用系统字体栈。
 - **多语言 URL 隔离（`/zh/`、`/ja/`、`/en/`）**：根目录 `*.html` 为单源模板，`assets/app.js` 的 `DICT`/`TEXT_I18N` 为词库；改模板或词库后运行 `node scripts/build-i18n.mjs` 重新生成 `zh/`、`ja/`、`en/`（72 页）、`sitemap.xml` 和 `robots.txt`。**严禁手改 `zh/`、`ja/`、`en/` 内的生成文件**。
-- 部署：代码托管于 GitHub（`it-chen/littlepaperprint`，默认分支 `master`），线上服务托管于 **Cloudflare Pages**（构建命令留空、输出目录 `/`、自定义域名 `https://littlepaperprint.com/`，push 到 `master` 即自动部署）。根目录 `_headers` / `_redirects` 为 Cloudflare Pages 配置。上线前本地验证（见下）。
+- 部署：代码托管于 GitHub（`it-chen/littlepaperprint`，默认分支 `master`），线上服务托管于 **Cloudflare Pages** 项目 `littlepaperprint`（Direct Upload，**未绑 Git，push 不会自动部署**；部署须手动 Direct Upload 全量快照，自定义域名 `https://littlepaperprint.com/` + www）。根目录 `_headers` / `_redirects` 为 Cloudflare Pages 配置。上线前本地验证（见下）。
 
 ```
 index.html            首页（语言切换 + 工具卡片）
