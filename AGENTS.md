@@ -21,7 +21,7 @@
 - 纯静态站，**无构建步骤**。plain HTML/CSS/JS，相对路径，必须同时能在 `file://` 和 GitHub Pages 子路径（`/printable-tools/`）下工作。
 - **不许引入外部 CDN 依赖**（离线可用、无授权意外、加载快）。字体用系统字体栈。
 - **多语言 URL 隔离（`/zh/`、`/ja/`、`/en/`）**：根目录 `*.html` 为单源模板，`assets/app.js` 的 `DICT`/`TEXT_I18N` 为词库；改模板或词库后运行 `node scripts/build-i18n.mjs` 重新生成 `zh/`、`ja/`、`en/`（72 页）、`sitemap.xml` 和 `robots.txt`。**严禁手改 `zh/`、`ja/`、`en/` 内的生成文件**。
-- 部署：GitHub Pages 从仓库根目录发布（repo: `it-chen/printable-tools`）。push 到 master 即上线（默认分支 master，非 main），上线前本地验证（见下）。
+- 部署：代码托管于 GitHub（`it-chen/printable-tools`，默认分支 `master`），线上服务托管于 **Cloudflare Pages**（构建命令留空、输出目录 `/`、自定义域名 `https://littlepaperprint.com/`，push 到 `master` 即自动部署）。根目录 `_headers` / `_redirects` 为 Cloudflare Pages 配置。上线前本地验证（见下）。
 
 ```
 index.html            首页（语言切换 + 工具卡片）
