@@ -1,28 +1,651 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Placeholder domain: replace https://it-chen.github.io/printable-tools/ if a custom domain is adopted. -->
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://it-chen.github.io/printable-tools/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://it-chen.github.io/printable-tools/calendar.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://it-chen.github.io/printable-tools/tianzige.html</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://it-chen.github.io/printable-tools/english-lines.html</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://it-chen.github.io/printable-tools/japanese.html</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://it-chen.github.io/printable-tools/name-tracing.html</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://it-chen.github.io/printable-tools/coloring.html</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://it-chen.github.io/printable-tools/flashcards.html</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://it-chen.github.io/printable-tools/about.html</loc><lastmod>2026-12-19</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://it-chen.github.io/printable-tools/contact.html</loc><lastmod>2026-12-19</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://it-chen.github.io/printable-tools/privacy.html</loc><lastmod>2026-12-19</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://it-chen.github.io/printable-tools/genkouyoushi.html</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://it-chen.github.io/printable-tools/math.html</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://it-chen.github.io/printable-tools/habit-chart.html</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://it-chen.github.io/printable-tools/oshitaku.html</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://it-chen.github.io/printable-tools/kindergarten.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://it-chen.github.io/printable-tools/weekly.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://it-chen.github.io/printable-tools/passport.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://it-chen.github.io/printable-tools/pinyin-tianzige.html</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://it-chen.github.io/printable-tools/calendar-taiwan-2027.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://it-chen.github.io/printable-tools/calendar-japan-2027.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://it-chen.github.io/printable-tools/calendar-china-2027.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://it-chen.github.io/printable-tools/calendar-us-2027.html</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://it-chen.github.io/printable-tools/name-labels.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://littlepaperprint.com/zh/about.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://littlepaperprint.com/zh/about.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://littlepaperprint.com/ja/about.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://littlepaperprint.com/en/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://littlepaperprint.com/en/about.html"/>
+  </url>
+  <url>
+    <loc>https://littlepaperprint.com/ja/about.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://littlepaperprint.com/zh/about.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://littlepaperprint.com/ja/about.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://littlepaperprint.com/en/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://littlepaperprint.com/en/about.html"/>
+  </url>
+  <url>
+    <loc>https://littlepaperprint.com/en/about.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://littlepaperprint.com/zh/about.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://littlepaperprint.com/ja/about.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://littlepaperprint.com/en/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://littlepaperprint.com/en/about.html"/>
+  </url>
+  <url>
+    <loc>https://littlepaperprint.com/zh/calendar-china-2027.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://littlepaperprint.com/zh/calendar-china-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://littlepaperprint.com/ja/calendar-china-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://littlepaperprint.com/en/calendar-china-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://littlepaperprint.com/en/calendar-china-2027.html"/>
+  </url>
+  <url>
+    <loc>https://littlepaperprint.com/ja/calendar-china-2027.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://littlepaperprint.com/zh/calendar-china-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://littlepaperprint.com/ja/calendar-china-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://littlepaperprint.com/en/calendar-china-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://littlepaperprint.com/en/calendar-china-2027.html"/>
+  </url>
+  <url>
+    <loc>https://littlepaperprint.com/en/calendar-china-2027.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://littlepaperprint.com/zh/calendar-china-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://littlepaperprint.com/ja/calendar-china-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://littlepaperprint.com/en/calendar-china-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://littlepaperprint.com/en/calendar-china-2027.html"/>
+  </url>
+  <url>
+    <loc>https://littlepaperprint.com/zh/calendar-japan-2027.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://littlepaperprint.com/zh/calendar-japan-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://littlepaperprint.com/ja/calendar-japan-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://littlepaperprint.com/en/calendar-japan-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://littlepaperprint.com/en/calendar-japan-2027.html"/>
+  </url>
+  <url>
+    <loc>https://littlepaperprint.com/ja/calendar-japan-2027.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://littlepaperprint.com/zh/calendar-japan-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://littlepaperprint.com/ja/calendar-japan-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://littlepaperprint.com/en/calendar-japan-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://littlepaperprint.com/en/calendar-japan-2027.html"/>
+  </url>
+  <url>
+    <loc>https://littlepaperprint.com/en/calendar-japan-2027.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://littlepaperprint.com/zh/calendar-japan-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://littlepaperprint.com/ja/calendar-japan-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://littlepaperprint.com/en/calendar-japan-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://littlepaperprint.com/en/calendar-japan-2027.html"/>
+  </url>
+  <url>
+    <loc>https://littlepaperprint.com/zh/calendar-taiwan-2027.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://littlepaperprint.com/zh/calendar-taiwan-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://littlepaperprint.com/ja/calendar-taiwan-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://littlepaperprint.com/en/calendar-taiwan-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://littlepaperprint.com/en/calendar-taiwan-2027.html"/>
+  </url>
+  <url>
+    <loc>https://littlepaperprint.com/ja/calendar-taiwan-2027.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://littlepaperprint.com/zh/calendar-taiwan-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://littlepaperprint.com/ja/calendar-taiwan-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://littlepaperprint.com/en/calendar-taiwan-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://littlepaperprint.com/en/calendar-taiwan-2027.html"/>
+  </url>
+  <url>
+    <loc>https://littlepaperprint.com/en/calendar-taiwan-2027.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://littlepaperprint.com/zh/calendar-taiwan-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://littlepaperprint.com/ja/calendar-taiwan-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://littlepaperprint.com/en/calendar-taiwan-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://littlepaperprint.com/en/calendar-taiwan-2027.html"/>
+  </url>
+  <url>
+    <loc>https://littlepaperprint.com/zh/calendar-us-2027.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://littlepaperprint.com/zh/calendar-us-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://littlepaperprint.com/ja/calendar-us-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://littlepaperprint.com/en/calendar-us-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://littlepaperprint.com/en/calendar-us-2027.html"/>
+  </url>
+  <url>
+    <loc>https://littlepaperprint.com/ja/calendar-us-2027.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://littlepaperprint.com/zh/calendar-us-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://littlepaperprint.com/ja/calendar-us-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://littlepaperprint.com/en/calendar-us-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://littlepaperprint.com/en/calendar-us-2027.html"/>
+  </url>
+  <url>
+    <loc>https://littlepaperprint.com/en/calendar-us-2027.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://littlepaperprint.com/zh/calendar-us-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://littlepaperprint.com/ja/calendar-us-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://littlepaperprint.com/en/calendar-us-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://littlepaperprint.com/en/calendar-us-2027.html"/>
+  </url>
+  <url>
+    <loc>https://littlepaperprint.com/zh/calendar.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://littlepaperprint.com/zh/calendar.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://littlepaperprint.com/ja/calendar.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://littlepaperprint.com/en/calendar.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://littlepaperprint.com/en/calendar.html"/>
+  </url>
+  <url>
+    <loc>https://littlepaperprint.com/ja/calendar.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://littlepaperprint.com/zh/calendar.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://littlepaperprint.com/ja/calendar.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://littlepaperprint.com/en/calendar.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://littlepaperprint.com/en/calendar.html"/>
+  </url>
+  <url>
+    <loc>https://littlepaperprint.com/en/calendar.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://littlepaperprint.com/zh/calendar.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://littlepaperprint.com/ja/calendar.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://littlepaperprint.com/en/calendar.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://littlepaperprint.com/en/calendar.html"/>
+  </url>
+  <url>
+    <loc>https://littlepaperprint.com/zh/coloring.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://littlepaperprint.com/zh/coloring.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://littlepaperprint.com/ja/coloring.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://littlepaperprint.com/en/coloring.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://littlepaperprint.com/en/coloring.html"/>
+  </url>
+  <url>
+    <loc>https://littlepaperprint.com/ja/coloring.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://littlepaperprint.com/zh/coloring.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://littlepaperprint.com/ja/coloring.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://littlepaperprint.com/en/coloring.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://littlepaperprint.com/en/coloring.html"/>
+  </url>
+  <url>
+    <loc>https://littlepaperprint.com/en/coloring.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://littlepaperprint.com/zh/coloring.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://littlepaperprint.com/ja/coloring.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://littlepaperprint.com/en/coloring.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://littlepaperprint.com/en/coloring.html"/>
+  </url>
+  <url>
+    <loc>https://littlepaperprint.com/zh/contact.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://littlepaperprint.com/zh/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://littlepaperprint.com/ja/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://littlepaperprint.com/en/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://littlepaperprint.com/en/contact.html"/>
+  </url>
+  <url>
+    <loc>https://littlepaperprint.com/ja/contact.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://littlepaperprint.com/zh/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://littlepaperprint.com/ja/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://littlepaperprint.com/en/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://littlepaperprint.com/en/contact.html"/>
+  </url>
+  <url>
+    <loc>https://littlepaperprint.com/en/contact.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://littlepaperprint.com/zh/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://littlepaperprint.com/ja/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://littlepaperprint.com/en/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://littlepaperprint.com/en/contact.html"/>
+  </url>
+  <url>
+    <loc>https://littlepaperprint.com/zh/english-lines.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://littlepaperprint.com/zh/english-lines.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://littlepaperprint.com/ja/english-lines.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://littlepaperprint.com/en/english-lines.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://littlepaperprint.com/en/english-lines.html"/>
+  </url>
+  <url>
+    <loc>https://littlepaperprint.com/ja/english-lines.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://littlepaperprint.com/zh/english-lines.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://littlepaperprint.com/ja/english-lines.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://littlepaperprint.com/en/english-lines.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://littlepaperprint.com/en/english-lines.html"/>
+  </url>
+  <url>
+    <loc>https://littlepaperprint.com/en/english-lines.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://littlepaperprint.com/zh/english-lines.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://littlepaperprint.com/ja/english-lines.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://littlepaperprint.com/en/english-lines.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://littlepaperprint.com/en/english-lines.html"/>
+  </url>
+  <url>
+    <loc>https://littlepaperprint.com/zh/flashcards.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://littlepaperprint.com/zh/flashcards.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://littlepaperprint.com/ja/flashcards.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://littlepaperprint.com/en/flashcards.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://littlepaperprint.com/en/flashcards.html"/>
+  </url>
+  <url>
+    <loc>https://littlepaperprint.com/ja/flashcards.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://littlepaperprint.com/zh/flashcards.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://littlepaperprint.com/ja/flashcards.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://littlepaperprint.com/en/flashcards.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://littlepaperprint.com/en/flashcards.html"/>
+  </url>
+  <url>
+    <loc>https://littlepaperprint.com/en/flashcards.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://littlepaperprint.com/zh/flashcards.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://littlepaperprint.com/ja/flashcards.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://littlepaperprint.com/en/flashcards.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://littlepaperprint.com/en/flashcards.html"/>
+  </url>
+  <url>
+    <loc>https://littlepaperprint.com/zh/genkouyoushi.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://littlepaperprint.com/zh/genkouyoushi.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://littlepaperprint.com/ja/genkouyoushi.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://littlepaperprint.com/en/genkouyoushi.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://littlepaperprint.com/en/genkouyoushi.html"/>
+  </url>
+  <url>
+    <loc>https://littlepaperprint.com/ja/genkouyoushi.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://littlepaperprint.com/zh/genkouyoushi.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://littlepaperprint.com/ja/genkouyoushi.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://littlepaperprint.com/en/genkouyoushi.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://littlepaperprint.com/en/genkouyoushi.html"/>
+  </url>
+  <url>
+    <loc>https://littlepaperprint.com/en/genkouyoushi.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://littlepaperprint.com/zh/genkouyoushi.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://littlepaperprint.com/ja/genkouyoushi.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://littlepaperprint.com/en/genkouyoushi.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://littlepaperprint.com/en/genkouyoushi.html"/>
+  </url>
+  <url>
+    <loc>https://littlepaperprint.com/zh/habit-chart.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://littlepaperprint.com/zh/habit-chart.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://littlepaperprint.com/ja/habit-chart.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://littlepaperprint.com/en/habit-chart.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://littlepaperprint.com/en/habit-chart.html"/>
+  </url>
+  <url>
+    <loc>https://littlepaperprint.com/ja/habit-chart.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://littlepaperprint.com/zh/habit-chart.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://littlepaperprint.com/ja/habit-chart.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://littlepaperprint.com/en/habit-chart.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://littlepaperprint.com/en/habit-chart.html"/>
+  </url>
+  <url>
+    <loc>https://littlepaperprint.com/en/habit-chart.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://littlepaperprint.com/zh/habit-chart.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://littlepaperprint.com/ja/habit-chart.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://littlepaperprint.com/en/habit-chart.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://littlepaperprint.com/en/habit-chart.html"/>
+  </url>
+  <url>
+    <loc>https://littlepaperprint.com/zh/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://littlepaperprint.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://littlepaperprint.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://littlepaperprint.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://littlepaperprint.com/en/"/>
+  </url>
+  <url>
+    <loc>https://littlepaperprint.com/ja/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://littlepaperprint.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://littlepaperprint.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://littlepaperprint.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://littlepaperprint.com/en/"/>
+  </url>
+  <url>
+    <loc>https://littlepaperprint.com/en/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://littlepaperprint.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://littlepaperprint.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://littlepaperprint.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://littlepaperprint.com/en/"/>
+  </url>
+  <url>
+    <loc>https://littlepaperprint.com/zh/japanese.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://littlepaperprint.com/zh/japanese.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://littlepaperprint.com/ja/japanese.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://littlepaperprint.com/en/japanese.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://littlepaperprint.com/en/japanese.html"/>
+  </url>
+  <url>
+    <loc>https://littlepaperprint.com/ja/japanese.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://littlepaperprint.com/zh/japanese.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://littlepaperprint.com/ja/japanese.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://littlepaperprint.com/en/japanese.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://littlepaperprint.com/en/japanese.html"/>
+  </url>
+  <url>
+    <loc>https://littlepaperprint.com/en/japanese.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://littlepaperprint.com/zh/japanese.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://littlepaperprint.com/ja/japanese.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://littlepaperprint.com/en/japanese.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://littlepaperprint.com/en/japanese.html"/>
+  </url>
+  <url>
+    <loc>https://littlepaperprint.com/zh/kindergarten.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://littlepaperprint.com/zh/kindergarten.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://littlepaperprint.com/ja/kindergarten.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://littlepaperprint.com/en/kindergarten.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://littlepaperprint.com/en/kindergarten.html"/>
+  </url>
+  <url>
+    <loc>https://littlepaperprint.com/ja/kindergarten.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://littlepaperprint.com/zh/kindergarten.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://littlepaperprint.com/ja/kindergarten.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://littlepaperprint.com/en/kindergarten.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://littlepaperprint.com/en/kindergarten.html"/>
+  </url>
+  <url>
+    <loc>https://littlepaperprint.com/en/kindergarten.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://littlepaperprint.com/zh/kindergarten.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://littlepaperprint.com/ja/kindergarten.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://littlepaperprint.com/en/kindergarten.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://littlepaperprint.com/en/kindergarten.html"/>
+  </url>
+  <url>
+    <loc>https://littlepaperprint.com/zh/math.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://littlepaperprint.com/zh/math.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://littlepaperprint.com/ja/math.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://littlepaperprint.com/en/math.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://littlepaperprint.com/en/math.html"/>
+  </url>
+  <url>
+    <loc>https://littlepaperprint.com/ja/math.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://littlepaperprint.com/zh/math.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://littlepaperprint.com/ja/math.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://littlepaperprint.com/en/math.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://littlepaperprint.com/en/math.html"/>
+  </url>
+  <url>
+    <loc>https://littlepaperprint.com/en/math.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://littlepaperprint.com/zh/math.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://littlepaperprint.com/ja/math.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://littlepaperprint.com/en/math.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://littlepaperprint.com/en/math.html"/>
+  </url>
+  <url>
+    <loc>https://littlepaperprint.com/zh/name-labels.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://littlepaperprint.com/zh/name-labels.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://littlepaperprint.com/ja/name-labels.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://littlepaperprint.com/en/name-labels.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://littlepaperprint.com/en/name-labels.html"/>
+  </url>
+  <url>
+    <loc>https://littlepaperprint.com/ja/name-labels.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://littlepaperprint.com/zh/name-labels.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://littlepaperprint.com/ja/name-labels.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://littlepaperprint.com/en/name-labels.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://littlepaperprint.com/en/name-labels.html"/>
+  </url>
+  <url>
+    <loc>https://littlepaperprint.com/en/name-labels.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://littlepaperprint.com/zh/name-labels.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://littlepaperprint.com/ja/name-labels.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://littlepaperprint.com/en/name-labels.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://littlepaperprint.com/en/name-labels.html"/>
+  </url>
+  <url>
+    <loc>https://littlepaperprint.com/zh/name-tracing.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://littlepaperprint.com/zh/name-tracing.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://littlepaperprint.com/ja/name-tracing.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://littlepaperprint.com/en/name-tracing.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://littlepaperprint.com/en/name-tracing.html"/>
+  </url>
+  <url>
+    <loc>https://littlepaperprint.com/ja/name-tracing.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://littlepaperprint.com/zh/name-tracing.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://littlepaperprint.com/ja/name-tracing.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://littlepaperprint.com/en/name-tracing.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://littlepaperprint.com/en/name-tracing.html"/>
+  </url>
+  <url>
+    <loc>https://littlepaperprint.com/en/name-tracing.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://littlepaperprint.com/zh/name-tracing.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://littlepaperprint.com/ja/name-tracing.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://littlepaperprint.com/en/name-tracing.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://littlepaperprint.com/en/name-tracing.html"/>
+  </url>
+  <url>
+    <loc>https://littlepaperprint.com/zh/oshitaku.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://littlepaperprint.com/zh/oshitaku.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://littlepaperprint.com/ja/oshitaku.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://littlepaperprint.com/en/oshitaku.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://littlepaperprint.com/en/oshitaku.html"/>
+  </url>
+  <url>
+    <loc>https://littlepaperprint.com/ja/oshitaku.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://littlepaperprint.com/zh/oshitaku.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://littlepaperprint.com/ja/oshitaku.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://littlepaperprint.com/en/oshitaku.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://littlepaperprint.com/en/oshitaku.html"/>
+  </url>
+  <url>
+    <loc>https://littlepaperprint.com/en/oshitaku.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://littlepaperprint.com/zh/oshitaku.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://littlepaperprint.com/ja/oshitaku.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://littlepaperprint.com/en/oshitaku.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://littlepaperprint.com/en/oshitaku.html"/>
+  </url>
+  <url>
+    <loc>https://littlepaperprint.com/zh/passport.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://littlepaperprint.com/zh/passport.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://littlepaperprint.com/ja/passport.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://littlepaperprint.com/en/passport.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://littlepaperprint.com/en/passport.html"/>
+  </url>
+  <url>
+    <loc>https://littlepaperprint.com/ja/passport.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://littlepaperprint.com/zh/passport.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://littlepaperprint.com/ja/passport.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://littlepaperprint.com/en/passport.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://littlepaperprint.com/en/passport.html"/>
+  </url>
+  <url>
+    <loc>https://littlepaperprint.com/en/passport.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://littlepaperprint.com/zh/passport.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://littlepaperprint.com/ja/passport.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://littlepaperprint.com/en/passport.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://littlepaperprint.com/en/passport.html"/>
+  </url>
+  <url>
+    <loc>https://littlepaperprint.com/zh/pinyin-tianzige.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://littlepaperprint.com/zh/pinyin-tianzige.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://littlepaperprint.com/ja/pinyin-tianzige.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://littlepaperprint.com/en/pinyin-tianzige.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://littlepaperprint.com/en/pinyin-tianzige.html"/>
+  </url>
+  <url>
+    <loc>https://littlepaperprint.com/ja/pinyin-tianzige.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://littlepaperprint.com/zh/pinyin-tianzige.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://littlepaperprint.com/ja/pinyin-tianzige.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://littlepaperprint.com/en/pinyin-tianzige.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://littlepaperprint.com/en/pinyin-tianzige.html"/>
+  </url>
+  <url>
+    <loc>https://littlepaperprint.com/en/pinyin-tianzige.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://littlepaperprint.com/zh/pinyin-tianzige.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://littlepaperprint.com/ja/pinyin-tianzige.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://littlepaperprint.com/en/pinyin-tianzige.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://littlepaperprint.com/en/pinyin-tianzige.html"/>
+  </url>
+  <url>
+    <loc>https://littlepaperprint.com/zh/privacy.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://littlepaperprint.com/zh/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://littlepaperprint.com/ja/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://littlepaperprint.com/en/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://littlepaperprint.com/en/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://littlepaperprint.com/ja/privacy.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://littlepaperprint.com/zh/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://littlepaperprint.com/ja/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://littlepaperprint.com/en/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://littlepaperprint.com/en/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://littlepaperprint.com/en/privacy.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://littlepaperprint.com/zh/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://littlepaperprint.com/ja/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://littlepaperprint.com/en/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://littlepaperprint.com/en/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://littlepaperprint.com/zh/tianzige.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://littlepaperprint.com/zh/tianzige.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://littlepaperprint.com/ja/tianzige.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://littlepaperprint.com/en/tianzige.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://littlepaperprint.com/en/tianzige.html"/>
+  </url>
+  <url>
+    <loc>https://littlepaperprint.com/ja/tianzige.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://littlepaperprint.com/zh/tianzige.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://littlepaperprint.com/ja/tianzige.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://littlepaperprint.com/en/tianzige.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://littlepaperprint.com/en/tianzige.html"/>
+  </url>
+  <url>
+    <loc>https://littlepaperprint.com/en/tianzige.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://littlepaperprint.com/zh/tianzige.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://littlepaperprint.com/ja/tianzige.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://littlepaperprint.com/en/tianzige.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://littlepaperprint.com/en/tianzige.html"/>
+  </url>
+  <url>
+    <loc>https://littlepaperprint.com/zh/weekly.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://littlepaperprint.com/zh/weekly.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://littlepaperprint.com/ja/weekly.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://littlepaperprint.com/en/weekly.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://littlepaperprint.com/en/weekly.html"/>
+  </url>
+  <url>
+    <loc>https://littlepaperprint.com/ja/weekly.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://littlepaperprint.com/zh/weekly.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://littlepaperprint.com/ja/weekly.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://littlepaperprint.com/en/weekly.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://littlepaperprint.com/en/weekly.html"/>
+  </url>
+  <url>
+    <loc>https://littlepaperprint.com/en/weekly.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://littlepaperprint.com/zh/weekly.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://littlepaperprint.com/ja/weekly.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://littlepaperprint.com/en/weekly.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://littlepaperprint.com/en/weekly.html"/>
+  </url>
 </urlset>

@@ -72,7 +72,14 @@
     }
   };
 
+  function urlLang() {
+    var m = (window.location.pathname || "").match(/(?:^|\/)(zh|ja|en)(?:\/|$)/);
+    return m ? m[1] : null;
+  }
+
   function currentLang() {
+    var fromUrl = urlLang();
+    if (fromUrl && DICT[fromUrl]) return fromUrl;
     try {
       var saved = localStorage.getItem("pt-lang");
       if (saved && DICT[saved]) return saved;
@@ -139,7 +146,9 @@
       var key = nodes[i].getAttribute("data-i18n");
       if (DICT[lang][key]) nodes[i].textContent = DICT[lang][key];
     }
-    translateStaticText(lang);
+    if (document.documentElement.getAttribute("data-baked-lang") !== lang) {
+      translateStaticText(lang);
+    }
     var btns = document.querySelectorAll(".lang-toggle button");
     for (var j = 0; j < btns.length; j++) {
       var isActive = btns[j].getAttribute("data-lang") === lang;
@@ -1656,6 +1665,13 @@
     var btns = document.querySelectorAll(".lang-toggle button");
     for (var i = 0; i < btns.length; i++) {
       btns[i].addEventListener("click", function () { applyLang(this.getAttribute("data-lang")); });
+    }
+    var langLinks = document.querySelectorAll(".lang-toggle a[href]");
+    if (langLinks.length && window.location.search) {
+      for (var l = 0; l < langLinks.length; l++) {
+        var base = langLinks[l].getAttribute("href").split("?")[0].split("#")[0];
+        langLinks[l].setAttribute("href", base + window.location.search + window.location.hash);
+      }
     }
     applyLang(currentLang());
     initToolDefaults();

@@ -67,12 +67,13 @@ nav.main{display:flex;gap:6px;margin-left:auto}
 .nav-panel a.current{color:var(--accent);font-weight:700}
 .nav-panel a.current::before{background:var(--accent)}
 .lang-toggle{display:flex;border:1px solid var(--line-strong);border-radius:3px;overflow:hidden;background:var(--card);flex:0 0 auto}
-.lang-toggle button{display:inline-flex;align-items:center;justify-content:center;
-  min-height:40px;border:0;background:transparent;padding:0 13px;cursor:pointer;
+.lang-toggle button,.lang-toggle a{display:inline-flex;align-items:center;justify-content:center;
+  min-height:40px;border:0;background:transparent;padding:0 13px;cursor:pointer;text-decoration:none;
   font:inherit;font-size:12.5px;letter-spacing:.04em;color:var(--ink-2);transition:background .15s,color .15s}
-.lang-toggle button+button{border-left:1px solid var(--line)}
-.lang-toggle button:hover{color:var(--ink)}
-.lang-toggle button.active,.lang-toggle button.active:hover{background:var(--ink);color:var(--paper)}
+.lang-toggle button+button,.lang-toggle a+a{border-left:1px solid var(--line)}
+.lang-toggle button:hover,.lang-toggle a:hover{color:var(--ink);text-decoration:none}
+.lang-toggle button.active,.lang-toggle button.active:hover,
+.lang-toggle a.active,.lang-toggle a.active:hover{background:var(--ink);color:var(--paper)}
 .nav-drawer-btn{display:none;align-items:center;justify-content:center;width:40px;height:40px;flex:0 0 auto;
   border:1px solid var(--line-strong);border-radius:3px;background:var(--card);color:var(--ink);cursor:pointer;padding:0}
 .nav-drawer-btn:hover{border-color:var(--accent);color:var(--accent)}
@@ -392,7 +393,7 @@ footer.site .wrap{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px}
   .logo-mark{width:28px;height:28px;font-size:15px}
   nav.main{gap:2px}
   .nav-group-label{font-size:13.5px;min-height:42px;padding:0 9px}
-  .lang-toggle button{min-height:38px;padding:0 10px;font-size:12px}
+  .lang-toggle button,.lang-toggle a{min-height:38px;padding:0 10px;font-size:12px}
 }
 @media (max-width:900px){
   header.site .wrap{flex-wrap:wrap;row-gap:0;padding-bottom:0}
@@ -423,7 +424,7 @@ footer.site .wrap{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px}
   .logo{flex:1 1 auto;min-width:0;font-size:14px;letter-spacing:.02em;gap:6px;min-height:38px}
   .logo span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .logo-mark{width:24px;height:24px;font-size:13px;flex:0 0 auto}
-  .lang-toggle button{min-height:36px;padding:0 7px;font-size:11.5px;letter-spacing:0}
+  .lang-toggle button,.lang-toggle a{min-height:36px;padding:0 7px;font-size:11.5px;letter-spacing:0}
   .nav-drawer-btn{display:inline-flex;width:36px;height:36px}
   /* Mobile drawer: hidden by default, accordion groups when open */
   nav.main{display:none;position:absolute;left:0;right:0;top:100%;z-index:45;
