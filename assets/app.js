@@ -24,7 +24,7 @@
       configLink: "复制配置链接", inkSaver: "省墨（黑白）",
       shareTooLong: "链接已复制，但内容太长，只包含部分设置。",
       notesTitle: "备忘", weekCol: "周",
-      footerNote: "免费 · 免注册 · 无水印。节假日数据请以各国官方公布为准。"
+      footerNote: "免费 · 免注册 · 无水印。节假日数据请以各国官方公布为准。", sisterSite: "姊妹站 TestNihongo", jlptTest: "学日语备考 JLPT？免费测一下你的等级 →"
     },
     ja: {
       siteName: "Little Paper Print",
@@ -46,7 +46,7 @@
       configLink: "設定リンクをコピー", inkSaver: "インク節約（白黒）",
       shareTooLong: "リンクをコピーしましたが、長い内容は一部含まれていません。",
       notesTitle: "メモ", weekCol: "週",
-      footerNote: "無料・登録不要・透かしなし。祝日は各国の公式発表をご確認ください。"
+      footerNote: "無料・登録不要・透かしなし。祝日は各国の公式発表をご確認ください。", sisterSite: "姉妹サイト TestNihongo", jlptTest: "JLPT対策に：無料レベルチェックはこちら →"
     },
     en: {
       siteName: "Little Paper Print",
@@ -68,7 +68,7 @@
       configLink: "Copy settings link", inkSaver: "Ink saver (B&W)",
       shareTooLong: "Link copied, but some long settings were left out.",
       notesTitle: "Notes", weekCol: "W",
-      footerNote: "Free · No sign-up · No watermark. Always confirm holidays against official announcements."
+      footerNote: "Free · No sign-up · No watermark. Always confirm holidays against official announcements.", sisterSite: "Sister site: TestNihongo", jlptTest: "Studying for the JLPT? Test your level free →"
     }
   };
 
