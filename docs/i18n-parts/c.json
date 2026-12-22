@@ -1269,21 +1269,6 @@
   "ja": "年齢プリセット",
   "en": "Age preset"
  },
- "👶 2〜3歳（絵だけ・6ステップ）": {
-  "zh": "👶 2–3岁（纯图・6步）",
-  "ja": "👶 2〜3歳（絵だけ・6ステップ）",
-  "en": "👶 Ages 2–3 (pictures only, 6 steps)"
- },
- "🧒 4〜6歳（絵＋ことば）": {
-  "zh": "🧒 4–6岁（图＋文字）",
-  "ja": "🧒 4〜6歳（絵＋ことば）",
-  "en": "🧒 Ages 4–6 (picture + words)"
- },
- "🎒 小学生（時刻つき）": {
-  "zh": "🎒 小学生（带时刻）",
-  "ja": "🎒 小学生（時刻つき）",
-  "en": "🎒 School kids (with times)"
- },
  "表示": {
   "zh": "显示",
   "ja": "表示",
@@ -1318,5 +1303,20 @@
   "zh": "2岁左右就可以用。选年龄预设「2–3岁」会变成无字大图、6个步骤，不识字也能看懂顺序。4–6岁是图＋文字，小学生有带时刻的预设，可以练习看时钟行动。",
   "ja": "2歳ごろから使えます。年齢プリセット「2〜3歳」を選ぶと文字なしの大きな絵だけ・6ステップになり、字が読めなくても順番が分かります。4〜6歳は絵＋ことば、小学生は時刻つきプリセットで時計を見て動く練習ができます。",
   "en": "From about age 2. The “Ages 2–3” preset gives big pictures with no words and just 6 steps, so pre-readers can follow the order. Ages 4–6 get picture + words, and school kids get times on every step to practise watching the clock."
+ },
+ "👶 2〜3歳・絵だけ": {
+  "zh": "👶 2–3岁・纯图",
+  "ja": "👶 2〜3歳・絵だけ",
+  "en": "👶 Ages 2–3 · pictures"
+ },
+ "🧒 4〜6歳・絵＋ことば": {
+  "zh": "🧒 4–6岁・图＋文字",
+  "ja": "🧒 4〜6歳・絵＋ことば",
+  "en": "🧒 Ages 4–6 · pic + words"
+ },
+ "🎒 小学生・時刻つき": {
+  "zh": "🎒 小学生・带时刻",
+  "ja": "🎒 小学生・時刻つき",
+  "en": "🎒 School · with times"
  }
 }

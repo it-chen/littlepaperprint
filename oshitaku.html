@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://it-chen.github.io/printable-tools/oshitaku.html">
 <meta name="theme-color" content="#FAF7F0">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="assets/style.css?v=20261222a">
+<link rel="stylesheet" href="assets/style.css?v=20261222b">
 <style>
   .oshi-title{text-align:center;font-size:24px;font-weight:700;margin:0 0 2mm;color:#111}
   .oshi-sub{text-align:center;font-size:14px;color:#444;margin:0 0 6mm}
@@ -97,9 +97,9 @@
         <option value="week">🗓 1週間チェック表</option>
       </select></label>
       <label class="field">年齢プリセット<select id="age">
-        <option value="toddler">👶 2〜3歳（絵だけ・6ステップ）</option>
-        <option value="preschool" selected>🧒 4〜6歳（絵＋ことば）</option>
-        <option value="school">🎒 小学生（時刻つき）</option>
+        <option value="toddler">👶 2〜3歳・絵だけ</option>
+        <option value="preschool" selected>🧒 4〜6歳・絵＋ことば</option>
+        <option value="school">🎒 小学生・時刻つき</option>
       </select></label>
       <label class="field">表示<select id="display">
         <option value="pic">🖼 絵だけ（文字なし）</option>
@@ -167,7 +167,7 @@
   </span>
 </div></footer>
 
-<script src="assets/app.js?v=20261222a"></script>
+<script src="assets/app.js?v=20261222b"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -200,8 +200,8 @@
     },
     preschool: null, /* = PRESETS steps */
     school: {
-      morning: ["7:00 ☀️ おきる", "7:05 🚽 トイレ・かおを あらう", "7:10 👕 きがえる", "7:20 🍚 あさごはん",
-                "7:35 🪥 はみがき", "7:40 🎒 ランドセルチェック（教科書・ハンカチ・水筒）", "7:45 👟 いってきます！"],
+      morning: ["7:00 ☀️ おきる", "7:05 🚽 トイレ・かおあらう", "7:10 👕 きがえる", "7:20 🍚 あさごはん",
+                "7:35 🪥 はみがき", "7:40 🎒 持ち物チェック", "7:45 👟 いってきます！"],
       evening: ["17:00 🎒 あしたの じゅんび（教科書・持ち物）", "18:30 🍽 よるごはん", "19:30 🛁 おふろ",
                 "20:00 👕 パジャマに きがえる", "20:15 🪥 はみがき", "20:30 📖 読書・えほん", "21:00 🌙 おやすみなさい"],
       week: ["7:00 ☀️ じぶんで おきる", "7:40 🎒 忘れ物チェック", "✏️ しゅくだい", "🪥 はみがき", "21:00 🌙 はやく ねる"]
