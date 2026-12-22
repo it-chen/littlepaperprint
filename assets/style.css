@@ -663,6 +663,22 @@ table.cal-mini-t td.other{background:#fafafa}
 /* japanese vertical */
 .jp-sheet.vertical{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:4mm}
 .jp-sheet.vertical .cell-row{flex-direction:column;margin-bottom:0}
+/* japanese kana stroke-order steps (KanjiVG CC BY-SA 3.0) */
+.pcell .stroke-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.pcell .stroke-step-badge{position:absolute;top:0.5mm;left:0.9mm;font-size:2.4mm;line-height:1;color:#8a857e;font-family:system-ui,sans-serif;pointer-events:none;z-index:2}
+.cell-row.has-stroke-strip{flex-direction:column;align-items:flex-start}
+.stroke-strip{display:flex;align-items:center;gap:1.2mm;margin-bottom:1.1mm;flex-wrap:wrap}
+.stroke-strip-label{font-size:2.8mm;font-weight:700;color:#6e675e;margin-right:1mm;line-height:1;font-family:system-ui,sans-serif}
+.stroke-mini{position:relative;width:11mm;height:11mm;border:0.25mm solid #d8d1c5;background:#fff;border-radius:0.8mm;flex:0 0 auto}
+.stroke-mini svg{display:block;width:100%;height:100%}
+.stroke-mini .mini-idx{position:absolute;top:0.4mm;right:0.7mm;font-size:2.1mm;line-height:1;color:#9a9389;font-family:system-ui,sans-serif}
+.stroke-mini-arrow{font-size:2.6mm;color:#bbb3a6;line-height:1;user-select:none}
+.stroke-cells{display:flex;flex-wrap:nowrap;gap:0}
+.stroke-credit{margin-top:3mm;padding-top:1.5mm;border-top:0.2mm solid #e5dfd5;font-size:2.4mm;line-height:1.4;color:#8a847b;font-family:system-ui,sans-serif}
+.sheet.theme-green .stroke-mini{border-color:#9bc8ae}
+.sheet.theme-mono .stroke-mini{border-color:#b5b5b5}
+.jp-sheet.vertical .stroke-strip{flex-direction:column;align-items:center;margin-bottom:1.5mm;margin-right:0}
+.jp-sheet.vertical .stroke-mini-arrow{transform:rotate(90deg)}
 /* coloring */
 .color-page{page-break-after:always;text-align:center}
 .color-page:last-child{page-break-after:auto}
