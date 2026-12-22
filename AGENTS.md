@@ -1,4 +1,4 @@
-# AGENTS.md — Little Paper World（仓库 printable-tools）操作手册
+# AGENTS.md — Little Paper Print（仓库 printable-tools）操作手册
 
 给后续接手这个仓库的 agent（和人）看的正本。改代码、加工具、更新数据前先读完。
 

@@ -1,4 +1,4 @@
-# Handoff — Little Paper World (`printable-tools`)
+# Handoff — Little Paper Print (`printable-tools`)
 
 更新日期：2026-12-22
 
