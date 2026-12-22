@@ -1,11 +1,11 @@
-# Handoff — Little Paper Print (`printable-tools`)
+# Handoff — Little Paper Print (`littlepaperprint`)
 
 更新日期：2026-12-22
 
 ## 1. 项目与仓库状态
 
-- **线上地址**：https://it-chen.github.io/printable-tools/
-- **GitHub 仓库**：https://github.com/it-chen/printable-tools
+- **线上地址**：https://littlepaperprint.com/
+- **GitHub 仓库**：https://github.com/it-chen/littlepaperprint
 - **本地路径**：`/Users/zaizai/.gemini/antigravity/scratch/printable-tools`
 - **当前分支 / HEAD**：`master`（与 `origin/master` 同步）→ `14d692d`
 - **当前静态资源版本**：`?v=20261219j`（全站 22 个 HTML 页）
