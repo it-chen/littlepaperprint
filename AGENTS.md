@@ -103,7 +103,7 @@ sitemap.xml / robots.txt
 - title/meta description 带目标关键词（查 `docs/keywords.md`），三语关键词自然混排，不堆砌。
 - 日历做**年份页**：每年 11 月前确保次年日历内容就绪（标题/文案含年份），这是季节流量最大入口。后续可拆 `/calendar-2028.html` 等静态年份落地页。
 - 长尾预生成页（常见姓名描红页、连假说明页）是已验证打法，见 roadmap。
-- 新页面上线后同步 sitemap.xml；域名变更时全局替换 sitemap/robots 里的占位域名 `https://it-chen.github.io/printable-tools/`。
+- 新页面上线后同步 sitemap.xml；域名变更时全局替换 sitemap/robots 里的占位域名 `https://it-chen.github.io/littlepaperprint/`。
 
 ## 打印质量规则
 
