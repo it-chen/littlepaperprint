@@ -1,4 +1,4 @@
-# Little Paper World
+# Little Paper Print
 
 **Small Pages. Big Discoveries.（小小纸张，大大探索 / 小さな紙、大きな発見）**
 

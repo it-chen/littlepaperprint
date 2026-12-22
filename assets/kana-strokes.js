@@ -1,5 +1,5 @@
 /*
- * Kana stroke-order path data for Little Paper World (japanese.html).
+ * Kana stroke-order path data for Little Paper Print (japanese.html).
  *
  * Derived from KanjiVG (http://kanjivg.tagaini.net / https://github.com/KanjiVG/kanjivg)
  * Copyright (C) 2009/2010/2011 Ulrich Apel.

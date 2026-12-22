@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://it-chen.github.io/printable-tools/passport.html">
 <meta name="theme-color" content="#FAF7F0">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="assets/style.css?v=20261222c">
+<link rel="stylesheet" href="assets/style.css?v=20261222d">
 <style>
   .pp-page{page-break-after:always;padding-bottom:4mm}
   .pp-page:last-child{page-break-after:auto}
@@ -50,7 +50,7 @@
 <body>
 <a class="skip-link" href="#main">跳到主要内容</a>
 <header class="site no-print"><div class="wrap">
-  <a class="logo" href="index.html"><span class="logo-mark">印</span>Little Paper World</a>
+  <a class="logo" href="index.html"><span class="logo-mark">印</span>Little Paper Print</a>
   <nav class="main">
     <div class="nav-group">
       <button type="button" class="nav-group-label" aria-haspopup="true"><span data-i18n="grpWrite">写字练习</span><i aria-hidden="true"></i></button>
@@ -95,7 +95,7 @@
 </div></header>
 
 <div class="wrap"><main id="main" class="tool tool-split">
-  <p class="crumb no-print"><a href="index.html">Little Paper World</a><span aria-hidden="true">／</span><span data-i18n="grpPacks">主题包</span></p>
+  <p class="crumb no-print"><a href="index.html">Little Paper Print</a><span aria-hidden="true">／</span><span data-i18n="grpPacks">主题包</span></p>
   <h1 class="no-print">孩子的多语言护照（免费样本 3 页）</h1>
   <p class="lede no-print">给同时接触中文、日语、英语的孩子一本自己的「语言探索护照」：封面写上名字，「我的语言」页勾选会说的语言、对照第一批单词，学习印章页集 ABC / 漢字 / ひらがな 成就章。打印对折装订，就是一本成长记录小册子。</p>
 
@@ -147,7 +147,7 @@
   </span>
 </div></footer>
 
-<script src="assets/app.js?v=20261222c"></script>
+<script src="assets/app.js?v=20261222d"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -177,7 +177,7 @@
 
     /* 1 cover */
     html += '<div class="pp-page"><div class="pp-cover">' +
-      '<p class="pp-kicker" style="text-align:center">Little Paper World</p>' +
+      '<p class="pp-kicker" style="text-align:center">Little Paper Print</p>' +
       "<h2>MY LANGUAGE<br>PASSPORT</h2>" +
       '<p class="slogan">Small Pages · Big Discoveries</p>' +
       '<div class="seal">印</div>' +
@@ -187,7 +187,7 @@
       '<div class="who" style="font-size:22px">' +
         (year ? PT.esc(year) : '<span class="pp-fill" style="min-width:32mm"></span>') + "</div>" +
       "</div>" +
-      '<p class="pp-foot">Little Paper World · 無料サンプル / 免费样本 / Free sample</p></div>';
+      '<p class="pp-foot">Little Paper Print · 無料サンプル / 免费样本 / Free sample</p></div>';
 
     /* 2 my languages */
     var langs = LANGS.map(function (l) {
@@ -204,7 +204,7 @@
       '<p class="pp-sub">第一批单词 · はじめての単語 · My first words</p>' +
       '<table class="pp-words"><tr><th></th><th>中文</th><th>日本語</th><th>English</th></tr>' +
       rows + "</table>" +
-      '<p class="pp-foot">Little Paper World · My Language Passport</p></div>';
+      '<p class="pp-foot">Little Paper Print · My Language Passport</p></div>';
 
     /* 3 stamps */
     var stamps = STAMPS.map(function (s) {
@@ -215,7 +215,7 @@
       '<h2 class="pp-title">学习印章 · 学習スタンプ · Learning Stamps</h2><hr class="pp-rule">' +
       '<p class="pp-sub">学会一项，就盖章或贴星，并写上日期。/ できたらスタンプを押して日付を書こう。/ Stamp or sticker each achievement, and write the date.</p>' +
       '<div class="pp-stamps">' + stamps + "</div>" +
-      '<p class="pp-foot">Little Paper World · My Language Passport</p></div>';
+      '<p class="pp-foot">Little Paper Print · My Language Passport</p></div>';
 
     $("sheet").innerHTML = html;
   }
