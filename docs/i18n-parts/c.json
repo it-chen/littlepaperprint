@@ -1263,5 +1263,60 @@
   "zh": "／",
   "ja": "／",
   "en": "／"
+ },
+ "年齢プリセット": {
+  "zh": "年龄预设",
+  "ja": "年齢プリセット",
+  "en": "Age preset"
+ },
+ "👶 2〜3歳（絵だけ・6ステップ）": {
+  "zh": "👶 2–3岁（纯图・6步）",
+  "ja": "👶 2〜3歳（絵だけ・6ステップ）",
+  "en": "👶 Ages 2–3 (pictures only, 6 steps)"
+ },
+ "🧒 4〜6歳（絵＋ことば）": {
+  "zh": "🧒 4–6岁（图＋文字）",
+  "ja": "🧒 4〜6歳（絵＋ことば）",
+  "en": "🧒 Ages 4–6 (picture + words)"
+ },
+ "🎒 小学生（時刻つき）": {
+  "zh": "🎒 小学生（带时刻）",
+  "ja": "🎒 小学生（時刻つき）",
+  "en": "🎒 School kids (with times)"
+ },
+ "表示": {
+  "zh": "显示",
+  "ja": "表示",
+  "en": "Display"
+ },
+ "🖼 絵だけ（文字なし）": {
+  "zh": "🖼 纯图（无文字）",
+  "ja": "🖼 絵だけ（文字なし）",
+  "en": "🖼 Pictures only (no words)"
+ },
+ "🖼✏️ 絵＋ことば": {
+  "zh": "🖼✏️ 图＋文字",
+  "ja": "🖼✏️ 絵＋ことば",
+  "en": "🖼✏️ Picture + words"
+ },
+ "🕐 ことば＋時刻": {
+  "zh": "🕐 文字＋时刻",
+  "ja": "🕐 ことば＋時刻",
+  "en": "🕐 Words + times"
+ },
+ "お支度ボード 無料テンプレート｜年齢別 朝の支度・夜の支度チェック表": {
+  "zh": "お支度ボード 免费模板｜按年龄的晨间・晚间流程表",
+  "ja": "お支度ボード 無料テンプレート｜年齢別 朝の支度・夜の支度チェック表",
+  "en": "Free routine chart template | Morning & evening charts by age"
+ },
+ "「早くして！」を減らす一番の近道は、やることを目に見える順番にすること。朝の支度・夜の支度を絵つきの手順カードにして印刷し、玄関や洗面所に貼るだけ。できたら丸にチェック（シールでもOK）。2歳・3歳は文字なしの絵だけ、4〜6歳は絵＋ことば、小学生は時刻つき——年齢プリセットを選ぶだけ。名前入り・手順は自由に書き換えられます。入園・入学準備にも。": {
+  "zh": "减少「快点！」的最好办法，是把要做的事变成看得见的顺序。把晨间・晚间流程做成带图步骤卡打印出来，贴在玄关或洗手间，做完一步在圆圈里打勾（贴贴纸也可以）。2–3岁纯图无字、4–6岁图＋文字、小学生带时刻——选年龄预设即可。可改名字、自由增删步骤，也适合入园入学准备。",
+  "ja": "「早くして！」を減らす一番の近道は、やることを目に見える順番にすること。朝の支度・夜の支度を絵つきの手順カードにして印刷し、玄関や洗面所に貼るだけ。できたら丸にチェック（シールでもOK）。2歳・3歳は文字なしの絵だけ、4〜6歳は絵＋ことば、小学生は時刻つき——年齢プリセットを選ぶだけ。名前入り・手順は自由に書き換えられます。入園・入学準備にも。",
+  "en": "The fastest way to say “hurry up!” less is to make the steps visible, in order. Print morning and evening routine cards and stick them by the door or sink; sticker or tick the circle when each step is done. Pictures only for ages 2–3, picture + words for 4–6, times for school kids — just pick an age preset. Add a name, edit any step; great for kindergarten readiness."
+ },
+ "2歳ごろから使えます。年齢プリセット「2〜3歳」を選ぶと文字なしの大きな絵だけ・6ステップになり、字が読めなくても順番が分かります。4〜6歳は絵＋ことば、小学生は時刻つきプリセットで時計を見て動く練習ができます。": {
+  "zh": "2岁左右就可以用。选年龄预设「2–3岁」会变成无字大图、6个步骤，不识字也能看懂顺序。4–6岁是图＋文字，小学生有带时刻的预设，可以练习看时钟行动。",
+  "ja": "2歳ごろから使えます。年齢プリセット「2〜3歳」を選ぶと文字なしの大きな絵だけ・6ステップになり、字が読めなくても順番が分かります。4〜6歳は絵＋ことば、小学生は時刻つきプリセットで時計を見て動く練習ができます。",
+  "en": "From about age 2. The “Ages 2–3” preset gives big pictures with no words and just 6 steps, so pre-readers can follow the order. Ages 4–6 get picture + words, and school kids get times on every step to practise watching the clock."
  }
 }

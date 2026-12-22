@@ -36,7 +36,7 @@ name-tracing.html     姓名描红（英四线/中田字格/日十字格，v0.2�
 genkouyoushi.html    原稿用紙（400/200字詰め、縦横、流し込み）
 math.html            幼儿数学（10/20以内加减法+答案页、数字描红）
 habit-chart.html     习惯打卡表（一周/一月、星星奖励）
-oshitaku.html        お支度ボード（朝/夜手順カード+1週間チェック、v0.8）
+oshitaku.html        お支度ボード（朝/夜手順カード+1週間チェック、v0.8；v1.4 年齢プリセット 2-3歳絵だけ/4-6歳絵+ことば/小学生時刻つき）
 name-labels.html     お名前シール・姓名贴（4尺寸/单名整张/班级名单、v1.3）
 kindergarten.html    入园入学准备包（6页组合包）
 weekly.html          Weekly Print Club 每周主题包
