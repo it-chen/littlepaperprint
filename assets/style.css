@@ -15,6 +15,9 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
+html[lang="zh-CN"]{--serif:"Songti SC","STSong","Noto Serif CJK SC","Hiragino Mincho ProN",serif;--sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+html[lang="ja"]{--serif:"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif;--sans:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans CJK JP",sans-serif}
+html[lang="en"]{--serif:Georgia,"Times New Roman","Songti SC",serif}
 body{margin:0;font-family:var(--sans);color:var(--ink);line-height:1.65;
   background:
     linear-gradient(rgba(28,36,48,.032) 1px,transparent 1px),
