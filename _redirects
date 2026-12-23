@@ -1,3 +1,5 @@
 # Cloudflare Pages redirects (ignored on file://)
+# www -> apex canonical host (SEO: avoid duplicate host indexing)
+https://www.littlepaperprint.com/*  https://littlepaperprint.com/:splat  301
 # Root hits land on the default x-default URL-isolated language directory
 /  /en/  302
