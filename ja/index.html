@@ -16,7 +16,7 @@
 <meta property="og:url" content="https://littlepaperprint.com/ja/">
 <meta name="theme-color" content="#FAF7F0">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="stylesheet" href="../assets/style.css?v=20261223a">
+<link rel="stylesheet" href="../assets/style.css?v=20261223b">
 <style>.footer-brand{font-weight:600}</style>
 <!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-3VCE1RDM45"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-3VCE1RDM45');</script></head>
 <body>
@@ -69,14 +69,14 @@
 <main class="wrap" id="main">
   <section class="hero">
     <div class="hero-copy">
-      <p class="eyebrow">Little Paper Print · Small Pages. Big Discoveries.</p>
+      <p class="eyebrow" id="heroEyebrow">無料・登録不要・透かしなし・ブラウザ内生成</p>
       <h1 id="heroTitle">小さな紙、大きな発見</h1>
       <p id="heroText">お子さんの名前のなぞり書き、ひらがな・カタカナ練習、英語4線ノート、漢字の田字格、そして2027年の祝日カレンダーまで、入力してそのまま印刷できます。中国の調休・台湾の國定假日にも対応。無料・登録不要・透かしなし、生成はすべてブラウザ内です。</p>
       <div class="hero-cta">
         <a class="btn hero-btn" href="calendar.html" id="ctaPrimary">2027カレンダーを印刷</a>
         <a class="btn ghost hero-btn" href="name-tracing.html" id="ctaSecondary">名前なぞり書きを作る</a>
       </div>
-      <div class="axis"><span><b aria-hidden="true">田</b>田字格を印刷</span><span><b aria-hidden="true">名</b>名前なぞり書き Name Tracing</span><span><b aria-hidden="true">暦</b>2027カレンダー・祝日・調休</span><span><b aria-hidden="true">あ</b>ひらがな練習</span></div>
+      <div class="axis" id="heroAxis"><span><b aria-hidden="true">田</b>田字格（漢字マス）</span><span><b aria-hidden="true">名</b>名前なぞり書き</span><span><b aria-hidden="true">暦</b>2027 祝日カレンダー</span><span><b aria-hidden="true">あ</b>ひらがな練習</span></div>
     </div>
     <div class="hero-collage" aria-hidden="true">
       <div class="spec spec-tian"><span>永</span><span>乐</span><span>书</span><span>画</span></div>
@@ -133,7 +133,7 @@
   </span>
 </div></footer>
 
-<script src="../assets/app.js?v=20261223a"></script>
+<script src="../assets/app.js?v=20261223b"></script>
 <script>
 (function () {
   var TOOLS = [
@@ -173,14 +173,14 @@
       zh: ["お支度ボード 晨间流程板", "日本式朝/夜流程卡：起床、洗脸、换衣、刷牙、检查书包，带图标顺序卡，入园入学准备。", "お支度ボード 無料 朝の支度表"],
       ja: ["お支度ボード", "朝の支度・夜の支度を絵つき手順カードで。名前入り・手順自由編集・1週間チェック表対応、入園・入学準備に。", "お支度ボード 無料テンプレート 印刷"],
       en: ["Morning Routine Board", "Picture-step morning & evening routine chart for toddlers, with name and editable steps.", "morning routine chart printable preschool"] },
-    { href: "name-labels.html", icon: "🏷",
+    { href: "name-labels.html", icon: "",
       zh: ["姓名贴生成器", "输入名字整页姓名贴：大70×25水杯文具盒、中50×18笔记本、小35×12铅笔蜡笔、极小25×9，剪下贴上；老师可粘贴班级名单一次生成全班。", "姓名贴打印 幼儿园姓名贴"],
       ja: ["お名前シール", "名前を入れるだけで1枚まるごと完成。大70×25mm水筒・文具箱、中50×18mmノート、小35×12mmえんぴつ、極小25×9mm。クラス名簿から全員分も作成可、入園・入学準備に。", "お名前シール 無料テンプレート 名前シール 印刷 入園"],
       en: ["Name Labels", "Type a name, get a full page of labels: Large 70×25mm bottles, Medium 50×18mm notebooks, Small 35×12mm pencils, XS 25×9mm. Teachers: paste a class list for everyone at once.", "name labels printable kids kindergarten"] },
-    { href: "calendar.html", icon: "📅",
+    { href: "calendar.html", icon: "暦",
       zh: ["节假日日历生成器", "日本祝日・振替休日、中国法定节假日与调休、台湾國定假日與補假、US federal holidays，可加自己的生日和纪念日。", "2027日历打印 / カレンダー印刷 / printable calendar"],
       ja: ["祝日カレンダー作成", "日本の祝日・振替休日、中国の法定休日と調休、台湾の國定假日、米国の連邦祝日に対応。誕生日などの予定も追加できます。", "カレンダー 印刷 無料 祝日入り"],
-      en: ["Holiday Calendar Maker", "Japan, China (with 调休 workdays), Taiwan and US federal holidays, plus your own birthdays and events.", "printable calendar with holidays"] },
+      en: ["Holiday Calendar Maker", "Japan, China (with make-up workdays), Taiwan and US federal holidays, plus your own birthdays and events.", "printable calendar with holidays"] },
     { href: "calendar-japan-2027.html", icon: "祝",
       zh: ["2027日本祝日・連休", "祝日16天+振替1天、3連休6回、GW5連休、有给请假攻略。", "2027日本祝日 連休 有給攻略"],
       ja: ["2027年祝日カレンダー", "祝日16日・振替休日、3連休6回、GW5連休、有給の取り方まで。", "2027 カレンダー 祝日 連休 無料印刷"],
@@ -219,15 +219,21 @@
       en: ["Flashcards", "ABC, numbers, pinyin, aiueo or your own front/back cards with cut lines.", "printable flashcards ABC"] }
   ];
   var COPY = {
-    zh: { cta1: "打印 2027 日历", cta2: "给孩子做姓名描红", title: "小小纸张，大大探索",
+    zh: { eyebrow: "免费 · 免注册 · 无水印 · 浏览器本地生成",
+      cta1: "打印 2027 日历", cta2: "给孩子做姓名描红", title: "小小纸张，大大探索",
+      axis: [["田", "田字格打印"], ["名", "姓名描红"], ["暦", "2027 节假日日历"], ["あ", "日语假名练习"]],
       text: "孩子要练的字、要写的名字、家里要贴的日历——输入内容，选好格子大小和假日地区，直接打印。中文田字格、英文四线三格、日语假名、姓名描红、带日本祝日/中国调休/台湾假日的日历，一站备齐。全部免费、免注册、无水印，内容只在你的浏览器里生成。",
       aboutT: "为什么做 Little Paper Print",
       about: "现成模板的问题是不能改：格子太大太小、名字不是自己孩子的、假日不是居住国的。这里每个工具都按具体需求定制——输入要练的字和名字、格子大小精确到毫米、日历按日本/中国/台湾/美国官方假日标注——生成后直接打印或保存 PDF。界面语言、假日地区、练习纸类型可以自由组合，海外多语言家庭尤其方便。" },
-    ja: { cta1: "2027カレンダーを印刷", cta2: "名前なぞり書きを作る", title: "小さな紙、大きな発見",
+    ja: { eyebrow: "無料・登録不要・透かしなし・ブラウザ内生成",
+      cta1: "2027カレンダーを印刷", cta2: "名前なぞり書きを作る", title: "小さな紙、大きな発見",
+      axis: [["田", "田字格（漢字マス）"], ["名", "名前なぞり書き"], ["暦", "2027 祝日カレンダー"], ["あ", "ひらがな練習"]],
       text: "お子さんの名前のなぞり書き、ひらがな・カタカナ練習、英語4線ノート、漢字の田字格、そして2027年の祝日カレンダーまで、入力してそのまま印刷できます。中国の調休・台湾の國定假日にも対応。無料・登録不要・透かしなし、生成はすべてブラウザ内です。",
       aboutT: "Little Paper Print について",
       about: "印刷テンプレートは多くありますが、ほとんどは単一言語で、その国の祝日と練習プリントに固定されています。海外在住の家庭やインターナショナルスクールの家庭に必要な「現地の祝日＋母語の練習プリント」を一か所で作れる場所を目指しています。マスの大きさはmm単位で調整でき、祝日は公式発表に基づいて表示します。" },
-    en: { cta1: "Print a 2027 calendar", cta2: "Make a name tracing sheet", title: "Small Pages. Big Discoveries.",
+    en: { eyebrow: "Free · No sign-up · No watermark · In-browser",
+      cta1: "Print a 2027 calendar", cta2: "Make a name tracing sheet", title: "Small Pages. Big Discoveries.",
+      axis: [["田", "Hanzi grid"], ["名", "Name tracing"], ["暦", "2027 holiday calendar"], ["あ", "Kana practice"]],
       text: "Type your child's name for a tracing worksheet, pick a grid size for hanzi or kana practice, or print a 2027 calendar with Japanese, Chinese, Taiwan or US holidays. Free, no sign-up, no watermark — everything is generated in your browser.",
       aboutT: "Why Little Paper Print",
       about: "Printable templates are everywhere, but most are single-language and locked to one country's holidays and school paper. Families living abroad need local holidays plus home-language practice sheets in one place. Every tool here is customizable — grid sizes in exact millimetres, your own content, holidays marked from official announcements — then print or save as PDF." }
@@ -247,6 +253,12 @@
   function byHref(h) { for (var i=0;i<TOOLS.length;i++) if (TOOLS[i].href===h) return TOOLS[i]; }
   function render(lang) {
     var c = COPY[lang] || COPY.en;
+    var eb = document.getElementById("heroEyebrow");
+    if (eb) eb.textContent = c.eyebrow;
+    var ax = document.getElementById("heroAxis");
+    if (ax && c.axis) ax.innerHTML = c.axis.map(function (a) {
+      return '<span><b aria-hidden="true">' + PT.esc(a[0]) + '</b>' + PT.esc(a[1]) + '</span>';
+    }).join("");
     document.getElementById("heroTitle").textContent = c.title;
     document.getElementById("heroText").textContent = c.text;
     document.getElementById("ctaPrimary").textContent = c.cta1;
@@ -259,7 +271,7 @@
     Object.keys(SECTIONS).forEach(function (id) {
       document.getElementById(id).innerHTML = SECTIONS[id]
         .map(byHref).filter(Boolean)
-        .map(function (t, i) { return card(t, lang, i === 0 && id !== "gridMore" ? "large" : ""); })
+        .map(function (t, i) { return card(t, lang, i === 0 && id !== "gridMore" && id !== "gridPacks" ? "large" : ""); })
         .join("");
     });
   }
