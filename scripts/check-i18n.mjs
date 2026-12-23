@@ -18,7 +18,7 @@ const LANGS = ["zh", "ja", "en"];
 // en residue ceilings (han+kana). Baseline measured 2026-12-23 after v1.5 fix;
 // keep tight so new residue trips the check. Raise only with a reason in AGENTS.md.
 const EN_CEILING = {
-  "index.html": 40, "japanese.html": 420, "tianzige.html": 60,
+  "index.html": 40, "japanese.html": 20, "tianzige.html": 60,
   "pinyin-tianzige.html": 60, "calendar.html": 40,
   "calendar-china-2027.html": 60, "calendar-japan-2027.html": 40,
   "calendar-taiwan-2027.html": 40, "calendar-us-2027.html": 190,

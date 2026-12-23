@@ -16,7 +16,7 @@
 <meta property="og:url" content="https://littlepaperprint.com/en/japanese.html">
 <meta name="theme-color" content="#FAF7F0">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="stylesheet" href="../assets/style.css?v=20261223b">
+<link rel="stylesheet" href="../assets/style.css?v=20261223c">
 <!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-3VCE1RDM45"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-3VCE1RDM45');</script></head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -84,16 +84,16 @@
         <input type="range" id="size" min="14" max="34" step="1" value="22"></label>
       <label class="field">Tracing grids<input type="number" id="traces" value="2" min="0" max="8" style="width:70px"></label>
       <label class="field">Blank grids<input type="number" id="blanks" value="5" min="0" max="12" style="width:70px"></label>
-      <label class="field">書き順ステップ<select id="strokeOrder">
-        <option value="inline" selected>段階マス（1画ずつ黒く）</option>
-        <option value="strip">ミニ書き順（行の上）</option>
-        <option value="off">なし（お手本のみ）</option>
+      <label class="field">Stroke order steps<select id="strokeOrder">
+        <option value="inline" selected>Step cells (one stroke at a time)</option>
+        <option value="strip">Mini stroke order (above the row)</option>
+        <option value="off">None (model only)</option>
       </select></label>
-      <label class="field">書き順の色<select id="strokeColor">
-        <option value="mono" selected>黒＋グレー（省インク）</option>
-        <option value="accent">赤で強調（カラー）</option>
+      <label class="field">Stroke order colour<select id="strokeColor">
+        <option value="mono" selected>Black + grey (ink-saving)</option>
+        <option value="accent">Highlight in red (colour)</option>
       </select></label>
-      <label class="field check"><input type="checkbox" id="strokeNums"> 書き順番号を表示（1・2・3）</label>
+      <label class="field check"><input type="checkbox" id="strokeNums"> Show stroke numbers (1, 2, 3)</label>
       <label class="field check"><input type="checkbox" id="fillRow" checked> Fill the row with blank cells</label>
       <label class="field check"><input type="checkbox" id="vertical"> Vertical writing (right to left)</label>
       <label class="field check"><input type="checkbox" id="showHead" checked> Name &amp; date fields</label>
@@ -109,13 +109,13 @@
   <section class="doc no-print">
     <h2>How to use it, and tips</h2>
     <p>For hiragana practice from the final year of kindergarten through Grade 1. Starting with the child's own name is recommended (enter it under “Free input”). Grid size: 25–30mm for kindergarteners, around 20mm once they are used to it. The dashed cross guides help children learn each character's balance (where its centre sits).</p>
-    <h2>書き順の段階表示について</h2>
-    <p>ひらがな・カタカナ（清音・濁点・半濁点・小書き仮名・長音、計168字）で、1画ずつ黒くなっていく段階表示に対応しました。「段階マス」は1画目だけ黒・残りはグレー、次は1・2画目が黒、最後に完成形（全画が黒）と行内に等大マスで並びます。「ミニ書き順」は行の上に小さな手順図をまとめ、下の行でたっぷり書けます。「今描く画を赤で強調」に切り替えると、そのマスで新しく書く1画が赤で表示されます。</p>
-    <p>書き順データは <a href="http://kanjivg.tagaini.net" target="_blank" rel="noopener">KanjiVG</a>（© Ulrich Apel、<a href="http://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>）を使用しています。</p>
+    <h2>About the step-by-step stroke order display</h2>
+    <p>All 168 hiragana and katakana (seion, dakuten, handakuten, small kana and long vowels) support a step-by-step stroke order display that turns black one stroke at a time. In Step cells mode, the first cell shows only stroke 1 in black with the rest grey, the next shows strokes 1–2 in black, and the last cell is the finished character, all in equal cells across the row. Mini stroke order puts a small step diagram above the row so the line below stays free for practice. Switch on Highlight current stroke in red and the new stroke in each cell is shown in red.</p>
+    <p>Stroke order data:  <a href="http://kanjivg.tagaini.net" target="_blank" rel="noopener">KanjiVG</a>（© Ulrich Apel、<a href="http://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>).</p>
     <p><a href="https://testnihongo.com/jlpt-level-test" data-i18n="jlptTest">Studying for the JLPT? Test your level free →</a></p>
     <h2>Frequently asked questions (FAQ)</h2>
     <details><summary>Can I print this at a convenience store?</summary><p>Save the PDF with “Print / Save PDF”, register it with a convenience store net-print service, and print it there. Choose 100% scale (actual size).</p></details>
-    <details><summary>書き順表示はどの文字に対応していますか？</summary><p>ひらがな・カタカナ（清音・濁音・半濁音・小書き仮名など168字）に対応しています。自由入力に漢字を入れた場合もそのまま印刷できますが、漢字の書き順段階表示は未対応です。</p></details>
+    <details><summary>Which characters support the stroke order display?</summary><p>All 168 hiragana and katakana (seion, dakuon, handakuon, small kana and more). Kanji typed into the free-text field print as-is, but step-by-step stroke order for kanji is not supported yet.</p></details>
     <details><summary>Is the name I enter sent anywhere?</summary><p>No. Everything is generated inside your browser.</p></details>
   </section>
 
@@ -141,8 +141,8 @@
   </span>
 </div></footer>
 
-<script src="../assets/app.js?v=20261223b"></script>
-<script src="../assets/kana-strokes.js?v=20261223b"></script>
+<script src="../assets/app.js?v=20261223c"></script>
+<script src="../assets/kana-strokes.js?v=20261223c"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
