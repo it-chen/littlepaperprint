@@ -189,3 +189,10 @@
 |---|---|---|
 | ja | お支度ボード 2歳 / お支度ボード 3歳 絵だけ / 朝の支度表 小学生 時刻 | v1.4 新增年龄预设：2–3岁纯图6步、4–6岁图+字、小学生带时刻；title 已带「2歳・3歳は絵だけ／年齢別」 |
 | en | morning routine chart toddler pictures only / routine chart 2 year old | 英文段已同步 picture-only 2–3 |
+
+## 课程表/時間割 timetable.html（v1.6，2026-12-24，review 共识候选 A）
+| 语言 | 词 | 备注 |
+|---|---|---|
+| zh-CN | 课程表打印模板 / 小学课程表生成器 / 课程表模板免费打印 | 开学季（2–3月、8–9月）；中国小学预设上午4节+午休+下午3节，点格子改科目、携带物品行 |
+| ja | 時間割 テンプレート 無料 小学校 / 時間割表 印刷 / 時間割 持ち物欄 | 4月入学・新学期尖峰；日本小学预设月〜金6限（国語・算数・理科・社会・体育・音楽・図工・道徳・総合・外国語），与 name-labels/oshitaku 同入学集群互链 |
+| en | school timetable printable / editable school timetable template / class schedule printable for kids | 英文成熟类目；English elementary Mon–Fri 6 periods，Letter 横版 |

@@ -245,6 +245,20 @@ const PAGE_META = {
       desc: "Design and print custom kids' name labels in 4 exact millimeter sizes. Print a full sheet for one child or batch-generate labels for a whole class roster (up to 40 names)."
     }
   },
+  "timetable.html": {
+    zh: {
+      title: "小学课程表打印模板免费｜课程表生成器（日本6限/中国7节/英文版）",
+      desc: "免费生成小学课程表打印模板：日本小学月〜金6限、中国小学上午4节+午休+下午3节、英文版三种预设，点格子直接改科目，同科目自动同色，带携带物品提醒行，A4/Letter横版一页打印。"
+    },
+    ja: {
+      title: "時間割テンプレート無料印刷｜小学校の時間割表・持ち物欄つき",
+      desc: "小学校の時間割表を無料作成・印刷。日本の小学校（月〜金・6限）、中国の小学校、英語圏の3プリセット付き。マスをタップして教科を書き換え、同じ教科は自動で同じ色、いちばん下に持ち物欄。A4・Letter横向き1ページ。"
+    },
+    en: {
+      title: "Free Printable School Timetable Maker | Editable Elementary Schedule",
+      desc: "Make a printable school timetable with Japanese, Chinese and English elementary presets. Click cells to edit subjects, same subject same colour, Bring row for PE kit and library books. A4/Letter, one page."
+    }
+  },
   "kindergarten.html": {
     zh: {
       title: "入园入学准备包免费打印｜清单・自我介绍・姓名描红・情绪卡（6页组合）",

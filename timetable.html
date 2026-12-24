@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小学课程表打印模板免费｜课程表生成器・時間割 テンプレート 無料 小学校・School Timetable Printable</title>
+<meta name="description" content="免费生成小学课程表打印模板：日本小学（月〜金・6限）、中国小学（上午4节+午休+下午3节）、English elementary 三种预设，点格子直接改科目，同科目自动同色，带携带物品提醒行，A4/Letter 横竖版一页打印。時間割テンプレート無料・小学校の時間割表、持ち物欄つき。Free printable school timetable maker with editable cells.">
+<link rel="canonical" href="https://littlepaperprint.com/timetable.html">
+<meta property="og:title" content="小学课程表打印模板免费｜课程表生成器・時間割 テンプレート 無料 小学校・School Timetable Printable">
+<meta property="og:description" content="免费生成小学课程表打印模板：日本小学（月〜金・6限）、中国小学（上午4节+午休+下午3节）、English elementary 三种预设，点格子直接改科目，同科目自动同色，带携带物品提醒行，A4/Letter 横竖版一页打印。時間割テンプレート無料・小学校の時間割表、持ち物欄つき。Free printable school timetable maker with editable cells.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://littlepaperprint.com/timetable.html">
+<meta name="theme-color" content="#FAF7F0">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="assets/style.css?v=20261224a">
+<style>
+  .tt-head{text-align:center;margin:0 0 4mm}
+  .tt-title{font-size:8mm;font-weight:700;line-height:1.25;color:#111;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tt-sub{font-size:4.2mm;color:#444;margin-top:1mm;min-height:1.3em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  table.tt{border-collapse:collapse;margin:0 auto;table-layout:fixed}
+  table.tt th,table.tt td{border:.35mm solid #9aa3b2;text-align:center;vertical-align:middle;
+    color:#111;padding:0;overflow:hidden;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  table.tt th.tt-day{background:#eef1f6;font-size:4.6mm;font-weight:700;line-height:1.2}
+  table.tt th.tt-corner{background:#eef1f6;font-size:3.4mm;font-weight:400;color:#555}
+  table.tt th.tt-period{background:#f7f8fa;font-size:4.4mm;font-weight:700;white-space:nowrap}
+  table.tt td.tt-lunch{background:#fdf3d8;font-size:3.8mm;letter-spacing:.35em;color:#6b5a1e}
+  table.tt td.tt-cell{font-weight:600;line-height:1.18;word-break:break-word;overflow-wrap:anywhere}
+  table.tt td.tt-carry{background:#fbfbf7;font-size:3.4mm;line-height:1.25;color:#333;
+    word-break:break-word;overflow-wrap:anywhere;border-top:.6mm solid #9aa3b2}
+  table.tt th.tt-carry-label{background:#f3f1e7;font-size:3.6mm;font-weight:700;line-height:1.2}
+  table.tt.mono th,table.tt.mono td{background:#fff !important;color:#111}
+  .tt-edit{display:flex;align-items:center;justify-content:center;height:100%;min-height:100%;
+    padding:1mm .8mm;box-sizing:border-box;outline:none;cursor:text}
+  .tt-edit:focus{background:rgba(47,95,179,.10);box-shadow:inset 0 0 0 .5mm rgba(47,95,179,.55)}
+  @media print{
+    .tt-edit{cursor:default}
+    .tt-edit:focus{background:none;box-shadow:none}
+    table.tt tr{break-inside:avoid;page-break-inside:avoid}
+  }
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"科目可以自己改吗？","acceptedAnswer":{"@type":"Answer","text":"可以。直接点预览表里的任意格子打字就能改，空着的格子打印后可以手写。同一种科目会自动配同一种淡彩底色，方便孩子一眼认出；选省墨（全白）则全部白底。改动会自动记在浏览器里，下次打开还在。"}},
+{"@type":"Question","name":"日本小学、中国小学和英文课表有什么区别？","acceptedAnswer":{"@type":"Answer","text":"日本小学预设是月〜金、每天6限（国語・算数・理科・社会・体育・音楽・図工・道徳・総合・外国語）；中国小学预设是周一至周五、上午4节加午休、下午3节（语文・数学・英语・科学・体育・音乐・美术・道德与法治）；英文预设是 Mon–Fri、每天6 periods。节数可在4–8之间调，星期可扩到周六，午休行固定插在第4节之后，也可以关掉。"}},
+{"@type":"Question","name":"携带物品提醒行是什么？","acceptedAnswer":{"@type":"Answer","text":"课表每列底部可以加一行「携带/持ち物/Bring」，写每天要带的东西，如周一跳绳、周三美术用品、周五图书馆还书。贴在玄关或书桌前，前一晚照着收书包，少忘带。这一行可以关掉，每格也可直接点着改。"}},
+{"@type":"Question","name":"打印出来会不会超出一页？","acceptedAnswer":{"@type":"Answer","text":"不会。表格按 A4/Letter、横版/竖版的毫米尺寸自动排版，一页完整打出。打印时请选「实际大小/100%」，不要选「适合页面」。科目名太长会自动缩小字号换行，不会撑破格子。"}}
+]}
+</script>
+<!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-3VCE1RDM45"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-3VCE1RDM45');</script></head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+<header class="site no-print"><div class="wrap">
+  <a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true">印</span><span data-i18n="siteName">Little Paper Print</span></a>
+  <nav class="main">
+    <div class="nav-group">
+      <button type="button" class="nav-group-label" aria-haspopup="true"><span data-i18n="grpWrite">写字练习</span><i aria-hidden="true"></i></button>
+      <div class="nav-panel">
+        <a href="tianzige.html" data-i18n="navTianzige">田字格</a>
+        <a href="pinyin-tianzige.html" data-i18n="navPinyin">拼音田字格</a>
+        <a href="english-lines.html" data-i18n="navEnglish">四线三格</a>
+        <a href="japanese.html" data-i18n="navJapanese">日语练习</a>
+        <a href="name-tracing.html" data-i18n="navNameTracing">姓名描红</a>
+        <a href="genkouyoushi.html" data-i18n="navGenkouyoushi">原稿用紙</a>
+      </div></div>
+    <div class="nav-group">
+      <button type="button" class="nav-group-label" aria-haspopup="true"><span data-i18n="grpCalendar">日历假日</span><i aria-hidden="true"></i></button>
+      <div class="nav-panel">
+        <a href="calendar.html" data-i18n="navCalendar">日历生成器</a>
+        <a href="calendar-china-2027.html" data-i18n="navCalChina">2027放假调休</a>
+        <a href="calendar-japan-2027.html" data-i18n="navCalJapan">2027日本祝日</a>
+        <a href="calendar-taiwan-2027.html" data-i18n="navCalTaiwan">2027台湾行事曆</a>
+        <a href="calendar-us-2027.html" data-i18n="navCalUS">2027美国假日</a>
+      </div></div>
+    <div class="nav-group has-current">
+      <button type="button" class="nav-group-label" aria-haspopup="true"><span data-i18n="grpLife">生活习惯</span><i aria-hidden="true"></i></button>
+      <div class="nav-panel">
+        <a href="math.html" data-i18n="navMath">数学练习</a>
+        <a href="habit-chart.html" data-i18n="navHabit">习惯打卡</a>
+        <a href="oshitaku.html" data-i18n="navOshitaku">お支度ボード</a>
+        <a href="name-labels.html" data-i18n="navNameLabels">お名前シール</a>
+        <a href="timetable.html" class="current" data-i18n="navTimetable">课程表</a>
+      </div></div>
+    <div class="nav-group">
+      <button type="button" class="nav-group-label" aria-haspopup="true"><span data-i18n="grpPacks">主题包</span><i aria-hidden="true"></i></button>
+      <div class="nav-panel">
+        <a href="kindergarten.html" data-i18n="navKindergarten">入园准备包</a>
+        <a href="weekly.html" data-i18n="navWeekly">每周练习包</a>
+        <a href="passport.html" data-i18n="navPassport">多语言护照</a>
+        <a href="coloring.html" data-i18n="navColoring">涂色画</a>
+        <a href="flashcards.html" data-i18n="navFlashcards">闪卡</a>
+      </div></div>
+  </nav>
+  <div class="lang-toggle">
+    <button data-lang="zh">中文</button><button data-lang="ja">日本語</button><button data-lang="en">English</button>
+  </div>
+</div></header>
+
+<div class="wrap"><main id="main" class="tool tool-split">
+  <p class="crumb no-print"><a href="index.html">Little Paper Print</a><span aria-hidden="true">／</span><span data-i18n="grpLife">生活习惯</span></p>
+  <h1 class="no-print">小学课程表打印模板（時間割・School Timetable）</h1>
+  <p class="lede no-print">新学期把课程表贴在书桌前、玄关或冰箱上，孩子自己看明天上什么课、要带什么。三种预设任选：日本小学（月〜金・6限）、中国小学（上午4节＋午休＋下午3节）、English elementary（Mon–Fri）。预设已填好大半，直接点格子改成自己学校的科目就行，同科目自动同色，底部还有携带物品提醒行。免费、免注册，A4/Letter 横版一页打印。</p>
+
+  <section class="panel no-print">
+    <div class="controls">
+      <label class="field">课程表预设<select id="preset">
+        <option value="jp">日本小学（月〜金・6限）</option>
+        <option value="cn">中国小学（周一至周五・7节）</option>
+        <option value="en">English elementary (Mon–Fri, 6 periods)</option>
+      </select></label>
+      <label class="field">标题<input type="text" id="ttTitle" maxlength="40" placeholder="如：三年二班课程表"></label>
+      <label class="field">姓名 / 班级<input type="text" id="ttName" maxlength="30" placeholder="如：小明・三（2）班"></label>
+      <label class="field">星期范围<select id="days">
+        <option value="5">周一至周五</option>
+        <option value="6">周一至周六</option>
+      </select></label>
+      <label class="field">每天节数<select id="periods">
+        <option value="4">4 节</option>
+        <option value="5">5 节</option>
+        <option value="6" selected>6 节</option>
+        <option value="7">7 节</option>
+        <option value="8">8 节</option>
+      </select></label>
+      <label class="field">纸张<select id="paper">
+        <option value="A4">A4</option>
+        <option value="Letter">Letter</option>
+      </select></label>
+      <label class="field">方向<select id="orientation">
+        <option value="landscape" selected>横向（推荐）</option>
+        <option value="portrait">竖向</option>
+      </select></label>
+      <label class="field">配色<select id="colorMode">
+        <option value="color" selected>彩色（科目淡彩底色）</option>
+        <option value="mono">省墨（全白）</option>
+      </select></label>
+      <label class="field check"><input type="checkbox" id="showLunch" checked>显示午休行（第4节后）</label>
+      <label class="field check"><input type="checkbox" id="showCarry" checked>显示携带物品提醒行</label>
+    </div>
+    <p class="privacy">直接点预览表里的格子就能改科目，空着的格子可以打印后手写。改动会自动记在这台设备的浏览器里。</p>
+    <div class="panel-cta">
+      <button class="btn" id="printBtn" data-i18n="print">打印 / 保存 PDF</button>
+      <button class="btn secondary" id="resetBtn" type="button">恢复预设课表</button>
+    </div>
+    <p class="privacy" data-i18n="privacy"></p>
+  </section>
+
+  <div class="tool-preview"><div class="sheet-wrap"><div class="sheet landscape" id="sheet"></div></div></div>
+
+  <section class="doc no-print">
+    <h2 data-lang-block="zh">中文说明：课程表打印模板怎么用</h2>
+    <p data-lang-block="zh">开学季最实用的一张纸，就是贴在书桌前或玄关的课程表。这个生成器按三种小学版式预填：日本小学月〜金每天6限（国語・算数・理科・社会・体育・音楽・図工・道徳・総合・外国語，适合在日华人家庭对照学校发的時間割抄录），中国小学周一至周五上午4节＋午休＋下午3节（语文・数学・英语・科学・体育・音乐・美术・道德与法治），英文版 Mon–Fri 每天6 periods。预设已填好约八成，点任意格子直接改科目、删掉或留空手写；同一种科目自动配同一种淡彩底色，孩子扫一眼就知道今天有几节体育、哪天有美术，省墨模式则全白。底部「携带物品」行是本站的小巧思：把跳绳、美术用品、水彩、图书馆还书等按星期写好，前一晚照着收书包，忘带东西明显减少。节数4–8可调、星期可扩到周六、午休行在第4节后可开关，标题和姓名班级可填。A4/Letter、横竖版都按毫米排版一页打完，打印选「实际大小/100%」。改动只存在浏览器里，不上传；入学用品贴名字可用<a href="name-labels.html">姓名贴生成器</a>，早上流程可用<a href="oshitaku.html">お支度ボード晨间流程板</a>。</p>
+    <h2 data-lang-block="ja">時間割テンプレートの使い方（小学校）</h2>
+    <p data-lang-block="ja">新学期に玄関や机の前に貼る時間割表を、無料で作って印刷できます。日本の小学校プリセットは月〜金・1日6限（国語・算数・理科・社会・体育・音楽・図工・道徳・総合・外国語）で、学校から配られた時間割を見ながらマスをタップして書き換えるだけ。中国の小学校（午前4時間＋昼休み＋午後3時間）と英語圏（Mon–Fri・6 periods）のプリセットもあるので、海外在住・インターナショナルスクールのご家庭にも。同じ教科は自動で同じ淡い色になるので、体育が週に何回あるか一目で分かります。いちばん下の「持ち物」欄に、体操服・習字セット・絵の具・図書の本などを曜日ごとに書いておくと、前日の夜のランドセル準備で忘れ物が減ります。時間数は4〜8限、土曜まで表示、給食・昼休みの行は4限のあとに表示／非表示を選べます。A4・Letter、横向き・縦向きとも1ページに収まるようmm単位で配置し、印刷は「実際のサイズ／100%」で。入力内容はブラウザ内だけに保存され、送信されません。入学用品の名前付けには<a href="name-labels.html">お名前シール</a>、朝の身支度には<a href="oshitaku.html">お支度ボード</a>もあわせてどうぞ。</p>
+    <h2 data-lang-block="en">English: printable school timetable maker</h2>
+    <p data-lang-block="en">Make a free printable school timetable for the fridge, desk or hallway. Three elementary presets are pre-filled about 80% so you only tweak: Japanese elementary (Mon–Fri, 6 periods), Chinese elementary (Mon–Fri, 4 morning periods + lunch + 3 afternoon periods), and English elementary (Mon–Fri, 6 periods). Click any cell and type to change a subject, or leave cells blank to handwrite after printing. The same subject always gets the same soft colour, so kids can spot PE or art days at a glance; ink-saver mode prints all white. The “Bring” row along the bottom is the handy bit: note PE kit, art supplies or library books by weekday and pack the school bag the night before. Choose 4–8 periods a day, add Saturday, toggle the lunch row after period 4, and add a title and name/class. A4 or Letter, landscape or portrait, always fits one page — print at “Actual size / 100%”. Everything stays in your browser; nothing is uploaded. Pair it with <a href="name-labels.html">printable name labels</a> for school supplies and a <a href="habit-chart.html">habit chart</a> for after-school routines.</p>
+    <h2>常见问题 FAQ</h2>
+    <details><summary>科目可以自己改吗？</summary><p>可以。直接点预览表里的任意格子打字就能改，空着的格子打印后可以手写。同一种科目会自动配同一种淡彩底色，方便孩子一眼认出；选省墨（全白）则全部白底。改动会自动记在浏览器里，下次打开还在。</p></details>
+    <details><summary>日本小学、中国小学和英文课表有什么区别？</summary><p>日本小学预设是月〜金、每天6限（国語・算数・理科・社会・体育・音楽・図工・道徳・総合・外国語）；中国小学预设是周一至周五、上午4节加午休、下午3节（语文・数学・英语・科学・体育・音乐・美术・道德与法治）；英文预设是 Mon–Fri、每天6 periods。节数可在4–8之间调，星期可扩到周六，午休行固定插在第4节之后，也可以关掉。</p></details>
+    <details><summary>携带物品提醒行是什么？</summary><p>课表每列底部可以加一行「携带/持ち物/Bring」，写每天要带的东西，如周一跳绳、周三美术用品、周五图书馆还书。贴在玄关或书桌前，前一晚照着收书包，少忘带。这一行可以关掉，每格也可直接点着改。</p></details>
+    <details><summary>打印出来会不会超出一页？</summary><p>不会。表格按 A4/Letter、横版/竖版的毫米尺寸自动排版，一页完整打出。打印时请选「实际大小/100%」，不要选「适合页面」。科目名太长会自动缩小字号换行，不会撑破格子。</p></details>
+  </section>
+
+  <section class="related no-print">
+    <h2 data-i18n="relatedTitle">相关工具</h2>
+    <div class="related-links">
+      <a href="name-labels.html" data-i18n="navNameLabels">姓名贴</a>
+      <a href="oshitaku.html" data-i18n="navOshitaku">お支度ボード</a>
+      <a href="habit-chart.html" data-i18n="navHabit">习惯打卡</a>
+      <a href="calendar.html" data-i18n="navCalendar">日历</a>
+      <a href="name-tracing.html" data-i18n="navNameTracing">姓名描红</a>
+    </div>
+  </section>
+</main></div>
+
+<footer class="site no-print"><div class="wrap">
+  <span class="footer-brand">Little Paper Print — Small Pages. Big Discoveries.</span>
+  <span data-i18n="footerNote"></span>
+  <span class="footer-links">
+    <a href="about.html" data-i18n="navAbout">关于</a>
+    <a href="contact.html" data-i18n="navContact">联系</a>
+    <a href="privacy.html" data-i18n="navPrivacy">隐私政策</a>
+    <a href="https://testnihongo.com/" data-i18n="sisterSite">姊妹站 TestNihongo</a>
+  </span>
+</div></footer>
+
+<script src="assets/app.js?v=20261224a"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var MAX_DAYS = 6, MAX_PERIODS = 8, LUNCH_AFTER = 4;
+  var STORE_KEY = "pt-timetable-v1";
+
+  /* Sheet labels follow the chosen preset (a Japanese timetable keeps
+     Japanese weekday/period labels even in a Chinese UI). */
+  var LABELS = {
+    jp: { title: "時間割", corner: "曜日", days: ["月", "火", "水", "木", "金", "土"],
+          period: function (n) { return n + "限"; }, lunch: "給食・昼休み", carry: "持ち物" },
+    cn: { title: "课程表", corner: "星期", days: ["周一", "周二", "周三", "周四", "周五", "周六"],
+          period: function (n) { return "第" + n + "节"; }, lunch: "午休", carry: "携带物品" },
+    en: { title: "School Timetable", corner: "Day", days: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+          period: function (n) { return "P" + n; }, lunch: "Lunch", carry: "Bring" }
+  };
+  /* Preset grids are [period][day], pre-filled ~80%; blanks are for
+     handwriting or school-specific subjects. Saturday column only
+     shows when the weekday range is extended. */
+  var PRESETS = {
+    jp: { days: 5, periods: 6, lunch: true, carry: true,
+      cells: [
+        ["国語", "算数", "国語", "算数", "国語", "国語"],
+        ["算数", "国語", "算数", "理科", "算数", "算数"],
+        ["理科", "図工", "社会", "国語", "体育", "体育"],
+        ["社会", "図工", "体育", "音楽", "理科", "道徳"],
+        ["体育", "理科", "道徳", "社会", "図工", ""],
+        ["音楽", "総合", "外国語", "総合", "", ""]
+      ],
+      carryCells: ["体操服", "習字セット", "絵の具", "音楽バッグ", "図書の本", ""] },
+    cn: { days: 5, periods: 7, lunch: true, carry: true,
+      cells: [
+        ["语文", "数学", "语文", "数学", "语文", ""],
+        ["数学", "语文", "英语", "语文", "数学", ""],
+        ["英语", "科学", "数学", "英语", "体育", ""],
+        ["科学", "英语", "音乐", "道德与法治", "英语", ""],
+        ["体育", "体育", "科学", "美术", "音乐", ""],
+        ["音乐", "道德与法治", "体育", "科学", "科学", ""],
+        ["美术", "", "美术", "", "", ""]
+      ],
+      carryCells: ["跳绳", "水彩笔", "美术用品", "口风琴", "图书馆还书", ""] },
+    en: { days: 5, periods: 6, lunch: true, carry: true,
+      cells: [
+        ["English", "Math", "English", "Math", "English", ""],
+        ["Math", "English", "Math", "Science", "Math", ""],
+        ["Science", "Reading", "Art", "English", "Reading", ""],
+        ["Social Studies", "Science", "Social Studies", "PE", "Art", ""],
+        ["PE", "Music", "Science", "Music", "PE", ""],
+        ["Art", "PE", "Reading", "Social Studies", "", ""]
+      ],
+      carryCells: ["PE kit", "Library book", "Art supplies", "Recorder", "Show & tell", ""] }
+  };
+  var CONFIRM = {
+    zh: "课表已被修改，载入预设会覆盖格子内容。确定继续吗？",
+    ja: "時間割は編集されています。プリセットで上書きしますか？",
+    en: "Your timetable has been edited. Replace it with the preset?"
+  };
+  /* Soft subject colours: known subjects keep a stable colour across
+     presets; anything else hashes into the same palette, so the same
+     subject name always matches itself. */
+  var PALETTE = ["#fde8e4", "#e3eefc", "#e6f5ec", "#fff3d6", "#f0eafd",
+                 "#fdeef2", "#e0f4f1", "#fdf0dd", "#e8f1fc", "#f3f6e3"];
+  var KNOWN = {
+    "国語": 0, "语文": 0, "English": 0, "算数": 1, "数学": 1, "Math": 1,
+    "理科": 2, "科学": 2, "Science": 2, "社会": 3, "Social Studies": 3,
+    "体育": 4, "PE": 4, "音楽": 5, "音乐": 5, "Music": 5,
+    "図工": 6, "美术": 6, "Art": 6, "道徳": 7, "道德与法治": 7,
+    "総合": 8, "外国語": 9, "英语": 9, "Reading": 8
+  };
+  function subjectColor(name) {
+    var s = String(name || "").trim();
+    if (!s) return "#ffffff";
+    if (Object.prototype.hasOwnProperty.call(KNOWN, s)) return PALETTE[KNOWN[s]];
+    var h = 0;
+    for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+    return PALETTE[h % PALETTE.length];
+  }
+  function blankGrid() {
+    var g = [];
+    for (var p = 0; p < MAX_PERIODS; p++) {
+      var row = [];
+      for (var d = 0; d < MAX_DAYS; d++) row.push("");
+      g.push(row);
+    }
+    return g;
+  }
+  function cleanCell(v) {
+    return String(v == null ? "" : v).replace(/\s+/g, " ").trim().slice(0, 24);
+  }
+  function normalizeGrid(cells) {
+    var g = blankGrid();
+    if (Array.isArray(cells)) {
+      for (var p = 0; p < MAX_PERIODS; p++) {
+        if (Array.isArray(cells[p])) {
+          for (var d = 0; d < MAX_DAYS; d++) g[p][d] = cleanCell(cells[p][d]);
+        }
+      }
+    }
+    return g;
+  }
+
+  var state = {
+    preset: "jp", days: 5, periods: 6, lunch: true, carry: true,
+    paper: "A4", orientation: "landscape", color: "color",
+    title: "", name: "", cells: blankGrid(),
+    carryCells: ["", "", "", "", "", ""], dirty: false
+  };
+  var prevLang = null;
+  var curRowH = 20;
+
+  function loadPreset(key) {
+    var p = PRESETS[key] || PRESETS.jp;
+    state.preset = PRESETS[key] ? key : "jp";
+    state.days = p.days; state.periods = p.periods;
+    state.lunch = p.lunch; state.carry = p.carry;
+    state.cells = normalizeGrid(p.cells);
+    state.carryCells = [];
+    for (var d = 0; d < MAX_DAYS; d++) state.carryCells.push(cleanCell(p.carryCells[d]));
+    state.dirty = false;
+    syncControls();
+  }
+  function syncControls() {
+    $("preset").value = state.preset;
+    $("days").value = String(state.days);
+    $("periods").value = String(state.periods);
+    $("paper").value = state.paper;
+    $("orientation").value = state.orientation;
+    $("colorMode").value = state.color;
+    $("showLunch").checked = !!state.lunch;
+    $("showCarry").checked = !!state.carry;
+    $("ttTitle").value = state.title;
+    $("ttName").value = state.name;
+  }
+  function readControls() {
+    state.days = $("days").value === "6" ? 6 : 5;
+    state.periods = PT.clampInt($("periods").value, 4, 8, 6);
+    state.paper = $("paper").value === "Letter" ? "Letter" : "A4";
+    state.orientation = $("orientation").value === "portrait" ? "portrait" : "landscape";
+    state.color = $("colorMode").value === "mono" ? "mono" : "color";
+    state.lunch = !!$("showLunch").checked;
+    state.carry = !!$("showCarry").checked;
+    state.title = $("ttTitle").value.slice(0, 40);
+    state.name = $("ttName").value.slice(0, 30);
+  }
+  function save() {
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify(state));
+    } catch (e) { /* file:// or private mode: editing still works */ }
+  }
+  var saveDb = PT.debounce(save, 200);
+  function restore() {
+    var raw = null;
+    try { raw = localStorage.getItem(STORE_KEY); } catch (e) {}
+    if (!raw) return false;
+    try {
+      var s = JSON.parse(raw);
+      if (!s || typeof s !== "object" || !PRESETS[s.preset]) return false;
+      state.preset = s.preset;
+      state.days = s.days === 6 ? 6 : 5;
+      state.periods = PT.clampInt(s.periods, 4, 8, 6);
+      state.lunch = s.lunch !== false;
+      state.carry = s.carry !== false;
+      state.paper = s.paper === "Letter" ? "Letter" : "A4";
+      state.orientation = s.orientation === "portrait" ? "portrait" : "landscape";
+      state.color = s.color === "mono" ? "mono" : "color";
+      state.title = String(s.title || "").slice(0, 40);
+      state.name = String(s.name || "").slice(0, 30);
+      state.cells = normalizeGrid(s.cells);
+      state.carryCells = [];
+      for (var d = 0; d < MAX_DAYS; d++) {
+        state.carryCells.push(cleanCell(Array.isArray(s.carryCells) ? s.carryCells[d] : ""));
+      }
+      state.dirty = !!s.dirty;
+      return true;
+    } catch (e) { return false; }
+  }
+
+  /* Printable area in mm (10mm @page margins on every side). */
+  function paperDims() {
+    var base = state.paper === "Letter" ? { w: 215.9, h: 279.4 } : { w: 210, h: 297 };
+    if (state.orientation === "landscape") return { w: base.h - 20, h: base.w - 20 };
+    return { w: base.w - 20, h: base.h - 20 };
+  }
+  function cellFontMm(text, rowH) {
+    var len = String(text || "").trim().length;
+    var base = Math.min(6, rowH * 0.34);
+    if (len > 10) base = Math.min(base, 3.4);
+    else if (len > 6) base = Math.min(base, 4.2);
+    else if (len > 4) base = Math.min(base, 5);
+    return Math.round(base * 10) / 10;
+  }
+
+  function render() {
+    var selPreset = $("preset").value;
+    if (PRESETS[selPreset] && selPreset !== state.preset) {
+      readControls();
+      var keepAll = { days: state.days, periods: state.periods,
+        lunch: state.lunch, carry: state.carry, title: state.title,
+        name: state.name, paper: state.paper,
+        orientation: state.orientation, color: state.color };
+      loadPreset(selPreset);
+      state.days = keepAll.days; state.periods = keepAll.periods;
+      state.lunch = keepAll.lunch; state.carry = keepAll.carry;
+      state.title = keepAll.title; state.name = keepAll.name;
+      state.paper = keepAll.paper; state.orientation = keepAll.orientation;
+      state.color = keepAll.color;
+      syncControls();
+    }
+    readControls();
+    var L = LABELS[state.preset] || LABELS.jp;
+    var dims = paperDims();
+    var periodColMm = state.preset === "cn" ? 20 : 16;
+    var dayColMm = (dims.w - periodColMm) / state.days;
+    var headH = 10, lunchH = state.lunch ? 8 : 0, carryH = state.carry ? 15 : 0;
+    var titleH = 21, footerH = 7;
+    var rowH = (dims.h - titleH - headH - lunchH - carryH - footerH) / state.periods;
+    rowH = Math.min(32, Math.max(13, Math.floor(rowH * 10) / 10));
+    curRowH = rowH;
+
+    var title = state.title.trim() || L.title;
+    var titleFont = title.length > 22 ? 5 : title.length > 14 ? 6.2 : 8;
+    var html = '<div class="tt-head"><div class="tt-title" style="font-size:' +
+      titleFont + 'mm">' + PT.esc(title) +
+      '</div><div class="tt-sub">' + PT.esc(state.name.trim()) + "</div></div>";
+    html += '<table class="tt' + (state.color === "mono" ? " mono" : "") +
+      '" style="width:' + dims.w + 'mm"><colgroup><col style="width:' +
+      periodColMm + 'mm">';
+    for (var d = 0; d < state.days; d++) {
+      html += '<col style="width:' + dayColMm.toFixed(1) + 'mm">';
+    }
+    html += '</colgroup><tr style="height:' + headH + 'mm"><th class="tt-corner" scope="col">' +
+      PT.esc(L.corner) + "</th>";
+    for (var d2 = 0; d2 < state.days; d2++) {
+      html += '<th class="tt-day" scope="col">' + PT.esc(L.days[d2]) + "</th>";
+    }
+    html += "</tr>";
+
+    for (var p = 0; p < state.periods; p++) {
+      if (state.lunch && p === LUNCH_AFTER) {
+        html += '<tr style="height:' + lunchH + 'mm"><th class="tt-period" scope="row">' +
+          '🍱</th><td class="tt-lunch" colspan="' + state.days + '">' +
+          PT.esc(L.lunch) + "</td></tr>";
+      }
+      html += '<tr style="height:' + rowH + 'mm"><th class="tt-period" scope="row">' +
+        PT.esc(L.period(p + 1)) + "</th>";
+      for (var dd = 0; dd < state.days; dd++) {
+        var v = state.cells[p][dd];
+        var bg = state.color === "mono" ? "#ffffff" : subjectColor(v);
+        html += '<td class="tt-cell" style="background:' + bg + ';font-size:' +
+          cellFontMm(v, rowH) + 'mm"><div class="tt-edit" contenteditable="true" ' +
+          'spellcheck="false" role="textbox" aria-label="' +
+          PT.esc(L.days[dd] + " " + L.period(p + 1)) +
+          '" data-p="' + p + '" data-d="' + dd + '">' + PT.esc(v) + "</div></td>";
+      }
+      html += "</tr>";
+    }
+    if (state.carry) {
+      html += '<tr style="height:' + carryH + 'mm"><th class="tt-carry-label" scope="row">' +
+        PT.esc(L.carry) + "</th>";
+      for (var dc = 0; dc < state.days; dc++) {
+        html += '<td class="tt-carry"><div class="tt-edit" contenteditable="true" ' +
+          'spellcheck="false" role="textbox" aria-label="' +
+          PT.esc(L.days[dc] + " " + L.carry) +
+          '" data-carry="' + dc + '">' + PT.esc(state.carryCells[dc]) + "</div></td>";
+      }
+      html += "</tr>";
+    }
+    html += "</table>";
+
+    var sheet = $("sheet");
+    sheet.className = "sheet" + (state.paper === "Letter" ? " letter" : "") +
+      (state.orientation === "landscape" ? " landscape" : "");
+    sheet.innerHTML = html;
+    PT.setPage(state.paper, state.orientation);
+    saveDb();
+  }
+
+  /* Cell editing: update state + recolour in place (no re-render, so
+     the caret never jumps); normalise on blur. */
+  var sheetEl = $("sheet");
+  sheetEl.addEventListener("input", function (e) {
+    var el = e.target;
+    if (!el.classList || !el.classList.contains("tt-edit")) return;
+    var v = cleanCell(el.textContent);
+    if (el.hasAttribute("data-carry")) {
+      state.carryCells[Number(el.getAttribute("data-carry"))] = v;
+    } else {
+      state.cells[Number(el.getAttribute("data-p"))][Number(el.getAttribute("data-d"))] = v;
+      if (state.color !== "mono" && el.parentNode) {
+        el.parentNode.style.background = subjectColor(v);
+      }
+      el.parentNode.style.fontSize = cellFontMm(v, curRowH) + "mm";
+    }
+    state.dirty = true;
+    saveDb();
+  });
+  sheetEl.addEventListener("focusout", function (e) {
+    var el = e.target;
+    if (!el.classList || !el.classList.contains("tt-edit")) return;
+    el.textContent = cleanCell(el.textContent);
+  });
+  sheetEl.addEventListener("paste", function (e) {
+    var el = e.target;
+    if (!el.classList || !el.classList.contains("tt-edit")) return;
+    e.preventDefault();
+    var text = "";
+    try { text = (e.clipboardData || window.clipboardData).getData("text"); } catch (err) {}
+    document.execCommand("insertText", false, cleanCell(text));
+  });
+  sheetEl.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && e.target.classList &&
+        e.target.classList.contains("tt-edit")) {
+      e.preventDefault();
+      e.target.blur();
+    }
+  });
+
+  $("preset").addEventListener("input", function (e) {
+    var v = $("preset").value;
+    if (!PRESETS[v] || v === state.preset && !state.dirty && e.isTrusted) return;
+    if (e.isTrusted && state.dirty &&
+        !window.confirm(CONFIRM[PT.lang()] || CONFIRM.en)) {
+      $("preset").value = state.preset;
+      return;
+    }
+    /* Keep the user's title/name/paper choices across preset switches.
+       Synthetic loads (guide cards, URL/state restore) also keep the
+       days/periods/lunch/carry controls, which the caller sets next or
+       already set from the URL; a trusted user switch resets them to
+       the preset defaults. */
+    readControls();
+    var keep = { title: state.title, name: state.name, paper: state.paper,
+                 orientation: state.orientation, color: state.color,
+                 days: state.days, periods: state.periods,
+                 lunch: state.lunch, carry: state.carry };
+    loadPreset(v);
+    state.title = keep.title; state.name = keep.name; state.paper = keep.paper;
+    state.orientation = keep.orientation; state.color = keep.color;
+    if (!e.isTrusted) {
+      state.days = keep.days; state.periods = keep.periods;
+      state.lunch = keep.lunch; state.carry = keep.carry;
+    }
+    syncControls();
+    render();
+  });
+  $("resetBtn").addEventListener("click", function () {
+    if (state.dirty && !window.confirm(CONFIRM[PT.lang()] || CONFIRM.en)) return;
+    var keep = { title: state.title, name: state.name, paper: state.paper,
+                 orientation: state.orientation, color: state.color };
+    loadPreset(state.preset);
+    state.title = keep.title; state.name = keep.name; state.paper = keep.paper;
+    state.orientation = keep.orientation; state.color = keep.color;
+    syncControls();
+    render();
+  });
+  ["ttTitle", "ttName", "days", "periods", "paper", "orientation",
+   "colorMode", "showLunch", "showCarry"].forEach(function (id) {
+    $(id).addEventListener("input", render);
+    $(id).addEventListener("change", render);
+  });
+  document.addEventListener("pt-lang-change", function (e) {
+    var lang = (e.detail && e.detail.lang) || PT.lang();
+    /* Follow the interface language only while the sheet is still an
+       untouched preset of the previous language. */
+    var langPreset = { zh: "cn", ja: "jp", en: "en" };
+    if (!state.dirty && prevLang && state.preset === langPreset[prevLang] &&
+        langPreset[lang] && langPreset[lang] !== state.preset) {
+      var keep = { title: state.title, name: state.name, paper: state.paper,
+                   orientation: state.orientation, color: state.color };
+      loadPreset(langPreset[lang]);
+      state.title = keep.title; state.name = keep.name; state.paper = keep.paper;
+      state.orientation = keep.orientation; state.color = keep.color;
+      syncControls();
+    }
+    prevLang = lang;
+    render();
+  });
+  $("printBtn").addEventListener("click", function () {
+    render();
+    PT.printSheet(state.paper, state.orientation);
+  });
+
+  PT.onReady(function () {
+    prevLang = PT.lang();
+    if (!restore()) {
+      loadPreset({ zh: "cn", ja: "jp", en: "en" }[prevLang] || "jp");
+    } else {
+      syncControls();
+    }
+    render();
+  });
+})();
+</script>
+</body>
+</html>

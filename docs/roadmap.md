@@ -124,3 +124,8 @@
 - www→主域名 301（_redirects 域名规则）；en/ja 首页 hero/CTA/关于段静态中文残留修复（补 TEXT_I18N 9 条，含 calendar/calendar-china 现文案键）；新增 scripts/check-i18n.mjs（en 残留阈值、canonical/hreflang、死链，build 后必跑）；docs/print-scenes.md 打印场景矩阵盘点（候选 A 课程表 B 清单 C 标签 D 证书 E 计划表 F 注音，待 review 排序）。
 - 理由：已承诺收尾项（www 301、i18n 校验自动化、场景矩阵）；双主机重复索引与英文首页中文正文直接伤 SEO/AdSense 审核观感，修复成本低、季节流量期前必须干净。
 - 下一步候选：按 review 排序做新打印场景页（课程表/清单/标签等）；Search Console sitemap 抓取复查结果见 docs/review-2026-12-23.md。KanjiVG/数学100/涂色/闪卡冻结不变。
+
+## v1.6 课程表/時間割生成器（2026-12-24 每日循环）
+- 新页 timetable.html：三语预设（日本小学月〜金6限/中国小学上午4节+午休+下午3节/English elementary Mon–Fri 6 periods，预填约80%）、预览表单元格直接编辑（contenteditable，空位可手写）、同科目自动淡彩同色/省墨全白、携带物品提醒行（持ち物/Bring，review idea 池差异化点）、星期周一至周五/周六、节数4–8、午休行第4节后可开关、标题/姓名班级、A4/Letter 横竖版 mm 排版一页打印、localStorage 记偏好+课表内容（通用 pt-state 记控件、本页 pt-timetable-v1 记格子）。全站导航（生活习惯组 name-labels 之后）+首页卡片（gridLife 第5卡，移除旧4卡的 last-child span2 空洞修正，桌面3列/平板2列正好铺满）+DICT navTimetable 三语+PAGE_GUIDE 预设卡+PAGE_META 三语同步，资源 ?v=20261224a，build-i18n 重生成 75 页，check-i18n 全过（en 残留未抬阈值）。
+- 理由：2026-12-23 review 唯一两边共识靠前（ChatGPT/Gemini 均第2）的候选 A；补学校打印场景空白，卡 2027 年 2–3 月中国开学与 4 月日本入学/新学期窗；只做小学版输入→排版→打印，不做复杂排课（review 坑位提醒）。
+- 下一步候选：B 清单生成器（购物/旅行/开学三预设场景页起步，内容预填80%）；E 计划表若做须差异化。KanjiVG/数学100/涂色/闪卡冻结不变。

@@ -8,6 +8,7 @@
 
 ## 变更记录（倒序，最新在上）
 
+- 2026-12-24 v1.6 课程表/時間割生成器 timetable.html（每日循环，review-2026-12-23 共识候选 A）：三语预设（日本小学月〜金6限/中国小学上午4节+午休+下午3节/English elementary Mon–Fri 6 periods，预填约80%）、预览单元格 contenteditable 直接改（空位手写、长名自动缩字换行）、同科目自动淡彩同色/省墨全白、携带物品提醒行（持ち物/Bring）、周一至周五/周六、节数4–8、午休行第4节后可开关、标题/姓名班级、A4/Letter 横竖 mm 排版一页打印、localStorage 记控件（通用 pt-state）+格子（pt-timetable-v1，try/catch）；表头语言随预设（日文课表在中文界面仍日文表头），未编辑时界面语言切换自动跟随预设。全站导航（生活习惯组 name-labels 之后）+首页 gridLife 第5卡（移除旧4卡 last-child span2 规则，桌面3列 large+4、平板2列 large行+2+2 正好铺满）+DICT navTimetable+TEXT_I18N 38条+PAGE_GUIDE 预设卡（含 gt-tt 缩略图）+PAGE_META 三语+keywords/roadmap/print-scenes 同步。资源 ?v=20261224a，build-i18n 重生成 75 页，check-i18n 全过（未抬 en 阈值）。影响文件：timetable.html（新）、index.html、assets/app.js、assets/style.css、scripts/build-i18n.mjs、25 个根模板（导航+?v=）、生成目录 zh/ja/en、sitemap.xml、docs 三件。
 - 2026-12-23 v1.5.3：用户截图问标题里「色/处/见」字体是否专门设计——实为 --serif 字体栈把日文明朝（Hiragino Mincho）排在中文宋体前，iPhone 上中文标题被日文字形渲染。改为按 html[lang] 分语言字体栈（zh 宋体优先、ja 明朝优先、en Georgia 优先，sans 同理）。?v=20261223d，重生成部署。
 - 2026-12-23 v1.5.2：用户截图指出英文版 japanese 页有整段日文（書き順の段階表示 section+控件选项+FAQ 一条未进词库，check-i18n 的 japanese.html 阈值 420 太宽没拦住）。补 TEXT_I18N 15 条三语，en/japanese 假名残留 199→1（练习字あ）；check-i18n japanese 阈值收紧 420→20。资源 ?v=20261223c，重生成 72 页，校验全过，部署验证。教训：阈值按实测+小余量定，不许留大口子。
 - 2026-12-23 v1.5.1 UI/UX 审查与打磨（frontend-design + ui-ux-pro-max）：① 修复 `#gridLife` 桌面/平板空洞（末张 `name-labels` 改 `span 2` 横排，与 `oshitaku` 凑满 3 列；平板 2 列同样 `span 2` 横排）与 `#gridPacks` 空洞（桌面移除首卡 `.large`，三张等宽 1 行铺满；平板末卡 `span 2` 横排）；② 缩略图去 emoji 与裁切修复：`name-labels.html` 改为 6 枚圆角粉彩姓名贴 SVG 样张，`calendar.html` 改为红字宋体「暦」+ 假日圆点日历格，`#gridMore` 图标统一 76px 拉伸等高、修右边框、`coloring` 猫线稿缩放至 `56px`、`flashcards` 改为 `Aa / あ・田` 竖排不截断；③ Hero 眉标去重与三语纯净化：移除与品牌名/EN H1 重复的眉标，改为三语单语利益点（`#heroEyebrow`）与四项单语卖点（`#heroAxis`），同步清理 `en` 日历卡片文案里的「调休」残留；④ EN 双 CTA 单行并排（收紧 `.hero-cta` 间距与 `.btn.hero-btn` 内边距/字距，`white-space:nowrap`）；⑤ 移动端顶栏触控高度达标：`<=640px` 下 `.logo`、`.lang-toggle` 按钮、汉堡菜单均提至 `>=44px`，`<=380px` 微调字号防截断，`<=1024px` 语言切换提至 `40px`；⑥ 顺手修复桌面分栏 `.panel` 在 800px 视口高下底部隐私声明截断问题（`max-height:max(660px,calc(100dvh - 180px))`、`.controls min-height:160px`），并为 `name-labels.html` 预设卡补专属贴纸缩略图 `.gt-labels`。资源 `?v=20261223b`，`build-i18n.mjs` 重生成 72 页，`check-i18n.mjs` 全过；本地浏览器（桌面 1280×800 与移动 390×844）实测通过。影响文件：`index.html`、`assets/style.css`、`assets/app.js`、24 个根模板（仅 `?v=`）、生成目录 `zh/` `ja/` `en/`、`sitemap.xml`、`AGENTS.md`。
@@ -36,7 +37,7 @@
 
 - 纯静态站，**无构建步骤**。plain HTML/CSS/JS，相对路径，必须同时能在 `file://` 和 GitHub Pages 子路径（`/printable-tools/`）下工作。
 - **不许引入外部 CDN 依赖**（离线可用、无授权意外、加载快）。字体用系统字体栈。
-- **多语言 URL 隔离（`/zh/`、`/ja/`、`/en/`）**：根目录 `*.html` 为单源模板，`assets/app.js` 的 `DICT`/`TEXT_I18N` 为词库；改模板或词库后运行 `node scripts/build-i18n.mjs` 重新生成 `zh/`、`ja/`、`en/`（72 页）、`sitemap.xml` 和 `robots.txt`。**严禁手改 `zh/`、`ja/`、`en/` 内的生成文件**。
+- **多语言 URL 隔离（`/zh/`、`/ja/`、`/en/`）**：根目录 `*.html` 为单源模板，`assets/app.js` 的 `DICT`/`TEXT_I18N` 为词库；改模板或词库后运行 `node scripts/build-i18n.mjs` 重新生成 `zh/`、`ja/`、`en/`（75 页）、`sitemap.xml` 和 `robots.txt`。**严禁手改 `zh/`、`ja/`、`en/` 内的生成文件**。
 - 部署：代码托管于 GitHub（`it-chen/littlepaperprint`，默认分支 `master`），线上服务托管于 **Cloudflare Pages** 项目 `littlepaperprint`（Direct Upload，**未绑 Git，push 不会自动部署**；部署须手动 Direct Upload 全量快照，自定义域名 `https://littlepaperprint.com/` + www）。根目录 `_headers` / `_redirects` 为 Cloudflare Pages 配置。上线前本地验证（见下）。
 
 ```
@@ -55,6 +56,7 @@ math.html            幼儿数学（10/20以内加减法+答案页、数字描�
 habit-chart.html     习惯打卡表（一周/一月、星星奖励）
 oshitaku.html        お支度ボード（朝/夜手順カード+1週間チェック、v0.8；v1.4 年齢プリセット 2-3歳絵だけ/4-6歳絵+ことば/小学生時刻つき）
 name-labels.html     お名前シール・姓名贴（4尺寸/单名整张/班级名单、v1.3）
+timetable.html       课程表/時間割（日6限/中7节/英6 periods三预设、单元格直接编辑、携带物品行、v1.6）
 kindergarten.html    入园入学准备包（6页组合包）
 weekly.html          Weekly Print Club 每周主题包
 passport.html        多语言护照免费样本（3页）

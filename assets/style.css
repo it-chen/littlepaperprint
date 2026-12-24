@@ -176,8 +176,9 @@ header.site.nav-open .nav-drawer-bars span:nth-child(3){transform:translateY(-5.
 .season-card .icon{height:104px}
 #gridWrite .card:last-child{grid-column:span 3;flex-direction:row}
 #gridWrite .card:last-child .icon{width:240px;height:auto;flex:0 0 auto;border-bottom:0;border-right:1px solid var(--line)}
-#gridLife .card:last-child{grid-column:span 2;flex-direction:row}
-#gridLife .card:last-child .icon{width:220px;height:auto;flex:0 0 auto;border-bottom:0;border-right:1px solid var(--line)}
+/* gridLife has 5 cards since v1.6 timetable: large(span2)+4 normal fills
+   desktop 3-col exactly (2+1 / 1+1+1), tablet 2-col large row + 2 + 2.
+   No last-child span override (that was for the old 4-card layout). */
 .season-card.wide{flex-direction:row}
 .season-card.wide .icon{width:240px;height:auto;flex:0 0 auto;border-bottom:0;border-right:1px solid var(--line)}
 /* specimen patterns keyed by destination */
@@ -209,6 +210,10 @@ header.site.nav-open .nav-drawer-bars span:nth-child(3){transform:translateY(-5.
 .card[href="flashcards.html"] .icon{font-size:0;color:transparent;background:
   repeating-linear-gradient(90deg,transparent 0 84px,rgba(28,36,48,.25) 84px 85px),#fff}
 .card[href="flashcards.html"] .icon::before{content:"Aa　あ　田";font-family:var(--serif);font-size:34px;font-weight:700;color:var(--ink)}
+.card[href="timetable.html"] .icon{color:var(--ink);background:
+  linear-gradient(90deg,#FDE8E4 0 25%,#E3EEFC 25% 50%,#E6F5EC 50% 75%,#FFF3D6 75% 100%) 0 18px/100% 26px no-repeat,
+  linear-gradient(90deg,#E6F5EC 0 25%,#FFF3D6 25% 50%,#FDE8E4 50% 75%,#E3EEFC 75% 100%) 0 44px/100% 26px no-repeat,
+  linear-gradient(90deg,#E3EEFC 0 25%,#F0EAFD 25% 50%,#FFF3D6 50% 75%,#E6F5EC 75% 100%) 0 70px/100% 26px no-repeat,#fff}
 .card[href="math.html"] .icon{background:repeating-linear-gradient(180deg,transparent 0 29px,rgba(47,95,179,.28) 29px 30px),#fff}
 .card[href="habit-chart.html"] .icon,.card[href="oshitaku.html"] .icon{color:var(--accent);background:
   repeating-linear-gradient(90deg,transparent 0 44px,rgba(28,36,48,.14) 44px 45px),
@@ -429,8 +434,8 @@ footer.site .wrap{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px}
   .card.large{grid-column:span 2}
   #gridWrite .card:last-child{grid-column:span 2;flex-direction:column}
   #gridWrite .card:last-child .icon{width:auto;height:118px;border-right:0;border-bottom:1px solid var(--line)}
-  #gridLife .card:last-child,#gridPacks .card:last-child{grid-column:span 2;flex-direction:row}
-  #gridLife .card:last-child .icon,#gridPacks .card:last-child .icon{width:200px;height:auto;flex:0 0 auto;border-bottom:0;border-right:1px solid var(--line)}
+  #gridPacks .card:last-child{grid-column:span 2;flex-direction:row}
+  #gridPacks .card:last-child .icon{width:200px;height:auto;flex:0 0 auto;border-bottom:0;border-right:1px solid var(--line)}
 }
 @media (max-width:640px){
   .wrap{padding:0 12px}
@@ -884,6 +889,10 @@ html.pt-ink .sheet{filter:grayscale(1);
   transparent 0 9px,rgba(28,36,48,.4) 9px 10px),#FAFAFA;filter:grayscale(1)}
 .gt-labels{background:
   url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 48'><rect x='6' y='6' width='38' height='15' rx='7.5' fill='%23FCE7EC' stroke='%23C8402A' stroke-opacity='.45' stroke-dasharray='2.5 1.5' stroke-width='1'/><rect x='52' y='6' width='38' height='15' rx='7.5' fill='%23FFF5CC' stroke='%2395855F' stroke-opacity='.55' stroke-dasharray='2.5 1.5' stroke-width='1'/><rect x='6' y='27' width='38' height='15' rx='7.5' fill='%23E3F4EC' stroke='%2312805C' stroke-opacity='.45' stroke-dasharray='2.5 1.5' stroke-width='1'/><rect x='52' y='27' width='38' height='15' rx='7.5' fill='%23E6F0FB' stroke='%232F5FB3' stroke-opacity='.45' stroke-dasharray='2.5 1.5' stroke-width='1'/></svg>") center/contain no-repeat,#FFFDF8}
+.gt-tt{background:
+  linear-gradient(90deg,#FDE8E4 0 25%,#E3EEFC 25% 50%,#E6F5EC 50% 75%,#FFF3D6 75% 100%) 0 6px/100% 12px no-repeat,
+  linear-gradient(90deg,#E6F5EC 0 25%,#FFF3D6 25% 50%,#FDE8E4 50% 75%,#E3EEFC 75% 100%) 0 20px/100% 12px no-repeat,
+  linear-gradient(90deg,#E3EEFC 0 25%,#F0EAFD 25% 50%,#FFF3D6 50% 75%,#E6F5EC 75% 100%) 0 34px/100% 12px no-repeat,#fff}
 .preset-name{font-weight:700;font-size:14.5px;color:var(--ink);line-height:1.4}
 .preset-desc{font-size:12.5px;color:var(--muted);line-height:1.5}
 .preset-apply{font-size:12.5px;font-weight:700;color:var(--accent);margin-top:2px}
