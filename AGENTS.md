@@ -8,6 +8,7 @@
 
 ## 变更记录（倒序，最新在上）
 
+- 2026-12-24 v1.6.1：线上真实浏览器验收抓到 ja 全站跳过链接仍为中文「跳到主要内容」（TEXT_I18N ja 值未译），改为「メインコンテンツへスキップ」，重生成 75 页、check-i18n 全过、重新部署。www 仍未 301（待用户控制台规则或扩 token 权限，canonical 兜底）；窄屏 390 观感本次浏览器工具无法模拟，未验证。
 - 2026-12-24 v1.6 课程表/時間割生成器 timetable.html（每日循环，review-2026-12-23 共识候选 A）：三语预设（日本小学月〜金6限/中国小学上午4节+午休+下午3节/English elementary Mon–Fri 6 periods，预填约80%）、预览单元格 contenteditable 直接改（空位手写、长名自动缩字换行）、同科目自动淡彩同色/省墨全白、携带物品提醒行（持ち物/Bring）、周一至周五/周六、节数4–8、午休行第4节后可开关、标题/姓名班级、A4/Letter 横竖 mm 排版一页打印、localStorage 记控件（通用 pt-state）+格子（pt-timetable-v1，try/catch）；表头语言随预设（日文课表在中文界面仍日文表头），未编辑时界面语言切换自动跟随预设。全站导航（生活习惯组 name-labels 之后）+首页 gridLife 第5卡（移除旧4卡 last-child span2 规则，桌面3列 large+4、平板2列 large行+2+2 正好铺满）+DICT navTimetable+TEXT_I18N 38条+PAGE_GUIDE 预设卡（含 gt-tt 缩略图）+PAGE_META 三语+keywords/roadmap/print-scenes 同步。资源 ?v=20261224a，build-i18n 重生成 75 页，check-i18n 全过（未抬 en 阈值）。影响文件：timetable.html（新）、index.html、assets/app.js、assets/style.css、scripts/build-i18n.mjs、25 个根模板（导航+?v=）、生成目录 zh/ja/en、sitemap.xml、docs 三件。
 - 2026-12-23 v1.5.3：用户截图问标题里「色/处/见」字体是否专门设计——实为 --serif 字体栈把日文明朝（Hiragino Mincho）排在中文宋体前，iPhone 上中文标题被日文字形渲染。改为按 html[lang] 分语言字体栈（zh 宋体优先、ja 明朝优先、en Georgia 优先，sans 同理）。?v=20261223d，重生成部署。
 - 2026-12-23 v1.5.2：用户截图指出英文版 japanese 页有整段日文（書き順の段階表示 section+控件选项+FAQ 一条未进词库，check-i18n 的 japanese.html 阈值 420 太宽没拦住）。补 TEXT_I18N 15 条三语，en/japanese 假名残留 199→1（练习字あ）；check-i18n japanese 阈值收紧 420→20。资源 ?v=20261223c，重生成 72 页，校验全过，部署验证。教训：阈值按实测+小余量定，不许留大口子。
