@@ -8,6 +8,7 @@
 
 ## 变更记录（倒序，最新在上）
 
+- 2026-12-25 v1.7 标签生成器 labels.html（每日循环，review-2026-12-24 共识候选 C）：收纳整理/文件档案/厨房调料/搬家纸箱四预设（三语各一份、预填约80%，搬家含房间・编号・内容・易碎・优先开箱字段感，未编辑时界面语言切换自动跟随预设语言、已编辑不覆盖，切换预设前 confirm）、一行一签 textarea（最多200个、单行截60字、| 分隔主副标题、每种1/2/4枚、总枚数上限600，超限三语提示）、大92×58（A4/Letter每页8枚）/中61×38（18枚）/小45×28mm（A4 36/Letter 32枚）虚线裁切 2mm 间隔、淡彩同名同色/省墨全白、长文本自动缩字换行、空列表一页空白签手写、A4/Letter 自动分页（.sheet-page）；普通纸剪贴与市售标签纸双用法说明（先试打对位、不承诺面付け一致）；耗材联盟版式位预留（.supply-note 三语+HTML 注释，无真实联盟链接，等账号拍板）；localStorage 记偏好+列表、URL 参数分享均走通用 pt-state（textarea 静态留空、JS 按语言填预设，避免 ja/en 生成页静态中文残留）。全站导航（生活习惯组 timetable 之后）+首页 gridLife 第6卡（末卡桌面 span3 横排、平板 span2、移动重置，铺满无空洞；labels 卡片矩形标签样张图标）+DICT navLabels 三语+TEXT_I18N 31条+PAGE_GUIDE 预设卡（新 gt-tags 缩略图）+PAGE_META 三语+keywords/roadmap/print-scenes 同步。资源 ?v=20261225a（全站统一，含 v1.6.2 的 20261224b 样式修复）。验证结果（本地，未部署）：build-i18n 重生成 78 页（26 模板×3）、check-i18n 全过（en labels han+kana=6，仅 logo/语言切换，未抬阈值）；node --check app.js/build-i18n/抽出的 labels+index 页内脚本全过；假 DOM 极端输入实测（空列表空白签18枚、200行中号12页、200×4 截600枚34页+提示、250行截200、超长行缩字4.7mm、副标题独行/XSS 转义、六种尺寸×纸张每页枚数与文案一致、ja 搬家预设、dirty 取消切换回滚）；本地 http 抽查 labels 三语页+首页三语 200。未验证：真实浏览器视觉（首页末卡横排观感、390 窄屏、打印预览分页）、市售标签纸实物对位。影响文件：labels.html（新）、index.html、assets/app.js、assets/style.css、scripts/build-i18n.mjs、26 个根模板（导航+?v=）、生成目录 zh/ja/en、sitemap.xml、docs 三件、AGENTS.md。
 - 2026-12-24 v1.6.2 多页预览伪分页条横切修复（用户截图报 `flashcards.html` 中 Kk/Ll 断开）：`assets/style.css` 里 `@media screen` 禁用 `.sheet` 伪分页条（297mm 渐变条纹）的 `:has(...)` 选择器原仅含 `.cal-month` / `.sheet-page`，漏掉了 `.fc-page`、`.pp-page`、`.color-page`、`.genkou-page`、`.math-page`，导致闪卡第 2 页 `Kk / Ll` 卡片中间被伪分页条横切且页脚浮到 `Ii / Jj` 顶部。现已将全部 7 类分页子元素统一纳入 `@media screen` 真实纸张分页（`background-image:none`、独立白纸 `10mm` 内边距、`297mm`/Letter/横版高度、纸间 `8mm` 间距、页脚固定 `bottom:3.2mm`），并将紧凑页脚偏移收进 `@media print` 避免覆盖屏幕样式。资源 `?v=20261224b`，`build-i18n.mjs` 重生成 75 页，`check-i18n.mjs` 全过；本地浏览器（`zh/flashcards.html`、`zh/coloring.html` 整套 10 页）复验通过。影响文件：`assets/style.css`、25 个根模板（仅 `?v=`）、生成目录 `zh/` `ja/` `en/`、`sitemap.xml`、`AGENTS.md`。
 - 2026-12-24 v1.6.1：线上真实浏览器验收抓到 ja 全站跳过链接仍为中文「跳到主要内容」（TEXT_I18N ja 值未译），改为「メインコンテンツへスキップ」，重生成 75 页、check-i18n 全过、重新部署。www 仍未 301（待用户控制台规则或扩 token 权限，canonical 兜底）；窄屏 390 观感本次浏览器工具无法模拟，未验证。
 - 2026-12-24 v1.6 课程表/時間割生成器 timetable.html（每日循环，review-2026-12-23 共识候选 A）：三语预设（日本小学月〜金6限/中国小学上午4节+午休+下午3节/English elementary Mon–Fri 6 periods，预填约80%）、预览单元格 contenteditable 直接改（空位手写、长名自动缩字换行）、同科目自动淡彩同色/省墨全白、携带物品提醒行（持ち物/Bring）、周一至周五/周六、节数4–8、午休行第4节后可开关、标题/姓名班级、A4/Letter 横竖 mm 排版一页打印、localStorage 记控件（通用 pt-state）+格子（pt-timetable-v1，try/catch）；表头语言随预设（日文课表在中文界面仍日文表头），未编辑时界面语言切换自动跟随预设。全站导航（生活习惯组 name-labels 之后）+首页 gridLife 第5卡（移除旧4卡 last-child span2 规则，桌面3列 large+4、平板2列 large行+2+2 正好铺满）+DICT navTimetable+TEXT_I18N 38条+PAGE_GUIDE 预设卡（含 gt-tt 缩略图）+PAGE_META 三语+keywords/roadmap/print-scenes 同步。资源 ?v=20261224a，build-i18n 重生成 75 页，check-i18n 全过（未抬 en 阈值）。影响文件：timetable.html（新）、index.html、assets/app.js、assets/style.css、scripts/build-i18n.mjs、25 个根模板（导航+?v=）、生成目录 zh/ja/en、sitemap.xml、docs 三件。
@@ -39,7 +40,7 @@
 
 - 纯静态站，**无构建步骤**。plain HTML/CSS/JS，相对路径，必须同时能在 `file://` 和 GitHub Pages 子路径（`/printable-tools/`）下工作。
 - **不许引入外部 CDN 依赖**（离线可用、无授权意外、加载快）。字体用系统字体栈。
-- **多语言 URL 隔离（`/zh/`、`/ja/`、`/en/`）**：根目录 `*.html` 为单源模板，`assets/app.js` 的 `DICT`/`TEXT_I18N` 为词库；改模板或词库后运行 `node scripts/build-i18n.mjs` 重新生成 `zh/`、`ja/`、`en/`（75 页）、`sitemap.xml` 和 `robots.txt`。**严禁手改 `zh/`、`ja/`、`en/` 内的生成文件**。
+- **多语言 URL 隔离（`/zh/`、`/ja/`、`/en/`）**：根目录 `*.html` 为单源模板，`assets/app.js` 的 `DICT`/`TEXT_I18N` 为词库；改模板或词库后运行 `node scripts/build-i18n.mjs` 重新生成 `zh/`、`ja/`、`en/`（78 页）、`sitemap.xml` 和 `robots.txt`。**严禁手改 `zh/`、`ja/`、`en/` 内的生成文件**。
 - 部署：代码托管于 GitHub（`it-chen/littlepaperprint`，默认分支 `master`），线上服务托管于 **Cloudflare Pages** 项目 `littlepaperprint`（Direct Upload，**未绑 Git，push 不会自动部署**；部署须手动 Direct Upload 全量快照，自定义域名 `https://littlepaperprint.com/` + www）。根目录 `_headers` / `_redirects` 为 Cloudflare Pages 配置。上线前本地验证（见下）。
 
 ```
@@ -59,6 +60,7 @@ habit-chart.html     习惯打卡表（一周/一月、星星奖励）
 oshitaku.html        お支度ボード（朝/夜手順カード+1週間チェック、v0.8；v1.4 年齢プリセット 2-3歳絵だけ/4-6歳絵+ことば/小学生時刻つき）
 name-labels.html     お名前シール・姓名贴（4尺寸/单名整张/班级名单、v1.3）
 timetable.html       课程表/時間割（日6限/中7节/英6 periods三预设、单元格直接编辑、携带物品行、v1.6）
+labels.html          收纳标签（收纳/文件/厨房/搬家纸箱四预设、一行一签、3尺寸虚线裁切、v1.7）
 kindergarten.html    入园入学准备包（6页组合包）
 weekly.html          Weekly Print Club 每周主题包
 passport.html        多语言护照免费样本（3页）

@@ -176,9 +176,11 @@ header.site.nav-open .nav-drawer-bars span:nth-child(3){transform:translateY(-5.
 .season-card .icon{height:104px}
 #gridWrite .card:last-child{grid-column:span 3;flex-direction:row}
 #gridWrite .card:last-child .icon{width:240px;height:auto;flex:0 0 auto;border-bottom:0;border-right:1px solid var(--line)}
-/* gridLife has 5 cards since v1.6 timetable: large(span2)+4 normal fills
-   desktop 3-col exactly (2+1 / 1+1+1), tablet 2-col large row + 2 + 2.
-   No last-child span override (that was for the old 4-card layout). */
+/* gridLife has 6 cards since v1.7 labels: large(span2)+4 normal, then the
+   last card spans the full row horizontally (desktop 3-col: 2+1 / 1+1+1 /
+   3; tablet 2-col: large row + 2 + 2 + span2 row; mobile resets below). */
+#gridLife .card:last-child{grid-column:span 3;flex-direction:row}
+#gridLife .card:last-child .icon{width:240px;height:auto;flex:0 0 auto;border-bottom:0;border-right:1px solid var(--line)}
 .season-card.wide{flex-direction:row}
 .season-card.wide .icon{width:240px;height:auto;flex:0 0 auto;border-bottom:0;border-right:1px solid var(--line)}
 /* specimen patterns keyed by destination */
@@ -196,6 +198,8 @@ header.site.nav-open .nav-drawer-bars span:nth-child(3){transform:translateY(-5.
   repeating-linear-gradient(90deg,transparent 0 58px,rgba(28,36,48,.12) 58px 59px),#fff}
 .card[href="name-labels.html"] .icon{font-size:0;color:transparent;background:
   url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 112'><rect x='14' y='14' width='70' height='24' rx='12' fill='%23FCE7EC' stroke='%23C8402A' stroke-opacity='.45' stroke-dasharray='3 2' stroke-width='1.2'/><circle cx='28' cy='26' r='5' fill='%23C8402A' fill-opacity='.65'/><rect x='38' y='23' width='34' height='6' rx='3' fill='%231C2430' fill-opacity='.45'/><rect x='96' y='14' width='70' height='24' rx='12' fill='%23FFF5CC' stroke='%2395855F' stroke-opacity='.55' stroke-dasharray='3 2' stroke-width='1.2'/><circle cx='110' cy='26' r='5' fill='%23D9A021' fill-opacity='.75'/><rect x='120' y='23' width='34' height='6' rx='3' fill='%231C2430' fill-opacity='.45'/><rect x='14' y='44' width='70' height='24' rx='12' fill='%23E3F4EC' stroke='%2312805C' stroke-opacity='.45' stroke-dasharray='3 2' stroke-width='1.2'/><circle cx='28' cy='56' r='5' fill='%2312805C' fill-opacity='.65'/><rect x='38' y='53' width='34' height='6' rx='3' fill='%231C2430' fill-opacity='.45'/><rect x='96' y='44' width='70' height='24' rx='12' fill='%23E6F0FB' stroke='%232F5FB3' stroke-opacity='.45' stroke-dasharray='3 2' stroke-width='1.2'/><circle cx='110' cy='56' r='5' fill='%232F5FB3' fill-opacity='.65'/><rect x='120' y='53' width='34' height='6' rx='3' fill='%231C2430' fill-opacity='.45'/><rect x='14' y='74' width='70' height='24' rx='12' fill='%23F1EBFA' stroke='%236B6557' stroke-opacity='.45' stroke-dasharray='3 2' stroke-width='1.2'/><circle cx='28' cy='86' r='5' fill='%238A6BB8' fill-opacity='.65'/><rect x='38' y='83' width='34' height='6' rx='3' fill='%231C2430' fill-opacity='.45'/><rect x='96' y='74' width='70' height='24' rx='12' fill='%23FFFFFF' stroke='%2395855F' stroke-opacity='.55' stroke-dasharray='3 2' stroke-width='1.2'/><circle cx='110' cy='86' r='5' fill='%23C8402A' fill-opacity='.55'/><rect x='120' y='83' width='34' height='6' rx='3' fill='%231C2430' fill-opacity='.45'/></svg>") center/176px 110px no-repeat,var(--paper)}
+.card[href="labels.html"] .icon{font-size:0;color:transparent;background:
+  url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 112'><rect x='12' y='12' width='92' height='40' rx='4' fill='%23FDE8E4' stroke='%239AA3B2' stroke-dasharray='4 3' stroke-width='1.4'/><rect x='26' y='24' width='52' height='8' rx='4' fill='%231C2430' fill-opacity='.5'/><rect x='26' y='37' width='34' height='6' rx='3' fill='%231C2430' fill-opacity='.3'/><rect x='116' y='12' width='92' height='40' rx='4' fill='%23E3EEFC' stroke='%239AA3B2' stroke-dasharray='4 3' stroke-width='1.4'/><rect x='130' y='24' width='52' height='8' rx='4' fill='%231C2430' fill-opacity='.5'/><rect x='130' y='37' width='34' height='6' rx='3' fill='%231C2430' fill-opacity='.3'/><rect x='12' y='62' width='92' height='40' rx='4' fill='%23E6F5EC' stroke='%239AA3B2' stroke-dasharray='4 3' stroke-width='1.4'/><rect x='26' y='74' width='52' height='8' rx='4' fill='%231C2430' fill-opacity='.5'/><rect x='26' y='87' width='34' height='6' rx='3' fill='%231C2430' fill-opacity='.3'/><rect x='116' y='62' width='92' height='40' rx='4' fill='%23FFF3D6' stroke='%239AA3B2' stroke-dasharray='4 3' stroke-width='1.4'/><rect x='130' y='74' width='52' height='8' rx='4' fill='%231C2430' fill-opacity='.5'/><rect x='130' y='87' width='34' height='6' rx='3' fill='%231C2430' fill-opacity='.3'/></svg>") center/216px 110px no-repeat,var(--paper)}
 .card[href^="calendar"] .icon{font-size:42px;color:var(--ink);background:
   repeating-linear-gradient(180deg,transparent 0 25px,rgba(28,36,48,.16) 25px 26px),
   repeating-linear-gradient(90deg,transparent 0 25px,rgba(28,36,48,.16) 25px 26px),
@@ -446,6 +450,7 @@ footer.site .wrap{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px}
   .card.large{grid-column:span 2}
   #gridWrite .card:last-child{grid-column:span 2;flex-direction:column}
   #gridWrite .card:last-child .icon{width:auto;height:118px;border-right:0;border-bottom:1px solid var(--line)}
+  #gridLife .card:last-child{grid-column:span 2}
   #gridPacks .card:last-child{grid-column:span 2;flex-direction:row}
   #gridPacks .card:last-child .icon{width:200px;height:auto;flex:0 0 auto;border-bottom:0;border-right:1px solid var(--line)}
 }
@@ -907,6 +912,8 @@ html.pt-ink .sheet{filter:grayscale(1);
   linear-gradient(90deg,#FDE8E4 0 25%,#E3EEFC 25% 50%,#E6F5EC 50% 75%,#FFF3D6 75% 100%) 0 6px/100% 12px no-repeat,
   linear-gradient(90deg,#E6F5EC 0 25%,#FFF3D6 25% 50%,#FDE8E4 50% 75%,#E3EEFC 75% 100%) 0 20px/100% 12px no-repeat,
   linear-gradient(90deg,#E3EEFC 0 25%,#F0EAFD 25% 50%,#FFF3D6 50% 75%,#E6F5EC 75% 100%) 0 34px/100% 12px no-repeat,#fff}
+.gt-tags{background:
+  url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 48'><rect x='5' y='5' width='41' height='17' rx='2' fill='%23FDE8E4' stroke='%239AA3B2' stroke-dasharray='2.5 1.5' stroke-width='1'/><rect x='11' y='10' width='24' height='3.4' rx='1.7' fill='%231C2430' fill-opacity='.5'/><rect x='11' y='16' width='15' height='2.6' rx='1.3' fill='%231C2430' fill-opacity='.3'/><rect x='50' y='5' width='41' height='17' rx='2' fill='%23E3EEFC' stroke='%239AA3B2' stroke-dasharray='2.5 1.5' stroke-width='1'/><rect x='56' y='10' width='24' height='3.4' rx='1.7' fill='%231C2430' fill-opacity='.5'/><rect x='56' y='16' width='15' height='2.6' rx='1.3' fill='%231C2430' fill-opacity='.3'/><rect x='5' y='26' width='41' height='17' rx='2' fill='%23E6F5EC' stroke='%239AA3B2' stroke-dasharray='2.5 1.5' stroke-width='1'/><rect x='11' y='31' width='24' height='3.4' rx='1.7' fill='%231C2430' fill-opacity='.5'/><rect x='11' y='37' width='15' height='2.6' rx='1.3' fill='%231C2430' fill-opacity='.3'/><rect x='50' y='26' width='41' height='17' rx='2' fill='%23FFF3D6' stroke='%239AA3B2' stroke-dasharray='2.5 1.5' stroke-width='1'/><rect x='56' y='31' width='24' height='3.4' rx='1.7' fill='%231C2430' fill-opacity='.5'/><rect x='56' y='37' width='15' height='2.6' rx='1.3' fill='%231C2430' fill-opacity='.3'/></svg>") center/contain no-repeat,#FFFDF8}
 .preset-name{font-weight:700;font-size:14.5px;color:var(--ink);line-height:1.4}
 .preset-desc{font-size:12.5px;color:var(--muted);line-height:1.5}
 .preset-apply{font-size:12.5px;font-weight:700;color:var(--accent);margin-top:2px}

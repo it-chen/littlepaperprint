@@ -259,6 +259,20 @@ const PAGE_META = {
       desc: "Make a printable school timetable with Japanese, Chinese and English elementary presets. Click cells to edit subjects, same subject same colour, Bring row for PE kit and library books. A4/Letter, one page."
     }
   },
+  "labels.html": {
+    zh: {
+      title: "收纳标签打印模板免费｜标签生成器（收纳・文件・厨房・搬家纸箱）",
+      desc: "免费生成收纳标签打印模板：收纳整理、文件档案、厨房调料、搬家纸箱四种预设，一行一个标签（| 加副标题），大92×58・中61×38・小45×28mm 虚线裁切，A4/Letter 自动分页。"
+    },
+    ja: {
+      title: "収納ラベル印刷テンプレート無料｜引っ越し段ボール・ファイル・調味料ラベル作成",
+      desc: "収納整理・ファイル書類・キッチン調味料・引っ越し段ボールの4プリセット付きラベルを無料作成・印刷。1行1ラベル、| で副題追加、大92×58・中61×38・小45×28mm、点線で切るだけ。A4・Letter対応。"
+    },
+    en: {
+      title: "Free Printable Labels Maker | Storage, Kitchen, File & Moving Box Labels",
+      desc: "Make printable labels with storage, file, kitchen and moving-box presets. One label per line with an optional subtitle, Large 92×58 / Medium 61×38 / Small 45×28mm, dashed cut lines, A4 & Letter."
+    }
+  },
   "kindergarten.html": {
     zh: {
       title: "入园入学准备包免费打印｜清单・自我介绍・姓名描红・情绪卡（6页组合）",

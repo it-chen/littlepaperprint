@@ -196,3 +196,11 @@
 | zh-CN | 课程表打印模板 / 小学课程表生成器 / 课程表模板免费打印 | 开学季（2–3月、8–9月）；中国小学预设上午4节+午休+下午3节，点格子改科目、携带物品行 |
 | ja | 時間割 テンプレート 無料 小学校 / 時間割表 印刷 / 時間割 持ち物欄 | 4月入学・新学期尖峰；日本小学预设月〜金6限（国語・算数・理科・社会・体育・音楽・図工・道徳・総合・外国語），与 name-labels/oshitaku 同入学集群互链 |
 | en | school timetable printable / editable school timetable template / class schedule printable for kids | 英文成熟类目；English elementary Mon–Fri 6 periods，Letter 横版 |
+
+## 收纳标签 labels.html（v1.7，2026-12-25，review-2026-12-24 共识候选 C）
+
+| 语言 | 词 | 备注 |
+|---|---|---|
+| zh-CN | 收纳标签打印模板 / 搬家纸箱标签 / 厨房调料标签 / 文件档案标签 | 常青+大扫除/搬家季；四预设（收纳/文件/厨房/搬家）、一行一签 | 副标题、大92×58/中61×38/小45×28mm |
+| ja | 収納ラベル 印刷 テンプレート / 引っ越し ラベル テンプレート / 調味料 ラベル 印刷 | 3–4月引っ越し季+大掃除；段ボール部屋・番号・われもの表示、name-labels と区別（持ち物名前 vs 収納・箱） |
+| en | printable storage labels / moving box labels printable / printable spice jar labels | 英文成熟类目；Letter 枚数已标注，moving 预设含 Fragile/Open first |
