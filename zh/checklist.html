@@ -16,7 +16,7 @@
 <meta property="og:url" content="https://littlepaperprint.com/zh/checklist.html">
 <meta name="theme-color" content="#FAF7F0">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="stylesheet" href="../assets/style.css?v=20261226a">
+<link rel="stylesheet" href="../assets/style.css?v=20261226b">
 <style>
   .ck-head{display:flex;align-items:flex-end;justify-content:space-between;gap:8mm;
     border-bottom:.7mm solid #1c2430;padding-bottom:2.6mm;margin-bottom:4mm}
@@ -112,7 +112,7 @@
         <option value="daily">每日携带物品清单</option>
       </select></label>
       <label class="field">清单标题（留空用预设标题）<input id="listTitle" type="text" maxlength="30" placeholder="例：周末采购"></label>
-      <label class="field wide">清单内容（一行一项，最多200项；# 开头是分组，| 后面是备注）<textarea id="itemList" rows="9" maxlength="12000" placeholder="例：# 蔬菜水果（换行）苹果|6个"></textarea></label>
+      <label class="field wide">清单内容（一行一项，最多200项；# 开头是分组，| 后面是备注）<textarea id="itemList" rows="6" maxlength="12000" placeholder="例：# 蔬菜水果（换行）苹果|6个"></textarea></label>
       <label class="field">排版列数<select id="columns">
         <option value="1">单列（一页约26行）</option>
         <option value="2" selected>双列（项目多时一页看完）</option>
@@ -144,7 +144,7 @@
     </div>
     <div class="notice" id="infoNotice" role="status"></div>
     <div class="notice" id="truncNotice" role="status"></div>
-    <p class="privacy">直接改上面的内容，预览立刻更新；清空内容会生成一页空白勾选清单，可以打印后手写。改动会自动记在这台设备的浏览器里。</p>
+    <p class="privacy">改动会自动记在这台设备的浏览器里；清空内容可打印空白清单手写。</p>
     <div class="panel-cta">
       <button class="btn" id="printBtn" data-i18n="print">打印 / 保存 PDF</button>
       <button class="btn secondary" id="resetBtn" type="button">恢复场景预设</button>
@@ -193,7 +193,7 @@
   </span>
 </div></footer>
 
-<script src="../assets/app.js?v=20261226a"></script>
+<script src="../assets/app.js?v=20261226b"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -276,9 +276,9 @@
   var DATE_LABEL = { zh: "日期", ja: "日付", en: "Date" };
   var CONT_LABEL = { zh: "（续）", ja: "（続き）", en: " (continued)" };
   var INFO = {
-    zh: function (o) { return "共 " + o.items + " 项・" + o.copies + " 份・" + o.pages + " 页（" + o.paper + "）。打印选「实际大小/100%」，勾完一项划掉一项。" + (o.blank ? "（内容为空，显示空白勾选清单，可打印后手写）" : ""); },
-    ja: function (o) { return "全 " + o.items + " 項目・" + o.copies + " 部・" + o.pages + " ページ（" + o.paper + "）。印刷は「実際のサイズ／100%」で、終わった項目からチェックしてください。" + (o.blank ? "（内容が空のため空白チェックリストを表示中。印刷して手書きできます）" : ""); },
-    en: function (o) { return o.items + " items · " + o.copies + (o.copies > 1 ? " copies" : " copy") + " · " + o.pages + (o.pages > 1 ? " pages" : " page") + " (" + o.paper + "). Print at “Actual size / 100%” and tick items off as you go." + (o.blank ? " (List is empty — a blank checklist you can handwrite after printing.)" : ""); }
+    zh: function (o) { return "共 " + o.items + " 项・" + o.copies + " 份・" + o.pages + " 页（" + o.paper + "）。勾完一项划掉一项。" + (o.blank ? "（内容为空，显示空白勾选清单，可打印后手写）" : ""); },
+    ja: function (o) { return "全 " + o.items + " 項目・" + o.copies + " 部・" + o.pages + " ページ（" + o.paper + "）。終わった項目からチェックしてください。" + (o.blank ? "（内容が空のため空白チェックリストを表示中。印刷して手書きできます）" : ""); },
+    en: function (o) { return o.items + " items · " + o.copies + (o.copies > 1 ? " copies" : " copy") + " · " + o.pages + (o.pages > 1 ? " pages" : " page") + " (" + o.paper + "). Tick items off as you go." + (o.blank ? " (List is empty — a blank checklist you can handwrite after printing.)" : ""); }
   };
   var TRUNC = {
     zh: "清单最多 200 项，超出的部分未显示。",
