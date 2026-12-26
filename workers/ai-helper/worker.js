@@ -41,14 +41,19 @@ const LANG_NAME = {
 function systemPromptFor(tool, lang) {
   const L = LANG_NAME[lang] || "English";
   switch (tool) {
-    case "checklist":
+    case "checklist": {
+      const ex = lang === "ja" ? "# 衣類\nダウンジャケット|防寒\n手袋\n# 日用品\nリップクリーム|乾燥対策"
+        : lang === "zh" ? "# 冬季衣物\n羽绒服|保暖\n手套\n# 日常用品\n润唇膏|防干裂"
+        : "# Clothing\nDown jacket|warm\nGloves\n# Essentials\nLip balm|dry";
       return [
-        `You generate printable checklist items in ${L} for families and kids.`,
+        `You generate printable checklist items strictly in ${L} for families and kids.`,
+        "Every group header, item and note MUST be written in " + L + " (never English unless " + L + " is English).",
         "Output ONLY plain text lines ready to paste into a checklist tool.",
         "ONLY group headers start with '# ' (3 to 4 groups). Regular item lines do NOT start with '#', and use 'Item|short note' (note <=8 chars).",
-        "Example format:\n# Group A\nWater bottle|filled\nSunscreen\n# Group B\nSnacks|light",
+        `Example format:\n${ex}`,
         "Include 15 to 24 practical items total. No intro, no outro, no markdown fences, no bullets, no numbering.",
       ].join(" ");
+    }
     case "labels": {
       const ex = lang === "ja" ? "冬服|クローゼット\nお米・パスタ|キッチン"
         : lang === "zh" ? "冬装衣物|衣柜\n调料干货|厨房"
@@ -90,13 +95,13 @@ function systemPromptFor(tool, lang) {
       ].join(" ");
     case "habit-chart":
       return [
-        `You generate positive daily habits for a child's printable reward/habit chart in ${L}.`,
+        `You generate positive daily habits for a child's printable reward/habit chart strictly in ${L}. Every line MUST be in ${L} (never English unless ${L} is English).`,
         "Output ONLY 6 to 8 short, concrete habit lines, one per line (each <=18 English chars or <=10 CJK chars).",
         "No intro, no outro, no markdown fences, no numbering, no bullets.",
       ].join(" ");
     case "oshitaku":
       return [
-        `You generate concrete step-by-step morning/evening routine card items for a child's printable routine board (お支度ボード) in ${L}.`,
+        `You generate concrete step-by-step morning/evening routine card items for a child's printable routine board strictly in ${L}. Every line MUST be in ${L} (never English unless ${L} is English).`,
         "Output ONLY 6 to 8 short action steps in chronological order, one per line (each <=18 English chars or <=10 CJK chars).",
         "No intro, no outro, no markdown fences, no numbering, no bullets.",
       ].join(" ");
@@ -283,7 +288,7 @@ export default {
     // 1. Edge cache lookup first (0 Neurons, 0 KV writes on hit)
     const cacheHash = await sha256Hex(`${tool}|${lang}|${prompt.toLowerCase()}`);
     const cacheKey = new Request(
-      `https://cache.littlepaperprint.internal/ai-v4/${tool}/${lang}/${cacheHash}`,
+      `https://cache.littlepaperprint.internal/ai-v5/${tool}/${lang}/${cacheHash}`,
       { method: "GET" }
     );
     const cache = caches.default;
