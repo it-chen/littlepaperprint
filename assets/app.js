@@ -1813,7 +1813,7 @@
   };
   var AI_TOOLS = {
     "checklist.html": {
-      tool: "checklist", target: "itemList",
+      tool: "checklist", target: "itemList", titleTarget: "listTitle",
       ph: G("例：带5岁孩子去北海道滑雪3天", "例：5歳児と沖縄2泊3日旅行", "e.g. 3-day camping trip with kids")
     },
     "labels.html": {
@@ -1933,6 +1933,15 @@
           target.value = r.data.result;
           target.dispatchEvent(new Event("input", { bubbles: true }));
           target.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+        if (cfg.titleTarget) {
+          var titleEl = document.getElementById(cfg.titleTarget);
+          if (titleEl) {
+            var maxLen = parseInt(titleEl.getAttribute("maxlength"), 10) || 30;
+            titleEl.value = prompt.slice(0, maxLen);
+            titleEl.dispatchEvent(new Event("input", { bubbles: true }));
+            titleEl.dispatchEvent(new Event("change", { bubbles: true }));
+          }
         }
         setMsg(r.data.cached ? ui.okCached : ui.ok, "is-ok");
         trackEvent("ai_suggest", {
