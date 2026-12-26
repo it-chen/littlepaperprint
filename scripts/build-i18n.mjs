@@ -273,6 +273,20 @@ const PAGE_META = {
       desc: "Make printable labels with storage, file, kitchen and moving-box presets. One label per line with an optional subtitle, Large 92×58 / Medium 61×38 / Small 45×28mm, dashed cut lines, A4 & Letter."
     }
   },
+  "checklist.html": {
+    zh: {
+      title: "清单打印模板免费｜购物清单・旅行打包・开学物品清单生成器",
+      desc: "免费生成可勾选打印清单：购物、旅行打包、开学/入园物品、每日携带四种预设已填好大半，一行一项、# 分组、| 备注，可按家人打多份，长清单自动分页，A4/Letter。"
+    },
+    ja: {
+      title: "チェックリスト印刷テンプレート無料｜買い物・旅行持ち物・入学準備リスト作成",
+      desc: "買い物リスト、旅行持ち物、入学・入園準備、毎日の持ち物の4プリセット付きチェックリストを無料作成・印刷。1行1項目、# でグループ、| で備考、人数分印刷と自動改ページ対応。"
+    },
+    en: {
+      title: "Free Printable Checklist Maker | Shopping, Packing & School Lists",
+      desc: "Make printable tick-box checklists with shopping, travel packing, school supplies and daily carry presets. One item per line, # groups, | notes, one copy per person, automatic paging, A4 & Letter."
+    }
+  },
   "kindergarten.html": {
     zh: {
       title: "入园入学准备包免费打印｜清单・自我介绍・姓名描红・情绪卡（6页组合）",

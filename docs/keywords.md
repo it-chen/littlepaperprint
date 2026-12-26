@@ -204,3 +204,11 @@
 | zh-CN | 收纳标签打印模板 / 搬家纸箱标签 / 厨房调料标签 / 文件档案标签 | 常青+大扫除/搬家季；四预设（收纳/文件/厨房/搬家）、一行一签 | 副标题、大92×58/中61×38/小45×28mm |
 | ja | 収納ラベル 印刷 テンプレート / 引っ越し ラベル テンプレート / 調味料 ラベル 印刷 | 3–4月引っ越し季+大掃除；段ボール部屋・番号・われもの表示、name-labels と区別（持ち物名前 vs 収納・箱） |
 | en | printable storage labels / moving box labels printable / printable spice jar labels | 英文成熟类目；Letter 枚数已标注，moving 预设含 Fragile/Open first |
+
+## 清单生成器 checklist.html（v1.8，2026-12-26，review-2026-12-25 共识候选 B）
+
+| 语言 | 词 | 备注 |
+|---|---|---|
+| zh-CN | 购物清单打印 / 旅行打包清单 / 开学物品清单 / 入园物品清单打印 | 常青+开学季/假期出行；四预设（购物/旅行/开学/每日携带）、# 分组、\| 备注、按人打多份 |
+| ja | 買い物リスト 印刷 / 旅行 持ち物 チェックリスト / 入学準備 チェックリスト / 持ち物チェック表 | 入学・入園季（1–4月）+旅行季；持ち物チェックは timetable 持ち物欄・oshitaku と互链 |
+| en | printable checklist / packing list printable / school supplies checklist / grocery list printable | 英文成熟类目；one copy per person 差异化，Letter 已标注 |

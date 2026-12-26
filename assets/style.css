@@ -176,11 +176,11 @@ header.site.nav-open .nav-drawer-bars span:nth-child(3){transform:translateY(-5.
 .season-card .icon{height:104px}
 #gridWrite .card:last-child{grid-column:span 3;flex-direction:row}
 #gridWrite .card:last-child .icon{width:240px;height:auto;flex:0 0 auto;border-bottom:0;border-right:1px solid var(--line)}
-/* gridLife has 6 cards since v1.7 labels: large(span2)+4 normal, then the
-   last card spans the full row horizontally (desktop 3-col: 2+1 / 1+1+1 /
-   3; tablet 2-col: large row + 2 + 2 + span2 row; mobile resets below). */
-#gridLife .card:last-child{grid-column:span 3;flex-direction:row}
-#gridLife .card:last-child .icon{width:240px;height:auto;flex:0 0 auto;border-bottom:0;border-right:1px solid var(--line)}
+/* gridLife has 7 cards since v1.8 checklist: desktop 3-col large(span2)+1 /
+   1+1+1 / 1+last(span2 horizontal); tablet 2-col large row + 2 + 2 + 2
+   (last normal, rule below); mobile resets below. */
+#gridLife .card:last-child{grid-column:span 2;flex-direction:row}
+#gridLife .card:last-child .icon{width:200px;height:auto;flex:0 0 auto;border-bottom:0;border-right:1px solid var(--line)}
 .season-card.wide{flex-direction:row}
 .season-card.wide .icon{width:240px;height:auto;flex:0 0 auto;border-bottom:0;border-right:1px solid var(--line)}
 /* specimen patterns keyed by destination */
@@ -450,7 +450,8 @@ footer.site .wrap{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px}
   .card.large{grid-column:span 2}
   #gridWrite .card:last-child{grid-column:span 2;flex-direction:column}
   #gridWrite .card:last-child .icon{width:auto;height:118px;border-right:0;border-bottom:1px solid var(--line)}
-  #gridLife .card:last-child{grid-column:span 2}
+  #gridLife .card:last-child{grid-column:span 1;flex-direction:column}
+  #gridLife .card:last-child .icon{width:auto;height:118px;border-right:0;border-bottom:1px solid var(--line)}
   #gridPacks .card:last-child{grid-column:span 2;flex-direction:row}
   #gridPacks .card:last-child .icon{width:200px;height:auto;flex:0 0 auto;border-bottom:0;border-right:1px solid var(--line)}
 }
@@ -914,6 +915,8 @@ html.pt-ink .sheet{filter:grayscale(1);
   linear-gradient(90deg,#E3EEFC 0 25%,#F0EAFD 25% 50%,#FFF3D6 50% 75%,#E6F5EC 75% 100%) 0 34px/100% 12px no-repeat,#fff}
 .gt-tags{background:
   url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 48'><rect x='5' y='5' width='41' height='17' rx='2' fill='%23FDE8E4' stroke='%239AA3B2' stroke-dasharray='2.5 1.5' stroke-width='1'/><rect x='11' y='10' width='24' height='3.4' rx='1.7' fill='%231C2430' fill-opacity='.5'/><rect x='11' y='16' width='15' height='2.6' rx='1.3' fill='%231C2430' fill-opacity='.3'/><rect x='50' y='5' width='41' height='17' rx='2' fill='%23E3EEFC' stroke='%239AA3B2' stroke-dasharray='2.5 1.5' stroke-width='1'/><rect x='56' y='10' width='24' height='3.4' rx='1.7' fill='%231C2430' fill-opacity='.5'/><rect x='56' y='16' width='15' height='2.6' rx='1.3' fill='%231C2430' fill-opacity='.3'/><rect x='5' y='26' width='41' height='17' rx='2' fill='%23E6F5EC' stroke='%239AA3B2' stroke-dasharray='2.5 1.5' stroke-width='1'/><rect x='11' y='31' width='24' height='3.4' rx='1.7' fill='%231C2430' fill-opacity='.5'/><rect x='11' y='37' width='15' height='2.6' rx='1.3' fill='%231C2430' fill-opacity='.3'/><rect x='50' y='26' width='41' height='17' rx='2' fill='%23FFF3D6' stroke='%239AA3B2' stroke-dasharray='2.5 1.5' stroke-width='1'/><rect x='56' y='31' width='24' height='3.4' rx='1.7' fill='%231C2430' fill-opacity='.5'/><rect x='56' y='37' width='15' height='2.6' rx='1.3' fill='%231C2430' fill-opacity='.3'/></svg>") center/contain no-repeat,#FFFDF8}
+.gt-check{background:
+  url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 48'><rect x='8' y='7' width='9' height='9' rx='2' fill='none' stroke='%2312805C' stroke-width='1.6'/><path d='M10 11.5l2 2 3.5-4' fill='none' stroke='%2312805C' stroke-width='1.8' stroke-linecap='round'/><rect x='22' y='9.5' width='30' height='4' rx='2' fill='%231C2430' fill-opacity='.5'/><rect x='8' y='21' width='9' height='9' rx='2' fill='none' stroke='%23C8402A' stroke-width='1.6'/><path d='M10 25.5l2 2 3.5-4' fill='none' stroke='%23C8402A' stroke-width='1.8' stroke-linecap='round'/><rect x='22' y='23.5' width='24' height='4' rx='2' fill='%231C2430' fill-opacity='.5'/><rect x='8' y='35' width='9' height='9' rx='2' fill='none' stroke='%232F5FB3' stroke-width='1.6'/><rect x='22' y='37.5' width='34' height='4' rx='2' fill='%231C2430' fill-opacity='.35'/><rect x='62' y='7' width='26' height='4' rx='2' fill='%23FDE8E4'/><rect x='62' y='21' width='26' height='4' rx='2' fill='%23E3EEFC'/><rect x='62' y='35' width='26' height='4' rx='2' fill='%23E6F5EC'/></svg>") center/contain no-repeat,#FFFDF8}
 .preset-name{font-weight:700;font-size:14.5px;color:var(--ink);line-height:1.4}
 .preset-desc{font-size:12.5px;color:var(--muted);line-height:1.5}
 .preset-apply{font-size:12.5px;font-weight:700;color:var(--accent);margin-top:2px}
@@ -1095,3 +1098,6 @@ html.pt-ink .sheet{filter:grayscale(1);
   main.tool.cal-layout .controls .field,main.tool.tool-split .controls .field{
     scroll-margin-top:16px;scroll-margin-bottom:36px}
 }
+
+.card[href="checklist.html"] .icon{font-size:0;color:transparent;background:
+  url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 112'><rect x='34' y='16' width='16' height='16' rx='3' fill='none' stroke='%2312805C' stroke-width='2.4'/><path d='M37.5 24l3.5 3.5 6-7' fill='none' stroke='%2312805C' stroke-width='3' stroke-linecap='round'/><rect x='60' y='21' width='72' height='6' rx='3' fill='%231C2430' fill-opacity='.5'/><rect x='34' y='48' width='16' height='16' rx='3' fill='none' stroke='%23C8402A' stroke-width='2.4'/><path d='M37.5 56l3.5 3.5 6-7' fill='none' stroke='%23C8402A' stroke-width='3' stroke-linecap='round'/><rect x='60' y='53' width='54' height='6' rx='3' fill='%231C2430' fill-opacity='.5'/><rect x='34' y='80' width='16' height='16' rx='3' fill='none' stroke='%232F5FB3' stroke-width='2.4'/><rect x='60' y='85' width='84' height='6' rx='3' fill='%231C2430' fill-opacity='.32'/></svg>") center/176px 110px no-repeat,var(--paper)}
