@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://littlepaperprint.com/checklist.html">
 <meta name="theme-color" content="#FAF7F0">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="assets/style.css?v=20261226b">
+<link rel="stylesheet" href="assets/style.css?v=20261226c">
 <style>
   .ck-head{display:flex;align-items:flex-end;justify-content:space-between;gap:8mm;
     border-bottom:.7mm solid #1c2430;padding-bottom:2.6mm;margin-bottom:4mm}
@@ -33,6 +33,13 @@
   .ck-text{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .ck-note{flex:0 0 auto;color:#666;white-space:nowrap}
   .ck-blank-line{flex:1 1 auto;border-bottom:.3mm solid #d5d9e0;height:1em}
+  /* Panel first screen must show the editor: this page has 9 controls,
+     so tighten the notice and put print/reset side by side. */
+  .notice{padding:8px 12px;font-size:13px}
+  @media screen and (min-width:1024px){
+    main.tool.tool-split>.panel>.panel-cta{flex-direction:row}
+    main.tool.tool-split>.panel>.panel-cta .btn{flex:1 1 0}
+  }
   @media print{.ck-item,.ck-group{break-inside:avoid;page-break-inside:avoid}}
 </style>
 <script type="application/ld+json">
@@ -108,7 +115,7 @@
         <option value="daily">每日携带物品清单</option>
       </select></label>
       <label class="field">清单标题（留空用预设标题）<input id="listTitle" type="text" maxlength="30" placeholder="例：周末采购"></label>
-      <label class="field wide">清单内容（一行一项，最多200项；# 开头是分组，| 后面是备注）<textarea id="itemList" rows="6" maxlength="12000" placeholder="例：# 蔬菜水果（换行）苹果|6个"></textarea></label>
+      <label class="field wide">清单内容（一行一项，最多200项；# 开头是分组，| 后面是备注）<textarea id="itemList" rows="4" maxlength="12000" placeholder="例：# 蔬菜水果（换行）苹果|6个"></textarea></label>
       <label class="field">排版列数<select id="columns">
         <option value="1">单列（一页约26行）</option>
         <option value="2" selected>双列（项目多时一页看完）</option>
@@ -140,7 +147,6 @@
     </div>
     <div class="notice" id="infoNotice" role="status"></div>
     <div class="notice" id="truncNotice" role="status"></div>
-    <p class="privacy">改动会自动记在这台设备的浏览器里；清空内容可打印空白清单手写。</p>
     <div class="panel-cta">
       <button class="btn" id="printBtn" data-i18n="print">打印 / 保存 PDF</button>
       <button class="btn secondary" id="resetBtn" type="button">恢复场景预设</button>
@@ -199,7 +205,7 @@
   </span>
 </div></footer>
 
-<script src="assets/app.js?v=20261226b"></script>
+<script src="assets/app.js?v=20261226c"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };

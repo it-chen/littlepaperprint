@@ -16,7 +16,7 @@
 <meta property="og:url" content="https://littlepaperprint.com/ja/checklist.html">
 <meta name="theme-color" content="#FAF7F0">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="stylesheet" href="../assets/style.css?v=20261226b">
+<link rel="stylesheet" href="../assets/style.css?v=20261226c">
 <style>
   .ck-head{display:flex;align-items:flex-end;justify-content:space-between;gap:8mm;
     border-bottom:.7mm solid #1c2430;padding-bottom:2.6mm;margin-bottom:4mm}
@@ -37,6 +37,13 @@
   .ck-text{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .ck-note{flex:0 0 auto;color:#666;white-space:nowrap}
   .ck-blank-line{flex:1 1 auto;border-bottom:.3mm solid #d5d9e0;height:1em}
+  /* Panel first screen must show the editor: this page has 9 controls,
+     so tighten the notice and put print/reset side by side. */
+  .notice{padding:8px 12px;font-size:13px}
+  @media screen and (min-width:1024px){
+    main.tool.tool-split>.panel>.panel-cta{flex-direction:row}
+    main.tool.tool-split>.panel>.panel-cta .btn{flex:1 1 0}
+  }
   @media print{.ck-item,.ck-group{break-inside:avoid;page-break-inside:avoid}}
 </style>
 <script type="application/ld+json">
@@ -112,7 +119,7 @@
         <option value="daily">毎日の持ち物チェック</option>
       </select></label>
       <label class="field">タイトル（空欄でプリセット名）<input id="listTitle" type="text" maxlength="30" placeholder="例：週末の買い物"></label>
-      <label class="field wide">項目（1行1項目・最大200、# がグループ、| のあとが備考）<textarea id="itemList" rows="6" maxlength="12000" placeholder="例：# 野菜・果物（改行）りんご|6個"></textarea></label>
+      <label class="field wide">項目（1行1項目・最大200、# がグループ、| のあとが備考）<textarea id="itemList" rows="4" maxlength="12000" placeholder="例：# 野菜・果物（改行）りんご|6個"></textarea></label>
       <label class="field">列数<select id="columns">
         <option value="1">1列（1ページ約26行）</option>
         <option value="2" selected>2列（項目が多いとき1ページに）</option>
@@ -144,7 +151,6 @@
     </div>
     <div class="notice" id="infoNotice" role="status"></div>
     <div class="notice" id="truncNotice" role="status"></div>
-    <p class="privacy">変更はこの端末のブラウザに保存されます。空にすると空白リストを印刷して手書きできます。</p>
     <div class="panel-cta">
       <button class="btn" id="printBtn" data-i18n="print">印刷 / PDF保存</button>
       <button class="btn secondary" id="resetBtn" type="button">プリセットに戻す</button>
@@ -193,7 +199,7 @@
   </span>
 </div></footer>
 
-<script src="../assets/app.js?v=20261226b"></script>
+<script src="../assets/app.js?v=20261226c"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
