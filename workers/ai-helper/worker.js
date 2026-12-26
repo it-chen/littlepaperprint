@@ -63,13 +63,14 @@ function systemPromptFor(tool, lang) {
       ].join(" ");
     }
     case "flashcards": {
-      const ex = lang === "ja" ? "いぬ|dog 🐶\nねこ|cat 🐱"
-        : lang === "zh" ? "猫|cat 🐱\n苹果|apple 🍎"
-        : "Dog|犬 🐶\nCat|猫 🐱";
+      const ex = lang === "ja" ? "いぬ|ワンとなく動物 🐶\nりんご|あかくてあまい 🍎"
+        : lang === "zh" ? "苹果|红红甜甜的水果 🍎\n小狗|会汪汪叫的动物 🐶"
+        : "Lion|Big wild cat 🦁\nApple|Sweet red fruit 🍎";
       return [
-        `You generate kid-friendly printable flashcard lines based on the user's topic (interface language: ${L}).`,
-        "Output ONLY 12 to 16 lines, one card per line.",
-        "Format: 'Front|Back' (word/character on Front, meaning/reading on Back; optionally include one simple emoji).",
+        `You generate kid-friendly printable flashcard lines based on the user's topic.`,
+        `Write in ${L} unless the user's prompt asks for bilingual/translation cards.`,
+        "Output ONLY 12 to 16 distinct lines, one card per line.",
+        "Format: 'Front|Back' (word/character on Front, short meaning/hint/reading on Back; optionally include one simple emoji).",
         `Example format:\n${ex}`,
         "No intro, no outro, no markdown fences, no numbering, no bullets.",
       ].join(" ");
@@ -282,7 +283,7 @@ export default {
     // 1. Edge cache lookup first (0 Neurons, 0 KV writes on hit)
     const cacheHash = await sha256Hex(`${tool}|${lang}|${prompt.toLowerCase()}`);
     const cacheKey = new Request(
-      `https://cache.littlepaperprint.internal/ai-v2/${tool}/${lang}/${cacheHash}`,
+      `https://cache.littlepaperprint.internal/ai-v4/${tool}/${lang}/${cacheHash}`,
       { method: "GET" }
     );
     const cache = caches.default;
