@@ -405,9 +405,10 @@ const PAGE_META = {
 function loadAppI18n() {
   const src = fs.readFileSync(path.join(ROOT, "assets/app.js"), "utf8");
   const dictMatch = src.match(/var DICT = (\{[\s\S]*?\n  \});/);
-  const textMatch = src.match(/var TEXT_I18N = (\{[\s\S]*?\});/);
+  const dictSrc = fs.readFileSync(path.join(ROOT, "assets/i18n-dict.js"), "utf8");
+  const textMatch = dictSrc.match(/window\.PT_TEXT_I18N = (\{[\s\S]*?\});/);
   if (!dictMatch || !textMatch) {
-    throw new Error("Could not extract DICT or TEXT_I18N from assets/app.js");
+    throw new Error("Could not extract DICT from assets/app.js or PT_TEXT_I18N from assets/i18n-dict.js");
   }
   const DICT = vm.runInNewContext("(" + dictMatch[1] + ")");
   const TEXT_I18N = vm.runInNewContext("(" + textMatch[1] + ")");
@@ -430,7 +431,57 @@ function decodeEntities(s) {
 }
 
 function pageUrl(lang, file) {
-  return file === "index.html" ? `${BASE_URL}/${lang}/` : `${BASE_URL}/${lang}/${file}`;
+  if (file === "index.html") return `${BASE_URL}/${lang}/`;
+  return `${BASE_URL}/${lang}/${file.replace(/\.html$/, "")}`;
+}
+
+function stripTagsToText(html) {
+  return decodeEntities(html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim());
+}
+
+function buildJsonLd(file, lang, meta, bodyHtml, canon) {
+  const blocks = [];
+  if (file === "index.html") {
+    blocks.push({
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Little Paper Print",
+      "url": canon,
+      "inLanguage": HTML_LANG[lang],
+      "description": meta.desc
+    });
+  } else {
+    blocks.push({
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Little Paper Print", "item": `${BASE_URL}/${lang}/` },
+        { "@type": "ListItem", "position": 2, "name": meta.title.split(/[｜|]/)[0].trim(), "item": canon }
+      ]
+    });
+  }
+  const faqs = [];
+  const detRe = /<details[^>]*>\s*<summary[^>]*>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/gi;
+  let dm;
+  while ((dm = detRe.exec(bodyHtml)) !== null) {
+    const q = stripTagsToText(dm[1]);
+    const a = stripTagsToText(dm[2]);
+    if (q && a) {
+      faqs.push({
+        "@type": "Question",
+        "name": q,
+        "acceptedAnswer": { "@type": "Answer", "text": a }
+      });
+    }
+  }
+  if (faqs.length > 0) {
+    blocks.push({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": faqs
+    });
+  }
+  return blocks.map((b) => `<script type="application/ld+json">${JSON.stringify(b).replace(/</g, "\\u003c")}</script>`).join("\n");
 }
 
 const VOID_TAGS = new Set([
@@ -601,8 +652,23 @@ function buildLangPage(srcHtml, file, lang, DICT, TEXT_I18N) {
   head = head.replace(/<link\s+rel="canonical"\s+href="[^"]*">/, `<link rel="canonical" href="${canon}">\n${hreflangs}`);
   head = head.replace(/<meta\s+property="og:url"\s+content="[^"]*">/, `<meta property="og:url" content="${canon}">`);
 
+  // Strip any existing hardcoded JSON-LD (we generate localized JSON-LD below)
+  head = head.replace(/\s*<script\s+type="application\/ld\+json">[\s\S]*?<\/script>/gi, "");
+
   // Rewrite relative asset links in <head>
   head = head.replace(/\bhref="((?!https?:|\/\/|#|mailto:|data:|\.\.\/)(assets\/[^"]+|favicon\.svg))"/g, 'href="../$1"');
+
+  // Inject manifest, CSS preload (for Cloudflare 103 Early Hints), og:image & twitter:card
+  const cssMatch = head.match(/<link\s+rel="stylesheet"\s+href="(\.\.\/assets\/style\.css[^"]*)"/);
+  const preloadTag = cssMatch ? `<link rel="preload" as="style" href="${cssMatch[1]}">\n` : "";
+  const extraHead = [
+    `<link rel="manifest" href="../manifest.webmanifest">`,
+    `<meta property="og:image" content="${BASE_URL}/assets/og-card.png">`,
+    `<meta property="og:image:width" content="1200">`,
+    `<meta property="og:image:height" content="630">`,
+    `<meta name="twitter:card" content="summary_large_image">`
+  ].join("\n");
+  head = head + "\n" + preloadTag + extraHead + "\n";
 
   // Replace .lang-toggle buttons with real cross-directory <a> links
   const toggleHtml = `<div class="lang-toggle">\n    ` + LANGS.map((l) => {
@@ -611,8 +677,15 @@ function buildLangPage(srcHtml, file, lang, DICT, TEXT_I18N) {
   }).join("") + `\n  </div>`;
   body = body.replace(/<div class="lang-toggle">[\s\S]*?<\/div>/, toggleHtml);
 
+  // Strip runtime dictionary script on pre-baked /zh/, /ja/, /en/ pages (-288 KB JS!)
+  body = body.replace(/\s*<script\s+src="(?:\.\.\/)?assets\/i18n-dict\.js[^"]*"><\/script>/gi, "");
+  // Also strip any stray JSON-LD inside body
+  body = body.replace(/\s*<script\s+type="application\/ld\+json">[\s\S]*?<\/script>/gi, "");
+
   const { html: newBody, replacedCount } = transformBody(body, lang, DICT, TEXT_I18N);
-  return { html: head + newBody, replacedCount };
+  const jsonLd = buildJsonLd(file, lang, meta, newBody, canon);
+  const finalHead = head.replace(/\n$/, "\n" + jsonLd + "\n");
+  return { html: finalHead + newBody, replacedCount };
 }
 
 function buildSitemap(files) {
@@ -641,7 +714,7 @@ function buildSitemap(files) {
 
 function main() {
   const { DICT, TEXT_I18N } = loadAppI18n();
-  const files = fs.readdirSync(ROOT).filter((f) => f.endsWith(".html")).sort();
+  const files = fs.readdirSync(ROOT).filter((f) => f.endsWith(".html") && f !== "404.html").sort();
   let totalPages = 0;
   const stats = { zh: 0, ja: 0, en: 0 };
 

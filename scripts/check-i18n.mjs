@@ -21,7 +21,7 @@ const EN_CEILING = {
   "index.html": 40, "japanese.html": 20, "tianzige.html": 60,
   "pinyin-tianzige.html": 60, "calendar.html": 40,
   "calendar-china-2027.html": 60, "calendar-japan-2027.html": 40,
-  "calendar-taiwan-2027.html": 40, "calendar-us-2027.html": 190,
+  "calendar-taiwan-2027.html": 40, "calendar-us-2027.html": 15,
   "passport.html": 60, "weekly.html": 60, "coloring.html": 40,
   "flashcards.html": 40,
 };

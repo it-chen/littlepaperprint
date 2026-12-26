@@ -1,0 +1,16 @@
+{
+  "name": "Little Paper Print",
+  "short_name": "PaperPrint",
+  "description": "Free customizable printable worksheets, name tracing, 2027 holiday calendars, labels, and checklists generated right in your browser.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF7F0",
+  "theme_color": "#FAF7F0",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

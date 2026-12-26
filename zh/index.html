@@ -16,9 +16,17 @@
 <meta property="og:url" content="https://littlepaperprint.com/zh/">
 <meta name="theme-color" content="#FAF7F0">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="stylesheet" href="../assets/style.css?v=20261226d">
+<link rel="stylesheet" href="../assets/style.css?v=20261226e">
 <style>.footer-brand{font-weight:600}</style>
-<!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-3VCE1RDM45"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-3VCE1RDM45');</script></head>
+<!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-3VCE1RDM45"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-3VCE1RDM45');</script>
+<link rel="preload" as="style" href="../assets/style.css?v=20261226e">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta property="og:image" content="https://littlepaperprint.com/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Little Paper Print","url":"https://littlepaperprint.com/zh/","inLanguage":"zh-CN","description":"Little Paper Print — 小小纸张，大大探索。免费打印孩子真正要用的练习纸：田字格练字纸、姓名描红、英文四线三格、日语假名练习、2027年带节假日日历、幼儿涂色画、闪卡。免注册无水印，浏览器本地生成。"}</script>
+</head>
 <body>
 <a class="skip-link" href="#main">跳到主要内容</a>
 <header class="site no-print"><div class="wrap">
@@ -90,6 +98,16 @@
     </div>
   </section>
 
+  <section class="home-search no-print" aria-label="Search tools">
+    <div class="home-search-box">
+      <svg class="home-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="search" id="toolSearch" autocomplete="off" placeholder="搜索工具（如：日历、田字格、标签、清单、timetable）">
+      <button type="button" class="home-search-clear" id="toolSearchClear">清除</button>
+    </div>
+    <span class="home-search-count" id="toolSearchCount" aria-live="polite"></span>
+  </section>
+  <section class="home-search-results" id="searchResults" hidden></section>
+
   <section class="season">
     <div class="season-head">
       <p class="kicker" data-i18n="seasonKicker">季节主推 · 2027</p>
@@ -135,8 +153,7 @@
     <a href="https://testnihongo.com/" data-i18n="sisterSite">姊妹站 TestNihongo</a>
   </span>
 </div></footer>
-
-<script src="../assets/app.js?v=20261226d"></script>
+<script src="../assets/app.js?v=20261226e"></script>
 <script>
 (function () {
   var TOOLS = [
@@ -289,9 +306,73 @@
         .map(function (t, i) { return card(t, lang, i === 0 && id !== "gridMore" && id !== "gridPacks" ? "large" : ""); })
         .join("");
     });
+    updateSearchUI(lang);
+  }
+  var SEARCH_COPY = {
+    zh: { ph: "搜索工具（如：日历、田字格、姓名贴、清单、timetable）", clear: "清除", all: function (n) { return "共 " + n + " 个工具（按 / 搜索）"; }, found: function (n) { return "找到 " + n + " 个结果"; }, empty: "没有找到匹配的工具，试试「日历」「标签」「田字格」或英文关键词。" },
+    ja: { ph: "ツールを検索（例：カレンダー・田字格・お名前シール・リスト）", clear: "クリア", all: function (n) { return "全 " + n + " ツール（/ で検索）"; }, found: function (n) { return n + " 件見つかりました"; }, empty: "一致するツールが見つかりません。「カレンダー」「ラベル」「ひらがな」などで試してください。" },
+    en: { ph: "Search tools (e.g. calendar, tracing, labels, checklist, kana)", clear: "Clear", all: function (n) { return n + " tools (press / to search)"; }, found: function (n) { return n + " match" + (n === 1 ? "" : "es"); }, empty: "No matching tools. Try “calendar”, “labels”, “tracing”, or “checklist”." }
+  };
+  var curLang = "en";
+  function updateSearchUI(lang) {
+    curLang = lang || curLang || "en";
+    var sc = SEARCH_COPY[curLang] || SEARCH_COPY.en;
+    var input = document.getElementById("toolSearch");
+    var clearBtn = document.getElementById("toolSearchClear");
+    var countEl = document.getElementById("toolSearchCount");
+    var resEl = document.getElementById("searchResults");
+    if (!input || !resEl) return;
+    input.placeholder = sc.ph;
+    if (clearBtn) clearBtn.textContent = sc.clear;
+    var q = input.value.trim().toLowerCase();
+    var curated = document.querySelectorAll("main .season, main .home-sec");
+    if (!q) {
+      resEl.hidden = true;
+      resEl.innerHTML = "";
+      for (var i = 0; i < curated.length; i++) curated[i].hidden = false;
+      if (clearBtn) clearBtn.classList.remove("show");
+      if (countEl) countEl.textContent = sc.all(TOOLS.length);
+      return;
+    }
+    var terms = q.split(/\s+/).filter(Boolean);
+    var hits = TOOLS.filter(function (t) {
+      var hay = [t.href].concat(t.zh, t.ja, t.en).join(" ").toLowerCase();
+      return terms.every(function (term) { return hay.indexOf(term) !== -1; });
+    });
+    for (var j = 0; j < curated.length; j++) curated[j].hidden = true;
+    resEl.hidden = false;
+    if (clearBtn) clearBtn.classList.add("show");
+    if (countEl) countEl.textContent = sc.found(hits.length);
+    if (!hits.length) {
+      resEl.innerHTML = '<p class="home-search-empty">' + PT.esc(sc.empty) + "</p>";
+    } else {
+      resEl.innerHTML = '<div class="grid">' + hits.map(function (t) { return card(t, curLang, ""); }).join("") + "</div>";
+    }
   }
   document.addEventListener("pt-lang-change", function (e) { render(e.detail.lang); });
-  PT.onReady(function () { render(PT.lang()); });
+  PT.onReady(function () {
+    render(PT.lang());
+    var input = document.getElementById("toolSearch");
+    var clearBtn = document.getElementById("toolSearchClear");
+    if (input) {
+      input.addEventListener("input", function () { updateSearchUI(PT.lang()); });
+      input.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") { input.value = ""; updateSearchUI(PT.lang()); input.blur(); }
+      });
+    }
+    if (clearBtn && input) {
+      clearBtn.addEventListener("click", function () { input.value = ""; updateSearchUI(PT.lang()); input.focus(); });
+    }
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        var tag = (document.activeElement && document.activeElement.tagName) || "";
+        if (tag !== "INPUT" && tag !== "TEXTAREA" && tag !== "SELECT" && input) {
+          e.preventDefault();
+          input.focus();
+        }
+      }
+    });
+  });
 })();
 </script>
 </body>
