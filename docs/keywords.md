@@ -212,3 +212,10 @@
 | zh-CN | 购物清单打印 / 旅行打包清单 / 开学物品清单 / 入园物品清单打印 | 常青+开学季/假期出行；四预设（购物/旅行/开学/每日携带）、# 分组、\| 备注、按人打多份 |
 | ja | 買い物リスト 印刷 / 旅行 持ち物 チェックリスト / 入学準備 チェックリスト / 持ち物チェック表 | 入学・入園季（1–4月）+旅行季；持ち物チェックは timetable 持ち物欄・oshitaku と互链 |
 | en | printable checklist / packing list printable / school supplies checklist / grocery list printable | 英文成熟类目；one copy per person 差异化，Letter 已标注 |
+
+## 紧急联络卡 emergency-card.html（v1.9，2026-12-27，入园入学季）
+| 语言 | 词 | 备注 |
+|---|---|---|
+| zh-CN | 紧急联络卡打印 / 儿童紧急联系卡 / 幼儿园紧急联系卡 | 1–4月入园入学季；在日华人差异化：中文界面填、日文卡面给幼儿园（卡片语言独立于界面） |
+| ja | 緊急連絡カード 無料 テンプレート / 緊急連絡先カード 子ども / 入園 緊急連絡カード | 入園・入学準備クラスタ（name-labels/oshitaku/checklist/kindergarten と互链）；冷蔵庫用+バッグ用85×55mm |
+| en | emergency contact card printable for kids / emergency contact card template school / babysitter emergency card printable | 英文成熟类目；Letter 8枚/页已标注，privacy（no save/upload）差异化 |

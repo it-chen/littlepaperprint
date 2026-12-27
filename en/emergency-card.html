@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en" data-baked-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Printable Emergency Contact Card for Kids | Fridge &amp; Backpack Cards</title>
+<meta name="description" content="Make a printable emergency contact card for your child: one big-print fridge card, or eight 85×55mm backpack cards with dashed cut lines. Allergies, guardian phones, school and doctor numbers; card language can differ from the interface. Nothing is saved or uploaded; blank fields become handwriting lines.">
+<link rel="canonical" href="https://littlepaperprint.com/en/emergency-card">
+<link rel="alternate" hreflang="zh" href="https://littlepaperprint.com/zh/emergency-card">
+<link rel="alternate" hreflang="ja" href="https://littlepaperprint.com/ja/emergency-card">
+<link rel="alternate" hreflang="en" href="https://littlepaperprint.com/en/emergency-card">
+<link rel="alternate" hreflang="x-default" href="https://littlepaperprint.com/en/emergency-card">
+<meta property="og:title" content="Free Printable Emergency Contact Card for Kids | Fridge &amp; Backpack Cards">
+<meta property="og:description" content="Make a printable emergency contact card for your child: one big-print fridge card, or eight 85×55mm backpack cards with dashed cut lines. Allergies, guardian phones, school and doctor numbers; card language can differ from the interface. Nothing is saved or uploaded; blank fields become handwriting lines.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://littlepaperprint.com/en/emergency-card">
+<meta name="theme-color" content="#FAF7F0">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="stylesheet" href="../assets/style.css?v=20261227a">
+<style>
+  /* ---- panel: many fields, so two compact columns (checklist tightening) ---- */
+  .notice{padding:8px 12px;font-size:13px}
+  .ec-privacy{margin:0 0 10px;padding:8px 12px;font-size:12.5px;line-height:1.55;
+    color:var(--ink-2);background:#FBF3DF;border:1px solid #E4CF9A;border-radius:3px}
+  main.tool.tool-split>.panel>.controls.ec-controls{display:grid;
+    grid-template-columns:1fr 1fr;gap:10px 12px;align-items:end}
+  .ec-controls .field{gap:4px;font-size:11px;letter-spacing:.04em;min-width:0}
+  .ec-controls .field.wide{grid-column:1/-1}
+  .ec-controls .field input[type=text],.ec-controls .field input[type=tel],
+  .ec-controls .field input[type=date],.ec-controls .field select{
+    width:100%;min-width:0;padding:0 10px;font-size:14px}
+  .ec-controls .field textarea{height:56px;min-height:48px;padding:6px 10px;
+    font-size:14px;line-height:1.45}
+  .ec-group-title{grid-column:1/-1;margin:6px 0 0;padding-top:8px;
+    border-top:1px solid var(--line);font-size:12px;font-weight:700;
+    letter-spacing:.14em;color:var(--accent)}
+  .ec-group-title:first-child{margin-top:0;padding-top:0;border-top:0}
+  @media screen and (min-width:1024px){
+    main.tool.tool-split>.panel>.panel-cta{flex-direction:row;flex-wrap:wrap}
+    main.tool.tool-split>.panel>.panel-cta>.btn{flex:1 1 42%;width:auto;
+      white-space:nowrap;padding:8px 6px}
+    main.tool.tool-split>.panel>.panel-cta>.pt-defaults{flex:1 1 100%}
+  }
+  @media screen and (max-width:640px){
+    main.tool.tool-split>.panel>.controls.ec-controls{grid-template-columns:1fr 1fr}
+    .ec-controls .field input[type=text],.ec-controls .field input[type=tel],
+    .ec-controls .field input[type=date],.ec-controls .field select,
+    .ec-controls .field textarea{font-size:16px}
+  }
+
+  /* ---- card (fridge + backpack share pieces) ---- */
+  .ec-card{box-sizing:border-box;background:#fff;color:#111;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;
+    overflow-wrap:break-word}
+  .ec-head{background:#B3261E;color:#fff;display:flex;align-items:center;
+    justify-content:space-between;gap:4mm}
+  .ec-mono .ec-head{background:#222}
+  .ec-head-title{font-weight:800;letter-spacing:.06em;line-height:1.15}
+  .ec-head-updated{white-space:nowrap;opacity:.92}
+  .ec-label{font-weight:700;color:#8A1F1A;letter-spacing:.05em}
+  .ec-mono .ec-label{color:#333}
+  .ec-val{color:#111;line-height:1.4}
+  .ec-line{display:block;border-bottom:.35mm solid #B9BEC9;min-height:1.25em}
+  .ec-phone{font-weight:800;letter-spacing:.02em;overflow-wrap:anywhere;line-height:1.25}
+
+  /* fridge: one big card per page, height set inline per paper */
+  .ec-fridge{border:.7mm solid #B3261E;border-radius:4mm;overflow:hidden;
+    display:flex;flex-direction:column}
+  .ec-mono .ec-fridge{border-color:#222}
+  .ec-fridge .ec-head{padding:3.4mm 6mm}
+  .ec-fridge .ec-head-title{font-size:8.5mm}
+  .ec-fridge .ec-head-updated{font-size:3.6mm}
+  .ec-fridge-body{flex:1 1 auto;display:flex;flex-direction:column;
+    gap:3.2mm;padding:4.5mm 6mm 4mm;min-height:0}
+  .ec-name-row{display:flex;align-items:flex-end;gap:6mm;flex-wrap:wrap}
+  .ec-child-name{font-size:10mm;font-weight:800;line-height:1.15;min-width:55mm;flex:1 1 auto}
+  .ec-child-name .ec-line{min-width:55mm}
+  .ec-chip{font-size:4.4mm;white-space:nowrap;padding-bottom:1mm}
+  .ec-chip .ec-label{font-size:3.8mm;margin-right:2mm}
+  .ec-allergy{border:.55mm solid #B3261E;background:#FDECEA;border-radius:2.5mm;
+    padding:2.8mm 4mm}
+  .ec-mono .ec-allergy{border-color:#222;background:#fff}
+  .ec-allergy .ec-label{font-size:4.2mm}
+  .ec-allergy .ec-val{font-size:5.4mm;font-weight:700}
+  .ec-box{border:.4mm solid #C9CED8;border-radius:2.5mm;padding:2.6mm 4mm}
+  .ec-box .ec-label{font-size:3.9mm}
+  .ec-box .ec-val{font-size:4.6mm}
+  .ec-two{display:grid;grid-template-columns:1fr 1fr;gap:3.2mm}
+  .ec-person .ec-who{font-size:5.2mm;font-weight:700;line-height:1.3}
+  .ec-person .ec-rel{font-size:4mm;font-weight:400;color:#444}
+  .ec-person .ec-phone{font-size:7.2mm}
+  .ec-place .ec-who{font-size:4.8mm;font-weight:700;line-height:1.3}
+  .ec-place .ec-phone{font-size:6mm}
+  .ec-grow{flex:1 1 auto;min-height:0}
+  .ec-foot{font-size:3.4mm;color:#555;border-top:.3mm solid #D5D9E0;
+    padding-top:2mm;display:flex;justify-content:space-between;gap:6mm}
+  /* long input: shrink a step so the card stays on one page */
+  .ec-dense .ec-fridge-body{gap:2.4mm;padding-top:3.6mm}
+  .ec-dense .ec-child-name{font-size:8.4mm}
+  .ec-dense .ec-allergy .ec-val{font-size:4.7mm}
+  .ec-dense .ec-box .ec-val{font-size:4.1mm}
+  .ec-dense .ec-person .ec-phone{font-size:6.2mm}
+  .ec-dense .ec-place .ec-phone{font-size:5.2mm}
+  .ec-denser .ec-fridge-body{gap:1.9mm;padding-top:3mm}
+  .ec-denser .ec-child-name{font-size:7.4mm}
+  .ec-denser .ec-allergy .ec-val{font-size:4.2mm}
+  .ec-denser .ec-box .ec-val{font-size:3.7mm}
+  .ec-denser .ec-person .ec-who{font-size:4.6mm}
+  .ec-denser .ec-person .ec-phone{font-size:5.4mm}
+  .ec-denser .ec-place .ec-who{font-size:4.2mm}
+  .ec-denser .ec-place .ec-phone{font-size:4.7mm}
+
+  /* backpack: 85x55mm dashed cards, 2x4 = 8 per page.
+     2*85+4=174mm wide, 4*55+3*4=232mm tall: fits A4 (190x277)
+     and Letter (195.9x259.4) printable areas at 10mm margins. */
+  .ec-bag-wrap{padding-top:6mm}
+  .ec-bag-grid{display:grid;grid-template-columns:repeat(2,85mm);
+    gap:4mm;width:174mm;margin:0 auto}
+  .ec-bag{width:85mm;height:55mm;border:.4mm dashed #8A919E;border-radius:2mm;
+    overflow:hidden;display:flex;flex-direction:column}
+  .ec-bag .ec-head{padding:1.6mm 3mm}
+  .ec-bag .ec-head-title{font-size:4mm}
+  .ec-bag .ec-head-updated{font-size:2.5mm}
+  .ec-bag-body{flex:1 1 auto;padding:2mm 3mm 2.2mm;display:flex;
+    flex-direction:column;gap:1.1mm;min-height:0}
+  .ec-bag-name{font-size:5.4mm;font-weight:800;line-height:1.15;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ec-bag-meta{font-size:2.9mm;color:#333;white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis}
+  .ec-bag-allergy{font-size:3.2mm;font-weight:700;line-height:1.3;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+    overflow:hidden}
+  .ec-bag-allergy .ec-label{font-size:2.9mm}
+  .ec-bag-row{display:flex;align-items:baseline;gap:2mm;font-size:3.1mm;
+    white-space:nowrap;overflow:hidden}
+  .ec-bag-row .ec-label{font-size:2.8mm;flex:0 0 auto}
+  .ec-bag-row .ec-phone{font-size:4.4mm;flex:1 1 auto;min-width:0;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ec-bag-row .ec-phone-long{font-size:3.7mm}
+  .ec-bag-row .ec-phone-xlong{font-size:3.1mm}
+  .ec-bag-row .ec-line{flex:1 1 auto}
+  @media print{.ec-card,.ec-bag{break-inside:avoid;page-break-inside:avoid}}
+</style>
+<!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-3VCE1RDM45"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-3VCE1RDM45');</script>
+<link rel="preload" as="style" href="../assets/style.css?v=20261227a">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta property="og:image" content="https://littlepaperprint.com/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Little Paper Print","item":"https://littlepaperprint.com/en/"},{"@type":"ListItem","position":2,"name":"Free Printable Emergency Contact Card for Kids","item":"https://littlepaperprint.com/en/emergency-card"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the difference between the fridge card and backpack cards?","acceptedAnswer":{"@type":"Answer","text":"The fridge card is one big-print card per page with every field: allergies and medicine, health notes, two guardian phones, kindergarten and doctor numbers, address and notes — for the fridge door or hallway. Backpack cards are 85×55mm, 8 per page with dashed cut lines, showing only the essentials: name, birth month and blood type, allergies, guardian phones and the school phone — for the school bag, your wallet, or handing to a teacher. If the allergy text is long, use the fridge card; backpack cards show only the first two lines."}},{"@type":"Question","name":"Can the card language differ from the interface language?","acceptedAnswer":{"@type":"Answer","text":"Yes. Card language can be Chinese, Japanese or English, or match the interface. Fill the form in English and print a Japanese card for a Japanese kindergarten, or a Chinese card for grandparents. The card title and field labels print in the chosen language; what you typed stays exactly as typed."}},{"@type":"Question","name":"Are the personal details I type saved or uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. Names, phone numbers and allergy details become a card only inside your browser — never saved on this device, never uploaded, gone when you refresh. Share links contain only layout, paper and card-language settings, no personal details. This page has no AI helper either. Fill in only what is needed, keep the printed card safe, and reprint — destroying the old one — when numbers or allergies change."}},{"@type":"Question","name":"What happens if I leave fields blank? What print size?","acceptedAnswer":{"@type":"Answer","text":"Every field can stay blank; blanks print as handwriting lines, so an all-blank page is a handwrite-it-yourself emergency card. Print at “Actual size / 100%”, not “Fit to page”, so backpack cards are exactly 85×55mm (business-card size), 8 per page on both A4 and Letter; the fridge card is one per page. The updated date defaults to today and can be changed, so you can tell whether a card is current."}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site no-print"><div class="wrap">
+  <a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true">印</span><span data-i18n="siteName">Little Paper Print</span></a>
+  <nav class="main">
+    <div class="nav-group">
+      <button type="button" class="nav-group-label" aria-haspopup="true"><span data-i18n="grpWrite">Writing</span><i aria-hidden="true"></i></button>
+      <div class="nav-panel">
+        <a href="tianzige.html" data-i18n="navTianzige">Hanzi Grid</a>
+        <a href="pinyin-tianzige.html" data-i18n="navPinyin">Pinyin Grid</a>
+        <a href="english-lines.html" data-i18n="navEnglish">English Lines</a>
+        <a href="japanese.html" data-i18n="navJapanese">Japanese Kana</a>
+        <a href="name-tracing.html" data-i18n="navNameTracing">Name Tracing</a>
+        <a href="genkouyoushi.html" data-i18n="navGenkouyoushi">Manuscript Paper</a>
+      </div></div>
+    <div class="nav-group">
+      <button type="button" class="nav-group-label" aria-haspopup="true"><span data-i18n="grpCalendar">Calendars</span><i aria-hidden="true"></i></button>
+      <div class="nav-panel">
+        <a href="calendar.html" data-i18n="navCalendar">Calendar</a>
+        <a href="calendar-china-2027.html" data-i18n="navCalChina">China Holidays 2027</a>
+        <a href="calendar-japan-2027.html" data-i18n="navCalJapan">Japan Holidays 2027</a>
+        <a href="calendar-taiwan-2027.html" data-i18n="navCalTaiwan">Taiwan Holidays 2027</a>
+        <a href="calendar-us-2027.html" data-i18n="navCalUS">US Holidays 2027</a>
+      </div></div>
+    <div class="nav-group has-current">
+      <button type="button" class="nav-group-label" aria-haspopup="true"><span data-i18n="grpLife">Daily Life</span><i aria-hidden="true"></i></button>
+      <div class="nav-panel">
+        <a href="math.html" data-i18n="navMath">Math Worksheets</a>
+        <a href="habit-chart.html" data-i18n="navHabit">Habit Chart</a>
+        <a href="oshitaku.html" data-i18n="navOshitaku">Routine Board</a>
+        <a href="name-labels.html" data-i18n="navNameLabels">Name Labels</a>
+        <a href="timetable.html" data-i18n="navTimetable">Timetable</a>
+        <a href="labels.html" data-i18n="navLabels">Labels</a>
+        <a href="checklist.html" data-i18n="navChecklist">Checklists</a>
+        <a href="emergency-card.html" class="current" data-i18n="navEmergency">Emergency Card</a>
+      </div></div>
+    <div class="nav-group">
+      <button type="button" class="nav-group-label" aria-haspopup="true"><span data-i18n="grpPacks">Print Packs</span><i aria-hidden="true"></i></button>
+      <div class="nav-panel">
+        <a href="kindergarten.html" data-i18n="navKindergarten">Kindergarten Pack</a>
+        <a href="weekly.html" data-i18n="navWeekly">Weekly Print Club</a>
+        <a href="passport.html" data-i18n="navPassport">Language Passport</a>
+        <a href="coloring.html" data-i18n="navColoring">Coloring</a>
+        <a href="flashcards.html" data-i18n="navFlashcards">Flashcards</a>
+      </div></div>
+  </nav>
+  <div class="lang-toggle">
+    <a href="../zh/emergency-card.html">中文</a><a href="../ja/emergency-card.html">日本語</a><a href="../en/emergency-card.html" class="active" aria-current="page">English</a>
+  </div>
+</div></header>
+
+<div class="wrap"><main id="main" class="tool tool-split">
+  <p class="crumb no-print"><a href="index.html">Little Paper Print</a><span aria-hidden="true">／</span><span data-i18n="grpLife">Daily Life</span></p>
+  <h1 class="no-print">Emergency Contact Card (Fridge &amp; Backpack)</h1>
+  <p class="lede no-print">The phone numbers and allergy details a teacher needs first — fever, allergic reaction, a lost child — on one card: a big one for the fridge, a small one for the school bag. The card language can differ from the interface. Every field can stay blank for handwriting; nothing personal is saved or uploaded.</p>
+
+  <section class="panel no-print">
+    <p class="ec-privacy">Personal details are never saved: generated only on this device, never uploaded, gone on refresh. Share links carry layout settings only. Fill in only what is needed and keep the printed card safe.</p>
+    <div class="controls ec-controls">
+      <div class="ec-group-title">Layout &amp; language</div>
+      <label class="field">Layout<select id="layout">
+        <option value="fridge" selected>Fridge card (1 per page)</option>
+        <option value="bag">Backpack cards (85×55mm, 8 per page)</option>
+      </select></label>
+      <label class="field">Card language<select id="cardLang">
+        <option value="auto" selected>Match interface</option>
+        <option value="zh">Chinese card</option>
+        <option value="ja">Japanese card</option>
+        <option value="en">English card</option>
+      </select></label>
+      <label class="field">Paper<select id="paper">
+        <option value="A4">A4</option>
+        <option value="Letter">Letter</option>
+      </select></label>
+      <label class="field">Colour<select id="colorMode">
+        <option value="color" selected>Colour (red header)</option>
+        <option value="mono">Ink-saver (B&amp;W)</option>
+      </select></label>
+
+      <div class="ec-group-title">Child</div>
+      <label class="field">Child's name<input id="childName" type="text" maxlength="40" data-no-state autocomplete="off"></label>
+      <label class="field">Birth month (optional)<input id="birth" type="text" maxlength="24" placeholder="e.g. 2023-07" data-no-state autocomplete="off"></label>
+      <label class="field">Blood type (optional)<select id="bloodType" data-no-state>
+        <option value="" selected>Leave blank (handwrite)</option>
+        <option value="A+">A+</option><option value="A-">A-</option>
+        <option value="B+">B+</option><option value="B-">B-</option>
+        <option value="O+">O+</option><option value="O-">O-</option>
+        <option value="AB+">AB+</option><option value="AB-">AB-</option>
+      </select></label>
+      <label class="field">Updated<input id="updated" type="date" data-no-state></label>
+      <label class="field wide">Allergies / medicine<textarea id="allergy" rows="2" maxlength="120" placeholder="e.g. Egg allergy; asthma inhaler in bag side pocket" data-no-state></textarea></label>
+      <label class="field wide">Health notes<textarea id="health" rows="2" maxlength="120" data-no-state></textarea></label>
+
+      <div class="ec-group-title">Guardians</div>
+      <label class="field">Guardian 1 name<input id="guardian1Name" type="text" maxlength="40" data-no-state autocomplete="off"></label>
+      <label class="field">Relationship<input id="guardian1Relation" type="text" maxlength="20" placeholder="e.g. Mother" data-no-state autocomplete="off"></label>
+      <label class="field wide">Guardian 1 phone<input id="guardian1Phone" type="tel" maxlength="30" placeholder="090-0000-0000" data-no-state autocomplete="off"></label>
+      <label class="field">Guardian 2 name<input id="guardian2Name" type="text" maxlength="40" data-no-state autocomplete="off"></label>
+      <label class="field">Relationship<input id="guardian2Relation" type="text" maxlength="20" placeholder="e.g. Father" data-no-state autocomplete="off"></label>
+      <label class="field wide">Guardian 2 phone<input id="guardian2Phone" type="tel" maxlength="30" placeholder="090-0000-0000" data-no-state autocomplete="off"></label>
+
+      <div class="ec-group-title">School &amp; doctor</div>
+      <label class="field">Kindergarten / school<input id="schoolName" type="text" maxlength="50" data-no-state autocomplete="off"></label>
+      <label class="field">School phone<input id="schoolPhone" type="tel" maxlength="30" placeholder="03-0000-0000" data-no-state autocomplete="off"></label>
+      <label class="field">Paediatrician / doctor<input id="doctorName" type="text" maxlength="50" data-no-state autocomplete="off"></label>
+      <label class="field">Doctor phone<input id="doctorPhone" type="tel" maxlength="30" placeholder="03-0000-0000" data-no-state autocomplete="off"></label>
+
+      <div class="ec-group-title">More (fridge card)</div>
+      <label class="field wide">Home address (optional)<input id="address" type="text" maxlength="80" data-no-state autocomplete="off"></label>
+      <label class="field wide">Notes<textarea id="notes" rows="2" maxlength="120" data-no-state></textarea></label>
+    </div>
+    <div class="notice" id="infoNotice" role="status"></div>
+    <div class="panel-cta">
+      <button class="btn" id="printBtn" data-i18n="print">Print / Save PDF</button>
+      <button class="btn secondary" id="clearBtn" type="button">Clear entries</button>
+    </div>
+    <p class="privacy" data-i18n="privacy">Everything is generated in your browser and never uploaded. Print at “Actual size / 100%”, not “Fit to page”, so grid sizes stay exact.</p>
+  </section>
+
+  <div class="tool-preview"><div class="sheet-wrap"><div class="sheet" id="sheet"></div></div></div>
+
+  <section class="doc no-print">
+    
+    
+    <div data-lang-block="en">
+      <h2>English: an emergency contact card for the fridge and the backpack</h2>
+      <p>Every kindergarten and school asks for emergency contacts at the start of the year — and a copy at home and in your child's bag helps just as much. When a child has a fever, an allergic reaction, or nobody shows up at pickup, a teacher should not have to hunt through a phone book. Two layouts (print both if you like): the Fridge card is one big-print card per page with every field — allergies and regular medicine in a red box, two guardians' phone numbers in large type, kindergarten and paediatrician numbers, address and notes — for the fridge door or hallway, where family and babysitters can see it. Backpack cards are 85×55mm (business-card size), 8 per page with dashed cut lines, showing only the essentials: name, birth month and blood type, allergies, guardian phones and the school phone. Slip one into the school bag or your wallet, or hand one to the teacher.</p>
+      <h2>Card language and privacy</h2>
+      <p>The card language is independent of the interface language: fill the form in English and print a Japanese card （緊急連絡カード） for a Japanese kindergarten, or a Chinese card for grandparents. What you type stays exactly as typed; only the card title and field labels change language. On privacy: names, phone numbers and allergy details are turned into a card only inside your browser — never saved, never uploaded, gone when you refresh, and share links carry layout settings only. Because nothing is saved, double-check the numbers before printing. Fill in only what is needed (address and blood type are marked optional), keep the printed card somewhere sensible, and reprint — destroying the old one — when a number changes. Pair it with <a href="name-labels.html">name labels</a>, a <a href="oshitaku.html">morning routine board</a>, a <a href="checklist.html">school supplies checklist</a> and our <a href="kindergarten.html">kindergarten readiness pack</a>.</p>
+    </div>
+    <h2>Frequently asked questions (FAQ)</h2>
+    <details><summary>What is the difference between the fridge card and backpack cards?</summary><p>The fridge card is one big-print card per page with every field: allergies and medicine, health notes, two guardian phones, kindergarten and doctor numbers, address and notes — for the fridge door or hallway. Backpack cards are 85×55mm, 8 per page with dashed cut lines, showing only the essentials: name, birth month and blood type, allergies, guardian phones and the school phone — for the school bag, your wallet, or handing to a teacher. If the allergy text is long, use the fridge card; backpack cards show only the first two lines.</p></details>
+    <details><summary>Can the card language differ from the interface language?</summary><p>Yes. Card language can be Chinese, Japanese or English, or match the interface. Fill the form in English and print a Japanese card for a Japanese kindergarten, or a Chinese card for grandparents. The card title and field labels print in the chosen language; what you typed stays exactly as typed.</p></details>
+    <details><summary>Are the personal details I type saved or uploaded?</summary><p>No. Names, phone numbers and allergy details become a card only inside your browser — never saved on this device, never uploaded, gone when you refresh. Share links contain only layout, paper and card-language settings, no personal details. This page has no AI helper either. Fill in only what is needed, keep the printed card safe, and reprint — destroying the old one — when numbers or allergies change.</p></details>
+    <details><summary>What happens if I leave fields blank? What print size?</summary><p>Every field can stay blank; blanks print as handwriting lines, so an all-blank page is a handwrite-it-yourself emergency card. Print at “Actual size / 100%”, not “Fit to page”, so backpack cards are exactly 85×55mm (business-card size), 8 per page on both A4 and Letter; the fridge card is one per page. The updated date defaults to today and can be changed, so you can tell whether a card is current.</p></details>
+  </section>
+
+  <section class="related no-print">
+    <h2 data-i18n="relatedTitle">Related tools</h2>
+    <div class="related-links">
+      <a href="name-labels.html" data-i18n="navNameLabels">Name Labels</a>
+      <a href="oshitaku.html" data-i18n="navOshitaku">Routine Board</a>
+      <a href="checklist.html" data-i18n="navChecklist">Checklists</a>
+      <a href="kindergarten.html" data-i18n="navKindergarten">Kindergarten Pack</a>
+    </div>
+  </section>
+</main></div>
+
+<footer class="site no-print"><div class="wrap">
+  <span class="footer-brand">Little Paper Print — Small Pages. Big Discoveries.</span>
+  <span data-i18n="footerNote">Free · No sign-up · No watermark. Always confirm holidays against official announcements.</span>
+  <span class="footer-links">
+    <a href="about.html" data-i18n="navAbout">About</a>
+    <a href="contact.html" data-i18n="navContact">Contact</a>
+    <a href="privacy.html" data-i18n="navPrivacy">Privacy</a>
+    <a href="https://testnihongo.com/" data-i18n="sisterSite">Sister site: TestNihongo</a>
+  </span>
+</div></footer>
+<script src="../assets/app.js?v=20261227a"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* Card-face labels per card language. The card language is chosen
+     independently of the interface language (fill in Chinese, print a
+     Japanese card for kindergarten); typed values stay verbatim.
+     Personal fields all carry data-no-state, so the generic pt-state
+     mechanism never persists or shares them; only layout / cardLang /
+     paper / colorMode are remembered. No AI helper on this page. */
+  var CARD = {
+    zh: { title: "紧急联络卡", birth: "出生年月", blood: "血型",
+      allergy: "过敏 / 常用药", health: "健康备注", guardian: "监护人",
+      school: "幼儿园 / 学校", doctor: "儿科 / 常去医院",
+      address: "家庭住址", notes: "其他备注", updated: "更新",
+      foot: "电话或过敏情况变化时请重新打印，旧卡销毁。",
+      brand: "Little Paper Print" },
+    ja: { title: "緊急連絡カード", birth: "生年月", blood: "血液型",
+      allergy: "アレルギー・常備薬", health: "健康メモ", guardian: "保護者",
+      school: "園・学校", doctor: "かかりつけ医",
+      address: "住所", notes: "備考", updated: "更新",
+      foot: "電話番号やアレルギーが変わったら再印刷し、古いカードは破棄してください。",
+      brand: "Little Paper Print" },
+    en: { title: "Emergency Contact Card", birth: "Born", blood: "Blood type",
+      allergy: "Allergies / Medicine", health: "Health notes", guardian: "Guardian",
+      school: "Kindergarten / School", doctor: "Paediatrician / Doctor",
+      address: "Home address", notes: "Notes", updated: "Updated",
+      foot: "Reprint when numbers or allergies change; destroy the old card.",
+      brand: "Little Paper Print" }
+  };
+  var INFO = {
+    zh: function (o) { return o.layout === "bag"
+      ? "书包卡 85×55mm・一页8张（" + o.paper + "），沿虚线剪下。只印关键项，过敏只显示前两行。" + (o.longAllergy ? "过敏内容较长，完整版请打冰箱大卡。" : "")
+      : "冰箱大卡一页1张（" + o.paper + "），全部字段都印。留空处是手写线。"; },
+    ja: function (o) { return o.layout === "bag"
+      ? "バッグ用カード 85×55mm・1ページ8枚（" + o.paper + "）、点線で切ってください。要点のみ、アレルギーは最初の2行まで表示します。" + (o.longAllergy ? "アレルギーの内容が長いため、全文は冷蔵庫用カードで印刷してください。" : "")
+      : "冷蔵庫用カード 1ページ1枚（" + o.paper + "）、全項目を印刷します。空欄は手書き用の線になります。"; },
+    en: function (o) { return o.layout === "bag"
+      ? "Backpack cards 85×55mm, 8 per page (" + o.paper + ") — cut along the dashed lines. Essentials only; allergies show the first two lines." + (o.longAllergy ? " Allergy text is long; print the fridge card for the full version." : "")
+      : "Fridge card, 1 per page (" + o.paper + "), every field printed. Blank fields become handwriting lines."; }
+  };
+  var CONFIRM_CLEAR = {
+    zh: "清空已填写的全部个人信息吗？（版式设置保留）",
+    ja: "入力した個人情報をすべて消去しますか？（レイアウト設定は残ります）",
+    en: "Clear all personal details you typed? (Layout settings stay.)"
+  };
+  var PERSONAL = ["childName", "birth", "bloodType", "updated", "allergy",
+    "health", "guardian1Name", "guardian1Relation", "guardian1Phone",
+    "guardian2Name", "guardian2Relation", "guardian2Phone", "schoolName",
+    "schoolPhone", "doctorName", "doctorPhone", "address", "notes"];
+  var MAXLEN = { childName: 40, birth: 24, allergy: 120, health: 120,
+    guardian1Name: 40, guardian1Relation: 20, guardian1Phone: 30,
+    guardian2Name: 40, guardian2Relation: 20, guardian2Phone: 30,
+    schoolName: 50, schoolPhone: 30, doctorName: 50, doctorPhone: 30,
+    address: 80, notes: 120 };
+
+  function val(id) {
+    var el = $(id);
+    var v = el ? String(el.value || "").trim() : "";
+    var cap = MAXLEN[id];
+    return cap ? v.slice(0, cap) : v;
+  }
+  function cardLang() {
+    var v = $("cardLang").value;
+    return CARD[v] ? v : PT.lang();
+  }
+  function todayStr() {
+    var d = new Date();
+    var m = String(d.getMonth() + 1), day = String(d.getDate());
+    if (m.length < 2) m = "0" + m;
+    if (day.length < 2) day = "0" + day;
+    return d.getFullYear() + "-" + m + "-" + day;
+  }
+  /* value, or a handwriting line when blank */
+  function fill(v) {
+    return v ? PT.esc(v) : '<span class="ec-line"></span>';
+  }
+  function box(label, v, extra) {
+    return '<div class="ec-box' + (extra ? " " + extra : "") +
+      '"><div class="ec-label">' + PT.esc(label) +
+      '</div><div class="ec-val">' + fill(v) + "</div></div>";
+  }
+  function person(c, n, name, relation, phone) {
+    var who = name
+      ? PT.esc(name) + (relation
+          ? ' <span class="ec-rel">(' + PT.esc(relation) + ")</span>" : "")
+      : '<span class="ec-line"></span>';
+    return '<div class="ec-box ec-person"><div class="ec-label">' +
+      PT.esc(c.guardian + " " + n) + '</div><div class="ec-who">' + who +
+      '</div><div class="ec-phone">' + fill(phone) + "</div></div>";
+  }
+  function place(label, name, phone) {
+    return '<div class="ec-box ec-place"><div class="ec-label">' +
+      PT.esc(label) + '</div><div class="ec-who">' + fill(name) +
+      '</div><div class="ec-phone">' + fill(phone) + "</div></div>";
+  }
+
+  function fridgeHTML(c, d, paperKey) {
+    /* Letter printable height 259.4mm, A4 277mm at 10mm margins;
+       keep slack so the card never spills to a second page. */
+    var h = paperKey === "Letter" ? 254 : 270;
+    var total = d.allergy.length + d.health.length + d.notes.length +
+      d.address.length + d.childName.length + d.schoolName.length +
+      d.doctorName.length;
+    var dense = total > 300 ? " ec-denser" : total > 170 ? " ec-dense" : "";
+    var name = d.childName ? PT.esc(d.childName) : '<span class="ec-line"></span>';
+    return '<div class="sheet-page' + dense + '"><div class="ec-card ec-fridge" style="height:' + h + 'mm">' +
+      '<div class="ec-head"><span class="ec-head-title">' + PT.esc(c.title) +
+      '</span><span class="ec-head-updated">' + PT.esc(c.updated) + " " +
+      PT.esc(d.updated) + "</span></div>" +
+      '<div class="ec-fridge-body">' +
+      '<div class="ec-name-row"><div class="ec-child-name">' + name + "</div>" +
+      '<div class="ec-chip"><span class="ec-label">' + PT.esc(c.birth) +
+      "</span>" + (d.birth ? PT.esc(d.birth) : "______") + "</div>" +
+      '<div class="ec-chip"><span class="ec-label">' + PT.esc(c.blood) +
+      "</span>" + (d.blood ? PT.esc(d.blood) : "______") + "</div></div>" +
+      '<div class="ec-allergy"><div class="ec-label">' + PT.esc(c.allergy) +
+      '</div><div class="ec-val">' + fill(d.allergy) + "</div></div>" +
+      box(c.health, d.health) +
+      '<div class="ec-two">' +
+      person(c, 1, d.g1Name, d.g1Relation, d.g1Phone) +
+      person(c, 2, d.g2Name, d.g2Relation, d.g2Phone) + "</div>" +
+      '<div class="ec-two">' +
+      place(c.school, d.schoolName, d.schoolPhone) +
+      place(c.doctor, d.doctorName, d.doctorPhone) + "</div>" +
+      box(c.address, d.address) +
+      box(c.notes, d.notes, "ec-grow") +
+      '<div class="ec-foot"><span>' + PT.esc(c.foot) + "</span><span>" +
+      PT.esc(c.brand) + "</span></div>" +
+      "</div></div></div>";
+  }
+
+  function bagCardHTML(c, d) {
+    var meta = [];
+    if (d.birth) meta.push(c.birth + " " + d.birth);
+    if (d.blood) meta.push(c.blood + " " + d.blood);
+    var name = d.childName ? PT.esc(d.childName) : '<span class="ec-line"></span>';
+    function row(label, phone) {
+      return '<div class="ec-bag-row"><span class="ec-label">' +
+        PT.esc(label) + '</span>' +
+        (phone ? '<span class="ec-phone' +
+          (phone.length > 22 ? " ec-phone-xlong" : phone.length > 16 ? " ec-phone-long" : "") +
+          '">' + PT.esc(phone) + "</span>"
+               : '<span class="ec-line"></span>') + "</div>";
+    }
+    return '<div class="ec-card ec-bag">' +
+      '<div class="ec-head"><span class="ec-head-title">' + PT.esc(c.title) +
+      '</span><span class="ec-head-updated">' + PT.esc(d.updated) + "</span></div>" +
+      '<div class="ec-bag-body">' +
+      '<div class="ec-bag-name">' + name + "</div>" +
+      (meta.length
+        ? '<div class="ec-bag-meta">' + PT.esc(meta.join("　")) + "</div>" : "") +
+      '<div class="ec-bag-allergy"><span class="ec-label">' +
+      PT.esc(c.allergy) + "：</span>" + fill(d.allergy) + "</div>" +
+      row(c.guardian + " 1", d.g1Phone) +
+      row(c.guardian + " 2", d.g2Phone) +
+      row(c.school, d.schoolPhone) +
+      "</div></div>";
+  }
+
+  function render() {
+    var lang = PT.lang();
+    var c = CARD[cardLang()] || CARD.en;
+    var paperKey = $("paper").value === "Letter" ? "Letter" : "A4";
+    var layout = $("layout").value === "bag" ? "bag" : "fridge";
+    var mono = $("colorMode").value === "mono";
+    var d = {
+      childName: val("childName"), birth: val("birth"),
+      blood: $("bloodType").value || "",
+      updated: val("updated") || todayStr(),
+      allergy: val("allergy"), health: val("health"),
+      g1Name: val("guardian1Name"), g1Relation: val("guardian1Relation"),
+      g1Phone: val("guardian1Phone"),
+      g2Name: val("guardian2Name"), g2Relation: val("guardian2Relation"),
+      g2Phone: val("guardian2Phone"),
+      schoolName: val("schoolName"), schoolPhone: val("schoolPhone"),
+      doctorName: val("doctorName"), doctorPhone: val("doctorPhone"),
+      address: val("address"), notes: val("notes")
+    };
+    var html;
+    if (layout === "bag") {
+      var cards = "";
+      for (var i = 0; i < 8; i++) cards += bagCardHTML(c, d);
+      html = '<div class="sheet-page"><div class="ec-bag-wrap">' +
+        '<div class="ec-bag-grid">' + cards + "</div></div></div>";
+    } else {
+      html = fridgeHTML(c, d, paperKey);
+    }
+    var sheet = $("sheet");
+    sheet.className = "sheet" + (paperKey === "Letter" ? " letter" : "") +
+      (mono ? " ec-mono" : "");
+    sheet.innerHTML = html;
+    PT.setPage(paperKey, "portrait");
+
+    var info = $("infoNotice");
+    info.style.display = "block";
+    info.textContent = (INFO[lang] || INFO.en)({
+      layout: layout, paper: paperKey, longAllergy: d.allergy.length > 60
+    });
+  }
+  var renderDb = PT.debounce(render, 150);
+
+  PERSONAL.forEach(function (id) {
+    $(id).addEventListener("input", renderDb);
+    $(id).addEventListener("change", render);
+  });
+  ["layout", "cardLang", "paper", "colorMode"].forEach(function (id) {
+    $(id).addEventListener("input", render);
+    $(id).addEventListener("change", render);
+  });
+  document.addEventListener("pt-lang-change", render);
+  $("clearBtn").addEventListener("click", function () {
+    if (!window.confirm(CONFIRM_CLEAR[PT.lang()] || CONFIRM_CLEAR.en)) return;
+    PERSONAL.forEach(function (id) { $(id).value = ""; });
+    $("updated").value = todayStr();
+    render();
+  });
+  $("printBtn").addEventListener("click", function () {
+    render();
+    PT.printSheet($("paper").value === "Letter" ? "Letter" : "A4", "portrait");
+  });
+
+  PT.onReady(function () {
+    if (!$("updated").value) $("updated").value = todayStr();
+    render();
+  });
+})();
+</script>
+</body>
+</html>

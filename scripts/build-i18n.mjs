@@ -287,6 +287,20 @@ const PAGE_META = {
       desc: "Make printable tick-box checklists with shopping, travel packing, school supplies and daily carry presets. One item per line, # groups, | notes, one copy per person, automatic paging, A4 & Letter."
     }
   },
+  "emergency-card.html": {
+    zh: {
+      title: "紧急联络卡打印免费｜儿童紧急联系卡（冰箱大卡・书包卡85×55mm）",
+      desc: "免费打印孩子紧急联络卡：冰箱大卡一页一张大字、书包卡85×55mm一页8张虚线裁切。过敏与常用药、监护人电话、幼儿园与儿科电话一卡写清，卡片语言可与界面不同（中文界面填、日文卡给幼儿园）。个人信息不保存、不上传，留空可手写。"
+    },
+    ja: {
+      title: "緊急連絡カード無料テンプレート｜入園・入学準備（冷蔵庫用・バッグ用85×55mm）",
+      desc: "子どもの緊急連絡カードを無料作成・印刷：冷蔵庫用の大きなカード1枚と、85×55mm・1ページ8枚のバッグ用カード。アレルギー・常備薬、保護者の電話、園・かかりつけ医の電話を1枚に。カードの言語は画面と別に選べ、個人情報は保存・送信されません。空欄は手書きできます。"
+    },
+    en: {
+      title: "Free Printable Emergency Contact Card for Kids | Fridge & Backpack Cards",
+      desc: "Make a printable emergency contact card for your child: one big-print fridge card, or eight 85×55mm backpack cards with dashed cut lines. Allergies, guardian phones, school and doctor numbers; card language can differ from the interface. Nothing is saved or uploaded; blank fields become handwriting lines."
+    }
+  },
   "kindergarten.html": {
     zh: {
       title: "入园入学准备包免费打印｜清单・自我介绍・姓名描红・情绪卡（6页组合）",

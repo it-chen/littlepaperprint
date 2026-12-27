@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="ja" data-baked-lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>緊急連絡カード無料テンプレート｜入園・入学準備（冷蔵庫用・バッグ用85×55mm）</title>
+<meta name="description" content="子どもの緊急連絡カードを無料作成・印刷：冷蔵庫用の大きなカード1枚と、85×55mm・1ページ8枚のバッグ用カード。アレルギー・常備薬、保護者の電話、園・かかりつけ医の電話を1枚に。カードの言語は画面と別に選べ、個人情報は保存・送信されません。空欄は手書きできます。">
+<link rel="canonical" href="https://littlepaperprint.com/ja/emergency-card">
+<link rel="alternate" hreflang="zh" href="https://littlepaperprint.com/zh/emergency-card">
+<link rel="alternate" hreflang="ja" href="https://littlepaperprint.com/ja/emergency-card">
+<link rel="alternate" hreflang="en" href="https://littlepaperprint.com/en/emergency-card">
+<link rel="alternate" hreflang="x-default" href="https://littlepaperprint.com/en/emergency-card">
+<meta property="og:title" content="緊急連絡カード無料テンプレート｜入園・入学準備（冷蔵庫用・バッグ用85×55mm）">
+<meta property="og:description" content="子どもの緊急連絡カードを無料作成・印刷：冷蔵庫用の大きなカード1枚と、85×55mm・1ページ8枚のバッグ用カード。アレルギー・常備薬、保護者の電話、園・かかりつけ医の電話を1枚に。カードの言語は画面と別に選べ、個人情報は保存・送信されません。空欄は手書きできます。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://littlepaperprint.com/ja/emergency-card">
+<meta name="theme-color" content="#FAF7F0">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="stylesheet" href="../assets/style.css?v=20261227a">
+<style>
+  /* ---- panel: many fields, so two compact columns (checklist tightening) ---- */
+  .notice{padding:8px 12px;font-size:13px}
+  .ec-privacy{margin:0 0 10px;padding:8px 12px;font-size:12.5px;line-height:1.55;
+    color:var(--ink-2);background:#FBF3DF;border:1px solid #E4CF9A;border-radius:3px}
+  main.tool.tool-split>.panel>.controls.ec-controls{display:grid;
+    grid-template-columns:1fr 1fr;gap:10px 12px;align-items:end}
+  .ec-controls .field{gap:4px;font-size:11px;letter-spacing:.04em;min-width:0}
+  .ec-controls .field.wide{grid-column:1/-1}
+  .ec-controls .field input[type=text],.ec-controls .field input[type=tel],
+  .ec-controls .field input[type=date],.ec-controls .field select{
+    width:100%;min-width:0;padding:0 10px;font-size:14px}
+  .ec-controls .field textarea{height:56px;min-height:48px;padding:6px 10px;
+    font-size:14px;line-height:1.45}
+  .ec-group-title{grid-column:1/-1;margin:6px 0 0;padding-top:8px;
+    border-top:1px solid var(--line);font-size:12px;font-weight:700;
+    letter-spacing:.14em;color:var(--accent)}
+  .ec-group-title:first-child{margin-top:0;padding-top:0;border-top:0}
+  @media screen and (min-width:1024px){
+    main.tool.tool-split>.panel>.panel-cta{flex-direction:row;flex-wrap:wrap}
+    main.tool.tool-split>.panel>.panel-cta>.btn{flex:1 1 42%;width:auto;
+      white-space:nowrap;padding:8px 6px}
+    main.tool.tool-split>.panel>.panel-cta>.pt-defaults{flex:1 1 100%}
+  }
+  @media screen and (max-width:640px){
+    main.tool.tool-split>.panel>.controls.ec-controls{grid-template-columns:1fr 1fr}
+    .ec-controls .field input[type=text],.ec-controls .field input[type=tel],
+    .ec-controls .field input[type=date],.ec-controls .field select,
+    .ec-controls .field textarea{font-size:16px}
+  }
+
+  /* ---- card (fridge + backpack share pieces) ---- */
+  .ec-card{box-sizing:border-box;background:#fff;color:#111;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;
+    overflow-wrap:break-word}
+  .ec-head{background:#B3261E;color:#fff;display:flex;align-items:center;
+    justify-content:space-between;gap:4mm}
+  .ec-mono .ec-head{background:#222}
+  .ec-head-title{font-weight:800;letter-spacing:.06em;line-height:1.15}
+  .ec-head-updated{white-space:nowrap;opacity:.92}
+  .ec-label{font-weight:700;color:#8A1F1A;letter-spacing:.05em}
+  .ec-mono .ec-label{color:#333}
+  .ec-val{color:#111;line-height:1.4}
+  .ec-line{display:block;border-bottom:.35mm solid #B9BEC9;min-height:1.25em}
+  .ec-phone{font-weight:800;letter-spacing:.02em;overflow-wrap:anywhere;line-height:1.25}
+
+  /* fridge: one big card per page, height set inline per paper */
+  .ec-fridge{border:.7mm solid #B3261E;border-radius:4mm;overflow:hidden;
+    display:flex;flex-direction:column}
+  .ec-mono .ec-fridge{border-color:#222}
+  .ec-fridge .ec-head{padding:3.4mm 6mm}
+  .ec-fridge .ec-head-title{font-size:8.5mm}
+  .ec-fridge .ec-head-updated{font-size:3.6mm}
+  .ec-fridge-body{flex:1 1 auto;display:flex;flex-direction:column;
+    gap:3.2mm;padding:4.5mm 6mm 4mm;min-height:0}
+  .ec-name-row{display:flex;align-items:flex-end;gap:6mm;flex-wrap:wrap}
+  .ec-child-name{font-size:10mm;font-weight:800;line-height:1.15;min-width:55mm;flex:1 1 auto}
+  .ec-child-name .ec-line{min-width:55mm}
+  .ec-chip{font-size:4.4mm;white-space:nowrap;padding-bottom:1mm}
+  .ec-chip .ec-label{font-size:3.8mm;margin-right:2mm}
+  .ec-allergy{border:.55mm solid #B3261E;background:#FDECEA;border-radius:2.5mm;
+    padding:2.8mm 4mm}
+  .ec-mono .ec-allergy{border-color:#222;background:#fff}
+  .ec-allergy .ec-label{font-size:4.2mm}
+  .ec-allergy .ec-val{font-size:5.4mm;font-weight:700}
+  .ec-box{border:.4mm solid #C9CED8;border-radius:2.5mm;padding:2.6mm 4mm}
+  .ec-box .ec-label{font-size:3.9mm}
+  .ec-box .ec-val{font-size:4.6mm}
+  .ec-two{display:grid;grid-template-columns:1fr 1fr;gap:3.2mm}
+  .ec-person .ec-who{font-size:5.2mm;font-weight:700;line-height:1.3}
+  .ec-person .ec-rel{font-size:4mm;font-weight:400;color:#444}
+  .ec-person .ec-phone{font-size:7.2mm}
+  .ec-place .ec-who{font-size:4.8mm;font-weight:700;line-height:1.3}
+  .ec-place .ec-phone{font-size:6mm}
+  .ec-grow{flex:1 1 auto;min-height:0}
+  .ec-foot{font-size:3.4mm;color:#555;border-top:.3mm solid #D5D9E0;
+    padding-top:2mm;display:flex;justify-content:space-between;gap:6mm}
+  /* long input: shrink a step so the card stays on one page */
+  .ec-dense .ec-fridge-body{gap:2.4mm;padding-top:3.6mm}
+  .ec-dense .ec-child-name{font-size:8.4mm}
+  .ec-dense .ec-allergy .ec-val{font-size:4.7mm}
+  .ec-dense .ec-box .ec-val{font-size:4.1mm}
+  .ec-dense .ec-person .ec-phone{font-size:6.2mm}
+  .ec-dense .ec-place .ec-phone{font-size:5.2mm}
+  .ec-denser .ec-fridge-body{gap:1.9mm;padding-top:3mm}
+  .ec-denser .ec-child-name{font-size:7.4mm}
+  .ec-denser .ec-allergy .ec-val{font-size:4.2mm}
+  .ec-denser .ec-box .ec-val{font-size:3.7mm}
+  .ec-denser .ec-person .ec-who{font-size:4.6mm}
+  .ec-denser .ec-person .ec-phone{font-size:5.4mm}
+  .ec-denser .ec-place .ec-who{font-size:4.2mm}
+  .ec-denser .ec-place .ec-phone{font-size:4.7mm}
+
+  /* backpack: 85x55mm dashed cards, 2x4 = 8 per page.
+     2*85+4=174mm wide, 4*55+3*4=232mm tall: fits A4 (190x277)
+     and Letter (195.9x259.4) printable areas at 10mm margins. */
+  .ec-bag-wrap{padding-top:6mm}
+  .ec-bag-grid{display:grid;grid-template-columns:repeat(2,85mm);
+    gap:4mm;width:174mm;margin:0 auto}
+  .ec-bag{width:85mm;height:55mm;border:.4mm dashed #8A919E;border-radius:2mm;
+    overflow:hidden;display:flex;flex-direction:column}
+  .ec-bag .ec-head{padding:1.6mm 3mm}
+  .ec-bag .ec-head-title{font-size:4mm}
+  .ec-bag .ec-head-updated{font-size:2.5mm}
+  .ec-bag-body{flex:1 1 auto;padding:2mm 3mm 2.2mm;display:flex;
+    flex-direction:column;gap:1.1mm;min-height:0}
+  .ec-bag-name{font-size:5.4mm;font-weight:800;line-height:1.15;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ec-bag-meta{font-size:2.9mm;color:#333;white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis}
+  .ec-bag-allergy{font-size:3.2mm;font-weight:700;line-height:1.3;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+    overflow:hidden}
+  .ec-bag-allergy .ec-label{font-size:2.9mm}
+  .ec-bag-row{display:flex;align-items:baseline;gap:2mm;font-size:3.1mm;
+    white-space:nowrap;overflow:hidden}
+  .ec-bag-row .ec-label{font-size:2.8mm;flex:0 0 auto}
+  .ec-bag-row .ec-phone{font-size:4.4mm;flex:1 1 auto;min-width:0;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ec-bag-row .ec-phone-long{font-size:3.7mm}
+  .ec-bag-row .ec-phone-xlong{font-size:3.1mm}
+  .ec-bag-row .ec-line{flex:1 1 auto}
+  @media print{.ec-card,.ec-bag{break-inside:avoid;page-break-inside:avoid}}
+</style>
+<!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-3VCE1RDM45"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-3VCE1RDM45');</script>
+<link rel="preload" as="style" href="../assets/style.css?v=20261227a">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta property="og:image" content="https://littlepaperprint.com/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Little Paper Print","item":"https://littlepaperprint.com/ja/"},{"@type":"ListItem","position":2,"name":"緊急連絡カード無料テンプレート","item":"https://littlepaperprint.com/ja/emergency-card"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"冷蔵庫用カードとバッグ用カードの違いは？","acceptedAnswer":{"@type":"Answer","text":"冷蔵庫用カードは1ページ1枚・大きな文字で全項目入りです：アレルギーと常備薬、健康メモ、保護者2名の電話、園とかかりつけ医の電話、住所、備考。冷蔵庫や玄関に貼るのに向いています。バッグ用カードは85×55mmで1ページ8枚、点線で切って使います。入るのは要点だけ（名前、生年月・血液型、アレルギー、保護者の電話、園・学校の電話）で、通園バッグや財布、先生への手渡しに便利です。アレルギーの内容が長いときは冷蔵庫用カードを使ってください。バッグ用は最初の2行までしか表示されません。"}},{"@type":"Question","name":"カードの言語と画面の言語は別にできますか？","acceptedAnswer":{"@type":"Answer","text":"できます。「カードの言語」は中国語・日本語・英語から選ぶか、画面の言語に合わせられます。日本語の画面で入力して中国語のカードを祖父母へ渡したり、英語のカードをインターナショナルスクールへ出したりできます。カードの見出しと項目名が選んだ言語になり、入力した内容はそのまま印刷されます。"}},{"@type":"Question","name":"入力した個人情報は保存・送信されますか？","acceptedAnswer":{"@type":"Answer","text":"されません。名前・電話・アレルギーなどの個人情報はブラウザ内でのみカード化され、この端末にも保存されず、サーバーにも送信されません。再読み込みすると消えます。共有リンクに含まれるのはレイアウト・用紙・カードの言語などの設定だけで、個人情報は一切含まれません。このページにはAIアシスタントも接続していません。必要な項目だけ記入し、印刷後は大切に保管してください。電話番号やアレルギーが変わったら再印刷して古いカードを破棄してください。"}},{"@type":"Question","name":"空欄にするとどうなりますか？印刷サイズは？","acceptedAnswer":{"@type":"Answer","text":"全項目を空欄にでき、空欄は手書き用の線として印刷されます。全部空欄なら手書き用の緊急連絡カードになります。印刷時は「実際のサイズ／100%」を選んでください（「用紙に合わせる」だとサイズが変わります）。バッグ用カードは正確に85×55mm（名刺サイズ）で1ページ8枚、A4・Letterどちらにも収まります。冷蔵庫用は1ページ1枚です。更新日は今日が初期値で、変更もできます。カードが最新かどうか確認する目安になります。"}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">メインコンテンツへスキップ</a>
+<header class="site no-print"><div class="wrap">
+  <a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true">印</span><span data-i18n="siteName">Little Paper Print</span></a>
+  <nav class="main">
+    <div class="nav-group">
+      <button type="button" class="nav-group-label" aria-haspopup="true"><span data-i18n="grpWrite">書く練習</span><i aria-hidden="true"></i></button>
+      <div class="nav-panel">
+        <a href="tianzige.html" data-i18n="navTianzige">田字格（漢字）</a>
+        <a href="pinyin-tianzige.html" data-i18n="navPinyin">ピンイン田字格</a>
+        <a href="english-lines.html" data-i18n="navEnglish">英語4線</a>
+        <a href="japanese.html" data-i18n="navJapanese">ひらがな練習</a>
+        <a href="name-tracing.html" data-i18n="navNameTracing">名前なぞり書き</a>
+        <a href="genkouyoushi.html" data-i18n="navGenkouyoushi">原稿用紙</a>
+      </div></div>
+    <div class="nav-group">
+      <button type="button" class="nav-group-label" aria-haspopup="true"><span data-i18n="grpCalendar">カレンダー・祝日</span><i aria-hidden="true"></i></button>
+      <div class="nav-panel">
+        <a href="calendar.html" data-i18n="navCalendar">カレンダー</a>
+        <a href="calendar-china-2027.html" data-i18n="navCalChina">2027中国祝日・調休</a>
+        <a href="calendar-japan-2027.html" data-i18n="navCalJapan">2027祝日カレンダー</a>
+        <a href="calendar-taiwan-2027.html" data-i18n="navCalTaiwan">2027台湾祝日</a>
+        <a href="calendar-us-2027.html" data-i18n="navCalUS">2027米国祝日</a>
+      </div></div>
+    <div class="nav-group has-current">
+      <button type="button" class="nav-group-label" aria-haspopup="true"><span data-i18n="grpLife">生活・習慣</span><i aria-hidden="true"></i></button>
+      <div class="nav-panel">
+        <a href="math.html" data-i18n="navMath">算数プリント</a>
+        <a href="habit-chart.html" data-i18n="navHabit">お支度チェック</a>
+        <a href="oshitaku.html" data-i18n="navOshitaku">お支度ボード</a>
+        <a href="name-labels.html" data-i18n="navNameLabels">お名前シール</a>
+        <a href="timetable.html" data-i18n="navTimetable">時間割</a>
+        <a href="labels.html" data-i18n="navLabels">収納ラベル</a>
+        <a href="checklist.html" data-i18n="navChecklist">チェックリスト</a>
+        <a href="emergency-card.html" class="current" data-i18n="navEmergency">緊急連絡カード</a>
+      </div></div>
+    <div class="nav-group">
+      <button type="button" class="nav-group-label" aria-haspopup="true"><span data-i18n="grpPacks">テーマパック</span><i aria-hidden="true"></i></button>
+      <div class="nav-panel">
+        <a href="kindergarten.html" data-i18n="navKindergarten">入園準備パック</a>
+        <a href="weekly.html" data-i18n="navWeekly">週間プリント</a>
+        <a href="passport.html" data-i18n="navPassport">ことばのパスポート</a>
+        <a href="coloring.html" data-i18n="navColoring">塗り絵</a>
+        <a href="flashcards.html" data-i18n="navFlashcards">フラッシュカード</a>
+      </div></div>
+  </nav>
+  <div class="lang-toggle">
+    <a href="../zh/emergency-card.html">中文</a><a href="../ja/emergency-card.html" class="active" aria-current="page">日本語</a><a href="../en/emergency-card.html">English</a>
+  </div>
+</div></header>
+
+<div class="wrap"><main id="main" class="tool tool-split">
+  <p class="crumb no-print"><a href="index.html">Little Paper Print</a><span aria-hidden="true">／</span><span data-i18n="grpLife">生活・習慣</span></p>
+  <h1 class="no-print">緊急連絡カード（冷蔵庫用・バッグ用）</h1>
+  <p class="lede no-print">発熱、アレルギー、迷子のとき、先生や家族がまず見る電話番号とアレルギー情報を1枚のカードに。冷蔵庫用は家に、バッグ用は通園バッグに。カードの言語は画面と別に選べます。全項目空欄で手書きもでき、個人情報は保存・送信されません。</p>
+
+  <section class="panel no-print">
+    <p class="ec-privacy">個人情報は保存されません：この端末内でのみ生成され、送信されず、再読み込みで消えます。共有リンクにはレイアウト設定だけが含まれます。必要な項目だけ記入し、印刷後は大切に保管してください。</p>
+    <div class="controls ec-controls">
+      <div class="ec-group-title">レイアウトと言語</div>
+      <label class="field">レイアウト<select id="layout">
+        <option value="fridge" selected>冷蔵庫用（1ページ1枚）</option>
+        <option value="bag">バッグ用（85×55mm・1ページ8枚）</option>
+      </select></label>
+      <label class="field">カードの言語<select id="cardLang">
+        <option value="auto" selected>画面の言語に合わせる</option>
+        <option value="zh">中国語のカード</option>
+        <option value="ja">日本語のカード</option>
+        <option value="en">英語のカード</option>
+      </select></label>
+      <label class="field">用紙<select id="paper">
+        <option value="A4">A4</option>
+        <option value="Letter">レター</option>
+      </select></label>
+      <label class="field">色<select id="colorMode">
+        <option value="color" selected>カラー（赤い見出し）</option>
+        <option value="mono">省インク（白黒）</option>
+      </select></label>
+
+      <div class="ec-group-title">子どもの情報</div>
+      <label class="field">子どもの名前<input id="childName" type="text" maxlength="40" data-no-state autocomplete="off"></label>
+      <label class="field">生年月（任意）<input id="birth" type="text" maxlength="24" placeholder="例：2023-07" data-no-state autocomplete="off"></label>
+      <label class="field">血液型（任意）<select id="bloodType" data-no-state>
+        <option value="" selected>空欄（手書き）</option>
+        <option value="A+">A+</option><option value="A-">A-</option>
+        <option value="B+">B+</option><option value="B-">B-</option>
+        <option value="O+">O+</option><option value="O-">O-</option>
+        <option value="AB+">AB+</option><option value="AB-">AB-</option>
+      </select></label>
+      <label class="field">更新日<input id="updated" type="date" data-no-state></label>
+      <label class="field wide">アレルギー・常備薬<textarea id="allergy" rows="2" maxlength="120" placeholder="例：卵アレルギー、喘息の吸入薬はバッグの横ポケット" data-no-state></textarea></label>
+      <label class="field wide">健康メモ<textarea id="health" rows="2" maxlength="120" data-no-state></textarea></label>
+
+      <div class="ec-group-title">保護者</div>
+      <label class="field">保護者1の名前<input id="guardian1Name" type="text" maxlength="40" data-no-state autocomplete="off"></label>
+      <label class="field">続柄<input id="guardian1Relation" type="text" maxlength="20" placeholder="例：母" data-no-state autocomplete="off"></label>
+      <label class="field wide">保護者1の電話<input id="guardian1Phone" type="tel" maxlength="30" placeholder="090-0000-0000" data-no-state autocomplete="off"></label>
+      <label class="field">保護者2の名前<input id="guardian2Name" type="text" maxlength="40" data-no-state autocomplete="off"></label>
+      <label class="field">続柄<input id="guardian2Relation" type="text" maxlength="20" placeholder="例：父" data-no-state autocomplete="off"></label>
+      <label class="field wide">保護者2の電話<input id="guardian2Phone" type="tel" maxlength="30" placeholder="090-0000-0000" data-no-state autocomplete="off"></label>
+
+      <div class="ec-group-title">園・学校と病院</div>
+      <label class="field">園・学校<input id="schoolName" type="text" maxlength="50" data-no-state autocomplete="off"></label>
+      <label class="field">園・学校の電話<input id="schoolPhone" type="tel" maxlength="30" placeholder="03-0000-0000" data-no-state autocomplete="off"></label>
+      <label class="field">かかりつけ医<input id="doctorName" type="text" maxlength="50" data-no-state autocomplete="off"></label>
+      <label class="field">病院の電話<input id="doctorPhone" type="tel" maxlength="30" placeholder="03-0000-0000" data-no-state autocomplete="off"></label>
+
+      <div class="ec-group-title">その他（冷蔵庫用カード）</div>
+      <label class="field wide">住所（任意）<input id="address" type="text" maxlength="80" data-no-state autocomplete="off"></label>
+      <label class="field wide">備考<textarea id="notes" rows="2" maxlength="120" data-no-state></textarea></label>
+    </div>
+    <div class="notice" id="infoNotice" role="status"></div>
+    <div class="panel-cta">
+      <button class="btn" id="printBtn" data-i18n="print">印刷 / PDF保存</button>
+      <button class="btn secondary" id="clearBtn" type="button">入力を消去</button>
+    </div>
+    <p class="privacy" data-i18n="privacy">すべてブラウザ内で生成され、サーバーに送信されません。印刷時は「実際のサイズ / 100%」を選んでください（「用紙に合わせる」だとマスの大きさが変わります）。</p>
+  </section>
+
+  <div class="tool-preview"><div class="sheet-wrap"><div class="sheet" id="sheet"></div></div></div>
+
+  <section class="doc no-print">
+    
+    <div data-lang-block="ja">
+      <h2>緊急連絡カードの作り方：冷蔵庫用と通園バッグ用</h2>
+      <p>入園・入学の時期、園や学校からは緊急連絡先の提出を求められます。家の冷蔵庫とお子さんのバッグにも1枚あると安心です：発熱、アレルギー、お迎えが遅れるとき、先生が連絡先を探さずすぐ電話できます。レイアウトは2種類（両方印刷してもOK）：冷蔵庫用の大きなカードは1ページ1枚・大きな文字で全項目入り——アレルギーと常備薬は赤枠で目立たせ、保護者2名の電話は大きな字、園・かかりつけ医の電話、住所、備考まで。玄関や冷蔵庫に貼って家族やベビーシッターと共有できます。バッグ用カードは85×55mm（名刺サイズ）で1ページ8枚、点線で切って使います。入るのは要点だけ（名前、生年月・血液型、アレルギー、保護者の電話、園・学校の電話）。通園バッグや財布に入れたり、入園時に先生へ渡したりできます。</p>
+      <h2>カードの言語とプライバシー</h2>
+      <p>「カードの言語」は画面の言語と独立しています。日本語の画面で入力して中国語のカードを実家の祖父母へ、英語のカードをインターナショナルスクールへ、という使い方ができます。入力した内容はそのままで、カードの見出しと項目名だけが選んだ言語になります。プライバシーについて：名前・電話・アレルギーなどの個人情報はブラウザ内でのみカード化され、保存も送信もされません。ページを再読み込みすると消え、共有リンクに含まれるのはレイアウト設定だけです。保存されない分、印刷前に番号の確認をお願いします。必要な項目だけ記入し（住所・血液型は任意）、カードの保管場所にもご注意ください。電話番号が変わったら再印刷して古いカードは破棄を。入園準備のセットには<a href="name-labels.html">お名前シール</a>、<a href="oshitaku.html">お支度ボード</a>、<a href="checklist.html">入学準備チェックリスト</a>、<a href="kindergarten.html">入園準備パック</a>もあわせてどうぞ。</p>
+    </div>
+    
+    <h2>よくある質問 FAQ</h2>
+    <details><summary>冷蔵庫用カードとバッグ用カードの違いは？</summary><p>冷蔵庫用カードは1ページ1枚・大きな文字で全項目入りです：アレルギーと常備薬、健康メモ、保護者2名の電話、園とかかりつけ医の電話、住所、備考。冷蔵庫や玄関に貼るのに向いています。バッグ用カードは85×55mmで1ページ8枚、点線で切って使います。入るのは要点だけ（名前、生年月・血液型、アレルギー、保護者の電話、園・学校の電話）で、通園バッグや財布、先生への手渡しに便利です。アレルギーの内容が長いときは冷蔵庫用カードを使ってください。バッグ用は最初の2行までしか表示されません。</p></details>
+    <details><summary>カードの言語と画面の言語は別にできますか？</summary><p>できます。「カードの言語」は中国語・日本語・英語から選ぶか、画面の言語に合わせられます。日本語の画面で入力して中国語のカードを祖父母へ渡したり、英語のカードをインターナショナルスクールへ出したりできます。カードの見出しと項目名が選んだ言語になり、入力した内容はそのまま印刷されます。</p></details>
+    <details><summary>入力した個人情報は保存・送信されますか？</summary><p>されません。名前・電話・アレルギーなどの個人情報はブラウザ内でのみカード化され、この端末にも保存されず、サーバーにも送信されません。再読み込みすると消えます。共有リンクに含まれるのはレイアウト・用紙・カードの言語などの設定だけで、個人情報は一切含まれません。このページにはAIアシスタントも接続していません。必要な項目だけ記入し、印刷後は大切に保管してください。電話番号やアレルギーが変わったら再印刷して古いカードを破棄してください。</p></details>
+    <details><summary>空欄にするとどうなりますか？印刷サイズは？</summary><p>全項目を空欄にでき、空欄は手書き用の線として印刷されます。全部空欄なら手書き用の緊急連絡カードになります。印刷時は「実際のサイズ／100%」を選んでください（「用紙に合わせる」だとサイズが変わります）。バッグ用カードは正確に85×55mm（名刺サイズ）で1ページ8枚、A4・Letterどちらにも収まります。冷蔵庫用は1ページ1枚です。更新日は今日が初期値で、変更もできます。カードが最新かどうか確認する目安になります。</p></details>
+  </section>
+
+  <section class="related no-print">
+    <h2 data-i18n="relatedTitle">関連ツール</h2>
+    <div class="related-links">
+      <a href="name-labels.html" data-i18n="navNameLabels">お名前シール</a>
+      <a href="oshitaku.html" data-i18n="navOshitaku">お支度ボード</a>
+      <a href="checklist.html" data-i18n="navChecklist">チェックリスト</a>
+      <a href="kindergarten.html" data-i18n="navKindergarten">入園準備パック</a>
+    </div>
+  </section>
+</main></div>
+
+<footer class="site no-print"><div class="wrap">
+  <span class="footer-brand">Little Paper Print — Small Pages. Big Discoveries.</span>
+  <span data-i18n="footerNote">無料・登録不要・透かしなし。祝日は各国の公式発表をご確認ください。</span>
+  <span class="footer-links">
+    <a href="about.html" data-i18n="navAbout">このサイトについて</a>
+    <a href="contact.html" data-i18n="navContact">お問い合わせ</a>
+    <a href="privacy.html" data-i18n="navPrivacy">プライバシー</a>
+    <a href="https://testnihongo.com/" data-i18n="sisterSite">姉妹サイト TestNihongo</a>
+  </span>
+</div></footer>
+<script src="../assets/app.js?v=20261227a"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* Card-face labels per card language. The card language is chosen
+     independently of the interface language (fill in Chinese, print a
+     Japanese card for kindergarten); typed values stay verbatim.
+     Personal fields all carry data-no-state, so the generic pt-state
+     mechanism never persists or shares them; only layout / cardLang /
+     paper / colorMode are remembered. No AI helper on this page. */
+  var CARD = {
+    zh: { title: "紧急联络卡", birth: "出生年月", blood: "血型",
+      allergy: "过敏 / 常用药", health: "健康备注", guardian: "监护人",
+      school: "幼儿园 / 学校", doctor: "儿科 / 常去医院",
+      address: "家庭住址", notes: "其他备注", updated: "更新",
+      foot: "电话或过敏情况变化时请重新打印，旧卡销毁。",
+      brand: "Little Paper Print" },
+    ja: { title: "緊急連絡カード", birth: "生年月", blood: "血液型",
+      allergy: "アレルギー・常備薬", health: "健康メモ", guardian: "保護者",
+      school: "園・学校", doctor: "かかりつけ医",
+      address: "住所", notes: "備考", updated: "更新",
+      foot: "電話番号やアレルギーが変わったら再印刷し、古いカードは破棄してください。",
+      brand: "Little Paper Print" },
+    en: { title: "Emergency Contact Card", birth: "Born", blood: "Blood type",
+      allergy: "Allergies / Medicine", health: "Health notes", guardian: "Guardian",
+      school: "Kindergarten / School", doctor: "Paediatrician / Doctor",
+      address: "Home address", notes: "Notes", updated: "Updated",
+      foot: "Reprint when numbers or allergies change; destroy the old card.",
+      brand: "Little Paper Print" }
+  };
+  var INFO = {
+    zh: function (o) { return o.layout === "bag"
+      ? "书包卡 85×55mm・一页8张（" + o.paper + "），沿虚线剪下。只印关键项，过敏只显示前两行。" + (o.longAllergy ? "过敏内容较长，完整版请打冰箱大卡。" : "")
+      : "冰箱大卡一页1张（" + o.paper + "），全部字段都印。留空处是手写线。"; },
+    ja: function (o) { return o.layout === "bag"
+      ? "バッグ用カード 85×55mm・1ページ8枚（" + o.paper + "）、点線で切ってください。要点のみ、アレルギーは最初の2行まで表示します。" + (o.longAllergy ? "アレルギーの内容が長いため、全文は冷蔵庫用カードで印刷してください。" : "")
+      : "冷蔵庫用カード 1ページ1枚（" + o.paper + "）、全項目を印刷します。空欄は手書き用の線になります。"; },
+    en: function (o) { return o.layout === "bag"
+      ? "Backpack cards 85×55mm, 8 per page (" + o.paper + ") — cut along the dashed lines. Essentials only; allergies show the first two lines." + (o.longAllergy ? " Allergy text is long; print the fridge card for the full version." : "")
+      : "Fridge card, 1 per page (" + o.paper + "), every field printed. Blank fields become handwriting lines."; }
+  };
+  var CONFIRM_CLEAR = {
+    zh: "清空已填写的全部个人信息吗？（版式设置保留）",
+    ja: "入力した個人情報をすべて消去しますか？（レイアウト設定は残ります）",
+    en: "Clear all personal details you typed? (Layout settings stay.)"
+  };
+  var PERSONAL = ["childName", "birth", "bloodType", "updated", "allergy",
+    "health", "guardian1Name", "guardian1Relation", "guardian1Phone",
+    "guardian2Name", "guardian2Relation", "guardian2Phone", "schoolName",
+    "schoolPhone", "doctorName", "doctorPhone", "address", "notes"];
+  var MAXLEN = { childName: 40, birth: 24, allergy: 120, health: 120,
+    guardian1Name: 40, guardian1Relation: 20, guardian1Phone: 30,
+    guardian2Name: 40, guardian2Relation: 20, guardian2Phone: 30,
+    schoolName: 50, schoolPhone: 30, doctorName: 50, doctorPhone: 30,
+    address: 80, notes: 120 };
+
+  function val(id) {
+    var el = $(id);
+    var v = el ? String(el.value || "").trim() : "";
+    var cap = MAXLEN[id];
+    return cap ? v.slice(0, cap) : v;
+  }
+  function cardLang() {
+    var v = $("cardLang").value;
+    return CARD[v] ? v : PT.lang();
+  }
+  function todayStr() {
+    var d = new Date();
+    var m = String(d.getMonth() + 1), day = String(d.getDate());
+    if (m.length < 2) m = "0" + m;
+    if (day.length < 2) day = "0" + day;
+    return d.getFullYear() + "-" + m + "-" + day;
+  }
+  /* value, or a handwriting line when blank */
+  function fill(v) {
+    return v ? PT.esc(v) : '<span class="ec-line"></span>';
+  }
+  function box(label, v, extra) {
+    return '<div class="ec-box' + (extra ? " " + extra : "") +
+      '"><div class="ec-label">' + PT.esc(label) +
+      '</div><div class="ec-val">' + fill(v) + "</div></div>";
+  }
+  function person(c, n, name, relation, phone) {
+    var who = name
+      ? PT.esc(name) + (relation
+          ? ' <span class="ec-rel">(' + PT.esc(relation) + ")</span>" : "")
+      : '<span class="ec-line"></span>';
+    return '<div class="ec-box ec-person"><div class="ec-label">' +
+      PT.esc(c.guardian + " " + n) + '</div><div class="ec-who">' + who +
+      '</div><div class="ec-phone">' + fill(phone) + "</div></div>";
+  }
+  function place(label, name, phone) {
+    return '<div class="ec-box ec-place"><div class="ec-label">' +
+      PT.esc(label) + '</div><div class="ec-who">' + fill(name) +
+      '</div><div class="ec-phone">' + fill(phone) + "</div></div>";
+  }
+
+  function fridgeHTML(c, d, paperKey) {
+    /* Letter printable height 259.4mm, A4 277mm at 10mm margins;
+       keep slack so the card never spills to a second page. */
+    var h = paperKey === "Letter" ? 254 : 270;
+    var total = d.allergy.length + d.health.length + d.notes.length +
+      d.address.length + d.childName.length + d.schoolName.length +
+      d.doctorName.length;
+    var dense = total > 300 ? " ec-denser" : total > 170 ? " ec-dense" : "";
+    var name = d.childName ? PT.esc(d.childName) : '<span class="ec-line"></span>';
+    return '<div class="sheet-page' + dense + '"><div class="ec-card ec-fridge" style="height:' + h + 'mm">' +
+      '<div class="ec-head"><span class="ec-head-title">' + PT.esc(c.title) +
+      '</span><span class="ec-head-updated">' + PT.esc(c.updated) + " " +
+      PT.esc(d.updated) + "</span></div>" +
+      '<div class="ec-fridge-body">' +
+      '<div class="ec-name-row"><div class="ec-child-name">' + name + "</div>" +
+      '<div class="ec-chip"><span class="ec-label">' + PT.esc(c.birth) +
+      "</span>" + (d.birth ? PT.esc(d.birth) : "______") + "</div>" +
+      '<div class="ec-chip"><span class="ec-label">' + PT.esc(c.blood) +
+      "</span>" + (d.blood ? PT.esc(d.blood) : "______") + "</div></div>" +
+      '<div class="ec-allergy"><div class="ec-label">' + PT.esc(c.allergy) +
+      '</div><div class="ec-val">' + fill(d.allergy) + "</div></div>" +
+      box(c.health, d.health) +
+      '<div class="ec-two">' +
+      person(c, 1, d.g1Name, d.g1Relation, d.g1Phone) +
+      person(c, 2, d.g2Name, d.g2Relation, d.g2Phone) + "</div>" +
+      '<div class="ec-two">' +
+      place(c.school, d.schoolName, d.schoolPhone) +
+      place(c.doctor, d.doctorName, d.doctorPhone) + "</div>" +
+      box(c.address, d.address) +
+      box(c.notes, d.notes, "ec-grow") +
+      '<div class="ec-foot"><span>' + PT.esc(c.foot) + "</span><span>" +
+      PT.esc(c.brand) + "</span></div>" +
+      "</div></div></div>";
+  }
+
+  function bagCardHTML(c, d) {
+    var meta = [];
+    if (d.birth) meta.push(c.birth + " " + d.birth);
+    if (d.blood) meta.push(c.blood + " " + d.blood);
+    var name = d.childName ? PT.esc(d.childName) : '<span class="ec-line"></span>';
+    function row(label, phone) {
+      return '<div class="ec-bag-row"><span class="ec-label">' +
+        PT.esc(label) + '</span>' +
+        (phone ? '<span class="ec-phone' +
+          (phone.length > 22 ? " ec-phone-xlong" : phone.length > 16 ? " ec-phone-long" : "") +
+          '">' + PT.esc(phone) + "</span>"
+               : '<span class="ec-line"></span>') + "</div>";
+    }
+    return '<div class="ec-card ec-bag">' +
+      '<div class="ec-head"><span class="ec-head-title">' + PT.esc(c.title) +
+      '</span><span class="ec-head-updated">' + PT.esc(d.updated) + "</span></div>" +
+      '<div class="ec-bag-body">' +
+      '<div class="ec-bag-name">' + name + "</div>" +
+      (meta.length
+        ? '<div class="ec-bag-meta">' + PT.esc(meta.join("　")) + "</div>" : "") +
+      '<div class="ec-bag-allergy"><span class="ec-label">' +
+      PT.esc(c.allergy) + "：</span>" + fill(d.allergy) + "</div>" +
+      row(c.guardian + " 1", d.g1Phone) +
+      row(c.guardian + " 2", d.g2Phone) +
+      row(c.school, d.schoolPhone) +
+      "</div></div>";
+  }
+
+  function render() {
+    var lang = PT.lang();
+    var c = CARD[cardLang()] || CARD.en;
+    var paperKey = $("paper").value === "Letter" ? "Letter" : "A4";
+    var layout = $("layout").value === "bag" ? "bag" : "fridge";
+    var mono = $("colorMode").value === "mono";
+    var d = {
+      childName: val("childName"), birth: val("birth"),
+      blood: $("bloodType").value || "",
+      updated: val("updated") || todayStr(),
+      allergy: val("allergy"), health: val("health"),
+      g1Name: val("guardian1Name"), g1Relation: val("guardian1Relation"),
+      g1Phone: val("guardian1Phone"),
+      g2Name: val("guardian2Name"), g2Relation: val("guardian2Relation"),
+      g2Phone: val("guardian2Phone"),
+      schoolName: val("schoolName"), schoolPhone: val("schoolPhone"),
+      doctorName: val("doctorName"), doctorPhone: val("doctorPhone"),
+      address: val("address"), notes: val("notes")
+    };
+    var html;
+    if (layout === "bag") {
+      var cards = "";
+      for (var i = 0; i < 8; i++) cards += bagCardHTML(c, d);
+      html = '<div class="sheet-page"><div class="ec-bag-wrap">' +
+        '<div class="ec-bag-grid">' + cards + "</div></div></div>";
+    } else {
+      html = fridgeHTML(c, d, paperKey);
+    }
+    var sheet = $("sheet");
+    sheet.className = "sheet" + (paperKey === "Letter" ? " letter" : "") +
+      (mono ? " ec-mono" : "");
+    sheet.innerHTML = html;
+    PT.setPage(paperKey, "portrait");
+
+    var info = $("infoNotice");
+    info.style.display = "block";
+    info.textContent = (INFO[lang] || INFO.en)({
+      layout: layout, paper: paperKey, longAllergy: d.allergy.length > 60
+    });
+  }
+  var renderDb = PT.debounce(render, 150);
+
+  PERSONAL.forEach(function (id) {
+    $(id).addEventListener("input", renderDb);
+    $(id).addEventListener("change", render);
+  });
+  ["layout", "cardLang", "paper", "colorMode"].forEach(function (id) {
+    $(id).addEventListener("input", render);
+    $(id).addEventListener("change", render);
+  });
+  document.addEventListener("pt-lang-change", render);
+  $("clearBtn").addEventListener("click", function () {
+    if (!window.confirm(CONFIRM_CLEAR[PT.lang()] || CONFIRM_CLEAR.en)) return;
+    PERSONAL.forEach(function (id) { $(id).value = ""; });
+    $("updated").value = todayStr();
+    render();
+  });
+  $("printBtn").addEventListener("click", function () {
+    render();
+    PT.printSheet($("paper").value === "Letter" ? "Letter" : "A4", "portrait");
+  });
+
+  PT.onReady(function () {
+    if (!$("updated").value) $("updated").value = todayStr();
+    render();
+  });
+})();
+</script>
+</body>
+</html>

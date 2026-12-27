@@ -176,11 +176,10 @@ header.site.nav-open .nav-drawer-bars span:nth-child(3){transform:translateY(-5.
 .season-card .icon{height:104px}
 #gridWrite .card:last-child{grid-column:span 3;flex-direction:row}
 #gridWrite .card:last-child .icon{width:240px;height:auto;flex:0 0 auto;border-bottom:0;border-right:1px solid var(--line)}
-/* gridLife has 7 cards since v1.8 checklist: desktop 3-col large(span2)+1 /
-   1+1+1 / 1+last(span2 horizontal); tablet 2-col large row + 2 + 2 + 2
-   (last normal, rule below); mobile resets below. */
-#gridLife .card:last-child{grid-column:span 2;flex-direction:row}
-#gridLife .card:last-child .icon{width:200px;height:auto;flex:0 0 auto;border-bottom:0;border-right:1px solid var(--line)}
+/* gridLife has 8 cards since v1.9 emergency-card: desktop 3-col
+   large(span2)+1 / 1+1+1 / 1+1+1 fills exactly (last card normal);
+   tablet 2-col large row + 2 + 2 + 2 + last(span2 horizontal, rule
+   in the <=900px block); mobile resets below. */
 .season-card.wide{flex-direction:row}
 .season-card.wide .icon{width:240px;height:auto;flex:0 0 auto;border-bottom:0;border-right:1px solid var(--line)}
 /* specimen patterns keyed by destination */
@@ -450,8 +449,8 @@ footer.site .wrap{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px}
   .card.large{grid-column:span 2}
   #gridWrite .card:last-child{grid-column:span 2;flex-direction:column}
   #gridWrite .card:last-child .icon{width:auto;height:118px;border-right:0;border-bottom:1px solid var(--line)}
-  #gridLife .card:last-child{grid-column:span 1;flex-direction:column}
-  #gridLife .card:last-child .icon{width:auto;height:118px;border-right:0;border-bottom:1px solid var(--line)}
+  #gridLife .card:last-child{grid-column:span 2;flex-direction:row}
+  #gridLife .card:last-child .icon{width:200px;height:auto;flex:0 0 auto;border-bottom:0;border-right:1px solid var(--line)}
   #gridPacks .card:last-child{grid-column:span 2;flex-direction:row}
   #gridPacks .card:last-child .icon{width:200px;height:auto;flex:0 0 auto;border-bottom:0;border-right:1px solid var(--line)}
 }
@@ -1147,3 +1146,9 @@ html.pt-ink .sheet{filter:grayscale(1);
 @media (max-width:640px){
   .ai-input{font-size:16px}
 }
+
+/* v1.9 emergency-card: homepage specimen (red title bar card) + guide thumb */
+.card[href="emergency-card.html"] .icon{font-size:0;color:transparent;background:
+  url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 112'><rect x='30' y='12' width='140' height='88' rx='8' fill='%23FFFFFF' stroke='%23B3261E' stroke-width='2.4'/><path d='M30 20a8 8 0 0 1 8-8h124a8 8 0 0 1 8 8v14H30z' fill='%23B3261E'/><rect x='42' y='44' width='62' height='10' rx='5' fill='%231C2430' fill-opacity='.65'/><rect x='42' y='62' width='116' height='7' rx='3.5' fill='%23B3261E' fill-opacity='.45'/><rect x='42' y='76' width='92' height='7' rx='3.5' fill='%231C2430' fill-opacity='.32'/><rect x='42' y='89' width='104' height='7' rx='3.5' fill='%231C2430' fill-opacity='.32'/></svg>") center/196px 110px no-repeat,var(--paper)}
+.gt-emergency{background:
+  url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 48'><rect x='18' y='6' width='60' height='36' rx='4' fill='%23FFFFFF' stroke='%23B3261E' stroke-width='1.8'/><path d='M18 10a4 4 0 0 1 4-4h52a4 4 0 0 1 4 4v6H18z' fill='%23B3261E'/><rect x='24' y='21' width='30' height='5' rx='2.5' fill='%231C2430' fill-opacity='.6'/><rect x='24' y='29' width='48' height='4' rx='2' fill='%23B3261E' fill-opacity='.45'/><rect x='24' y='36' width='40' height='4' rx='2' fill='%231C2430' fill-opacity='.32'/></svg>") center/contain no-repeat,#FFFDF8}

@@ -7,7 +7,7 @@
     zh: {
       siteName: "Little Paper Print",
       navCalendar: "日历", navTianzige: "田字格", navPinyin: "拼音田字格", navEnglish: "四线三格",
-      navJapanese: "日语练习", navNameTracing: "姓名描红", navGenkouyoushi: "原稿用紙", navMath: "数学练习", navHabit: "习惯打卡", navOshitaku: "お支度ボード", navNameLabels: "姓名贴", navTimetable: "课程表", navLabels: "收纳标签", navChecklist: "清单生成器", navColoring: "涂色画", navFlashcards: "闪卡",
+      navJapanese: "日语练习", navNameTracing: "姓名描红", navGenkouyoushi: "原稿用紙", navMath: "数学练习", navHabit: "习惯打卡", navOshitaku: "お支度ボード", navNameLabels: "姓名贴", navTimetable: "课程表", navLabels: "收纳标签", navChecklist: "清单生成器", navEmergency: "紧急联络卡", navColoring: "涂色画", navFlashcards: "闪卡",
       navKindergarten: "入园准备包", navWeekly: "每周练习包", navPassport: "多语言护照",
       grpWrite: "写字练习", grpCalendar: "日历假日", grpLife: "生活习惯", grpPacks: "主题包",
       navCalChina: "2027放假调休", navCalJapan: "2027日本祝日", navCalTaiwan: "2027台湾行事曆", navCalUS: "2027美国假日",
@@ -29,7 +29,7 @@
     ja: {
       siteName: "Little Paper Print",
       navCalendar: "カレンダー", navTianzige: "田字格（漢字）", navPinyin: "ピンイン田字格", navEnglish: "英語4線",
-      navJapanese: "ひらがな練習", navNameTracing: "名前なぞり書き", navGenkouyoushi: "原稿用紙", navMath: "算数プリント", navHabit: "お支度チェック", navOshitaku: "お支度ボード", navNameLabels: "お名前シール", navTimetable: "時間割", navLabels: "収納ラベル", navChecklist: "チェックリスト", navColoring: "塗り絵", navFlashcards: "フラッシュカード",
+      navJapanese: "ひらがな練習", navNameTracing: "名前なぞり書き", navGenkouyoushi: "原稿用紙", navMath: "算数プリント", navHabit: "お支度チェック", navOshitaku: "お支度ボード", navNameLabels: "お名前シール", navTimetable: "時間割", navLabels: "収納ラベル", navChecklist: "チェックリスト", navEmergency: "緊急連絡カード", navColoring: "塗り絵", navFlashcards: "フラッシュカード",
       navKindergarten: "入園準備パック", navWeekly: "週間プリント", navPassport: "ことばのパスポート",
       grpWrite: "書く練習", grpCalendar: "カレンダー・祝日", grpLife: "生活・習慣", grpPacks: "テーマパック",
       navCalChina: "2027中国祝日・調休", navCalJapan: "2027祝日カレンダー", navCalTaiwan: "2027台湾祝日", navCalUS: "2027米国祝日",
@@ -51,7 +51,7 @@
     en: {
       siteName: "Little Paper Print",
       navCalendar: "Calendar", navTianzige: "Hanzi Grid", navPinyin: "Pinyin Grid", navEnglish: "English Lines",
-      navJapanese: "Japanese Kana", navNameTracing: "Name Tracing", navGenkouyoushi: "Manuscript Paper", navMath: "Math Worksheets", navHabit: "Habit Chart", navOshitaku: "Routine Board", navNameLabels: "Name Labels", navTimetable: "Timetable", navLabels: "Labels", navChecklist: "Checklists", navColoring: "Coloring", navFlashcards: "Flashcards",
+      navJapanese: "Japanese Kana", navNameTracing: "Name Tracing", navGenkouyoushi: "Manuscript Paper", navMath: "Math Worksheets", navHabit: "Habit Chart", navOshitaku: "Routine Board", navNameLabels: "Name Labels", navTimetable: "Timetable", navLabels: "Labels", navChecklist: "Checklists", navEmergency: "Emergency Card", navColoring: "Coloring", navFlashcards: "Flashcards",
       navKindergarten: "Kindergarten Pack", navWeekly: "Weekly Print Club", navPassport: "Language Passport",
       grpWrite: "Writing", grpCalendar: "Calendars", grpLife: "Daily Life", grpPacks: "Print Packs",
       navCalChina: "China Holidays 2027", navCalJapan: "Japan Holidays 2027", navCalTaiwan: "Taiwan Holidays 2027", navCalUS: "US Holidays 2027",
@@ -1586,6 +1586,28 @@
           desc: G("携带物品行和清单接上", "持ち物欄とチェックがつながる", "Bring row meets the checklist") }
       ]
     },
+    "emergency-card.html": {
+      line: G("过敏、监护人电话、幼儿园电话印在一张卡上：冰箱大卡贴家里，书包卡放书包，个人信息不保存。",
+              "アレルギー・保護者の電話・園の電話を1枚に。冷蔵庫用とバッグ用、個人情報は保存されません。",
+              "Allergies, guardian phones and the school number on one card — fridge or backpack, nothing saved."),
+      presets: [
+        { thumb: "emergency", name: G("冰箱大卡・日文卡面", "冷蔵庫用・日本語カード", "Fridge card, Japanese face"),
+          desc: G("中文界面填，日文卡给幼儿园", "画面はそのまま、カードは日本語", "Fill in your language, print Japanese"),
+          values: { layout: "fridge", cardLang: "ja", colorMode: "color" } },
+        { thumb: "emergency", name: G("书包卡一页8张", "バッグ用・1ページ8枚", "Backpack cards, 8 per page"),
+          desc: G("85×55mm 虚线裁切", "85×55mm・点線で切る", "85×55mm, dashed cut lines"),
+          values: { layout: "bag", cardLang: "auto", colorMode: "color" } },
+        { thumb: "mono", name: G("极简省墨版", "省インク版", "Ink-saver B&W"),
+          desc: G("黑白标题条，黑白打印也清楚", "白黒でも見やすい", "Clear in black & white"),
+          values: { layout: "fridge", colorMode: "mono" }, ink: true }
+      ],
+      next: [
+        { href: "name-labels.html", name: G("给用品贴姓名贴", "持ち物にお名前シール", "Name labels for supplies"),
+          desc: G("水杯、文具盒、铅笔整页打", "水筒・文具箱・えんぴつ分を一気に", "Bottles, cases and pencils in one sheet") },
+        { href: "checklist.html", name: G("开学物品清单", "入学準備チェックリスト", "School supplies checklist"),
+          desc: G("入园入学要带什么，一项项勾", "持ち物をチェックしながら準備", "Tick off everything to bring") }
+      ]
+    },
     "english-lines.html": {
       line: G("输入单词或句子，生成四线三格描红纸，字母该占哪一格一眼看清。",
               "単語や文を入力すると4線のなぞり書きプリントに。文字の高さが一目でわかります。",
@@ -1643,6 +1665,7 @@
     else if (kind === "tt") inner = '<i class="gt-tt"></i>';
     else if (kind === "tags") inner = '<i class="gt-tags"></i>';
     else if (kind === "check") inner = '<i class="gt-check"></i>';
+    else if (kind === "emergency") inner = '<i class="gt-emergency"></i>';
     else inner = '<i class="gt-mono"></i>';
     return '<span class="preset-thumb" aria-hidden="true">' + inner + "</span>";
   }

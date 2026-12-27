@@ -16,10 +16,10 @@
 <meta property="og:url" content="https://littlepaperprint.com/en/">
 <meta name="theme-color" content="#FAF7F0">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="stylesheet" href="../assets/style.css?v=20261226f">
+<link rel="stylesheet" href="../assets/style.css?v=20261227a">
 <style>.footer-brand{font-weight:600}</style>
 <!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-3VCE1RDM45"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-3VCE1RDM45');</script>
-<link rel="preload" as="style" href="../assets/style.css?v=20261226f">
+<link rel="preload" as="style" href="../assets/style.css?v=20261227a">
 <link rel="manifest" href="../manifest.webmanifest">
 <meta property="og:image" content="https://littlepaperprint.com/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -61,6 +61,7 @@
         <a href="timetable.html" data-i18n="navTimetable">Timetable</a>
         <a href="labels.html" data-i18n="navLabels">Labels</a>
         <a href="checklist.html" data-i18n="navChecklist">Checklists</a>
+        <a href="emergency-card.html" data-i18n="navEmergency">Emergency Card</a>
       </div></div>
     <div class="nav-group">
       <button type="button" class="nav-group-label" aria-haspopup="true"><span data-i18n="grpPacks">Print Packs</span><i aria-hidden="true"></i></button>
@@ -153,7 +154,7 @@
     <a href="https://testnihongo.com/" data-i18n="sisterSite">Sister site: TestNihongo</a>
   </span>
 </div></footer>
-<script src="../assets/app.js?v=20261226f"></script>
+<script src="../assets/app.js?v=20261227a"></script>
 <script>
 (function () {
   var TOOLS = [
@@ -209,6 +210,10 @@
       zh: ["清单生成器", "购物、旅行打包、开学物品、每日携带四种预设已填好大半，删改后打印一项项勾；可按家人一人打一份，长清单自动分页。", "购物清单打印 旅行打包清单 开学物品清单"],
       ja: ["チェックリスト作成", "買い物・旅行持ち物・入学準備・毎日の持ち物の4プリセット。書き換えて印刷、人数分も出せます。", "買い物リスト 旅行 持ち物 チェックリスト 入学準備"],
       en: ["Checklist Maker", "Shopping, travel packing, school supplies and daily carry presets — edit, print one copy per person, tick items off. Long lists page automatically.", "printable checklist packing list shopping list"] },
+    { href: "emergency-card.html", icon: "",
+      zh: ["紧急联络卡", "冰箱大卡一页一张、书包卡85×55mm一页8张：过敏、监护人电话、幼儿园与儿科电话一卡写清。卡片语言可与界面不同，个人信息不保存，留空可手写。", "紧急联络卡打印 儿童紧急联系卡"],
+      ja: ["緊急連絡カード", "冷蔵庫用の大きなカードと、85×55mm・1ページ8枚のバッグ用カード。アレルギー・保護者の電話・園と病院の電話を1枚に。個人情報は保存されません。", "緊急連絡カード 無料テンプレート 入園準備"],
+      en: ["Emergency Contact Card", "One big fridge card or eight 85×55mm backpack cards: allergies, guardian phones, school and doctor numbers. Card language can differ from the interface; nothing is saved.", "emergency contact card printable for kids"] },
     { href: "calendar.html", icon: "暦",
       zh: ["节假日日历生成器", "日本祝日・振替休日、中国法定节假日与调休、台湾國定假日與補假、US federal holidays，可加自己的生日和纪念日。", "2027日历打印 / カレンダー印刷 / printable calendar"],
       ja: ["祝日カレンダー作成", "日本の祝日・振替休日、中国の法定休日と調休、台湾の國定假日、米国の連邦祝日に対応。誕生日などの予定も追加できます。", "カレンダー 印刷 無料 祝日入り"],
@@ -272,7 +277,7 @@
   };
   var SECTIONS = {
     gridWrite: ["name-tracing.html","tianzige.html","japanese.html","english-lines.html","pinyin-tianzige.html","genkouyoushi.html"],
-    gridLife: ["math.html","habit-chart.html","oshitaku.html","name-labels.html","timetable.html","labels.html","checklist.html"],
+    gridLife: ["math.html","habit-chart.html","oshitaku.html","name-labels.html","timetable.html","labels.html","checklist.html","emergency-card.html"],
     gridPacks: ["kindergarten.html","weekly.html","passport.html"],
     gridMore: ["coloring.html","flashcards.html"]
   };
