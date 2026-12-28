@@ -219,3 +219,11 @@
 | zh-CN | 紧急联络卡打印 / 儿童紧急联系卡 / 幼儿园紧急联系卡 | 1–4月入园入学季；在日华人差异化：中文界面填、日文卡面给幼儿园（卡片语言独立于界面） |
 | ja | 緊急連絡カード 無料 テンプレート / 緊急連絡先カード 子ども / 入園 緊急連絡カード | 入園・入学準備クラスタ（name-labels/oshitaku/checklist/kindergarten と互链）；冷蔵庫用+バッグ用85×55mm |
 | en | emergency contact card printable for kids / emergency contact card template school / babysitter emergency card printable | 英文成熟类目；Letter 8枚/页已标注，privacy（no save/upload）差异化 |
+
+## January 2027 日历 january-2027-calendar.html（v1.9.2，2026-12-28）
+
+| 语言 | 词 | 备注 |
+|---|---|---|
+| en | calendar january 2027 / january calendar 2027 / free printable january 2027 calendar / january 2027 calendar free printable pdf / blank january 2027 calendar | 2026-12-27 Google Trends 全球近30天：calendar january 2027 热度59 +70%、free printable 变体19 +70%、pdf 变体+130%（热度2）；英文主承接，静态可打印月历+空白/四地区假日预设直达生成器1月，PDF 意图明示走浏览器 Save as PDF |
+| zh-CN | 2027年1月日历打印 / 2027年1月空白月历 | zh 页承接，含元旦1/1-3与1/31调休上班提示 |
+| ja | 2027年1月カレンダー 無料印刷 / 2027年1月 空白カレンダー | ja 页承接，元日1/1・成人の日1/11 两个3連休 |

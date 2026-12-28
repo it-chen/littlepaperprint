@@ -105,6 +105,20 @@ const PAGE_META = {
       desc: "Complete 2027 US federal holidays list with observed dates, 9 long weekends, PTO hacks, and free printable A4 / Letter calendars."
     }
   },
+  "january-2027-calendar.html": {
+    zh: {
+      title: "2027年1月日历免费打印｜空白月历・带中国调休/日本祝日/美国假日 A4 PDF",
+      desc: "2027年1月1日星期五，1月共31天。免费打印空白2027年1月日历，或带中国元旦调休、日本祝日、台湾或美国假日标注，周一/周日起始，A4/Letter，可另存为PDF，免注册无水印。"
+    },
+    ja: {
+      title: "2027年1月カレンダー無料印刷｜空白・祝日入り（元日・成人の日）A4 PDF",
+      desc: "2027年1月1日は金曜日、1月は31日まで。空白の2027年1月カレンダーも、日本の祝日（元日・成人の日）や中国・台湾・アメリカの祝日入りも無料印刷。月曜・日曜始まり、A4/Letter、PDF保存対応。"
+    },
+    en: {
+      title: "Free Printable January 2027 Calendar — Blank & with Holidays (A4 / Letter)",
+      desc: "Free printable January 2027 calendar: January 1, 2027 is a Friday and the month has 31 days. Print a blank January calendar or one with US, Japan, China or Taiwan holidays, Sunday- or Monday-start, A4 or Letter, and save as PDF. No sign-up, no watermark."
+    }
+  },
   "tianzige.html": {
     zh: {
       title: "田字格打印模板免费下载｜空白田字格生字簿・米字格 汉字描红字帖生成器 A4 PDF",
@@ -709,7 +723,7 @@ function buildSitemap(files) {
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'
   ];
   for (const file of files) {
-    const prio = file === "index.html" ? "1.0" : (file.startsWith("calendar") || file === "name-tracing.html" || file === "japanese.html" || file === "tianzige.html" || file === "english-lines.html") ? "0.9" : "0.7";
+    const prio = file === "index.html" ? "1.0" : (file.startsWith("calendar") || file.startsWith("january-") || file === "name-tracing.html" || file === "japanese.html" || file === "tianzige.html" || file === "english-lines.html") ? "0.9" : "0.7";
     for (const lang of LANGS) {
       lines.push("  <url>");
       lines.push(`    <loc>${pageUrl(lang, file)}</loc>`);
