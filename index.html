@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://littlepaperprint.com/">
 <meta name="theme-color" content="#FAF7F0">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="assets/style.css?v=20261228a">
+<link rel="stylesheet" href="assets/style.css?v=20261228b">
 <style>.footer-brand{font-weight:600}</style>
 <!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-3VCE1RDM45"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-3VCE1RDM45');</script></head>
 <body>
@@ -25,6 +25,7 @@
       <div class="nav-panel">
         <a href="tianzige.html" data-i18n="navTianzige">田字格</a>
         <a href="pinyin-tianzige.html" data-i18n="navPinyin">拼音田字格</a>
+        <a href="pinyin-lines.html" data-i18n="navPinyinLines">拼音四线三格</a>
         <a href="english-lines.html" data-i18n="navEnglish">四线三格</a>
         <a href="japanese.html" data-i18n="navJapanese">日语练习</a>
         <a href="name-tracing.html" data-i18n="navNameTracing">姓名描红</a>
@@ -144,8 +145,8 @@
   </span>
 </div></footer>
 
-<script src="assets/i18n-dict.js?v=20261228a"></script>
-<script src="assets/app.js?v=20261228a"></script>
+<script src="assets/i18n-dict.js?v=20261228b"></script>
+<script src="assets/app.js?v=20261228b"></script>
 <script>
 (function () {
   var TOOLS = [
@@ -157,6 +158,10 @@
       zh: ["拼音田字格", "一年级常用生字带拼音预设，自定义「字 拼音」，看拼音写词语模式。", "拼音田字格打印模板 看拼音写词语"],
       ja: ["ピンイン田字格", "小学1年生の漢字にピンイン付き。カスタム入力・ピンインを見て書くモード対応。", "ピンイン 漢字 練習 印刷"],
       en: ["Pinyin Tianzige", "Chinese characters with pinyin on top, grade-1 preset words, write-from-pinyin mode.", "pinyin tianzige worksheet printable"] },
+    { href: "pinyin-lines.html", icon: "ā",
+      zh: ["拼音四线三格", "声母表、韵母、整体认读、四声调描红，数字调 ma1 自动标调，空白拼音格也可整页打印。", "拼音四线三格打印 拼音练习纸 一年级拼音"],
+      ja: ["ピンイン4線練習", "声母・韻母・全体認読・四声のなぞり書き。数字声調は自動変換、空白4線も印刷可。", "ピンイン 練習 プリント 4線"],
+      en: ["Pinyin Four-Line Paper", "Initials, finals, whole syllables and four-tone tracing on four-line guides. Type ma1, get mā.", "pinyin worksheet printable four line"] },
     { href: "english-lines.html", icon: "Aa",
       zh: ["英文四线三格", "输入单词或句子生成四线三格描红纸，行高可调，第三线可标红，适合小学英语书写。", "四线三格打印 / 英语字帖"],
       ja: ["英語4線ノート", "単語や文を入力して4線のなぞり書きプリントを作成。行の高さ調整、ベースライン赤表示対応。", "英語 4線 プリント 無料"],
@@ -267,7 +272,7 @@
       about: "Printable templates are everywhere, but most are single-language and locked to one country's holidays and school paper. Families living abroad need local holidays plus home-language practice sheets in one place. Every tool here is customizable — grid sizes in exact millimetres, your own content, holidays marked from official announcements — then print or save as PDF." }
   };
   var SECTIONS = {
-    gridWrite: ["name-tracing.html","tianzige.html","japanese.html","english-lines.html","pinyin-tianzige.html","genkouyoushi.html"],
+    gridWrite: ["name-tracing.html","tianzige.html","japanese.html","pinyin-lines.html","english-lines.html","pinyin-tianzige.html","genkouyoushi.html"],
     gridLife: ["math.html","habit-chart.html","oshitaku.html","name-labels.html","timetable.html","labels.html","checklist.html","emergency-card.html"],
     gridPacks: ["kindergarten.html","weekly.html","passport.html"],
     gridMore: ["coloring.html","flashcards.html"]

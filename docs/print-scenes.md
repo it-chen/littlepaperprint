@@ -7,7 +7,7 @@
 | 场景 | 页面 | 季节峰 | 备注 |
 |---|---|---|---|
 | 家庭日历 | calendar + 四地 2027 内容页 | 11–1 月 | 流量大头，四地区齐 |
-| 练字/描红 | tianzige / pinyin-tianzige / english-lines / japanese / name-tracing / genkouyoushi | 4 月、9 月 | 核心引擎，姓名描红含班级批量 |
+| 练字/描红 | tianzige / pinyin-tianzige / pinyin-lines / english-lines / japanese / name-tracing / genkouyoushi | 4 月、9 月 | 核心引擎，姓名描红含班级批量 |
 | 幼儿数学 | math | 常青 | 扩 100 以内冻结 |
 | 作息/习惯 | oshitaku（年龄预设）/ habit-chart | 1–4 月 | 入园入学季 |
 | 姓名贴 | name-labels | 1–4 月、8–9 月 | v1.3 |

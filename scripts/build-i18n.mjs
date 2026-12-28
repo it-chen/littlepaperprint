@@ -147,6 +147,20 @@ const PAGE_META = {
       desc: "Create printable Chinese handwriting sheets with pinyin four-line headers above tianzige boxes. Includes Grade 1 presets and custom word mode."
     }
   },
+  "pinyin-lines.html": {
+    zh: {
+      title: "拼音四线三格打印｜拼音练习纸・声母韵母描红 一年级拼音格 A4免费",
+      desc: "免费生成拼音四线三格练习纸：声母表、单韵母与复韵母、前后鼻韵母、整体认读音节、四声调描红，数字调 ma1 自动转 mā，空白四线三格也可打印，A4保存PDF。"
+    },
+    ja: {
+      title: "ピンイン4線練習プリント無料印刷｜声母・韻母・四声なぞり書き A4",
+      desc: "中国語ピンイン専用の4線マス練習プリントを無料作成。声母表・韻母・全体認読・四声のプリセット付き、数字声調（ma1→mā）自動変換、空白4線も印刷できます。"
+    },
+    en: {
+      title: "Free Printable Pinyin Four-Line Practice Paper | Pinyin Worksheet Generator",
+      desc: "Printable pinyin worksheets on four-line guides: initials, finals, whole syllables and four-tone tracing. Type ma1 and get mā automatically. Blank pinyin paper included, A4 PDF."
+    }
+  },
   "english-lines.html": {
     zh: {
       title: "英文字帖生成器｜四线三格练习纸・空白四线三格 A4打印 PDF 免费",
@@ -723,7 +737,7 @@ function buildSitemap(files) {
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'
   ];
   for (const file of files) {
-    const prio = file === "index.html" ? "1.0" : (file.startsWith("calendar") || file.startsWith("january-") || file === "name-tracing.html" || file === "japanese.html" || file === "tianzige.html" || file === "english-lines.html") ? "0.9" : "0.7";
+    const prio = file === "index.html" ? "1.0" : (file.startsWith("calendar") || file.startsWith("january-") || file === "name-tracing.html" || file === "japanese.html" || file === "tianzige.html" || file === "english-lines.html" || file === "pinyin-lines.html") ? "0.9" : "0.7";
     for (const lang of LANGS) {
       lines.push("  <url>");
       lines.push(`    <loc>${pageUrl(lang, file)}</loc>`);

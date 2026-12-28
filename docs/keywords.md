@@ -227,3 +227,11 @@
 | en | calendar january 2027 / january calendar 2027 / free printable january 2027 calendar / january 2027 calendar free printable pdf / blank january 2027 calendar | 2026-12-27 Google Trends 全球近30天：calendar january 2027 热度59 +70%、free printable 变体19 +70%、pdf 变体+130%（热度2）；英文主承接，静态可打印月历+空白/四地区假日预设直达生成器1月，PDF 意图明示走浏览器 Save as PDF |
 | zh-CN | 2027年1月日历打印 / 2027年1月空白月历 | zh 页承接，含元旦1/1-3与1/31调休上班提示 |
 | ja | 2027年1月カレンダー 無料印刷 / 2027年1月 空白カレンダー | ja 页承接，元日1/1・成人の日1/11 两个3連休 |
+
+## 拼音四线三格 pinyin-lines.html（v1.9.3，2026-12-28 用户指出拼音也有四线三格需求）
+
+| 语言 | 关键词 | 备注 |
+|---|---|---|
+| zh-CN | 拼音四线三格打印 / 拼音练习纸 / 四线三格拼音格 / 一年级拼音描红 / 空白拼音格 | 一年级拼音书写规范即四线三格；声母/韵母/整体认读/四声调预设+数字调自动标调 |
+| ja | ピンイン 練習 プリント / ピンイン 4線 | 在日华人子女中文启蒙 |
+| en | pinyin worksheet printable / pinyin four line practice paper | 海外华人家庭 |

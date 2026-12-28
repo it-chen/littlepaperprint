@@ -190,6 +190,11 @@ header.site.nav-open .nav-drawer-bars span:nth-child(3){transform:translateY(-5.
 .card[href="english-lines.html"] .icon,.card[href="name-tracing.html"] .icon{font-size:0;color:transparent;justify-content:flex-start;padding-left:34px;background:
   repeating-linear-gradient(180deg,transparent 0 10px,rgba(47,95,179,.4) 10px 11px,transparent 11px 24px,rgba(47,95,179,.26) 24px 25px,transparent 25px 38px,rgba(200,64,42,.55) 38px 39.5px,transparent 39.5px 42px),#fff;background-position:0 -7px,0 0}
 .card[href="english-lines.html"] .icon::before{content:"Aa Bb\A Cc Dd";white-space:pre;text-align:left;font-family:var(--serif);font-style:italic;font-size:30px;line-height:42px;color:rgba(28,36,48,.55)}
+.card[href="pinyin-lines.html"] .icon{font-size:0;color:transparent;justify-content:flex-start;padding-left:34px;background:
+  repeating-linear-gradient(180deg,transparent 0 10px,rgba(47,95,179,.4) 10px 11px,transparent 11px 24px,rgba(47,95,179,.26) 24px 25px,transparent 25px 38px,rgba(200,64,42,.55) 38px 39.5px,transparent 39.5px 42px),#fff;background-position:0 -7px,0 0}
+.card[href="pinyin-lines.html"] .icon::before{content:"b p m f\A ā á ǎ à";white-space:pre;text-align:left;font-family:var(--serif);font-style:italic;font-size:30px;line-height:42px;color:rgba(28,36,48,.55)}
+/* gridWrite has 7 cards since v1.9.3 pinyin-lines: desktop large(span2)+1 / 1+1+1 / last(span3);
+   tablet 2-col large row + 2 + 2 + last(span2); mobile resets. Fills exactly, no holes. */
 .card[href="name-tracing.html"] .icon::before{content:"Emma\A Emma\A Emma";white-space:pre;text-align:left;font-family:var(--serif);font-style:italic;font-size:34px;line-height:42px;color:rgba(28,36,48,.52)}
 .card[href="japanese.html"] .icon,.card[href="genkouyoushi.html"] .icon{background:
   linear-gradient(rgba(28,36,48,.2),rgba(28,36,48,.2)) center/100% 1px no-repeat,

@@ -6,7 +6,7 @@
   var DICT = {
     zh: {
       siteName: "Little Paper Print",
-      navCalendar: "日历", navTianzige: "田字格", navPinyin: "拼音田字格", navEnglish: "四线三格",
+      navCalendar: "日历", navTianzige: "田字格", navPinyin: "拼音田字格", navPinyinLines: "拼音四线三格", navEnglish: "四线三格",
       navJapanese: "日语练习", navNameTracing: "姓名描红", navGenkouyoushi: "原稿用紙", navMath: "数学练习", navHabit: "习惯打卡", navOshitaku: "お支度ボード", navNameLabels: "姓名贴", navTimetable: "课程表", navLabels: "收纳标签", navChecklist: "清单生成器", navEmergency: "紧急联络卡", navColoring: "涂色画", navFlashcards: "闪卡",
       navKindergarten: "入园准备包", navWeekly: "每周练习包", navPassport: "多语言护照",
       grpWrite: "写字练习", grpCalendar: "日历假日", grpLife: "生活习惯", grpPacks: "主题包",
@@ -28,7 +28,7 @@
     },
     ja: {
       siteName: "Little Paper Print",
-      navCalendar: "カレンダー", navTianzige: "田字格（漢字）", navPinyin: "ピンイン田字格", navEnglish: "英語4線",
+      navCalendar: "カレンダー", navTianzige: "田字格（漢字）", navPinyin: "ピンイン田字格", navPinyinLines: "ピンイン4線", navEnglish: "英語4線",
       navJapanese: "ひらがな練習", navNameTracing: "名前なぞり書き", navGenkouyoushi: "原稿用紙", navMath: "算数プリント", navHabit: "お支度チェック", navOshitaku: "お支度ボード", navNameLabels: "お名前シール", navTimetable: "時間割", navLabels: "収納ラベル", navChecklist: "チェックリスト", navEmergency: "緊急連絡カード", navColoring: "塗り絵", navFlashcards: "フラッシュカード",
       navKindergarten: "入園準備パック", navWeekly: "週間プリント", navPassport: "ことばのパスポート",
       grpWrite: "書く練習", grpCalendar: "カレンダー・祝日", grpLife: "生活・習慣", grpPacks: "テーマパック",
@@ -50,7 +50,7 @@
     },
     en: {
       siteName: "Little Paper Print",
-      navCalendar: "Calendar", navTianzige: "Hanzi Grid", navPinyin: "Pinyin Grid", navEnglish: "English Lines",
+      navCalendar: "Calendar", navTianzige: "Hanzi Grid", navPinyin: "Pinyin Grid", navPinyinLines: "Pinyin Lines", navEnglish: "English Lines",
       navJapanese: "Japanese Kana", navNameTracing: "Name Tracing", navGenkouyoushi: "Manuscript Paper", navMath: "Math Worksheets", navHabit: "Habit Chart", navOshitaku: "Routine Board", navNameLabels: "Name Labels", navTimetable: "Timetable", navLabels: "Labels", navChecklist: "Checklists", navEmergency: "Emergency Card", navColoring: "Coloring", navFlashcards: "Flashcards",
       navKindergarten: "Kindergarten Pack", navWeekly: "Weekly Print Club", navPassport: "Language Passport",
       grpWrite: "Writing", grpCalendar: "Calendars", grpLife: "Daily Life", grpPacks: "Print Packs",
@@ -1606,6 +1606,28 @@
           desc: G("水杯、文具盒、铅笔整页打", "水筒・文具箱・えんぴつ分を一気に", "Bottles, cases and pencils in one sheet") },
         { href: "checklist.html", name: G("开学物品清单", "入学準備チェックリスト", "School supplies checklist"),
           desc: G("入园入学要带什么，一项项勾", "持ち物をチェックしながら準備", "Tick off everything to bring") }
+      ]
+    },
+    "pinyin-lines.html": {
+      line: G("声母、韵母、整体认读、四声调，一年级拼音就写在四线三格里，数字调自动标调。",
+              "声母・韻母・全体認読・四声を4線マスで練習。数字の声調は自動変換されます。",
+              "Initials, finals, whole syllables and the four tones on four-line paper — type ma1, get mā."),
+      presets: [
+        { thumb: "lines", name: G("声母表入门", "声母表入門", "Initials chart"),
+          desc: G("23个声母大行高", "23の声母・大きな行", "23 initials, tall rows"),
+          values: { preset: "initials", height: "18", copies: "1", blanks: "1", redBase: true } },
+        { thumb: "lines", name: G("四声调描红", "四声なぞり", "Four tones"),
+          desc: G("ā á ǎ à 标调位置", "声調符号の位置を練習", "Where tone marks sit"),
+          values: { preset: "tones", height: "15", copies: "2", blanks: "1", fadeOut: true } },
+        { thumb: "mono", name: G("极简省墨版", "省インク版", "Ink-saver B&W"),
+          desc: G("黑白四线，批量打印", "モノクロ4線でまとめ印刷", "Mono lines, print a stack"),
+          values: { gridTheme: "mono", redBase: false }, ink: true }
+      ],
+      next: [
+        { href: "pinyin-tianzige.html", name: G("带汉字一起练", "漢字とセットで", "Add hanzi practice"),
+          desc: G("拼音田字格生字描红", "ピンイン付き田字格", "Characters with pinyin on top") },
+        { href: "english-lines.html", name: G("英文也用四线三格", "英語も4線で", "English four-line paper"),
+          desc: G("字母单词描红纸", "アルファベットなぞり", "Letter and word tracing") }
       ]
     },
     "english-lines.html": {
