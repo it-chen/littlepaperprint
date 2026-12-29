@@ -73,7 +73,7 @@
 - 入园入学准备包 `kindergarten.html`（6 页组合包：三版本清单含日本上履き・給食袋/自我介绍卡/名字描红/数字1–10/三语情绪卡/老师卡）——免费样本，待 parent 集成导航/首页/sitemap/app.js 词条
 - Weekly Print Club `weekly.html`（首期 Animals 三语同主题 5 页，THEME 对象换期）——后续主题与整季合集包为验证后事项
 - 多语言护照 `passport.html`（免费样本 3 页：封面/我的语言/学习印章）——完整版 12 页为验证后事项
-- 变现验证顺序（90 天）：主题包/入园包/护照先以免费样本测打印与分享，再决定数字包（Etsy/Gumroad 等第三方平台处理交易）与联盟位；不做订阅、不自建支付
+- 变现（2026-12-29 宪章）：Google AdSense 唯一变现门，Etsy/Gumroad 数字包全停；先过 AdSense 审核（见 docs/adsense-readiness.md），再以流量与广告收入为唯一漏斗优化；不做订阅、不自建支付
 
 ## v0.6 SEO 反向优化（2026-12-15）
 
