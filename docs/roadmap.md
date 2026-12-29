@@ -147,3 +147,8 @@
 ## v1.9.2 January 2027 日历落地页（2026-12-28，用户 12-27 拍板优先项）
 - 新页 january-2027-calendar.html：英文主承接 calendar january 2027 等爆发词（Trends 热度59/+70%），静态可打印1月月历（US假日标注）+空白/US/JP/CN/TW 预设直达生成器1月单月+四地区1月假日对照+FAQ；三语 PAGE_META/nav/sitemap 同步，87页。
 - 理由：年末日历峰+January 2027 词组真爆发，现有页无专属承接；单页高质量入口不做批量 doorway。v2.0 checklist 场景入口页顺延不取消，为下一轮候选。
+
+## v2.0 checklist 场景入口页（2026-12-29 每日循环，12-28 review 合并判断）
+- 新页 packing-list.html（旅行打包 37 项六组）与 school-supplies-checklist.html（开学/入园 32 项五组）：三语 H1/lede/doc/FAQ 独立块、静态可打印一页两列清单（JS 按界面语言重渲染纸面）、CTA 直达 checklist.html?scene=travel|school 自定义与 copies=4 一人一份；checklist 新增 ?scene= 深链（显式场景链接优先于本地保存清单）；checklist/labels/name-labels related 互链；DICT navPacking/navSchoolSupplies、PAGE_META 三语、sitemap 优先级 0.9，96 页。
+- 理由：只做两个有独立搜索意图的场景入口（packing list / school supplies checklist），grocery/daily 等 GSC 冒出具体词再拆，防 doorway 稀释（Gemini 止损意见）；场景页带「顺手第二张」互链（labels/name-labels/emergency/timetable）治单 PV 漏斗（12-28 review 共识）。
+- 下一步候选：家庭周计划（餐单+采购联动）＞搬家套件（labels+checklist 组合入口）；February 2027 页看 January 页 GSC 展示决定、无展示止损。KanjiVG/数学100/涂色/闪卡冻结不变。

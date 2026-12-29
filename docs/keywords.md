@@ -235,3 +235,11 @@
 | zh-CN | 拼音四线三格打印 / 拼音练习纸 / 四线三格拼音格 / 一年级拼音描红 / 空白拼音格 | 一年级拼音书写规范即四线三格；声母/韵母/整体认读/四声调预设+数字调自动标调 |
 | ja | ピンイン 練習 プリント / ピンイン 4線 | 在日华人子女中文启蒙 |
 | en | pinyin worksheet printable / pinyin four line practice paper | 海外华人家庭 |
+
+## 清单场景入口页 packing-list.html / school-supplies-checklist.html（v2.0，2026-12-29）
+
+| 语言 | 词 | 备注 |
+|---|---|---|
+| zh-CN | 旅行打包清单打印 / 开学物品清单打印 / 入园物品清单 | 场景页直接可打（37/32项），深链生成器自定义+一人一份 |
+| ja | 旅行 持ち物 チェックリスト 無料 / 入学準備 チェックリスト / 入園 持ち物 リスト | 1–4月入学入園季+旅行季；与 name-labels/timetable/oshitaku 互链 |
+| en | free printable packing list / packing list printable / school supplies checklist printable | 独立搜索意图两页，不批量拆 grocery/daily（等 GSC 冒词再拆，防稀释） |

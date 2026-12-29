@@ -315,6 +315,34 @@ const PAGE_META = {
       desc: "Make printable tick-box checklists with shopping, travel packing, school supplies and daily carry presets. One item per line, # groups, | notes, one copy per person, automatic paging, A4 & Letter."
     }
   },
+  "packing-list.html": {
+    zh: {
+      title: "旅行打包清单打印模板免费｜37项分组勾选・一人一份 A4",
+      desc: "免费打印旅行打包清单：证件与钱、衣物、洗漱药品、电子产品、孩子用品、出门前确认六组37项，备注标随身带/托运。可进生成器自定义、按家人一人打一份，A4/Letter，免注册无水印。"
+    },
+    ja: {
+      title: "旅行持ち物チェックリスト無料テンプレート｜37項目・家族分印刷 A4",
+      desc: "旅行持ち物チェックリストを無料印刷：貴重品・衣類・洗面用品と薬・電子機器・子どもの物・出発前の確認、6グループ37項目。作成ツールでカスタマイズ、家族分を1人1枚で印刷も。A4／Letter、登録不要・透かしなし。"
+    },
+    en: {
+      title: "Free Printable Packing List | 37-Item Travel Checklist, One Copy per Person",
+      desc: "Print a free 37-item travel packing list: documents & money, clothes, toiletries & medicine, electronics, kids' gear and a before-you-leave check. Customize it in the maker or print one copy per person. A4 & Letter, no sign-up, no watermark."
+    }
+  },
+  "school-supplies-checklist.html": {
+    zh: {
+      title: "开学物品清单打印模板免费｜入园入学32项勾选清单 A4",
+      desc: "免费打印开学/入园物品清单：文具、生活用品、衣物与鞋、文件、贴名与准备五组32项，买齐一件勾一件。可按学校通知在生成器里删改、每个孩子一份，A4/Letter，免注册无水印。"
+    },
+    ja: {
+      title: "入学・入園準備チェックリスト無料テンプレート｜持ち物32項目 A4",
+      desc: "入学・入園準備チェックリストを無料印刷：文房具・生活用品・衣類と靴・書類・名前付けと準備の5グループ32項目。園や学校の指定に合わせて作成ツールで書き換え、子どもごとに1枚印刷も。A4／Letter、登録不要。"
+    },
+    en: {
+      title: "Free Printable School Supplies Checklist | 32 Items for Back to School",
+      desc: "Print a free 32-item school supplies checklist: stationery, daily items, clothes & shoes, paperwork, and labelling & prep. Edit it to match your school's list or print one copy per child. A4 & Letter, no sign-up, no watermark."
+    }
+  },
   "emergency-card.html": {
     zh: {
       title: "紧急联络卡打印免费｜儿童紧急联系卡（冰箱大卡・书包卡85×55mm）",
@@ -737,7 +765,7 @@ function buildSitemap(files) {
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'
   ];
   for (const file of files) {
-    const prio = file === "index.html" ? "1.0" : (file.startsWith("calendar") || file.startsWith("january-") || file === "name-tracing.html" || file === "japanese.html" || file === "tianzige.html" || file === "english-lines.html" || file === "pinyin-lines.html") ? "0.9" : "0.7";
+    const prio = file === "index.html" ? "1.0" : (file.startsWith("calendar") || file.startsWith("january-") || file === "name-tracing.html" || file === "japanese.html" || file === "tianzige.html" || file === "english-lines.html" || file === "pinyin-lines.html" || file === "packing-list.html" || file === "school-supplies-checklist.html") ? "0.9" : "0.7";
     for (const lang of LANGS) {
       lines.push("  <url>");
       lines.push(`    <loc>${pageUrl(lang, file)}</loc>`);
