@@ -176,10 +176,13 @@ header.site.nav-open .nav-drawer-bars span:nth-child(3){transform:translateY(-5.
 .season-card .icon{height:104px}
 #gridWrite .card:last-child{grid-column:span 3;flex-direction:row}
 #gridWrite .card:last-child .icon{width:240px;height:auto;flex:0 0 auto;border-bottom:0;border-right:1px solid var(--line)}
-/* gridLife has 8 cards since v1.9 emergency-card: desktop 3-col
-   large(span2)+1 / 1+1+1 / 1+1+1 fills exactly (last card normal);
-   tablet 2-col large row + 2 + 2 + 2 + last(span2 horizontal, rule
-   in the <=900px block); mobile resets below. */
+/* gridLife has 9 cards since v2.2 weekly-meal-planner: desktop 3-col
+   large(span2)+1 / 1+1+1 / 1+1+1 / last(span3 horizontal) fills exactly;
+   tablet 2-col large row + 2+2+2+2 (last span2 rule in <=900px block
+   would leave a hole, so <=900px resets last to span1... see below);
+   mobile resets below. */
+#gridLife .card:last-child{grid-column:span 3;flex-direction:row}
+#gridLife .card:last-child .icon{width:240px;height:auto;flex:0 0 auto;border-bottom:0;border-right:1px solid var(--line)}
 .season-card.wide{flex-direction:row}
 .season-card.wide .icon{width:240px;height:auto;flex:0 0 auto;border-bottom:0;border-right:1px solid var(--line)}
 /* specimen patterns keyed by destination */
@@ -454,8 +457,8 @@ footer.site .wrap{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px}
   .card.large{grid-column:span 2}
   #gridWrite .card:last-child{grid-column:span 2;flex-direction:column}
   #gridWrite .card:last-child .icon{width:auto;height:118px;border-right:0;border-bottom:1px solid var(--line)}
-  #gridLife .card:last-child{grid-column:span 2;flex-direction:row}
-  #gridLife .card:last-child .icon{width:200px;height:auto;flex:0 0 auto;border-bottom:0;border-right:1px solid var(--line)}
+  #gridLife .card:last-child{grid-column:span 1;flex-direction:column}
+  #gridLife .card:last-child .icon{width:auto;height:118px;border-right:0;border-bottom:1px solid var(--line)}
   #gridPacks .card:last-child{grid-column:span 2;flex-direction:row}
   #gridPacks .card:last-child .icon{width:200px;height:auto;flex:0 0 auto;border-bottom:0;border-right:1px solid var(--line)}
 }

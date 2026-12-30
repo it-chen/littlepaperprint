@@ -158,3 +158,8 @@
 - 修 January 页缺陷（Gemini 四视角指出、实测属实）：缺全站导航/header 未闭合、JSON-LD 误抄美国全年 FAQ——已补导航、换本页 FAQ、加 February 内链。
 - 隐私页三语补 Google AdSense 广告 Cookie/个性化广告披露与 opt-out 链接（Google Ads Settings + aboutads.info），删「不投放广告/无追踪」矛盾表述；ads.txt 随本轮部署（此前 429 未上线、线上 404）。
 - 下一步候选（Gemini 排序）：家庭周计划（餐单+采购联动 checklist）＞新年目标追踪（1 月初窗口、轻量）＞搬家套件入口（1 月中下旬）＞证书。KanjiVG/数学100/涂色/闪卡冻结不变。
+
+## v2.2 一周餐单 weekly-meal-planner.html（2026-12-30 晚 12 小时循环）
+- 新页 weekly-meal-planner.html：横版一页 7 天×早/午/晚/备注可编辑表格+底部 12 格采购清单栏；三语示例周（中：一锅多吃/日：作り置きリメイク/英：cook-once-eat-twice）、恢复示例/清空空白/周一⇄周日开始切换（内容随星期移动）、localStorage 按语言各存一份（pt-mealplan-v1，不上传）、格子 60 字/采购 40 字截断、粘贴纯文本、Enter 收起；CTA 跳 checklist 购物清单。全站导航生活组 checklist 后（33 模板）、首页 gridLife 第 9 卡（桌面末卡 span3 横排、平板末卡 span1、移动重置）、DICT navMealPlan 三语、PAGE_META 三语、sitemap 0.9，102 页。
+- 理由：12-30 上午 review 排序第 1（家庭周计划餐单+采购联动）；常青周复访场景（每周日晚打印下周），与 checklist 购物预设闭环；计划表场景空白补齐。Gemini 碰撞本轮因 AI Studio 消费上限 403 未跑成，合并判断见 docs/review-2026-12-30-evening.md。
+- 下一步候选：habit-chart「2027 新年目标」预设（1/1–3 窗口轻量承接，不单独建页）＞搬家套件入口（1 月中下旬）＞证书。KanjiVG/数学100/涂色/闪卡冻结不变。

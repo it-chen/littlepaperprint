@@ -7,7 +7,7 @@
     zh: {
       siteName: "Little Paper Print",
       navCalendar: "日历", navTianzige: "田字格", navPinyin: "拼音田字格", navPinyinLines: "拼音四线三格", navEnglish: "四线三格",
-      navJapanese: "日语练习", navNameTracing: "姓名描红", navGenkouyoushi: "原稿用紙", navMath: "数学练习", navHabit: "习惯打卡", navOshitaku: "お支度ボード", navNameLabels: "姓名贴", navTimetable: "课程表", navLabels: "收纳标签", navChecklist: "清单生成器", navPacking: "旅行打包清单", navSchoolSupplies: "开学物品清单", navEmergency: "紧急联络卡", navColoring: "涂色画", navFlashcards: "闪卡",
+      navJapanese: "日语练习", navNameTracing: "姓名描红", navGenkouyoushi: "原稿用紙", navMath: "数学练习", navHabit: "习惯打卡", navOshitaku: "お支度ボード", navNameLabels: "姓名贴", navTimetable: "课程表", navLabels: "收纳标签", navChecklist: "清单生成器", navMealPlan: "一周餐单", navPacking: "旅行打包清单", navSchoolSupplies: "开学物品清单", navEmergency: "紧急联络卡", navColoring: "涂色画", navFlashcards: "闪卡",
       navKindergarten: "入园准备包", navWeekly: "每周练习包", navPassport: "多语言护照",
       grpWrite: "写字练习", grpCalendar: "日历假日", grpLife: "生活习惯", grpPacks: "主题包",
       navCalChina: "2027放假调休", navCalJapan: "2027日本祝日", navCalTaiwan: "2027台湾行事曆", navCalUS: "2027美国假日", navJan2027: "2027年1月日历", navFeb2027: "2027年2月日历",
@@ -29,7 +29,7 @@
     ja: {
       siteName: "Little Paper Print",
       navCalendar: "カレンダー", navTianzige: "田字格（漢字）", navPinyin: "ピンイン田字格", navPinyinLines: "ピンイン4線", navEnglish: "英語4線",
-      navJapanese: "ひらがな練習", navNameTracing: "名前なぞり書き", navGenkouyoushi: "原稿用紙", navMath: "算数プリント", navHabit: "お支度チェック", navOshitaku: "お支度ボード", navNameLabels: "お名前シール", navTimetable: "時間割", navLabels: "収納ラベル", navChecklist: "チェックリスト", navPacking: "旅行持ち物リスト", navSchoolSupplies: "入学・入園準備リスト", navEmergency: "緊急連絡カード", navColoring: "塗り絵", navFlashcards: "フラッシュカード",
+      navJapanese: "ひらがな練習", navNameTracing: "名前なぞり書き", navGenkouyoushi: "原稿用紙", navMath: "算数プリント", navHabit: "お支度チェック", navOshitaku: "お支度ボード", navNameLabels: "お名前シール", navTimetable: "時間割", navLabels: "収納ラベル", navChecklist: "チェックリスト", navMealPlan: "週間献立表", navPacking: "旅行持ち物リスト", navSchoolSupplies: "入学・入園準備リスト", navEmergency: "緊急連絡カード", navColoring: "塗り絵", navFlashcards: "フラッシュカード",
       navKindergarten: "入園準備パック", navWeekly: "週間プリント", navPassport: "ことばのパスポート",
       grpWrite: "書く練習", grpCalendar: "カレンダー・祝日", grpLife: "生活・習慣", grpPacks: "テーマパック",
       navCalChina: "2027中国祝日・調休", navCalJapan: "2027祝日カレンダー", navCalTaiwan: "2027台湾祝日", navCalUS: "2027米国祝日", navJan2027: "2027年1月カレンダー", navFeb2027: "2027年2月カレンダー",
@@ -51,7 +51,7 @@
     en: {
       siteName: "Little Paper Print",
       navCalendar: "Calendar", navTianzige: "Hanzi Grid", navPinyin: "Pinyin Grid", navPinyinLines: "Pinyin Lines", navEnglish: "English Lines",
-      navJapanese: "Japanese Kana", navNameTracing: "Name Tracing", navGenkouyoushi: "Manuscript Paper", navMath: "Math Worksheets", navHabit: "Habit Chart", navOshitaku: "Routine Board", navNameLabels: "Name Labels", navTimetable: "Timetable", navLabels: "Labels", navChecklist: "Checklists", navPacking: "Packing List", navSchoolSupplies: "School Supplies Checklist", navEmergency: "Emergency Card", navColoring: "Coloring", navFlashcards: "Flashcards",
+      navJapanese: "Japanese Kana", navNameTracing: "Name Tracing", navGenkouyoushi: "Manuscript Paper", navMath: "Math Worksheets", navHabit: "Habit Chart", navOshitaku: "Routine Board", navNameLabels: "Name Labels", navTimetable: "Timetable", navLabels: "Labels", navChecklist: "Checklists", navMealPlan: "Meal Planner", navPacking: "Packing List", navSchoolSupplies: "School Supplies Checklist", navEmergency: "Emergency Card", navColoring: "Coloring", navFlashcards: "Flashcards",
       navKindergarten: "Kindergarten Pack", navWeekly: "Weekly Print Club", navPassport: "Language Passport",
       grpWrite: "Writing", grpCalendar: "Calendars", grpLife: "Daily Life", grpPacks: "Print Packs",
       navCalChina: "China Holidays 2027", navCalJapan: "Japan Holidays 2027", navCalTaiwan: "Taiwan Holidays 2027", navCalUS: "US Holidays 2027", navJan2027: "January 2027 Calendar", navFeb2027: "February 2027 Calendar",

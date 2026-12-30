@@ -329,6 +329,20 @@ const PAGE_META = {
       desc: "Make printable tick-box checklists with shopping, travel packing, school supplies and daily carry presets. One item per line, # groups, | notes, one copy per person, automatic paging, A4 & Letter."
     }
   },
+  "weekly-meal-planner.html": {
+    zh: {
+      title: "一周餐单计划表打印模板免费｜每周食谱计划表・采购清单一页搞定",
+      desc: "免费打印一周餐单计划表：早午晚三餐+备注横版一页，示例周已填好可直接改，也可清空打空白版手写；底部采购清单栏，周一/周日开始可切换，A4/Letter，免注册无水印。"
+    },
+    ja: {
+      title: "週間献立表 無料テンプレート｜1週間分の献立と買い物メモを1枚に",
+      desc: "1週間分の朝・昼・夜の献立表を無料印刷：見本の1週間入力済みで書き換え自由、白紙版の手書きもOK。下段に買い物メモ欄、月曜・日曜始まり切替、A4／Letter横向き、登録不要・透かしなし。"
+    },
+    en: {
+      title: "Free Printable Weekly Meal Planner | One Week of Meals + Shopping List",
+      desc: "Print a free weekly meal planner: breakfast, lunch, dinner and notes for seven days on one landscape page, starting from a filled example week or a blank sheet. Shopping-list strip included, Monday or Sunday start, A4 & Letter, no sign-up, no watermark."
+    }
+  },
   "packing-list.html": {
     zh: {
       title: "旅行打包清单打印模板免费｜37项分组勾选・一人一份 A4",
@@ -779,7 +793,7 @@ function buildSitemap(files) {
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'
   ];
   for (const file of files) {
-    const prio = file === "index.html" ? "1.0" : (file.startsWith("calendar") || file.startsWith("january-") || file.startsWith("february-") || file === "name-tracing.html" || file === "japanese.html" || file === "tianzige.html" || file === "english-lines.html" || file === "pinyin-lines.html" || file === "packing-list.html" || file === "school-supplies-checklist.html") ? "0.9" : "0.7";
+    const prio = file === "index.html" ? "1.0" : (file.startsWith("calendar") || file.startsWith("january-") || file.startsWith("february-") || file === "name-tracing.html" || file === "japanese.html" || file === "tianzige.html" || file === "english-lines.html" || file === "pinyin-lines.html" || file === "packing-list.html" || file === "school-supplies-checklist.html" || file === "weekly-meal-planner.html") ? "0.9" : "0.7";
     for (const lang of LANGS) {
       lines.push("  <url>");
       lines.push(`    <loc>${pageUrl(lang, file)}</loc>`);

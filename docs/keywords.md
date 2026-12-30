@@ -250,3 +250,10 @@
 | en | calendar february 2027 / february calendar 2027 / free printable february 2027 calendar / blank february 2027 calendar | January 页模板复用、季节窗快打一页；无 Trends 实测（未查），不编造热度；静态可打印月历（Presidents' Day 标注）+空白/四地区假日预设直达生成器2月，与 January 页互链。月份页到此为止：3月以后等 GSC 对 Jan/Feb 页的展示数据再定，防 doorway/低价值 |
 | zh | 2027年2月日历打印 / 2027春节放假日历 | 春节 2/5–13、2/14 调休上班为中文摘要钩子 |
 | ja | 2027年2月カレンダー 無料印刷 | 建国記念の日 2/11・天皇誕生日 2/23 |
+
+## 一周餐单 weekly-meal-planner.html（v2.2，2026-12-30 晚）
+| 语言 | 目标词 | 说明 |
+|---|---|---|
+| en | weekly meal planner printable / meal plan template / weekly menu planner | 横版一页早午晚+备注+采购栏，示例周可编辑、空白版、周一/周日开始切换 |
+| ja | 献立表 テンプレート 無料 / 週間献立表 / 1週間 献立表 | 見本1週間入力済み、下段買い物メモ、checklist 買い物リストへ誘導 |
+| zh | 一周餐单打印 / 每周食谱计划表 / 一周菜单计划表 | 示例周一锅多吃思路，底部采购栏，购物清单生成器联动 |
