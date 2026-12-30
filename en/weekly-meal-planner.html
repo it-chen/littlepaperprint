@@ -16,7 +16,7 @@
 <meta property="og:url" content="https://littlepaperprint.com/en/weekly-meal-planner">
 <meta name="theme-color" content="#FAF7F0">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="stylesheet" href="../assets/style.css?v=20261230b">
+<link rel="stylesheet" href="../assets/style.css?v=20261230c">
 <style>
   .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}
   .cta-row .btn{min-height:42px}
@@ -30,7 +30,7 @@
   table.mp thead th{background:#f3ecdd;font-size:4.4mm;text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   table.mp thead th.weekend{background:#f7e3d8}
   table.mp tbody th{width:17mm;background:#f8f4ea;font-size:4mm;text-align:left;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  table.mp td{height:26mm;font-size:4.1mm;line-height:1.35}
+  table.mp td{height:26mm;font-size:4.1mm;line-height:1.35;word-break:keep-all;overflow-wrap:break-word}
   table.mp td.notes{height:17mm}
   table.mp td[contenteditable]{outline:none;cursor:text}
   table.mp td[contenteditable]:focus{background:#fffbe9;box-shadow:inset 0 0 0 .5mm #d9a021}
@@ -44,7 +44,7 @@
   @media (max-width:640px){.mp-head{flex-wrap:wrap}.mp-shop-cols{grid-template-columns:1fr 1fr}}
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-3VCE1RDM45"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-3VCE1RDM45');</script>
-<link rel="preload" as="style" href="../assets/style.css?v=20261230b">
+<link rel="preload" as="style" href="../assets/style.css?v=20261230c">
 <link rel="manifest" href="../manifest.webmanifest">
 <meta property="og:image" content="https://littlepaperprint.com/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -113,7 +113,7 @@
 
 <div data-lang-block="en"><h1 class="no-print">Free Printable Weekly Meal Planner</h1><p class="lede no-print">Spend ten minutes on Sunday planning next week's breakfasts, lunches and dinners, stick it on the fridge, and stop deciding at 6pm. The sheet below starts as a filled example week — click any cell to make it your family's — or clear it and print a blank planner to fill in by hand. A shopping-list strip along the bottom catches what to buy while you plan. Free, no sign-up, no watermark; A4 or Letter landscape, one page, save as PDF from your browser's print dialog.</p><div class="cta-row no-print"><button class="btn" type="button" data-print>Print this meal plan</button><button class="btn secondary" type="button" data-action="example">Restore example week</button><button class="btn secondary" type="button" data-action="blank">Clear to blank</button><button class="btn secondary" type="button" data-action="start">Start on Sunday ⇄</button><a class="btn secondary" href="checklist.html">Make a shopping list</a></div></div>
 
-  <div class="sheet-wrap"><div class="mp-scroll"><div class="sheet" id="sheet"></div></div></div>
+  <div class="sheet-wrap"><div class="mp-scroll"><div class="sheet landscape" id="sheet"></div></div></div>
 
   <section class="doc no-print">
 
@@ -137,14 +137,14 @@
     <a href="https://testnihongo.com/" data-i18n="sisterSite">Sister site: TestNihongo</a>
   </span>
 </div></footer>
-<script src="../assets/app.js?v=20261230b"></script>
+<script src="../assets/app.js?v=20261230c"></script>
 <script>
 (function () {
   "use strict";
   /* days are stored Monday-first; startDay only changes display order */
   var DATA = {
     zh: { title: "一周餐单", week: "周次", days: ["周一", "周二", "周三", "周四", "周五", "周六", "周日"],
-      rows: ["早餐", "午餐", "晚餐", "备注"], shop: "采购清单",
+      rows: ["早餐", "午餐", "晚餐", "备注"], shop: "采购清单", toSun: "周日开始 ⇄", toMon: "周一开始 ⇄",
       example: [
         ["豆浆 + 油条", "牛奶燕麦 + 煮鸡蛋", "小米粥 + 茶叶蛋", "牛奶燕麦 + 煮鸡蛋", "豆浆 + 包子", "煎饼果子", "皮蛋瘦肉粥"],
         ["番茄鸡蛋面", "排骨便当（周一剩）", "三明治 + 酸奶", "咖喱饭（周三剩）", "学校食堂", "饺子", "炒饭 + 紫菜汤"],
@@ -153,7 +153,7 @@
       ],
       shopExample: ["排骨", "鱼", "鸡腿肉", "鸡蛋", "牛奶", "青菜", "番茄", "冬瓜", "豆腐", "咖喱块", "豆浆", "水果"] },
     ja: { title: "週間献立表", week: "週", days: ["月", "火", "水", "木", "金", "土", "日"],
-      rows: ["朝食", "昼食", "夕食", "メモ"], shop: "買い物メモ",
+      rows: ["朝食", "昼食", "夕食", "メモ"], shop: "買い物メモ", toSun: "日曜始まり ⇄", toMon: "月曜始まり ⇄",
       example: [
         ["味噌汁 + ご飯 + 納豆", "トースト + ゆで卵", "おにぎり + 味噌汁", "トースト + ヨーグルト", "味噌汁 + ご飯", "ホットケーキ", "お粥 + 梅干し"],
         ["給食", "お弁当（月曜の残り）", "サンドイッチ", "カレーライス（水曜の残り）", "給食", "うどん", "チャーハン"],
@@ -162,7 +162,7 @@
       ],
       shopExample: ["牛肉", "魚", "鶏もも肉", "豚肉", "卵", "牛乳", "じゃがいも", "玉ねぎ", "豆腐", "カレールー", "納豆", "果物"] },
     en: { title: "Weekly Meal Plan", week: "Week of", days: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
-      rows: ["Breakfast", "Lunch", "Dinner", "Notes"], shop: "Shopping list",
+      rows: ["Breakfast", "Lunch", "Dinner", "Notes"], shop: "Shopping list", toSun: "Start on Sunday ⇄", toMon: "Start on Monday ⇄",
       example: [
         ["Oatmeal + berries", "Eggs on toast", "Yogurt + granola", "Eggs on toast", "Oatmeal + banana", "Pancakes", "Congee / porridge"],
         ["Tomato egg noodles", "Ribs lunchbox (Mon leftovers)", "Sandwich + yogurt", "Curry rice (Wed leftovers)", "School lunch", "Dumplings", "Fried rice + soup"],
@@ -223,6 +223,9 @@
     });
     h += '</div></div><p class="mp-foot">Little Paper Print · littlepaperprint.com</p>';
     document.getElementById("sheet").innerHTML = h;
+    document.querySelectorAll("[data-action=start]").forEach(function (b) {
+      b.textContent = startDay === 0 ? d.toSun : d.toMon;
+    });
   }
   function clean(el, max) {
     var t = (el.textContent || "").replace(/\s+/g, " ").trim().slice(0, max);
