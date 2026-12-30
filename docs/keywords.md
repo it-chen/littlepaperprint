@@ -243,3 +243,10 @@
 | zh-CN | 旅行打包清单打印 / 开学物品清单打印 / 入园物品清单 | 场景页直接可打（37/32项），深链生成器自定义+一人一份 |
 | ja | 旅行 持ち物 チェックリスト 無料 / 入学準備 チェックリスト / 入園 持ち物 リスト | 1–4月入学入園季+旅行季；与 name-labels/timetable/oshitaku 互链 |
 | en | free printable packing list / packing list printable / school supplies checklist printable | 独立搜索意图两页，不批量拆 grocery/daily（等 GSC 冒词再拆，防稀释） |
+
+## February 2027 日历 february-2027-calendar.html（v2.1，2026-12-30）
+| 语言 | 目标词 | 说明 |
+|---|---|---|
+| en | calendar february 2027 / february calendar 2027 / free printable february 2027 calendar / blank february 2027 calendar | January 页模板复用、季节窗快打一页；无 Trends 实测（未查），不编造热度；静态可打印月历（Presidents' Day 标注）+空白/四地区假日预设直达生成器2月，与 January 页互链。月份页到此为止：3月以后等 GSC 对 Jan/Feb 页的展示数据再定，防 doorway/低价值 |
+| zh | 2027年2月日历打印 / 2027春节放假日历 | 春节 2/5–13、2/14 调休上班为中文摘要钩子 |
+| ja | 2027年2月カレンダー 無料印刷 | 建国記念の日 2/11・天皇誕生日 2/23 |

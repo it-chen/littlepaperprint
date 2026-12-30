@@ -152,3 +152,9 @@
 - 新页 packing-list.html（旅行打包 37 项六组）与 school-supplies-checklist.html（开学/入园 32 项五组）：三语 H1/lede/doc/FAQ 独立块、静态可打印一页两列清单（JS 按界面语言重渲染纸面）、CTA 直达 checklist.html?scene=travel|school 自定义与 copies=4 一人一份；checklist 新增 ?scene= 深链（显式场景链接优先于本地保存清单）；checklist/labels/name-labels related 互链；DICT navPacking/navSchoolSupplies、PAGE_META 三语、sitemap 优先级 0.9，96 页。
 - 理由：只做两个有独立搜索意图的场景入口（packing list / school supplies checklist），grocery/daily 等 GSC 冒出具体词再拆，防 doorway 稀释（Gemini 止损意见）；场景页带「顺手第二张」互链（labels/name-labels/emergency/timetable）治单 PV 漏斗（12-28 review 共识）。
 - 下一步候选：家庭周计划（餐单+采购联动）＞搬家套件（labels+checklist 组合入口）；February 2027 页看 January 页 GSC 展示决定、无展示止损。KanjiVG/数学100/涂色/闪卡冻结不变。
+
+## v2.1 February 2027 日历页 + AdSense 就绪补齐（2026-12-30 12小时循环）
+- 新页 february-2027-calendar.html：2/1 周一、28 天、2/28 周日；静态可打印月历（Presidents' Day 2/15）+空白/US/JP/CN/TW 预设直达生成器 2 月+四地区假日对照（CN 春节 2/5–13、2/14 调休；JP 2/11・2/23；TW 2/4–10・2/28）+FAQ 5 条+zh/ja 摘要；与 January 页互链，navFeb2027 三语、PAGE_META、sitemap 0.9，99 页。月份页止于 2 月，3 月后看 GSC 展示再定（防 doorway）。
+- 修 January 页缺陷（Gemini 四视角指出、实测属实）：缺全站导航/header 未闭合、JSON-LD 误抄美国全年 FAQ——已补导航、换本页 FAQ、加 February 内链。
+- 隐私页三语补 Google AdSense 广告 Cookie/个性化广告披露与 opt-out 链接（Google Ads Settings + aboutads.info），删「不投放广告/无追踪」矛盾表述；ads.txt 随本轮部署（此前 429 未上线、线上 404）。
+- 下一步候选（Gemini 排序）：家庭周计划（餐单+采购联动 checklist）＞新年目标追踪（1 月初窗口、轻量）＞搬家套件入口（1 月中下旬）＞证书。KanjiVG/数学100/涂色/闪卡冻结不变。

@@ -1,13 +1,13 @@
 # AdSense 就绪清单（littlepaperprint）
 
-更新：2026-12-29（用户宪章：Etsy 全停，Google AdSense 为唯一变现门；终极目标最火热打印站）
+更新：2026-12-30（用户宪章：Etsy 全停，Google AdSense 为唯一变现门；终极目标最火热打印站）
 
 发布商：pub-6692924070883919（与 TestNihongo 同账号 neuabu@gmail.com；TestNihongo 已于 2026-12-28 提交重新申请、状态「正在准备」待审）
 
 ## 已就绪
 
 - [x] **ads.txt**：2026-12-29 新增于站点根 `google.com, pub-6692924070883919, DIRECT, f08c47fec0942fa0`，部署目录须包含（见 AGENTS.md 部署清单）。加站前先放 ads.txt 是 Google 推荐顺序，审核爬虫会查。
-- [x] **隐私政策**：privacy.html 三语，含 GA4、Cloudflare Web Analytics、Workers AI 说明（v1.8.4 补齐）。加 AdSense 后须补广告 Cookie/个性化广告披露与 opt-out 链接（Google 要求），提交前补。
+- [x] **隐私政策**：privacy.html 三语，含 GA4、Cloudflare Web Analytics、Workers AI 说明（v1.8.4 补齐）。2026-12-30 已补广告 Cookie/个性化广告披露与 opt-out 链接（Google Ads Settings + aboutads.info），删「不投放广告/无追踪」表述。
 - [x] **关于/联系页**：about.html、contact.html 三语，工具清单已更新（v1.8.4）。
 - [x] **内容厚度**：96 页（32 模板×三语），每工具页有说明段+FAQ+相关工具内链，非纯工具壳；FAQ JSON-LD 本地化。
 - [x] **技术基础**：自定义域名+HTTPS、www 301、sitemap 已提交 Search Console 且抓取成功、canonical/hreflang、移动端布局、GA4 已接入。
