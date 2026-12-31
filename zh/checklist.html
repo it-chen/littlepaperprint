@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>清单打印模板免费｜购物清单・旅行打包・开学物品清单生成器</title>
-<meta name="description" content="免费生成可勾选打印清单：购物、旅行打包、开学/入园物品、每日携带四种预设已填好大半，一行一项、# 分组、| 备注，可按家人打多份，长清单自动分页，A4/Letter。">
+<meta name="description" content="免费生成可勾选打印清单：购物、旅行打包、开学/入园物品、搬家、每日携带五种预设已填好大半，一行一项、# 分组、| 备注，可按家人打多份，长清单自动分页，A4/Letter。">
 <link rel="canonical" href="https://littlepaperprint.com/zh/checklist">
 <link rel="alternate" hreflang="zh" href="https://littlepaperprint.com/zh/checklist">
 <link rel="alternate" hreflang="ja" href="https://littlepaperprint.com/ja/checklist">
 <link rel="alternate" hreflang="en" href="https://littlepaperprint.com/en/checklist">
 <link rel="alternate" hreflang="x-default" href="https://littlepaperprint.com/en/checklist">
 <meta property="og:title" content="清单打印模板免费｜购物清单・旅行打包・开学物品清单生成器">
-<meta property="og:description" content="免费生成可勾选打印清单：购物、旅行打包、开学/入园物品、每日携带四种预设已填好大半，一行一项、# 分组、| 备注，可按家人打多份，长清单自动分页，A4/Letter。">
+<meta property="og:description" content="免费生成可勾选打印清单：购物、旅行打包、开学/入园物品、搬家、每日携带五种预设已填好大半，一行一项、# 分组、| 备注，可按家人打多份，长清单自动分页，A4/Letter。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://littlepaperprint.com/zh/checklist">
 <meta name="theme-color" content="#FAF7F0">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="stylesheet" href="../assets/style.css?v=20261231b">
+<link rel="stylesheet" href="../assets/style.css?v=20261231c">
 <style>
   .ck-head{display:flex;align-items:flex-end;justify-content:space-between;gap:8mm;
     border-bottom:.7mm solid #1c2430;padding-bottom:2.6mm;margin-bottom:4mm}
@@ -49,7 +49,7 @@
   @media print{.ck-item,.ck-group{break-inside:avoid;page-break-inside:avoid}}
 </style>
 <!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-3VCE1RDM45"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-3VCE1RDM45');</script>
-<link rel="preload" as="style" href="../assets/style.css?v=20261231b">
+<link rel="preload" as="style" href="../assets/style.css?v=20261231c">
 <link rel="manifest" href="../manifest.webmanifest">
 <meta property="og:image" content="https://littlepaperprint.com/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -117,8 +117,8 @@
 
 <div class="wrap"><main id="main" class="tool tool-split">
   <p class="crumb no-print"><a href="index.html">Little Paper Print</a><span aria-hidden="true">／</span><span data-i18n="grpLife">生活习惯</span></p>
-  <h1 class="no-print">清单生成器（购物・旅行打包・开学物品・每日携带）</h1>
-  <p class="lede no-print">购物、旅行打包、开学准备、每天出门前——四种场景预设已填好大半，删掉不需要的、补上自己家的，打印出来一项项勾。# 开头是分组，| 后面是备注；可按家人一人打一份，长清单自动分页，免费免注册。</p>
+  <h1 class="no-print">清单生成器（购物・旅行打包・开学物品・搬家・每日携带）</h1>
+  <p class="lede no-print">购物、旅行打包、开学准备、搬家、每天出门前——五种场景预设已填好大半，删掉不需要的、补上自己家的，打印出来一项项勾。# 开头是分组，| 后面是备注；可按家人一人打一份，长清单自动分页，免费免注册。</p>
 
   <section class="panel no-print">
     <div class="controls">
@@ -127,6 +127,7 @@
         <option value="travel">旅行打包清单</option>
         <option value="school">开学・入园物品清单</option>
         <option value="daily">每日携带物品清单</option>
+        <option value="moving">搬家清单（时间线）</option>
       </select></label>
       <label class="field">清单标题（留空用预设标题）<input id="listTitle" type="text" maxlength="30" placeholder="例：周末采购"></label>
       <label class="field wide">清单内容（一行一项，最多200项；# 开头是分组，| 后面是备注）<textarea id="itemList" rows="4" maxlength="12000" placeholder="例：# 蔬菜水果（换行）苹果|6个"></textarea></label>
@@ -172,8 +173,8 @@
 
   <section class="doc no-print">
     <div data-lang-block="zh">
-      <h2>中文说明：四种清单预设怎么用</h2>
-      <p>现成的清单模板最大的问题是不能改：你家不吃香菜、孩子学校不要蜡笔、旅行要带奶瓶——模板里全对不上。这个生成器四种预设都已填好大半，打开直接删改：购物清单按蔬菜水果、肉蛋奶、主食调料、日用品分组，备注写数量（牛奶|2盒）；旅行打包按证件钱、衣物、洗漱、电子、孩子用品分组，备注标「随身带」「托运」；开学・入园物品按文具、生活用品、衣物鞋、文件分组；每日携带物品是贴在玄关的出门检查表，和<a href="timetable.html">课程表</a>的携带物品行、<a href="oshitaku.html">お支度ボード</a>晨间流程正好接上。一行一项，# 开头是分组标题，| 后面是右侧小字备注，最多200项。</p>
+      <h2>中文说明：五种清单预设怎么用</h2>
+      <p>现成的清单模板最大的问题是不能改：你家不吃香菜、孩子学校不要蜡笔、旅行要带奶瓶——模板里全对不上。这个生成器五种预设都已填好大半，打开直接删改：购物清单按蔬菜水果、肉蛋奶、主食调料、日用品分组，备注写数量（牛奶|2盒）；旅行打包按证件钱、衣物、洗漱、电子、孩子用品分组，备注标「随身带」「托运」；开学・入园物品按文具、生活用品、衣物鞋、文件分组；搬家清单按搬家前4周到搬入后的时间线排了33项，解约通知、転出届、水电煤气和转园手续都在里面，配套的<a href="moving-checklist.html">搬家清单场景页</a>还带箱号反查表；每日携带物品是贴在玄关的出门检查表，和<a href="timetable.html">课程表</a>的携带物品行、<a href="oshitaku.html">お支度ボード</a>晨间流程正好接上。一行一项，# 开头是分组标题，| 后面是右侧小字备注，最多200项。</p>
       <h2>一人一份、长清单分页与打印</h2>
       <p>「打几份」选2–4份，每份都是完整清单并带姓名和日期填写线：旅行时每人拿一份自己打包自己勾，开学时每个孩子一份，不再互相等。项目多选双列，A4一页约54项；贴冰箱慢慢勾选、或孩子自己勾，选单列或大字版。末尾可留4–12行空白行，打印后手写临时想起的东西。长清单自动分页、续页带标题，不会裁切。打印选「实际大小/100%」；省墨模式全黑白，黑白打印机也清楚。打包好的箱子贴<a href="labels.html">收纳标签</a>，孩子用品贴<a href="name-labels.html">姓名贴</a>，入园整套准备还有<a href="kindergarten.html">入园准备包</a>。</p>
     </div>
@@ -194,7 +195,8 @@
       <a href="labels.html" data-i18n="navLabels">收纳标签</a>
       <a href="name-labels.html" data-i18n="navNameLabels">姓名贴</a>
       <a href="kindergarten.html" data-i18n="navKindergarten">入园准备包</a>
-    <a href="weekly-meal-planner.html" data-i18n="navMealPlan">一周餐单</a></div>
+    <a href="weekly-meal-planner.html" data-i18n="navMealPlan">一周餐单</a>
+      <a href="moving-checklist.html" data-i18n="navMoving">搬家清单</a></div>
   </section>
 </main></div>
 
@@ -209,7 +211,7 @@
     <a href="https://testnihongo.com/" data-i18n="sisterSite">姊妹站 TestNihongo</a>
   </span>
 </div></footer>
-<script src="../assets/app.js?v=20261231b"></script>
+<script src="../assets/app.js?v=20261231c"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -281,7 +283,23 @@
            "# 出発前の確認", "鍵", "入館カード", "天気：傘は必要？", "スマホ／時計"],
       en: ["# In the bag", "Textbooks & homework", "Pencil case", "Water bottle", "Tissues", "Spare mask",
            "# Check today's timetable", "PE: gym clothes", "Art: paint set", "Music: instrument / sheet music", "Library: card & returns",
-           "# Before leaving", "Keys", "Entry card", "Weather: umbrella?", "Phone / watch"] }
+           "# Before leaving", "Keys", "Entry card", "Weather: umbrella?", "Phone / watch"] },
+    moving: { columns: "2", title: { zh: "搬家清单", ja: "引っ越しチェックリスト", en: "Moving Checklist" },
+      zh: ["# 搬家前4周", "定搬家日，约搬家公司", "给房东/管理公司发解约通知|确认期限", "断舍离：卖、捐、扔大件", "量新家尺寸，确认家具能进", "通知幼儿园/学校转园转学", "备纸箱、胶带、缓冲材料", "列地址变更清单（银行、保险等）",
+           "# 搬家前2周", "预约水电煤气停用与开通", "办邮局转送（転送届）|e転居可", "准备転出届|搬出前14天内", "银行/信用卡/保险改地址", "幼儿园/学校手续与新园申请", "停订定期配送与订阅", "先打包换季衣物与不常用品",
+           "# 搬家前1周", "与搬家公司确认时间与停车", "按房间打包，箱子编号贴签", "冰箱清空计划，搬前断电除霜", "证件贵重品单独随身包", "向邻居打招呼说明搬家日", "备退房清扫用品与垃圾袋", "打包首晚箱（洗漱、换洗衣物）",
+           "# 搬家前一天与当天", "记录水电煤气表读数并拍照", "退房立会：墙面地板拍照留存", "逐间检查壁橱、阳台、玄关", "交还钥匙，确认退租手续", "新家开通水电煤气并试用", "先铺床与首晚用品",
+           "# 搬入后", "14天内办転入届（新住所役所）", "更新驾照/My Number地址", "幼儿园/学校入园入学手续收尾", "按房间拆箱，先厨房卧室", "补改剩余地址（会员、订阅）", "纸箱回收：查新住所垃圾规则"],
+      ja: ["# 4週間前", "引っ越し日を決め業者を予約", "管理会社へ解約通知|期限確認", "不用品を売る・譲る・捨てる", "新居の寸法と家具の搬入確認", "園・学校へ転園・転校を連絡", "段ボール・テープ・緩衝材を準備", "住所変更リストを作る（銀行・保険）",
+           "# 2週間前", "ライフライン停止・開始を予約", "郵便局へ転送届|e転居可", "転出届の準備|転出前14日以内", "銀行・カード・保険の住所変更", "転園・転校手続きと新園の申込", "定期配送・サブスクを解約", "季節外れの衣類から箱詰め",
+           "# 1週間前", "業者と時間・駐車場所を再確認", "部屋ごとに箱詰めし番号ラベル", "冷蔵庫を空にし前日に電源オフ", "貴重品・書類は手荷物バッグへ", "近所へ引っ越し日の挨拶", "退去清掃用品とゴミ袋を準備", "初日用ボックス（洗面・着替え）",
+           "# 前日・当日", "メーターを撮影して記録", "退去立会い：壁・床を撮影", "押入れ・ベランダ・玄関を最終確認", "鍵を返却し退去手続きを完了", "新居でライフラインを開通確認", "まず寝具と初日用品を設置",
+           "# 引っ越し後", "14日以内に転入届（新住所の役所）", "免許証・マイナンバーの住所変更", "園・学校の入園・入学手続き完了", "部屋ごとに開梱（台所・寝室優先）", "残りの住所変更（会員・定期便）", "段ボール回収と新住所のゴミ規則確認"],
+      en: ["# 4 weeks before", "Pick the date & book movers", "Give notice to landlord|check deadline", "Declutter: sell, donate, toss", "Measure new home & big furniture", "Tell school / daycare about transfer", "Get boxes, tape & padding", "Start address-change list",
+           "# 2 weeks before", "Book utility stop & start dates", "Set up mail forwarding|post office", "Prepare moving-out form|city hall", "Update bank, cards & insurance", "School / daycare transfer paperwork", "Cancel subscriptions & deliveries", "Pack off-season & rarely used items",
+           "# 1 week before", "Confirm movers, time & parking", "Pack room by room, number boxes", "Empty fridge, defrost day before", "Valuables & documents in carry bag", "Tell neighbours the moving day", "Cleaning supplies & trash bags ready", "First-night box|toiletries & clothes",
+           "# Day before & moving day", "Photograph utility meter readings", "Move-out walkthrough: photo walls/floors", "Check closets, balcony & entryway", "Return keys, finish move-out forms", "Turn on & test utilities at new home", "Set up beds & first-night essentials",
+           "# After moving in", "File moving-in form|within 14 days", "Update licence & ID card address", "Finish school / daycare enrolment", "Unpack by room: kitchen & beds first", "Remaining address changes (memberships)", "Box recycling & new trash-day rules"] }
   };
   var CONFIRM = {
     zh: "清单内容已被修改，载入预设会覆盖现有内容。确定继续吗？",
@@ -515,7 +533,7 @@
     else refreshDirty();
     render();
     /* Scene entry pages (packing-list / school-supplies-checklist) link
-       here with ?scene=travel|school to open that preset ready to edit.
+       here with ?scene=travel|school|moving to open that preset ready to edit.
        Applied after the generic state restore (deferred one tick in
        app.js) so an explicit scene link wins over a saved list from a
        previous visit; copies/paper etc. from the URL still apply. */

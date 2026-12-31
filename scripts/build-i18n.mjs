@@ -318,15 +318,15 @@ const PAGE_META = {
   "checklist.html": {
     zh: {
       title: "清单打印模板免费｜购物清单・旅行打包・开学物品清单生成器",
-      desc: "免费生成可勾选打印清单：购物、旅行打包、开学/入园物品、每日携带四种预设已填好大半，一行一项、# 分组、| 备注，可按家人打多份，长清单自动分页，A4/Letter。"
+      desc: "免费生成可勾选打印清单：购物、旅行打包、开学/入园物品、搬家、每日携带五种预设已填好大半，一行一项、# 分组、| 备注，可按家人打多份，长清单自动分页，A4/Letter。"
     },
     ja: {
       title: "チェックリスト印刷テンプレート無料｜買い物・旅行持ち物・入学準備リスト作成",
-      desc: "買い物リスト、旅行持ち物、入学・入園準備、毎日の持ち物の4プリセット付きチェックリストを無料作成・印刷。1行1項目、# でグループ、| で備考、人数分印刷と自動改ページ対応。"
+      desc: "買い物リスト、旅行持ち物、入学・入園準備、引っ越し、毎日の持ち物の5プリセット付きチェックリストを無料作成・印刷。1行1項目、# でグループ、| で備考、人数分印刷と自動改ページ対応。"
     },
     en: {
       title: "Free Printable Checklist Maker | Shopping, Packing & School Lists",
-      desc: "Make printable tick-box checklists with shopping, travel packing, school supplies and daily carry presets. One item per line, # groups, | notes, one copy per person, automatic paging, A4 & Letter."
+      desc: "Make printable tick-box checklists with shopping, travel packing, school supplies, moving and daily carry presets. One item per line, # groups, | notes, one copy per person, automatic paging, A4 & Letter."
     }
   },
   "weekly-meal-planner.html": {
@@ -369,6 +369,20 @@ const PAGE_META = {
     en: {
       title: "Free Printable School Supplies Checklist | 32 Items for Back to School",
       desc: "Print a free 32-item school supplies checklist: stationery, daily items, clothes & shoes, paperwork, and labelling & prep. Edit it to match your school's list or print one copy per child. A4 & Letter, no sign-up, no watermark."
+    }
+  },
+  "moving-checklist.html": {
+    zh: {
+      title: "搬家清单打印模板免费｜33项时间线・箱号反查表 A4",
+      desc: "免费打印搬家清单：搬家前4周到搬入后五段时间线33项，解约通知、転出届/転入届、水电煤气停开、幼儿园转园手续全排好，底部带箱号反查表。可进生成器自定义，A4/Letter，免注册无水印。"
+    },
+    ja: {
+      title: "引っ越しチェックリスト無料テンプレート｜33項目・箱番号リスト A4",
+      desc: "引っ越しチェックリストを無料印刷：4週間前から引っ越し後までの時期順33項目、解約通知・転出届/転入届・ライフライン・転園手続き入り、下段に箱番号リスト付き。作成ツールでカスタマイズも。A4／Letter、登録不要・透かしなし。"
+    },
+    en: {
+      title: "Free Printable Moving Checklist | 33-Item Timeline + Box Index",
+      desc: "Print a free 33-item moving checklist on a timeline from 4 weeks before to after moving in: landlord notice, city hall forms, utilities, school transfer, plus a box index (BOX-01 to BOX-06). Customize it in the maker. A4 & Letter, no sign-up, no watermark."
     }
   },
   "emergency-card.html": {
@@ -807,7 +821,7 @@ function buildSitemap(files) {
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'
   ];
   for (const file of files) {
-    const prio = file === "index.html" ? "1.0" : (file.startsWith("calendar") || file.startsWith("january-") || file.startsWith("february-") || file === "name-tracing.html" || file === "japanese.html" || file === "tianzige.html" || file === "english-lines.html" || file === "pinyin-lines.html" || file === "packing-list.html" || file === "school-supplies-checklist.html" || file === "weekly-meal-planner.html") ? "0.9" : "0.7";
+    const prio = file === "index.html" ? "1.0" : (file.startsWith("calendar") || file.startsWith("january-") || file.startsWith("february-") || file === "name-tracing.html" || file === "japanese.html" || file === "tianzige.html" || file === "english-lines.html" || file === "pinyin-lines.html" || file === "packing-list.html" || file === "school-supplies-checklist.html" || file === "weekly-meal-planner.html" || file === "moving-checklist.html") ? "0.9" : "0.7";
     for (const lang of LANGS) {
       lines.push("  <url>");
       lines.push(`    <loc>${pageUrl(lang, file)}</loc>`);

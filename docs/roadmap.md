@@ -167,3 +167,7 @@
 ## v2.3 habit-chart 2027 新年目标预设（2026-12-31 12小时循环）
 - habit-chart 新增三语 🎍 2027 目标预设（成人向：早起/运动/读书/少刷手机/语言/存钱），选中自动切一月版，语言切换保持预设家族；doc 三语「先打卡一个月」+FAQ，related 加 checklist/餐单。102 页，?v=20261231a。
 - 理由：12-30 review 排序第 2 的 1/1–3 窗口轻量承接，不单独建页防 doorway；成人向扩 habit 页人群与复访。下一步候选：搬家套件入口（1 月中下旬，labels+checklist 组合）＞证书；March 2027 日历页看 Jan/Feb GSC 展示再定。KanjiVG/数学100/涂色/闪卡冻结不变。
+
+## v2.5 搬家清单场景页 moving-checklist.html（2026-12-31 晚 12 小时循环）
+- 新页 moving-checklist.html：5 组时间线（搬家前4周/前2周/前1周/前一天与当天/搬入后）33 项三语，含解约/転出届・転入届/水电煤气/转园转学手续，底部箱号反查表 BOX-01～06；CTA 打印/自定义（checklist ?scene=moving）/搬家箱标签（labels 纯链，?preset= 对老用户不可靠不用）。checklist 新增 moving 预设（三语同源 33 项）成五预设，related 四页互链，navMoving/PAGE_META/sitemap 0.9 同步，108 页，?v=20261231c。
+- 理由：ChatGPT+Gemini 四视角碰撞共识 A（ChatGPT A>D>C>B，Gemini A>D>B>C），赶 1 月中下旬至 3–4 月搬家季，复用 packing 场景页+checklist+labels 三个现成引擎、边际成本低；不做证书/March 日历（见 docs/review-2026-12-31-evening.md）。下一步候选：证书（D）与 March 2027 日历页（C）看 Jan/Feb 页 GSC 展示再定。KanjiVG/数学100/涂色/闪卡冻结不变。
