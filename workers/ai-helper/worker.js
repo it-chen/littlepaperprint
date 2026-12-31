@@ -2,7 +2,8 @@
 // Routes:
 //   GET  /api/health
 //   POST /api/ai-suggest   { tool, prompt, lang }
-//   OPTIONS /api/ai-suggest
+//   POST /api/request      { message, email?, name?, website (honeypot), lang }
+//   OPTIONS /api/ai-suggest, /api/request
 //
 // Bindings required:
 //   AI            — Workers AI binding (@cf/zai-org/glm-4.7-flash)
@@ -13,6 +14,8 @@
 //   - Raw IP addresses are SHA-256 hashed before touching KV.
 //   - Workers AI model has Zero Data Retention.
 //   - Only the prompt user types when clicking "Generate" is sent; tool fields stay local.
+//   - /api/request stores the visitor's message (+ optional name/email for a
+//     one-time "it's ready" notice) in KV under req:*; never echoed publicly.
 
 const MODEL = "@cf/zai-org/glm-4.7-flash";
 const ALLOWED_ORIGINS = new Set([
@@ -235,6 +238,79 @@ async function checkAndIncrementLimits(env, ip) {
   return { ok: true };
 }
 
+const REQ_IP_DAILY_LIMIT = 5;
+const REQ_GLOBAL_DAILY_LIMIT = 100;
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+async function handleRequest(request, env, origin) {
+  if (request.method === "OPTIONS") {
+    if (origin && !ALLOWED_ORIGINS.has(origin)) {
+      return new Response(null, { status: 403 });
+    }
+    return new Response(null, { status: 204, headers: corsHeaders(origin) });
+  }
+  if (request.method !== "POST") {
+    return jsonResponse({ ok: false, error: "method_not_allowed" }, 405, origin);
+  }
+  if (!origin || !ALLOWED_ORIGINS.has(origin)) {
+    return jsonResponse({ ok: false, error: "forbidden_origin" }, 403, origin);
+  }
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return jsonResponse({ ok: false, error: "invalid_json" }, 400, origin);
+  }
+  // Honeypot: bots that fill the hidden field get a silent fake success.
+  if (String(body?.website || "").trim()) {
+    return jsonResponse({ ok: true }, 200, origin);
+  }
+  const message = String(body?.message || "").trim();
+  const email = String(body?.email || "").trim();
+  const name = String(body?.name || "").trim().slice(0, 60);
+  const lang = ["zh", "ja", "en"].includes(body?.lang) ? body.lang : "en";
+  if (message.length < 2 || message.length > 1000) {
+    return jsonResponse({ ok: false, error: "invalid_message" }, 400, origin);
+  }
+  if (email && (email.length > 254 || !EMAIL_RE.test(email))) {
+    return jsonResponse({ ok: false, error: "invalid_email" }, 400, origin);
+  }
+  if (!env.RL) {
+    return jsonResponse({ ok: false, error: "storage_unavailable" }, 503, origin);
+  }
+  // Rate limit (hashed IP, same privacy approach as AI limits).
+  const day = new Date().toISOString().slice(0, 10);
+  const ip = request.headers.get("CF-Connecting-IP") || "";
+  const ipHash = (await sha256Hex("lpp-req:" + day + ":" + (ip || "anon"))).slice(0, 24);
+  const ipKey = `req-ip:${day}:${ipHash}`;
+  const globalKey = `req-global:${day}`;
+  try {
+    const [ipRaw, globalRaw] = await Promise.all([env.RL.get(ipKey), env.RL.get(globalKey)]);
+    const ipCount = parseInt(ipRaw || "0", 10) || 0;
+    const globalCount = parseInt(globalRaw || "0", 10) || 0;
+    if (ipCount >= REQ_IP_DAILY_LIMIT || globalCount >= REQ_GLOBAL_DAILY_LIMIT) {
+      return jsonResponse({ ok: false, error: "rate_limit" }, 429, origin);
+    }
+    await Promise.all([
+      env.RL.put(ipKey, String(ipCount + 1), { expirationTtl: 86400 }),
+      env.RL.put(globalKey, String(globalCount + 1), { expirationTtl: 86400 }),
+    ]);
+  } catch {
+    return jsonResponse({ ok: false, error: "storage_unavailable" }, 503, origin);
+  }
+  const ts = new Date().toISOString();
+  const rand = (await sha256Hex(ts + ":" + ipHash + ":" + message)).slice(0, 12);
+  try {
+    await env.RL.put(
+      `req:${ts}:${rand}`,
+      JSON.stringify({ ts, lang, name, email, message, status: "new" })
+    );
+  } catch {
+    return jsonResponse({ ok: false, error: "storage_unavailable" }, 503, origin);
+  }
+  return jsonResponse({ ok: true }, 200, origin);
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -246,6 +322,10 @@ export default {
         200,
         origin
       );
+    }
+
+    if (url.pathname === "/api/request") {
+      return handleRequest(request, env, origin);
     }
 
     if (url.pathname !== "/api/ai-suggest") {

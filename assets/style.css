@@ -1160,3 +1160,18 @@ html.pt-ink .sheet{filter:grayscale(1);
   url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 112'><rect x='30' y='12' width='140' height='88' rx='8' fill='%23FFFFFF' stroke='%23B3261E' stroke-width='2.4'/><path d='M30 20a8 8 0 0 1 8-8h124a8 8 0 0 1 8 8v14H30z' fill='%23B3261E'/><rect x='42' y='44' width='62' height='10' rx='5' fill='%231C2430' fill-opacity='.65'/><rect x='42' y='62' width='116' height='7' rx='3.5' fill='%23B3261E' fill-opacity='.45'/><rect x='42' y='76' width='92' height='7' rx='3.5' fill='%231C2430' fill-opacity='.32'/><rect x='42' y='89' width='104' height='7' rx='3.5' fill='%231C2430' fill-opacity='.32'/></svg>") center/196px 110px no-repeat,var(--paper)}
 .gt-emergency{background:
   url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 48'><rect x='18' y='6' width='60' height='36' rx='4' fill='%23FFFFFF' stroke='%23B3261E' stroke-width='1.8'/><path d='M18 10a4 4 0 0 1 4-4h52a4 4 0 0 1 4 4v6H18z' fill='%23B3261E'/><rect x='24' y='21' width='30' height='5' rx='2.5' fill='%231C2430' fill-opacity='.6'/><rect x='24' y='29' width='48' height='4' rx='2' fill='%23B3261E' fill-opacity='.45'/><rect x='24' y='36' width='40' height='4' rx='2' fill='%231C2430' fill-opacity='.32'/></svg>") center/contain no-repeat,#FFFDF8}
+
+/* v2.4 request-a-printable form */
+.req-form{max-width:720px;display:flex;flex-direction:column;gap:16px;margin:0 0 28px}
+.req-form .field input[type=text],.req-form .field input[type=email]{width:100%}
+.req-form .field label{font-size:14px;font-weight:600;letter-spacing:.02em}
+.field-note{font-size:12.5px;color:var(--ink-2);line-height:1.6;margin:0}
+.req-hp{position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden}
+.req-submit{align-self:flex-start;min-height:var(--control-h);padding:10px 28px;font-size:15px}
+.req-submit:disabled{opacity:.6;cursor:wait;transform:none}
+.req-status{margin:0;font-size:14.5px;line-height:1.7;min-height:0}
+.req-status.ok{color:#1E6B3A}
+.req-status.err{color:var(--accent-deep,#A93220)}
+.req-home{max-width:720px;margin:0 0 8px;padding:20px 22px;border:1px dashed var(--line-strong);border-radius:14px;background:var(--card)}
+.req-home h2{margin:0 0 6px;font-size:18px}
+.req-home p{margin:0 0 12px;color:var(--ink-2);font-size:14.5px;line-height:1.75}

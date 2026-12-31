@@ -483,6 +483,20 @@ const PAGE_META = {
       desc: "Report bugs, suggest new printable worksheet templates, or flag holiday calendar updates for Little Paper Print."
     }
   },
+  "request.html": {
+    zh: {
+      title: "留言许愿：想要什么打印模板｜Little Paper Print",
+      desc: "想要什么打印工具或模板？留言告诉我们，按需求排期制作；留邮箱（可选）做好后邮件通知你。"
+    },
+    ja: {
+      title: "プリントのリクエスト｜Little Paper Print",
+      desc: "作ってほしいプリントテンプレートを教えてください。メールアドレス（任意）を残せば完成時にお知らせします。"
+    },
+    en: {
+      title: "Request a Printable | Little Paper Print",
+      desc: "Tell us what printable template to make next. Leave an email (optional) and we will notify you when it is ready."
+    }
+  },
   "privacy.html": {
     zh: {
       title: "隐私政策｜Little Paper Print",
