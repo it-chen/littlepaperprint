@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://littlepaperprint.com/habit-chart.html">
 <meta name="theme-color" content="#FAF7F0">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="assets/style.css?v=20261230c">
+<link rel="stylesheet" href="assets/style.css?v=20261231a">
 <style>
   .habit-title{text-align:center;font-size:22px;font-weight:700;margin:0 0 2mm;color:#111}
   .habit-sub{text-align:center;font-size:14px;color:#444;margin:0 0 5mm}
@@ -40,6 +40,8 @@
         <a href="japanese.html" data-i18n="navJapanese">日语练习</a>
         <a href="name-tracing.html" data-i18n="navNameTracing">姓名描红</a>
         <a href="genkouyoushi.html" data-i18n="navGenkouyoushi">原稿用紙</a>
+      <a href="checklist.html" data-i18n="navChecklist">清单生成器</a>
+      <a href="weekly-meal-planner.html" data-i18n="navMealPlan">一周餐单</a>
       </div></div>
     <div class="nav-group">
       <button type="button" class="nav-group-label" aria-haspopup="true"><span data-i18n="grpCalendar">日历假日</span><i aria-hidden="true"></i></button>
@@ -102,6 +104,9 @@
         <option value="zh">中文预设</option>
         <option value="ja">日本語プリセット</option>
         <option value="en">English preset</option>
+        <option value="zh2027">🎍 2027新年目标（中文）</option>
+        <option value="ja2027">🎍 2027年の目標（日本語）</option>
+        <option value="en2027">🎍 2027 New Year goals (English)</option>
         <option value="custom">自定义（不覆盖）</option>
       </select></label>
       <label class="field wide">习惯清单（一行一个，可自由增减改名；行首可加 emoji 图标）
@@ -121,10 +126,17 @@
     <p data-lang-block="ja">お支度ボード・ごほうびシール台紙として使えるチェック表です。はみがき、早寝、読書、ピアノの練習など、習慣を自由に書き換えられます。1週間版は入園・入学準備の短期チャレンジに、1ヶ月版は長期の習慣づくりに。できたら星を塗る・シールを貼るなど、目に見える形で記録するのが続くコツです。お子さんの名前とごほうび目標を入れると、やる気がぐっと上がります。</p>
     <h2 data-lang-block="en">How it works</h2>
     <p data-lang-block="en">A printable habit tracker / reward chart for kids: list up to a dozen habits (brush teeth, early bedtime, reading, piano practice…), pick a week or a full month, choose stars to color, boxes to tick, or circles for stickers, add your child's name and a reward goal, then print and stick it on the fridge. Visible progress beats lectures — review and color the star together every evening.</p>
+    <h2 data-lang-block="zh">2027 新年目标：先打卡一个月</h2>
+    <p data-lang-block="zh">新年目标最容易死在「太大、太远」。把目标拆成每天能打勾的小动作——早起、运动20分钟、读书、少刷手机、练一门语言、存一笔小钱——选「🎍 2027新年目标」预设会自动切到一月31天版，打印贴在冰箱或书桌前，1月先坚持满一个月，再决定要不要继续。大人孩子都能用：孩子的版本把「存钱」换成「收玩具」即可，奖励目标写具体（一顿火锅、一本新绘本），比空喊口号管用。</p>
+    <h2 data-lang-block="ja">2027年の目標は、まず1ヶ月チェック</h2>
+    <p data-lang-block="ja">新年の目標が続かないのは、大きすぎて遠いからです。早起き、運動20分、読書、スマホを減らす、語学、少しずつ貯金——毎日の小さな行動に分けて、「🎍 2027年の目標」プリセットを選ぶと1ヶ月31日版に自動で切り替わります。冷蔵庫や机の前に貼って、まず1月をやり切るのがコツです。大人も子どもも使えます。</p>
+    <h2 data-lang-block="en">2027 New Year goals: track one month first</h2>
+    <p data-lang-block="en">New Year resolutions fail when they are too big and too far away. Break them into daily tick-box actions — wake up early, exercise 20 minutes, read, less phone time, language practice, save a little — then pick the “🎍 2027 New Year goals” preset: it switches to the 31-day month view automatically. Print it, stick it on the fridge, and finish January first. Works for adults and kids alike; write a concrete reward (a hotpot dinner, a new picture book) instead of a vague promise.</p>
     <h2>常见问题 FAQ</h2>
     <details><summary>习惯可以自己改吗？</summary><p>可以。清单里一行一个习惯，随意增减改名，行首加 emoji 图标孩子更容易认。预设只是起点。</p></details>
     <details><summary>一月表打印出来会不会太小？</summary><p>一月表自动按横向（landscape）排版，31天格子在A4上每格约6.5mm，涂星或贴小贴纸都够用。打印时请选100%实际大小。</p></details>
     <details><summary>几岁开始用打卡表合适？</summary><p>3岁左右能理解「涂星星」就可以开始，先从2–3个简单习惯（刷牙、收玩具）入手；小学生可以自己管理一月表。</p></details>
+    <details><summary>新年目标预设和普通预设有什么区别？</summary><p>新年目标预设面向大人和大孩子（早起、运动、读书、少刷手机、语言练习、存钱），选中后自动切到一月31天版，适合1月整月打卡；内容照样可以自由增减改名。</p></details>
     <details><summary>名字和习惯会上传吗？</summary><p>不会。全部在浏览器里生成，不上传服务器。</p></details>
   </section>
 
@@ -136,6 +148,8 @@
       <a href="name-tracing.html" data-i18n="navNameTracing">姓名描红</a>
       <a href="coloring.html" data-i18n="navColoring">涂色画</a>
       <a href="genkouyoushi.html" data-i18n="navGenkouyoushi">原稿用紙</a>
+      <a href="checklist.html" data-i18n="navChecklist">清单生成器</a>
+      <a href="weekly-meal-planner.html" data-i18n="navMealPlan">一周餐单</a>
     </div>
   </section>
 </main></div>
@@ -151,8 +165,8 @@
   </span>
 </div></footer>
 
-<script src="assets/i18n-dict.js?v=20261230c"></script>
-<script src="assets/app.js?v=20261230c"></script>
+<script src="assets/i18n-dict.js?v=20261231a"></script>
+<script src="assets/app.js?v=20261231a"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -163,7 +177,10 @@
   var PRESETS = {
     zh: ["🪥 刷牙", "🌙 早睡", "📚 读书", "🎹 练琴", "🏃 运动", "🧸 收玩具"],
     ja: ["🪥 はみがき", "🌙 早寝", "📚 読書", "🎹 ピアノ練習", "🏃 運動", "🧸 お片付け"],
-    en: ["🪥 Brush teeth", "🌙 Early bedtime", "📚 Reading", "🎹 Piano practice", "🏃 Exercise", "🧸 Tidy up"]
+    en: ["🪥 Brush teeth", "🌙 Early bedtime", "📚 Reading", "🎹 Piano practice", "🏃 Exercise", "🧸 Tidy up"],
+    zh2027: ["🌅 早起", "🏃 运动20分钟", "📚 读书", "📵 少刷手机", "🗣️ 语言练习", "🐷 存一笔小钱"],
+    ja2027: ["🌅 早起き", "🏃 運動20分", "📚 読書", "📵 スマホを減らす", "🗣️ 語学練習", "🐷 少しずつ貯金"],
+    en2027: ["🌅 Wake up early", "🏃 Exercise 20 min", "📚 Reading", "📵 Less phone time", "🗣️ Language practice", "🐷 Save a little"]
   };
   var LABELS = {
     zh: { title: "习惯打卡表", week: ["一", "二", "三", "四", "五", "六", "日"], habit: "习惯", reward: "奖励目标", nameSuffix: "的" },
@@ -241,6 +258,7 @@
         return;
       }
       $("habits").value = PRESETS[v].join("\n");
+      if (/2027$/.test(v)) $("period").value = "month";
     }
     prevPreset = v;
     render();
@@ -253,9 +271,12 @@
   document.addEventListener("pt-lang-change", function () {
     /* Refresh preset language only if the list is still an untouched preset. */
     var lang = PT.lang();
-    if (PRESETS[lang] && isPresetText($("habits").value)) {
-      $("preset").value = lang; prevPreset = lang;
-      $("habits").value = PRESETS[lang].join("\n");
+    if (isPresetText($("habits").value)) {
+      var key = /2027$/.test($("preset").value) ? lang + "2027" : lang;
+      if (PRESETS[key]) {
+        $("preset").value = key; prevPreset = key;
+        $("habits").value = PRESETS[key].join("\n");
+      }
     }
     render();
   });
