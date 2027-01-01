@@ -16,7 +16,7 @@
 <meta property="og:url" content="https://littlepaperprint.com/ja/pinyin-tianzige">
 <meta name="theme-color" content="#FAF7F0">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="stylesheet" href="../assets/style.css?v=20270101a">
+<link rel="stylesheet" href="../assets/style.css?v=20270101b">
 <style>
   .py-unit{display:flex;flex-direction:column;flex:0 0 auto}
   .py-strip{position:relative;border:1px solid #8a94a6;border-bottom:none;box-sizing:border-box;
@@ -26,14 +26,14 @@
   .py-strip span{position:relative;z-index:1;line-height:1;font-family:var(--practice-font,"PingFang SC","Microsoft YaHei",sans-serif);font-weight:var(--practice-weight,400)}
 </style>
 <!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-3VCE1RDM45"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-3VCE1RDM45');</script>
-<link rel="preload" as="style" href="../assets/style.css?v=20270101a">
+<link rel="preload" as="style" href="../assets/style.css?v=20270101b">
 <link rel="manifest" href="../manifest.webmanifest">
 <meta property="og:image" content="https://littlepaperprint.com/assets/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Little Paper Print","item":"https://littlepaperprint.com/ja/"},{"@type":"ListItem","position":2,"name":"ピンイン付き田字格プリント無料作成","item":"https://littlepaperprint.com/ja/pinyin-tianzige"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"拼音の声調記号が間違っていたら？","acceptedAnswer":{"@type":"Answer","text":"プリセット96字は1字ずつ確認済みです。カスタム入力では数字声調が標準ルールで記号化されます（a・o・e を優先し、iu／ui は後ろの母音に付きます）。プリセット拼音の誤りを見つけたら、本サイトのGitHubリポジトリにIssueを立ててください。修正します。"}},{"@type":"Question","name":"印刷したらマスの大きさが合いません","acceptedAnswer":{"@type":"Answer","text":"印刷倍率は「実際のサイズ／100%」を選び、「ページに合わせる」は選ばないでください。田字格の一辺を測ると、設定したmm数と一致するはずです。"}},{"@type":"Question","name":"空白の拼音田字格テンプレートだけ印刷できますか？","acceptedAnswer":{"@type":"Answer","text":"できます。入力欄を空にして印刷すると、拼音マス＋田字格の空白テンプレートが1ページ生成され、マスの大きさも調整できます。"}},{"@type":"Question","name":"通常の田字格との違いは？","acceptedAnswer":{"@type":"Answer","text":"通常の 田字格 は漢字マスだけで、純粋な字の練習に向いています。拼音田字格は各字の上に拼音マスが1行加わり、1年生の「字を覚える＋読み」同時練習や、拼音を見て単語を書く練習に適しています。"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"拼音の声調記号が間違っていたら？","acceptedAnswer":{"@type":"Answer","text":"プリセット96字は1字ずつ確認済みです。カスタム入力では数字声調が標準ルールで記号化されます（a・o・e を優先し、iu／ui は後ろの母音に付きます）。プリセット拼音の誤りを見つけたら、本サイトのGitHubリポジトリにIssueを立ててください。修正します。"}},{"@type":"Question","name":"印刷したらマスの大きさが合いません","acceptedAnswer":{"@type":"Answer","text":"印刷倍率は「実際のサイズ／100%」を選び、「ページに合わせる」は選ばないでください。田字格の一辺を測ると、設定したmm数と一致するはずです。"}},{"@type":"Question","name":"空白の拼音田字格テンプレートだけ印刷できますか？","acceptedAnswer":{"@type":"Answer","text":"できます。入力欄を空にして印刷すると、拼音マス＋田字格の空白テンプレートが1ページ生成され、マスの大きさも調整できます。"}},{"@type":"Question","name":"通常の田字格との違いは？","acceptedAnswer":{"@type":"Answer","text":"通常の 田字格 は漢字マスだけで、純粋な字の練習に向いています。拼音田字格は各字の上に拼音マスが1行加わり、1年生の「字を覚える＋読み」同時練習や、拼音を見て単語を書く練習に適しています。"}},{"@type":"Question","name":"多音字はどう扱いますか？","acceptedAnswer":{"@type":"Answer","text":"教科書での読みで拼音を入力してください。同じ字を2回入力してそれぞれ違う拼音を付ければ、2つの読みを別々に練習できます。"}}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">メインコンテンツへスキップ</a>
@@ -126,11 +126,14 @@
     <p><strong>お手本なぞりモード</strong>は新しい字を覚えるのに向いています。まず拼音を見て読み、次になぞり書きと自力書きをして、字形と読みを結びつけます。<strong>拼音を見て単語を書くモード</strong>は書き取り前のセルフチェックや単元復習に向いています。紙には拼音だけがあり、子どもが田字格に漢字を書き、終わったら教科書と照らして確認します。プリセットの96字は就学前〜1年生前期で最もよく出る字（天、地、人、你、我、他、一から十、山水花草、爸爸妈妈、春夏秋冬など）で、拼音は辞書の読みで付けています。「一」などは語句の中で声調が変わるため、音読時は先生の見本に従ってください。</p>
     <h2>今週の新出漢字をカスタム入力</h2>
     <p>先生が出した新出漢字を「字 拼音」の組で順に入力するだけです。拼音は声調記号付き（māo）でも数字声調（mao1）でもよく、ü は v または u: と書けます（例：绿 lv4）。多音字は教科書での読みで入力してください。マスの大きさは1年生なら20mm前後がおすすめで、拼音マスの高さは自動で比例調整されます。</p>
+    <h2>書き取り前1週間の組み立て</h2>
+    <p>月曜はお手本なぞりモードで今週の新出漢字を読み、水曜は拼音を見て書くモードでセルフチェックし、間違えた字だけを抜き出します。金曜はその間違いページだけ印刷して再テストします。形の似た字で間違える場合は2字を並べて対比し、同音字の場合は熟語と一緒に音読すると定着します。</p>
     <h2>よくある質問 FAQ</h2>
     <details><summary>拼音の声調記号が間違っていたら？</summary><p>プリセット96字は1字ずつ確認済みです。カスタム入力では数字声調が標準ルールで記号化されます（a・o・e を優先し、iu／ui は後ろの母音に付きます）。プリセット拼音の誤りを見つけたら、本サイトのGitHubリポジトリにIssueを立ててください。修正します。</p></details>
     <details><summary>印刷したらマスの大きさが合いません</summary><p>印刷倍率は「実際のサイズ／100%」を選び、「ページに合わせる」は選ばないでください。田字格の一辺を測ると、設定したmm数と一致するはずです。</p></details>
     <details><summary>空白の拼音田字格テンプレートだけ印刷できますか？</summary><p>できます。入力欄を空にして印刷すると、拼音マス＋田字格の空白テンプレートが1ページ生成され、マスの大きさも調整できます。</p></details>
     <details><summary>通常の田字格との違いは？</summary><p>通常の<a href="tianzige.html">田字格</a>は漢字マスだけで、純粋な字の練習に向いています。拼音田字格は各字の上に拼音マスが1行加わり、1年生の「字を覚える＋読み」同時練習や、拼音を見て単語を書く練習に適しています。</p></details>
+    <details><summary>多音字はどう扱いますか？</summary><p>教科書での読みで拼音を入力してください。同じ字を2回入力してそれぞれ違う拼音を付ければ、2つの読みを別々に練習できます。</p></details>
   </section>
 
   <section class="related no-print">
@@ -156,7 +159,7 @@
     <a href="https://testnihongo.com/" data-i18n="sisterSite">姉妹サイト TestNihongo</a>
   </span>
 </div></footer>
-<script src="../assets/app.js?v=20270101a"></script>
+<script src="../assets/app.js?v=20270101b"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
