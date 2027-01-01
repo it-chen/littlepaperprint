@@ -18,7 +18,7 @@
 | 搬家清单场景入口 | moving-checklist | 1月中下旬–4月搬家季 | v2.5，33 项时间线（解约/転出届/水电煤气/转园）+箱号反查表 BOX-01～06，深链 checklist ?scene=moving 自定义、labels 搬家箱标签互链 |
 | 计划表（一周餐单） | weekly-meal-planner | 常青、每周日晚复访 | v2.2，横版一页早午晚+采购栏，示例周可编辑/空白版，联动 checklist 购物 |
 | 紧急联络卡（冰箱/书包） | emergency-card | 1–4月入园入学季 | v1.9，双版式、卡片语言独立、个人字段不保存 |
-| January 2027 月历落地 | january-2027-calendar | 12–1月日历峰 | v1.9.2，英文主承接+四地区假日预设 |
+| January/February 2027 月历落地 | january-2027-calendar / february-2027-calendar | 12–2月日历峰 | v1.9.2/v2.1，英文主承接+四地区假日预设；v2.6 起与 habit 2027 目标预设一起上首页季节格（8 卡一月口径），月份页止于 2 月 |
 | 入园包/主题包/护照 | kindergarten / weekly / passport | 1–4 月 | 保留不升级聚合 |
 | 涂色/闪卡 | coloring / flashcards | 节日前 | 冻结/降级，只降权不删 |
 
@@ -34,4 +34,4 @@
 
 ## 互链原则
 
-同场景集群互链：日历↔计划表、姓名描红↔姓名贴↔お支度、清单↔入园包、标签↔姓名贴。新页上线时同步：首页卡片、全站导航、sitemap（build-i18n 自动）、keywords.md、roadmap.md、AGENTS.md。
+同场景集群互链：日历↔计划表、姓名描红↔姓名贴↔お支度、清单↔入园包、标签↔姓名贴。新页上线时同步：首页卡片、全站导航、sitemap（build-i18n 自动）、keywords.md、roadmap.md、AGENTS.md。场景页（packing/school/moving）不进全站导航，但必须进首页 TOOLS 搜索与同集群 related（v2.6 补齐，related 每页 ≤7 条）。

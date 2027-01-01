@@ -171,3 +171,8 @@
 ## v2.5 搬家清单场景页 moving-checklist.html（2026-12-31 晚 12 小时循环）
 - 新页 moving-checklist.html：5 组时间线（搬家前4周/前2周/前1周/前一天与当天/搬入后）33 项三语，含解约/転出届・転入届/水电煤气/转园转学手续，底部箱号反查表 BOX-01～06；CTA 打印/自定义（checklist ?scene=moving）/搬家箱标签（labels 纯链，?preset= 对老用户不可靠不用）。checklist 新增 moving 预设（三语同源 33 项）成五预设，related 四页互链，navMoving/PAGE_META/sitemap 0.9 同步，108 页，?v=20261231c。
 - 理由：ChatGPT+Gemini 四视角碰撞共识 A（ChatGPT A>D>C>B，Gemini A>D>B>C），赶 1 月中下旬至 3–4 月搬家季，复用 packing 场景页+checklist+labels 三个现成引擎、边际成本低；不做证书/March 日历（见 docs/review-2026-12-31-evening.md）。下一步候选：证书（D）与 March 2027 日历页（C）看 Jan/Feb 页 GSC 展示再定。KanjiVG/数学100/涂色/闪卡冻结不变。
+
+## v2.6 内链补全 + 首页季节格（2027-01-01 12小时循环）
+- 不新增生成器：修 7 页全站导航不一致（oshitaku 分组错位/habit 重复条目/pinyin-lines href 误指/pinyin-tianzige 缺条目/checklist·labels·name-labels 场景页混入导航）；related 补全（February 入链 1→6、school 1→6、packing 2→5、餐单 2→4，每页 ≤7 条）；首页季节格改 8 卡一月口径（Jan/Feb/habit/日历生成器/四地全年页），Jan/Feb/packing/school/moving 补进 TOOLS 首页搜索可达；request 页三语说明+FAQ 加厚（FAQ JSON-LD 随之生成）；about 工具清单更新；gridWrite 末卡 span3→span2 修空洞。108 页，?v=20270101a。见 docs/review-2027-01-01.md。
+- 理由：ChatGPT D>E>A>C>B、Gemini E>A>D>C>B 共识 D+E-lite；内链只修漏斗不造流量，季节意图用首页季节格承接不建 hub 页（防低价值聚合）。
+- 下一步候选：A 家庭周计划（待 1 月餐单/清单数据）＞ 证书（B）/ March 2027 日历（C，看 Jan/Feb GSC 展示再定）。KanjiVG/数学100/涂色/闪卡冻结不变。
