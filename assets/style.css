@@ -707,8 +707,17 @@ table.cal-mini-t td.other{background:#fafafa}
 .eline .guide.mid{border-top-style:dashed}
 .eline .guide.base{border-top:1.6px solid var(--eline-base,#5b84c4)}
 .eline .guide.base.red{border-top-color:var(--eline-red,var(--red))}
+/* Default four-line font MUST have a normal ascender (b/d/f/h/k/l rise into
+   the upper cell, f foot on the baseline). Handwriting fallbacks such as
+   Bradley Hand / Segoe Print have ascender ≈ x-height, which collapses
+   b d h k l into the middle cell and lets f descend below the baseline —
+   wrong pinyin/English grid occupancy (found 2027-01-02). Comic Sans MS
+   (Windows/macOS) has a normal ascender and stays first; where it is
+   absent (iOS/Android/Linux) fall back to Georgia / Kaiti / serif, all
+   normal-ascender. Never add cursive/handwriting fonts to this stack;
+   user-picked fonts via --practice-font are unaffected. */
 .eline .txt{position:absolute;left:2mm;white-space:nowrap;line-height:1;
-  font-family:var(--practice-font,"Comic Sans MS","Segoe Print","Bradley Hand",cursive,sans-serif);
+  font-family:var(--practice-font,"Comic Sans MS",Georgia,"Times New Roman","Kaiti SC","STKaiti","KaiTi",serif);
   font-weight:var(--practice-weight,400);letter-spacing:.04em}
 /* japanese vertical */
 .jp-sheet.vertical{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:4mm}
