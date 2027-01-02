@@ -15,6 +15,8 @@
 
 ## 变更记录（倒序，最新在上）
 
+- 2027-01-03 v2.9.2 验收两处修复：① en/timetable 默认预设污染——旧版默认 jp 被通用 pt-state 与 byLang 非编辑快照保存后覆盖按语言默认，致英文页纸面整张日文。修复：preset select 加 data-no-state（通用 pt-state 不再存/恢复该控件，timetable 自有 byLang 存储接管）；restore() 忽略「未编辑且预设与界面语言不符」的存量快照回落语言默认（en→en/ja→jp/zh→cn），已编辑（dirty）课表永远尊重。② en 日历导语重复词「117 days days off」：源头为 strong 内「117天」译「117 days」与后段词库 en 值以「 days off…」开头拼接；同类共 4 处（china 1、japan 2、taiwan 1）后段改「 off…」，全站 en 重复词扫描（days/day/off/holidays）清零。资源 ?v=20270102e→20270103a（37 根模板），108 页，build/check-i18n 全过未抬阈值。影响文件：timetable.html、assets/i18n-dict.js、37 根模板（仅 ?v=）、生成目录 zh/ja/en、sitemap.xml、AGENTS.md。
+
 - 2027-01-03 v2.9.1 补部署上线（外部 Antigravity 三语一致性修改 01ef04b 已推远程未上线，本地同步远程 head 5924efd 后全量快照 Direct Upload --branch main，158 文件含 ads.txt/404/manifest，deployment 34358eaf）：线上 curl 验证 ?v=20270102e、ads.txt 200 发布商行正确、www→apex 301、sitemap 108 URL、zh/timetable 200、style.css scaleY 占格保留。真实浏览器验收由主 agent 执行；390 窄屏/打印实物仍未验。
 
 - 2027-01-03 多轮开放头脑风暴记录入档（用户新规矩首跑：先给赚钱前提+现状自由发散、合并全集回喂排序互挑、Muse 整合拍板，取代此前限定作业范围排序）：结论见 docs/review-2027-01-03-brainstorm.md——冻结新生成器至 AdSense 提交后、展示词逐词承接、AdSense 1 月中旬按期提交、事件观测最小集、ラクスル只挂 2-3 个批量场景页验点击、B2B 人工试单、轻量工作流单原型、三语存量维护新实验先单语、开发投入回报账本。仅加文档，未改站、未部署。影响文件：docs/review-2027-01-03-brainstorm.md（新）、AGENTS.md。

@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://littlepaperprint.com/timetable.html">
 <meta name="theme-color" content="#FAF7F0">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="assets/style.css?v=20270102e">
+<link rel="stylesheet" href="assets/style.css?v=20270103a">
 <style>
   .tt-head{text-align:center;margin:0 0 4mm}
   .tt-title{font-size:8mm;font-weight:700;line-height:1.25;color:#111;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -110,7 +110,7 @@
 
   <section class="panel no-print">
     <div class="controls">
-      <label class="field">课程表预设<select id="preset">
+      <label class="field">课程表预设<select id="preset" data-no-state>
         <option value="jp">日本小学（月〜金・6限）</option>
         <option value="cn">中国小学（周一至周五・7节）</option>
         <option value="en">English elementary (Mon–Fri, 6 periods)</option>
@@ -205,8 +205,8 @@
   </span>
 </div></footer>
 
-<script src="assets/i18n-dict.js?v=20270102e"></script>
-<script src="assets/app.js?v=20270102e"></script>
+<script src="assets/i18n-dict.js?v=20270103a"></script>
+<script src="assets/app.js?v=20270103a"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -397,6 +397,11 @@
       if (legacyLang === target) s = parsed;
     }
     if (!s || typeof s !== "object" || !PRESETS[s.preset]) return false;
+    /* A non-edited snapshot in another language's preset is legacy
+       default pollution (pre-v2.9.1 default was always jp), not a user
+       choice: fall back to this language's preset. Edited timetables
+       (dirty) are always respected. */
+    if (!s.dirty && s.preset !== ({ zh: "cn", ja: "jp", en: "en" }[target] || "jp")) return false;
     try {
       state.preset = s.preset;
       state.days = s.days === 6 ? 6 : 5;
