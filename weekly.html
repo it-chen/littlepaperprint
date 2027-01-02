@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://littlepaperprint.com/weekly.html">
 <meta name="theme-color" content="#FAF7F0">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="assets/style.css?v=20270102d">
+<link rel="stylesheet" href="assets/style.css?v=20270102e">
 <style>
   .pp-page{page-break-after:always;padding-bottom:4mm}
   .pp-page:last-child{page-break-after:auto}
@@ -146,8 +146,8 @@
   </span>
 </div></footer>
 
-<script src="assets/i18n-dict.js?v=20270102d"></script>
-<script src="assets/app.js?v=20270102d"></script>
+<script src="assets/i18n-dict.js?v=20270102e"></script>
+<script src="assets/app.js?v=20270102e"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -214,9 +214,10 @@
       return '<div class="pp-word"><p class="cap">' + w.emoji + " <b>" + w.en + "</b> · " +
         w.zh + " · " + w.ja + "</p>" + eline(w.en + "   " + w.en, 0.35) + "</div>";
     }).join("");
+    var colon = PT.lang() === "en" ? ": " : "：";
     html += page("English Words — Trace the Animals",
       "Trace each word on the lines. The red line is where letters sit.", en,
-      name ? PT.esc(name) : PT.t("name") + '：<span class="fill"></span>');
+      name ? PT.esc(name) : PT.t("name") + colon + '<span class="fill"></span>');
 
     /* 2 Chinese */
     var zh = THEME.words.map(function (w) {
@@ -266,6 +267,7 @@
   ["childName", "weekLabel"].forEach(function (id) {
     $(id).addEventListener("input", render);
   });
+  document.addEventListener("pt-lang-change", render);
   $("printBtn").addEventListener("click", function () { PT.printSheet("A4", "portrait"); });
   PT.onReady(render);
 })();

@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://littlepaperprint.com/labels.html">
 <meta name="theme-color" content="#FAF7F0">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="assets/style.css?v=20270102d">
+<link rel="stylesheet" href="assets/style.css?v=20270102e">
 <style>
   .lb-grid{display:grid;gap:2mm;margin:0 auto}
   .lb-label{box-sizing:border-box;border:.35mm dashed #9aa3b2;border-radius:2mm;
@@ -219,8 +219,8 @@
   </span>
 </div></footer>
 
-<script src="assets/i18n-dict.js?v=20270102d"></script>
-<script src="assets/app.js?v=20270102d"></script>
+<script src="assets/i18n-dict.js?v=20270102e"></script>
+<script src="assets/app.js?v=20270102e"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -305,9 +305,12 @@
     lastPreset = $("preset").value;
   }
   function refreshDirty() {
-    lastPreset = currentPreset();
-    dirty = $("labelList").value.trim() !==
-      presetText(currentPreset(), PT.lang()).trim();
+    var cur = $("labelList").value.trim();
+    var pk = currentPreset();
+    lastPreset = pk;
+    dirty = !["zh", "ja", "en"].some(function (l) {
+      return cur === presetText(pk, l).trim();
+    });
   }
 
   /* Rough advance width in em units so long text shrinks to fit:

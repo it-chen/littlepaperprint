@@ -542,18 +542,21 @@ function loadAppI18n() {
 }
 
 function escAttr(s) {
-  return String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+  return String(s).replace(/\r/g, "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/\n/g, "&#10;");
 }
 function escText(s) {
   return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 function decodeEntities(s) {
   return s
-    .replace(/&amp;/g, "&")
+    .replace(/&nbsp;/g, "\u00a0")
+    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(parseInt(n, 10)))
+    .replace(/&#x([0-9a-fA-F]+);/g, (_, h) => String.fromCodePoint(parseInt(h, 16)))
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")
     .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'");
+    .replace(/&#39;/g, "'")
+    .replace(/&amp;/g, "&");
 }
 
 function pageUrl(lang, file) {

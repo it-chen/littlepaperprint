@@ -16,9 +16,9 @@
 <meta property="og:url" content="https://littlepaperprint.com/ja/name-tracing">
 <meta name="theme-color" content="#FAF7F0">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="stylesheet" href="../assets/style.css?v=20270102d">
+<link rel="stylesheet" href="../assets/style.css?v=20270102e">
 <!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-3VCE1RDM45"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-3VCE1RDM45');</script>
-<link rel="preload" as="style" href="../assets/style.css?v=20270102d">
+<link rel="preload" as="style" href="../assets/style.css?v=20270102e">
 <link rel="manifest" href="../manifest.webmanifest">
 <meta property="og:image" content="https://littlepaperprint.com/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -58,7 +58,7 @@
       <button type="button" class="nav-group-label" aria-haspopup="true"><span data-i18n="grpLife">生活・習慣</span><i aria-hidden="true"></i></button>
       <div class="nav-panel">
         <a href="math.html" data-i18n="navMath">算数プリント</a>
-        <a href="habit-chart.html" data-i18n="navHabit">お支度チェック</a>
+        <a href="habit-chart.html" data-i18n="navHabit">習慣チェック表</a>
         <a href="oshitaku.html" data-i18n="navOshitaku">お支度ボード</a>
         <a href="name-labels.html" data-i18n="navNameLabels">お名前シール</a>
         <a href="timetable.html" data-i18n="navTimetable">時間割</a>
@@ -84,11 +84,11 @@
 
 <div class="wrap"><main id="main" class="tool tool-split">
   <p class="crumb no-print"><a href="index.html">Little Paper Print</a><span aria-hidden="true">／</span><span data-i18n="grpWrite">書く練習</span></p>
-  <h1 class="no-print">名前なぞり書きジェネレーター <small style="color:var(--muted);font-size:15px">名前なぞり書き / Name Tracing</small></h1>
+  <h1 class="no-print">名前なぞり書きジェネレーター <small style="color:var(--muted);font-size:15px">ひらがな・漢字・英語名</small></h1>
   <p class="lede no-print">お子さんの名前を入力すると、名前なぞり書き練習プリントが1ページできます。英語の名前は四線三格、中国語の名前は田字格、日本語の名前は十字マスを使います。お手本1行、うすい字のなぞり数行、最後は空白行に自分で書く構成で、入園・入学前に自分の名前を書く練習が、3言語とも1ページで完結します。</p>
 
   <section class="panel no-print" data-font-picker>
-    <div class="mode-toggle" role="group" aria-label="Name language">
+    <div class="mode-toggle" role="group" aria-label="名前の言語">
       <button type="button" data-mode="en" class="active" aria-pressed="true">英語</button>
       <button type="button" data-mode="zh" aria-pressed="false">中国語</button>
       <button type="button" data-mode="ja" aria-pressed="false">日本語</button>
@@ -180,7 +180,7 @@
     <a href="https://testnihongo.com/" data-i18n="sisterSite">姉妹サイト TestNihongo</a>
   </span>
 </div></footer>
-<script src="../assets/app.js?v=20270102d"></script>
+<script src="../assets/app.js?v=20270102e"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -364,10 +364,25 @@
   ["nameInput","reading","size","opacity","copies","blanks","paper","repeatAcross","showHead","lineColor","gridTheme","fadeOut","batchMode","classNames"].forEach(function (id) {
     $(id).addEventListener("input", render);
   });
-  document.addEventListener("pt-lang-change", function () { refreshLabels(); render(); });
+  var prevLang = null;
+  document.addEventListener("pt-lang-change", function (e) {
+    var lang = (e.detail && e.detail.lang) || PT.lang();
+    var prevMode = prevLang === "zh" || prevLang === "ja" ? prevLang : "en";
+    var nextMode = lang === "zh" || lang === "ja" ? lang : "en";
+    if (prevLang && !$("batchMode").checked && mode === prevMode &&
+        $("nameInput").value.trim() === DEFAULTS[mode] && nextMode !== mode) {
+      prevLang = lang;
+      setMode(nextMode);
+      return;
+    }
+    prevLang = lang;
+    refreshLabels();
+    render();
+  });
   $("printBtn").addEventListener("click", function () { PT.printSheet($("paper").value, "portrait"); });
   PT.onReady(function () {
     var l = PT.lang();
+    prevLang = l;
     var initialMode = l === "zh" || l === "ja" ? l : "en";
     if (PT.initShare) {
       PT.initShare("shareBtn", "shareStatus", function () {

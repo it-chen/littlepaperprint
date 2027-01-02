@@ -16,7 +16,7 @@
 <meta property="og:url" content="https://littlepaperprint.com/zh/labels">
 <meta name="theme-color" content="#FAF7F0">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="stylesheet" href="../assets/style.css?v=20270102d">
+<link rel="stylesheet" href="../assets/style.css?v=20270102e">
 <style>
   .lb-grid{display:grid;gap:2mm;margin:0 auto}
   .lb-label{box-sizing:border-box;border:.35mm dashed #9aa3b2;border-radius:2mm;
@@ -37,7 +37,7 @@
   @media print{.lb-label{break-inside:avoid;page-break-inside:avoid}}
 </style>
 <!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-3VCE1RDM45"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-3VCE1RDM45');</script>
-<link rel="preload" as="style" href="../assets/style.css?v=20270102d">
+<link rel="preload" as="style" href="../assets/style.css?v=20270102e">
 <link rel="manifest" href="../manifest.webmanifest">
 <meta property="og:image" content="https://littlepaperprint.com/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -60,7 +60,7 @@
         <a href="english-lines.html" data-i18n="navEnglish">四线三格</a>
         <a href="japanese.html" data-i18n="navJapanese">日语练习</a>
         <a href="name-tracing.html" data-i18n="navNameTracing">姓名描红</a>
-        <a href="genkouyoushi.html" data-i18n="navGenkouyoushi">原稿用紙</a>
+        <a href="genkouyoushi.html" data-i18n="navGenkouyoushi">原稿纸</a>
       </div></div>
     <div class="nav-group">
       <button type="button" class="nav-group-label" aria-haspopup="true"><span data-i18n="grpCalendar">日历假日</span><i aria-hidden="true"></i></button>
@@ -78,7 +78,7 @@
       <div class="nav-panel">
         <a href="math.html" data-i18n="navMath">数学练习</a>
         <a href="habit-chart.html" data-i18n="navHabit">习惯打卡</a>
-        <a href="oshitaku.html" data-i18n="navOshitaku">お支度ボード</a>
+        <a href="oshitaku.html" data-i18n="navOshitaku">早晚流程卡</a>
         <a href="name-labels.html" data-i18n="navNameLabels">姓名贴</a>
         <a href="timetable.html" data-i18n="navTimetable">课程表</a>
         <a href="labels.html" class="current" data-i18n="navLabels">收纳标签</a>
@@ -181,7 +181,7 @@
       <a href="name-labels.html" data-i18n="navNameLabels">姓名贴</a>
       <a href="timetable.html" data-i18n="navTimetable">课程表</a>
       <a href="habit-chart.html" data-i18n="navHabit">习惯打卡</a>
-      <a href="oshitaku.html" data-i18n="navOshitaku">お支度ボード</a>
+      <a href="oshitaku.html" data-i18n="navOshitaku">早晚流程卡</a>
       <a href="moving-checklist.html" data-i18n="navMoving">搬家清单</a>
           <a href="packing-list.html" data-i18n="navPacking">旅行打包清单</a>
           <a href="school-supplies-checklist.html" data-i18n="navSchoolSupplies">开学物品清单</a>
@@ -200,7 +200,7 @@
     <a href="https://testnihongo.com/" data-i18n="sisterSite">姊妹站 TestNihongo</a>
   </span>
 </div></footer>
-<script src="../assets/app.js?v=20270102d"></script>
+<script src="../assets/app.js?v=20270102e"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -285,9 +285,12 @@
     lastPreset = $("preset").value;
   }
   function refreshDirty() {
-    lastPreset = currentPreset();
-    dirty = $("labelList").value.trim() !==
-      presetText(currentPreset(), PT.lang()).trim();
+    var cur = $("labelList").value.trim();
+    var pk = currentPreset();
+    lastPreset = pk;
+    dirty = !["zh", "ja", "en"].some(function (l) {
+      return cur === presetText(pk, l).trim();
+    });
   }
 
   /* Rough advance width in em units so long text shrinks to fit:

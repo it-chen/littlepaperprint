@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://littlepaperprint.com/emergency-card.html">
 <meta name="theme-color" content="#FAF7F0">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="assets/style.css?v=20270102d">
+<link rel="stylesheet" href="assets/style.css?v=20270102e">
 <style>
   /* ---- panel: many fields, so two compact columns (checklist tightening) ---- */
   .notice{padding:8px 12px;font-size:13px}
@@ -328,8 +328,8 @@
   </span>
 </div></footer>
 
-<script src="assets/i18n-dict.js?v=20270102d"></script>
-<script src="assets/app.js?v=20270102d"></script>
+<script src="assets/i18n-dict.js?v=20270102e"></script>
+<script src="assets/app.js?v=20270102e"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -483,7 +483,7 @@
       (meta.length
         ? '<div class="ec-bag-meta">' + PT.esc(meta.join("　")) + "</div>" : "") +
       '<div class="ec-bag-allergy"><span class="ec-label">' +
-      PT.esc(c.allergy) + "：</span>" + fill(d.allergy) + "</div>" +
+      PT.esc(c.allergy) + (cardLang() === "en" ? ": " : "：") + "</span>" + fill(d.allergy) + "</div>" +
       row(c.guardian + " 1", d.g1Phone) +
       row(c.guardian + " 2", d.g2Phone) +
       row(c.school, d.schoolPhone) +

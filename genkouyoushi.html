@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://littlepaperprint.com/genkouyoushi.html">
 <meta name="theme-color" content="#FAF7F0">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="assets/style.css?v=20270102d">
+<link rel="stylesheet" href="assets/style.css?v=20270102e">
 <style>
   .genkou-page{page-break-after:always;margin-bottom:8mm}
   .genkou-page:last-child{page-break-after:auto;margin-bottom:0}
@@ -156,8 +156,8 @@
   </span>
 </div></footer>
 
-<script src="assets/i18n-dict.js?v=20270102d"></script>
-<script src="assets/app.js?v=20270102d"></script>
+<script src="assets/i18n-dict.js?v=20270102e"></script>
+<script src="assets/app.js?v=20270102e"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -202,8 +202,11 @@
     for (var p = 0; p < lines.length; p += rows) pages.push(lines.slice(p, p + rows));
 
     var title = $("titleText").value.trim(), name = $("nameText").value.trim();
-    var head = '<div class="genkou-head"><span>題名：' +
-      (title ? PT.esc(title) : '<span class="fill"></span>') + '</span><span>名前：' +
+    var hLang = PT.lang();
+    var titleLbl = hLang === "zh" ? "题目：" : hLang === "ja" ? "題名：" : "Title: ";
+    var nameLbl = hLang === "zh" ? "姓名：" : hLang === "ja" ? "名前：" : "Name: ";
+    var head = '<div class="genkou-head"><span>' + titleLbl +
+      (title ? PT.esc(title) : '<span class="fill"></span>') + '</span><span>' + nameLbl +
       (name ? PT.esc(name) : '<span class="fill"></span>') + "</span></div>";
 
     $("sheet").innerHTML = pages.map(function (pageLines) {

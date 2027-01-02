@@ -16,9 +16,9 @@
 <meta property="og:url" content="https://littlepaperprint.com/zh/calendar">
 <meta name="theme-color" content="#FAF7F0">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="stylesheet" href="../assets/style.css?v=20270102d">
+<link rel="stylesheet" href="../assets/style.css?v=20270102e">
 <!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-3VCE1RDM45"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-3VCE1RDM45');</script>
-<link rel="preload" as="style" href="../assets/style.css?v=20270102d">
+<link rel="preload" as="style" href="../assets/style.css?v=20270102e">
 <link rel="manifest" href="../manifest.webmanifest">
 <meta property="og:image" content="https://littlepaperprint.com/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -41,7 +41,7 @@
         <a href="english-lines.html" data-i18n="navEnglish">四线三格</a>
         <a href="japanese.html" data-i18n="navJapanese">日语练习</a>
         <a href="name-tracing.html" data-i18n="navNameTracing">姓名描红</a>
-        <a href="genkouyoushi.html" data-i18n="navGenkouyoushi">原稿用紙</a>
+        <a href="genkouyoushi.html" data-i18n="navGenkouyoushi">原稿纸</a>
       </div></div>
     <div class="nav-group has-current">
       <button type="button" class="nav-group-label" aria-haspopup="true"><span data-i18n="grpCalendar">日历假日</span><i aria-hidden="true"></i></button>
@@ -59,7 +59,7 @@
       <div class="nav-panel">
         <a href="math.html" data-i18n="navMath">数学练习</a>
         <a href="habit-chart.html" data-i18n="navHabit">习惯打卡</a>
-        <a href="oshitaku.html" data-i18n="navOshitaku">お支度ボード</a>
+        <a href="oshitaku.html" data-i18n="navOshitaku">早晚流程卡</a>
         <a href="name-labels.html" data-i18n="navNameLabels">姓名贴</a>
         <a href="timetable.html" data-i18n="navTimetable">课程表</a>
         <a href="labels.html" data-i18n="navLabels">收纳标签</a>
@@ -84,7 +84,7 @@
 
 <div class="wrap"><main id="main" class="tool cal-layout">
   <p class="crumb no-print"><a href="index.html">Little Paper Print</a><span aria-hidden="true">／</span><span data-i18n="grpCalendar">日历假日</span></p>
-  <h1 class="no-print">2027 节假日日历生成器 <small style="color:var(--muted);font-size:15px">2027 祝日カレンダー印刷 / 2027 Printable Calendar with Holidays</small></h1>
+  <h1 class="no-print">2027 节假日日历生成器 <small style="color:var(--muted);font-size:15px">中日台美四地假日・调休・连休</small></h1>
   <p class="lede clamp no-print">2027 年日历现在就能打印：日本 2027 祝日（含振替休日・国民の休日）、中国 2027 法定节假日与调休安排、台湾 2027 行事曆（國定假日與補假）、美国 2027 联邦假日，选地区即生成整年月历。日本与美国按法规规则计算、任意年份可用；中国调休、台湾補假按官方公布逐年录入（已含 2026、2027 年）。还可以把家人生日、纪念日写进日历格子里。</p>
 
   <section class="panel no-print">
@@ -161,8 +161,8 @@
       <a href="calendar-japan-2027.html">2027日本祝日・連休一览</a>
       <a href="calendar-taiwan-2027.html">2027台湾行事曆連假・請假攻略</a>
       <a href="calendar-china-2027.html">2027放假安排・调休・拼假攻略</a>
-      <a href="calendar-us-2027.html">US Federal Holidays 2027 — Long Weekends</a>
-      <a href="january-2027-calendar.html">Free Printable January 2027 Calendar</a>
+      <a href="calendar-us-2027.html" data-i18n="navCalUS">2027美国假日</a>
+      <a href="january-2027-calendar.html" data-i18n="navJan2027">2027年1月日历</a>
           <a href="february-2027-calendar.html" data-i18n="navFeb2027">2027年2月日历</a>
     </div>
   </section>
@@ -179,8 +179,8 @@
     <a href="https://testnihongo.com/" data-i18n="sisterSite">姊妹站 TestNihongo</a>
   </span>
 </div></footer>
-<script src="../assets/app.js?v=20270102d"></script>
-<script src="../assets/holidays.js?v=20270102d"></script>
+<script src="../assets/app.js?v=20270102e"></script>
+<script src="../assets/holidays.js?v=20270102e"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -389,7 +389,7 @@
       var legParts = [];
       if (region !== "NONE") legParts.push('<span><i style="background:#ffe4e1"></i>' + REGION_SHORT[region] + "</span>");
       if (region2 !== "NONE") legParts.push('<span><i style="background:#e0f7fa"></i>' + REGION_SHORT[region2] + "</span>");
-      if (region === "CN" || region2 === "CN") legParts.push('<span><i style="background:#fff1d6"></i>班</span>');
+      if (region === "CN" || region2 === "CN") legParts.push('<span><i style="background:#fff1d6"></i>' + (lang === "en" ? "Workday (班)" : lang === "ja" ? "振替出勤 (班)" : "班（调休上班）") + "</span>");
       if (legParts.length) html += '<div class="cal-year-legend">' + legParts.join("") + "</div>";
       sheet.innerHTML = html;
       $("monthNav").innerHTML = "";

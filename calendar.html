@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://littlepaperprint.com/calendar.html">
 <meta name="theme-color" content="#FAF7F0">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="assets/style.css?v=20270102d">
+<link rel="stylesheet" href="assets/style.css?v=20270102e">
 <!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-3VCE1RDM45"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-3VCE1RDM45');</script></head>
 <body>
 <a class="skip-link" href="#main">跳到主要内容</a>
@@ -148,8 +148,8 @@
       <a href="calendar-japan-2027.html">2027年カレンダー祝日・連休一覧</a>
       <a href="calendar-taiwan-2027.html">2027行事曆連假・請假攻略</a>
       <a href="calendar-china-2027.html">2027放假安排・调休・拼假攻略</a>
-      <a href="calendar-us-2027.html">US Federal Holidays 2027 — Long Weekends</a>
-      <a href="january-2027-calendar.html">Free Printable January 2027 Calendar</a>
+      <a href="calendar-us-2027.html" data-i18n="navCalUS">2027美国假日</a>
+      <a href="january-2027-calendar.html" data-i18n="navJan2027">2027年1月日历</a>
           <a href="february-2027-calendar.html" data-i18n="navFeb2027">2027年2月日历</a>
     </div>
   </section>
@@ -167,9 +167,9 @@
   </span>
 </div></footer>
 
-<script src="assets/i18n-dict.js?v=20270102d"></script>
-<script src="assets/app.js?v=20270102d"></script>
-<script src="assets/holidays.js?v=20270102d"></script>
+<script src="assets/i18n-dict.js?v=20270102e"></script>
+<script src="assets/app.js?v=20270102e"></script>
+<script src="assets/holidays.js?v=20270102e"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -378,7 +378,7 @@
       var legParts = [];
       if (region !== "NONE") legParts.push('<span><i style="background:#ffe4e1"></i>' + REGION_SHORT[region] + "</span>");
       if (region2 !== "NONE") legParts.push('<span><i style="background:#e0f7fa"></i>' + REGION_SHORT[region2] + "</span>");
-      if (region === "CN" || region2 === "CN") legParts.push('<span><i style="background:#fff1d6"></i>班</span>');
+      if (region === "CN" || region2 === "CN") legParts.push('<span><i style="background:#fff1d6"></i>' + (lang === "en" ? "Workday (班)" : lang === "ja" ? "振替出勤 (班)" : "班（调休上班）") + "</span>");
       if (legParts.length) html += '<div class="cal-year-legend">' + legParts.join("") + "</div>";
       sheet.innerHTML = html;
       $("monthNav").innerHTML = "";

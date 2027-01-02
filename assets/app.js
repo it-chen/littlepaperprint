@@ -7,7 +7,7 @@
     zh: {
       siteName: "Little Paper Print",
       navCalendar: "日历", navTianzige: "田字格", navPinyin: "拼音田字格", navPinyinLines: "拼音四线三格", navEnglish: "四线三格",
-      navJapanese: "日语练习", navNameTracing: "姓名描红", navGenkouyoushi: "原稿用紙", navMath: "数学练习", navHabit: "习惯打卡", navOshitaku: "お支度ボード", navNameLabels: "姓名贴", navTimetable: "课程表", navLabels: "收纳标签", navChecklist: "清单生成器", navMealPlan: "一周餐单", navPacking: "旅行打包清单", navSchoolSupplies: "开学物品清单", navMoving: "搬家清单", navEmergency: "紧急联络卡", navColoring: "涂色画", navFlashcards: "闪卡",
+      navJapanese: "日语练习", navNameTracing: "姓名描红", navGenkouyoushi: "原稿纸", navMath: "数学练习", navHabit: "习惯打卡", navOshitaku: "早晚流程卡", navNameLabels: "姓名贴", navTimetable: "课程表", navLabels: "收纳标签", navChecklist: "清单生成器", navMealPlan: "一周餐单", navPacking: "旅行打包清单", navSchoolSupplies: "开学物品清单", navMoving: "搬家清单", navEmergency: "紧急联络卡", navColoring: "涂色画", navFlashcards: "闪卡",
       navKindergarten: "入园准备包", navWeekly: "每周练习包", navPassport: "多语言护照",
       grpWrite: "写字练习", grpCalendar: "日历假日", grpLife: "生活习惯", grpPacks: "主题包",
       navCalChina: "2027放假调休", navCalJapan: "2027日本祝日", navCalTaiwan: "2027台湾行事曆", navCalUS: "2027美国假日", navJan2027: "2027年1月日历", navFeb2027: "2027年2月日历",
@@ -29,7 +29,7 @@
     ja: {
       siteName: "Little Paper Print",
       navCalendar: "カレンダー", navTianzige: "田字格（漢字）", navPinyin: "ピンイン田字格", navPinyinLines: "ピンイン4線", navEnglish: "英語4線",
-      navJapanese: "ひらがな練習", navNameTracing: "名前なぞり書き", navGenkouyoushi: "原稿用紙", navMath: "算数プリント", navHabit: "お支度チェック", navOshitaku: "お支度ボード", navNameLabels: "お名前シール", navTimetable: "時間割", navLabels: "収納ラベル", navChecklist: "チェックリスト", navMealPlan: "週間献立表", navPacking: "旅行持ち物リスト", navSchoolSupplies: "入学・入園準備リスト", navMoving: "引っ越しリスト", navEmergency: "緊急連絡カード", navColoring: "塗り絵", navFlashcards: "フラッシュカード",
+      navJapanese: "ひらがな練習", navNameTracing: "名前なぞり書き", navGenkouyoushi: "原稿用紙", navMath: "算数プリント", navHabit: "習慣チェック表", navOshitaku: "お支度ボード", navNameLabels: "お名前シール", navTimetable: "時間割", navLabels: "収納ラベル", navChecklist: "チェックリスト", navMealPlan: "週間献立表", navPacking: "旅行持ち物リスト", navSchoolSupplies: "入学・入園準備リスト", navMoving: "引っ越しリスト", navEmergency: "緊急連絡カード", navColoring: "塗り絵", navFlashcards: "フラッシュカード",
       navKindergarten: "入園準備パック", navWeekly: "週間プリント", navPassport: "ことばのパスポート",
       grpWrite: "書く練習", grpCalendar: "カレンダー・祝日", grpLife: "生活・習慣", grpPacks: "テーマパック",
       navCalChina: "2027中国祝日・調休", navCalJapan: "2027祝日カレンダー", navCalTaiwan: "2027台湾祝日", navCalUS: "2027米国祝日", navJan2027: "2027年1月カレンダー", navFeb2027: "2027年2月カレンダー",
@@ -139,6 +139,20 @@
       if (ph[i].__ptOrigPh === undefined) ph[i].__ptOrigPh = ph[i].getAttribute("placeholder");
       var e = TEXT_I18N[ph[i].__ptOrigPh];
       if (e && e[lang]) ph[i].setAttribute("placeholder", e[lang]);
+    }
+    var titled = document.querySelectorAll("[title]");
+    for (var ti = 0; ti < titled.length; ti++) {
+      if (titled[ti].tagName === "SELECT" || (titled[ti].closest && titled[ti].closest("header,footer"))) continue;
+      if (titled[ti].__ptOrigTitle === undefined) titled[ti].__ptOrigTitle = titled[ti].getAttribute("title");
+      var et = TEXT_I18N[titled[ti].__ptOrigTitle];
+      if (et && et[lang]) titled[ti].setAttribute("title", et[lang]);
+    }
+    var arias = document.querySelectorAll("[aria-label]");
+    for (var ai = 0; ai < arias.length; ai++) {
+      if (arias[ai].closest && arias[ai].closest("header,footer")) continue;
+      if (arias[ai].__ptOrigAria === undefined) arias[ai].__ptOrigAria = arias[ai].getAttribute("aria-label");
+      var ea = TEXT_I18N[arias[ai].__ptOrigAria];
+      if (ea && ea[lang]) arias[ai].setAttribute("aria-label", ea[lang]);
     }
     var blocks = document.querySelectorAll("[data-lang-block]");
     for (var j = 0; j < blocks.length; j++) {
@@ -1481,13 +1495,13 @@
               "起きる・顔を洗う・着替える・歯を磨く。朝の支度を絵の順番カードにして、自分で進められます。",
               "Wake up, wash, dress, brush — morning steps as picture cards kids can follow alone."),
       presets: [
-        { thumb: "steps", name: G("朝の支度ボード", "朝の支度ボード", "Morning board"),
+        { thumb: "steps", name: G("晨间流程板", "朝の支度ボード", "Morning board"),
           desc: G("起床到出门全流程", "起床から出発まで", "Wake-up to out the door"),
           values: { mode: "morning", mark: "circle" } },
-        { thumb: "steps", name: G("夜の支度ボード", "夜の支度ボード", "Evening board"),
+        { thumb: "steps", name: G("晚间流程板", "夜の支度ボード", "Evening board"),
           desc: G("洗澡、刷牙、睡觉前", "お風呂・歯みがき・就寝前", "Bath, brush, bedtime"),
           values: { mode: "evening", mark: "star" } },
-        { thumb: "stars", name: G("1週間チェック表", "1週間チェック表", "Weekly check sheet"),
+        { thumb: "stars", name: G("一周打卡表", "1週間チェック表", "Weekly check sheet"),
           desc: G("做到了就贴贴纸", "できたらシールを貼る", "Sticker for every done step"),
           values: { mode: "week", mark: "circle" } }
       ],

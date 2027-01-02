@@ -16,7 +16,7 @@
 <meta property="og:url" content="https://littlepaperprint.com/ja/oshitaku">
 <meta name="theme-color" content="#FAF7F0">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="stylesheet" href="../assets/style.css?v=20270102d">
+<link rel="stylesheet" href="../assets/style.css?v=20270102e">
 <style>
   .oshi-title{text-align:center;font-size:24px;font-weight:700;margin:0 0 2mm;color:#111}
   .oshi-sub{text-align:center;font-size:14px;color:#444;margin:0 0 6mm}
@@ -39,7 +39,7 @@
   table.oshi-week td.mark{color:#c9d2e0;line-height:1}
 </style>
 <!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-3VCE1RDM45"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-3VCE1RDM45');</script>
-<link rel="preload" as="style" href="../assets/style.css?v=20270102d">
+<link rel="preload" as="style" href="../assets/style.css?v=20270102e">
 <link rel="manifest" href="../manifest.webmanifest">
 <meta property="og:image" content="https://littlepaperprint.com/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -79,7 +79,7 @@
       <button type="button" class="nav-group-label" aria-haspopup="true"><span data-i18n="grpLife">生活・習慣</span><i aria-hidden="true"></i></button>
       <div class="nav-panel">
         <a href="math.html" data-i18n="navMath">算数プリント</a>
-        <a href="habit-chart.html" data-i18n="navHabit">お支度チェック</a>
+        <a href="habit-chart.html" data-i18n="navHabit">習慣チェック表</a>
         <a href="oshitaku.html" class="current" data-i18n="navOshitaku">お支度ボード</a>
         <a href="name-labels.html" data-i18n="navNameLabels">お名前シール</a>
         <a href="timetable.html" data-i18n="navTimetable">時間割</a>
@@ -174,7 +174,7 @@
   <section class="related no-print">
     <h2 data-i18n="relatedTitle">関連ツール</h2>
     <div class="related-links">
-      <a href="habit-chart.html" data-i18n="navHabit">お支度チェック</a>
+      <a href="habit-chart.html" data-i18n="navHabit">習慣チェック表</a>
       <a href="kindergarten.html" data-i18n="navKindergarten">入園準備パック</a>
       <a href="name-tracing.html" data-i18n="navNameTracing">名前なぞり書き</a>
       <a href="japanese.html" data-i18n="navJapanese">ひらがな練習</a>
@@ -196,7 +196,7 @@
     <a href="https://testnihongo.com/" data-i18n="sisterSite">姉妹サイト TestNihongo</a>
   </span>
 </div></footer>
-<script src="../assets/app.js?v=20270102d"></script>
+<script src="../assets/app.js?v=20270102e"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -205,45 +205,134 @@
   function db(fn) { return PT.debounce ? PT.debounce(fn, 150) : (function () { var t; return function () { var s = this, a = arguments; clearTimeout(t); t = setTimeout(function () { fn.apply(s, a); }, 150); }; })(); }
   function setPage(p, o) { if (PT.setPage) PT.setPage(p, o); }
   var PRESETS = {
-    morning: {
-      title: "あさの お支度ボード", sub: "じゅんばんに できたら ○に シールをはろう！",
-      steps: ["☀️ おきる", "🚽 トイレに いく", "💧 かおを あらう", "👕 きがえる",
-              "🍚 あさごはんを たべる", "🪥 はみがき", "🎒 かばんチェック", "👟 いってきます！"]
+    zh: {
+      morning: {
+        title: "晨间流程板", sub: "按顺序做完就在圆圈里打勾或贴贴纸！",
+        steps: ["☀️ 起床", "🚽 上厕所", "💧 洗脸", "👕 穿衣服",
+                "🍚 吃早饭", "🪥 刷牙", "🎒 检查书包", "👟 出门啦！"]
+      },
+      evening: {
+        title: "晚间流程板", sub: "把明天的准备提前做好吧",
+        steps: ["🎒 准备明天用品", "🍽 吃晚饭", "🛁 洗澡", "👕 换睡衣",
+                "🪥 刷牙", "🚽 上厕所", "📖 读绘本", "🌙 晚安"]
+      },
+      week: {
+        title: "一周习惯打卡表", sub: "做完一步就在当天格子里贴贴纸",
+        steps: ["☀️ 自己起床", "👕 自己穿衣", "🪥 刷牙", "🎒 检查书包",
+                "🛁 洗澡", "📖 读绘本", "🌙 早睡"]
+      }
     },
-    evening: {
-      title: "よるの お支度ボード", sub: "あしたの じゅんびを さきに おわらせよう",
-      steps: ["🎒 あしたの じゅんび", "🍽 よるごはん", "🛁 おふろに はいる", "👕 パジャマに きがえる",
-              "🪥 はみがき", "🚽 トイレに いく", "📖 えほんを よむ", "🌙 おやすみなさい"]
+    ja: {
+      morning: {
+        title: "あさの お支度ボード", sub: "じゅんばんに できたら ○に シールをはろう！",
+        steps: ["☀️ おきる", "🚽 トイレに いく", "💧 かおを あらう", "👕 きがえる",
+                "🍚 あさごはんを たべる", "🪥 はみがき", "🎒 かばんチェック", "👟 いってきます！"]
+      },
+      evening: {
+        title: "よるの お支度ボード", sub: "あしたの じゅんびを さきに おわらせよう",
+        steps: ["🎒 あしたの じゅんび", "🍽 よるごはん", "🛁 おふろに はいる", "👕 パジャマに きがえる",
+                "🪥 はみがき", "🚽 トイレに いく", "📖 えほんを よむ", "🌙 おやすみなさい"]
+      },
+      week: {
+        title: "1週間 お支度チェック表", sub: "できたら その日の ますに シールをはろう",
+        steps: ["☀️ あさ じぶんで おきる", "👕 じぶんで きがえる", "🪥 はみがき", "🎒 かばんチェック",
+                "🛁 おふろ", "📖 えほん", "🌙 はやく ねる"]
+      }
     },
-    week: {
-      title: "1週間 お支度チェック表", sub: "できたら その日の ますに シールをはろう",
-      steps: ["☀️ あさ じぶんで おきる", "👕 じぶんで きがえる", "🪥 はみがき", "🎒 かばんチェック",
-              "🛁 おふろ", "📖 えほん", "🌙 はやく ねる"]
+    en: {
+      morning: {
+        title: "Morning Routine Board", sub: "Tick or put a sticker in the circle after each step!",
+        steps: ["☀️ Wake up", "🚽 Use toilet", "💧 Wash face", "👕 Get dressed",
+                "🍚 Eat breakfast", "🪥 Brush teeth", "🎒 Check bag", "👟 Ready to go!"]
+      },
+      evening: {
+        title: "Evening Routine Board", sub: "Get ready for tomorrow before bedtime",
+        steps: ["🎒 Pack for tomorrow", "🍽 Dinner", "🛁 Take a bath", "👕 Put on pajamas",
+                "🪥 Brush teeth", "🚽 Use toilet", "📖 Read a story", "🌙 Goodnight"]
+      },
+      week: {
+        title: "Weekly Routine Chart", sub: "Add a sticker each day when it's done",
+        steps: ["☀️ Wake up on time", "👕 Dress myself", "🪥 Brush teeth", "🎒 Check bag",
+                "🛁 Take a bath", "📖 Read a book", "🌙 Early bedtime"]
+      }
     }
   };
   var AGE_STEPS = {
-    toddler: {
-      morning: ["☀️ おきる", "🚽 トイレ", "👕 きがえる", "🍚 あさごはん", "🪥 はみがき", "👟 いってきます！"],
-      evening: ["🍽 よるごはん", "🛁 おふろ", "👕 パジャマ", "🪥 はみがき", "📖 えほん", "🌙 おやすみ"],
-      week: ["☀️ おきる", "👕 きがえる", "🪥 はみがき", "🛁 おふろ", "🌙 ねる"]
+    zh: {
+      toddler: {
+        morning: ["☀️ 起床", "🚽 上厕所", "👕 穿衣服", "🍚 吃早饭", "🪥 刷牙", "👟 出门啦！"],
+        evening: ["🍽 吃晚饭", "🛁 洗澡", "👕 换睡衣", "🪥 刷牙", "📖 读绘本", "🌙 晚安"],
+        week: ["☀️ 起床", "👕 穿衣", "🪥 刷牙", "🛁 洗澡", "🌙 睡觉"]
+      },
+      preschool: null,
+      school: {
+        morning: ["7:00 ☀️ 起床", "7:05 🚽 上厕所・洗脸", "7:10 👕 穿衣服", "7:20 🍚 吃早饭",
+                  "7:35 🪥 刷牙", "7:40 🎒 检查书包", "7:45 👟 出门啦！"],
+        evening: ["17:00 🎒 整理明天用品（课本・文具）", "18:30 🍽 吃晚饭", "19:30 🛁 洗澡",
+                  "20:00 👕 换睡衣", "20:15 🪥 刷牙", "20:30 📖 阅读・绘本", "21:00 🌙 晚安"],
+        week: ["7:00 ☀️ 自己起床", "7:40 🎒 检查遗漏物品", "✏️ 写作业", "🪥 刷牙", "21:00 🌙 早睡"]
+      }
     },
-    preschool: null, /* = PRESETS steps */
-    school: {
-      morning: ["7:00 ☀️ おきる", "7:05 🚽 トイレ・かおあらう", "7:10 👕 きがえる", "7:20 🍚 あさごはん",
-                "7:35 🪥 はみがき", "7:40 🎒 持ち物チェック", "7:45 👟 いってきます！"],
-      evening: ["17:00 🎒 あしたの じゅんび（教科書・持ち物）", "18:30 🍽 よるごはん", "19:30 🛁 おふろ",
-                "20:00 👕 パジャマに きがえる", "20:15 🪥 はみがき", "20:30 📖 読書・えほん", "21:00 🌙 おやすみなさい"],
-      week: ["7:00 ☀️ じぶんで おきる", "7:40 🎒 忘れ物チェック", "✏️ しゅくだい", "🪥 はみがき", "21:00 🌙 はやく ねる"]
+    ja: {
+      toddler: {
+        morning: ["☀️ おきる", "🚽 トイレ", "👕 きがえる", "🍚 あさごはん", "🪥 はみがき", "👟 いってきます！"],
+        evening: ["🍽 よるごはん", "🛁 おふろ", "👕 パジャマ", "🪥 はみがき", "📖 えほん", "🌙 おやすみ"],
+        week: ["☀️ おきる", "👕 きがえる", "🪥 はみがき", "🛁 おふろ", "🌙 ねる"]
+      },
+      preschool: null,
+      school: {
+        morning: ["7:00 ☀️ おきる", "7:05 🚽 トイレ・かおあらう", "7:10 👕 きがえる", "7:20 🍚 あさごはん",
+                  "7:35 🪥 はみがき", "7:40 🎒 持ち物チェック", "7:45 👟 いってきます！"],
+        evening: ["17:00 🎒 あしたの じゅんび（教科書・持ち物）", "18:30 🍽 よるごはん", "19:30 🛁 おふろ",
+                  "20:00 👕 パジャマに きがえる", "20:15 🪥 はみがき", "20:30 📖 読書・えほん", "21:00 🌙 おやすみなさい"],
+        week: ["7:00 ☀️ じぶんで おきる", "7:40 🎒 忘れ物チェック", "✏️ しゅくだい", "🪥 はみがき", "21:00 🌙 はやく ねる"]
+      }
+    },
+    en: {
+      toddler: {
+        morning: ["☀️ Wake up", "🚽 Toilet", "👕 Clothes", "🍚 Breakfast", "🪥 Brush", "👟 Let's go!"],
+        evening: ["🍽 Dinner", "🛁 Bath", "👕 Pajamas", "🪥 Brush", "📖 Book", "🌙 Sleep"],
+        week: ["☀️ Wake up", "👕 Dress", "🪥 Brush", "🛁 Bath", "🌙 Sleep"]
+      },
+      preschool: null,
+      school: {
+        morning: ["7:00 ☀️ Wake up", "7:05 🚽 Toilet & wash", "7:10 👕 Get dressed", "7:20 🍚 Breakfast",
+                  "7:35 🪥 Brush teeth", "7:40 🎒 Check backpack", "7:45 👟 Ready to go!"],
+        evening: ["17:00 🎒 Pack for tomorrow (books & gear)", "18:30 🍽 Dinner", "19:30 🛁 Bath",
+                  "20:00 👕 Pajamas", "20:15 🪥 Brush teeth", "20:30 📖 Reading", "21:00 🌙 Lights out"],
+        week: ["7:00 ☀️ Wake up myself", "7:40 🎒 Check bag", "✏️ Homework", "🪥 Brush teeth", "21:00 🌙 Early bed"]
+      }
+    }
+  };
+  var UI = {
+    zh: {
+      week: ["一", "二", "三", "四", "五", "六", "日"],
+      taskCol: "要做的事",
+      namePrefix: function (n) { return n + "的"; },
+      foot: "🌸 全部做完太棒啦！ 🌸"
+    },
+    ja: {
+      week: ["月", "火", "水", "木", "金", "土", "日"],
+      taskCol: "やること",
+      namePrefix: function (n) { return n + "の "; },
+      foot: "🌸 ぜんぶ できたら すごい！ 🌸"
+    },
+    en: {
+      week: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+      taskCol: "Routine",
+      namePrefix: function (n) { return n + "'s "; },
+      foot: "🌸 All done — great job! 🌸"
     }
   };
   var AGE_DISPLAY = { toddler: "pic", preschool: "pictext", school: "texttime" };
-  function stepsFor(age, mode) {
-    var a = AGE_STEPS[age];
+  function curLang() { var l = PT.lang(); return PRESETS[l] ? l : "en"; }
+  function stepsFor(age, mode, lang) {
+    var l = PRESETS[lang] ? lang : curLang();
+    var a = AGE_STEPS[l] && AGE_STEPS[l][age];
     if (a && a[mode]) return a[mode];
-    return (PRESETS[mode] || PRESETS.morning).steps;
+    return (PRESETS[l][mode] || PRESETS[l].morning).steps;
   }
   var MARKS = { circle: "○", star: "☆", check: "☐" };
-  var WEEK = ["月", "火", "水", "木", "金", "土", "日"];
 
   function splitIcon(line) {
     var time = "";
@@ -267,15 +356,19 @@
     en: "Your steps have been edited. Switching type will replace them. Continue?"
   };
   function isPresetText(v) {
-    v = v.trim();
-    return ["toddler", "preschool", "school"].some(function (age) {
-      return ["morning", "evening", "week"].some(function (mode) {
-        return stepsFor(age, mode).join("\n") === v;
+    v = String(v || "").trim();
+    return ["zh", "ja", "en"].some(function (lang) {
+      return ["toddler", "preschool", "school"].some(function (age) {
+        return ["morning", "evening", "week"].some(function (mode) {
+          return stepsFor(age, mode, lang).join("\n") === v;
+        });
       });
     });
   }
   function render() {
-    var mode = $("mode").value, P = PRESETS[mode] || PRESETS.morning;
+    var lang = curLang();
+    var ui = UI[lang];
+    var mode = $("mode").value, P = PRESETS[lang][mode] || PRESETS[lang].morning;
     var display = $("display").value || "pictext";
     var mark = MARKS[$("mark").value] || "○";
     setPage("A4", mode === "week" ? "landscape" : "portrait");
@@ -284,17 +377,17 @@
     var steps = allSteps.slice(0, 12);
     var tn = $("truncNotice");
     tn.style.display = allSteps.length > 12 ? "block" : "none";
-    tn.textContent = allSteps.length > 12 ? "⚠️ " + (TRUNC[PT.lang()] || TRUNC.en) : "";
+    tn.textContent = allSteps.length > 12 ? "⚠️ " + (TRUNC[lang] || TRUNC.en) : "";
     if (!steps.length) steps = mode === "week" ? ["", "", "", "", "", "", ""]
                                                : ["", "", "", "", "", "", "", ""]; /* blank template */
     var name = $("childName").value.trim();
-    var title = (name ? PT.esc(name) + "の " : "") + P.title;
+    var title = (name ? ui.namePrefix(PT.esc(name)) : "") + P.title;
     var html = '<div class="oshi-title">' + title + '</div>' +
                '<div class="oshi-sub">' + P.sub + "</div>";
 
     if (mode === "week") {
-      html += '<table class="oshi-week"><tr><th>やること</th>';
-      WEEK.forEach(function (d) { html += "<th>" + d + "</th>"; });
+      html += '<table class="oshi-week"><tr><th>' + ui.taskCol + '</th>';
+      ui.week.forEach(function (d) { html += "<th>" + d + "</th>"; });
       html += "</tr>";
       steps.forEach(function (s) {
         var wp = s ? splitIcon(s) : { icon: "", text: "", time: "" };
@@ -320,7 +413,7 @@
       });
       html += "</div>";
     }
-    html += '<div class="oshi-note">🌸 ぜんぶ できたら すごい！ 🌸</div>';
+    html += '<div class="oshi-note">' + ui.foot + '</div>';
 
     var sheet = $("sheet");
     sheet.className = "sheet" + (mode === "week" ? " landscape" : "");
@@ -329,29 +422,31 @@
 
   var prevMode = $("mode").value;
   $("mode").addEventListener("input", function () {
-    var P = PRESETS[$("mode").value];
+    var lang = curLang();
+    var P = PRESETS[lang][$("mode").value];
     if (P) {
       var cur = $("steps").value;
       if (cur.trim() && !isPresetText(cur) &&
-          !window.confirm(CONFIRM[PT.lang()] || CONFIRM.en)) {
+          !window.confirm(CONFIRM[lang] || CONFIRM.en)) {
         $("mode").value = prevMode;
         return;
       }
-      $("steps").value = stepsFor($("age").value, $("mode").value).join("\n");
+      $("steps").value = stepsFor($("age").value, $("mode").value, lang).join("\n");
     }
     prevMode = $("mode").value;
     render();
   });
   var prevAge = $("age").value;
   $("age").addEventListener("input", function () {
+    var lang = curLang();
     var cur = $("steps").value;
     if (cur.trim() && !isPresetText(cur) &&
-        !window.confirm(CONFIRM[PT.lang()] || CONFIRM.en)) {
+        !window.confirm(CONFIRM[lang] || CONFIRM.en)) {
       $("age").value = prevAge;
       return;
     }
     prevAge = $("age").value;
-    $("steps").value = stepsFor($("age").value, $("mode").value).join("\n");
+    $("steps").value = stepsFor($("age").value, $("mode").value, lang).join("\n");
     $("display").value = AGE_DISPLAY[$("age").value] || "pictext";
     render();
   });
@@ -364,11 +459,21 @@
     $(id).addEventListener("input", render);
   });
   $("steps").addEventListener("input", renderDb);
+  document.addEventListener("pt-lang-change", function (e) {
+    var lang = (e.detail && e.detail.lang) || PT.lang();
+    if (!PRESETS[lang]) lang = "en";
+    if (!$("steps").value.trim() || isPresetText($("steps").value)) {
+      $("steps").value = stepsFor($("age").value, $("mode").value, lang).join("\n");
+    }
+    render();
+  });
   $("printBtn").addEventListener("click", function () {
     PT.printSheet("A4", $("mode").value === "week" ? "landscape" : "portrait");
   });
   PT.onReady(function () {
-    if (!$("steps").value.trim()) $("steps").value = PRESETS.morning.steps.join("\n");
+    if (!$("steps").value.trim()) {
+      $("steps").value = stepsFor($("age").value, $("mode").value, curLang()).join("\n");
+    }
     render();
   });
 })();

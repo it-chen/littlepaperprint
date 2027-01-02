@@ -16,9 +16,9 @@
 <meta property="og:url" content="https://littlepaperprint.com/ja/calendar">
 <meta name="theme-color" content="#FAF7F0">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="stylesheet" href="../assets/style.css?v=20270102d">
+<link rel="stylesheet" href="../assets/style.css?v=20270102e">
 <!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-3VCE1RDM45"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-3VCE1RDM45');</script>
-<link rel="preload" as="style" href="../assets/style.css?v=20270102d">
+<link rel="preload" as="style" href="../assets/style.css?v=20270102e">
 <link rel="manifest" href="../manifest.webmanifest">
 <meta property="og:image" content="https://littlepaperprint.com/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -58,7 +58,7 @@
       <button type="button" class="nav-group-label" aria-haspopup="true"><span data-i18n="grpLife">生活・習慣</span><i aria-hidden="true"></i></button>
       <div class="nav-panel">
         <a href="math.html" data-i18n="navMath">算数プリント</a>
-        <a href="habit-chart.html" data-i18n="navHabit">お支度チェック</a>
+        <a href="habit-chart.html" data-i18n="navHabit">習慣チェック表</a>
         <a href="oshitaku.html" data-i18n="navOshitaku">お支度ボード</a>
         <a href="name-labels.html" data-i18n="navNameLabels">お名前シール</a>
         <a href="timetable.html" data-i18n="navTimetable">時間割</a>
@@ -84,7 +84,7 @@
 
 <div class="wrap"><main id="main" class="tool cal-layout">
   <p class="crumb no-print"><a href="index.html">Little Paper Print</a><span aria-hidden="true">／</span><span data-i18n="grpCalendar">カレンダー・祝日</span></p>
-  <h1 class="no-print">2027年 祝日カレンダー作成 <small style="color:var(--muted);font-size:15px">2027 祝日カレンダー印刷 / 2027 Printable Calendar with Holidays</small></h1>
+  <h1 class="no-print">2027年 祝日カレンダー作成 <small style="color:var(--muted);font-size:15px">日本・中国・台湾・アメリカ祝日対応</small></h1>
   <p class="lede clamp no-print">2027年のカレンダーが今すぐ印刷できます。日本の2027年祝日（振替休日・国民の休日入り）、中国の2027年法定休日と調休、台湾の2027年行事曆（國定假日・補假）、アメリカの2027年連邦祝日に対応し、国を選ぶだけで1年分の月間カレンダーを作成できます。日本とアメリカは法令のルールで計算するため何年でも使え、中国の調休と台湾の補假は公式発表に基づき年ごとに入力しています（2026年・2027年分あり）。家族の誕生日や記念日をカレンダーに入れることもできます。</p>
 
   <section class="panel no-print">
@@ -118,7 +118,7 @@
       <label class="field check"><input type="checkbox" id="showWeekNum"> 週番号を表示 (W)</label>
       <label class="field check"><input type="checkbox" id="showNotes"> 右側メモ欄</label>
       <label class="field wide">カスタム日付（1行に1件：2027-03-14 ママの誕生日、または毎年なら 03-14 ママの誕生日）
-        <textarea id="events" maxlength="4000" placeholder="03-14 妈妈生日&#10;2027-04-03 入园式"></textarea></label>
+        <textarea id="events" maxlength="4000" placeholder="03-14 ママの誕生日&#10;2027-04-03 入園式"></textarea></label>
     </div>
     <div class="notice" id="dataNotice" role="status"></div>
     <div class="notice" id="eventNotice" role="status" style="display:none"></div>
@@ -161,8 +161,8 @@
       <a href="calendar-japan-2027.html">2027年カレンダー祝日・連休一覧</a>
       <a href="calendar-taiwan-2027.html">2027台湾カレンダー連休・有給攻略</a>
       <a href="calendar-china-2027.html">2027年中国祝日・調休・有給攻略</a>
-      <a href="calendar-us-2027.html">US Federal Holidays 2027 — Long Weekends</a>
-      <a href="january-2027-calendar.html">Free Printable January 2027 Calendar</a>
+      <a href="calendar-us-2027.html" data-i18n="navCalUS">2027米国祝日</a>
+      <a href="january-2027-calendar.html" data-i18n="navJan2027">2027年1月カレンダー</a>
           <a href="february-2027-calendar.html" data-i18n="navFeb2027">2027年2月カレンダー</a>
     </div>
   </section>
@@ -179,8 +179,8 @@
     <a href="https://testnihongo.com/" data-i18n="sisterSite">姉妹サイト TestNihongo</a>
   </span>
 </div></footer>
-<script src="../assets/app.js?v=20270102d"></script>
-<script src="../assets/holidays.js?v=20270102d"></script>
+<script src="../assets/app.js?v=20270102e"></script>
+<script src="../assets/holidays.js?v=20270102e"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -389,7 +389,7 @@
       var legParts = [];
       if (region !== "NONE") legParts.push('<span><i style="background:#ffe4e1"></i>' + REGION_SHORT[region] + "</span>");
       if (region2 !== "NONE") legParts.push('<span><i style="background:#e0f7fa"></i>' + REGION_SHORT[region2] + "</span>");
-      if (region === "CN" || region2 === "CN") legParts.push('<span><i style="background:#fff1d6"></i>班</span>');
+      if (region === "CN" || region2 === "CN") legParts.push('<span><i style="background:#fff1d6"></i>' + (lang === "en" ? "Workday (班)" : lang === "ja" ? "振替出勤 (班)" : "班（调休上班）") + "</span>");
       if (legParts.length) html += '<div class="cal-year-legend">' + legParts.join("") + "</div>";
       sheet.innerHTML = html;
       $("monthNav").innerHTML = "";

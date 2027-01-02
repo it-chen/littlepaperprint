@@ -16,7 +16,7 @@
 <meta property="og:url" content="https://littlepaperprint.com/zh/kindergarten">
 <meta name="theme-color" content="#FAF7F0">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="stylesheet" href="../assets/style.css?v=20270102d">
+<link rel="stylesheet" href="../assets/style.css?v=20270102e">
 <style>
   .pp-page{page-break-after:always;padding-bottom:4mm}
   .pp-page:last-child{page-break-after:auto}
@@ -44,7 +44,7 @@
   .pp-foot{margin-top:8mm;font-size:11.5px;color:#999;letter-spacing:.06em}
 </style>
 <!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-3VCE1RDM45"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-3VCE1RDM45');</script>
-<link rel="preload" as="style" href="../assets/style.css?v=20270102d">
+<link rel="preload" as="style" href="../assets/style.css?v=20270102e">
 <link rel="manifest" href="../manifest.webmanifest">
 <meta property="og:image" content="https://littlepaperprint.com/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -67,7 +67,7 @@
         <a href="english-lines.html" data-i18n="navEnglish">四线三格</a>
         <a href="japanese.html" data-i18n="navJapanese">日语练习</a>
         <a href="name-tracing.html" data-i18n="navNameTracing">姓名描红</a>
-        <a href="genkouyoushi.html" data-i18n="navGenkouyoushi">原稿用紙</a>
+        <a href="genkouyoushi.html" data-i18n="navGenkouyoushi">原稿纸</a>
       </div></div>
     <div class="nav-group">
       <button type="button" class="nav-group-label" aria-haspopup="true"><span data-i18n="grpCalendar">日历假日</span><i aria-hidden="true"></i></button>
@@ -85,7 +85,7 @@
       <div class="nav-panel">
         <a href="math.html" data-i18n="navMath">数学练习</a>
         <a href="habit-chart.html" data-i18n="navHabit">习惯打卡</a>
-        <a href="oshitaku.html" data-i18n="navOshitaku">お支度ボード</a>
+        <a href="oshitaku.html" data-i18n="navOshitaku">早晚流程卡</a>
         <a href="name-labels.html" data-i18n="navNameLabels">姓名贴</a>
         <a href="timetable.html" data-i18n="navTimetable">课程表</a>
         <a href="labels.html" data-i18n="navLabels">收纳标签</a>
@@ -168,7 +168,7 @@
     <a href="https://testnihongo.com/" data-i18n="sisterSite">姊妹站 TestNihongo</a>
   </span>
 </div></footer>
-<script src="../assets/app.js?v=20270102d"></script>
+<script src="../assets/app.js?v=20270102e"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -331,9 +331,14 @@
     html += page(P.kicker, P.numTitle, P.numSub, nums, P.foot);
 
     /* 5 feelings */
+    var pk = $("preset").value;
     var cards = FEELINGS.map(function (f) {
+      var big = pk === "zh" ? f[1] : pk === "en" ? f[3] : f[2];
+      var sub = pk === "zh" ? f[2] + "<br>" + f[3]
+        : pk === "en" ? f[1] + "<br>" + f[2]
+        : f[1] + "<br>" + f[3];
       return '<div class="pp-card"><div class="face">' + f[0] + '</div>' +
-        '<div class="big">' + f[1] + '</div><div class="tri">' + f[2] + "<br>" + f[3] + "</div></div>";
+        '<div class="big">' + big + '</div><div class="tri">' + sub + "</div></div>";
     }).join("");
     html += page(P.kicker, P.feelTitle, P.feelSub, '<div class="pp-cards">' + cards + "</div>", P.foot);
 
@@ -348,13 +353,24 @@
     $("sheet").innerHTML = html;
   }
 
+  var prevLangPreset = null;
+  function langToPreset(l) { return l === "ja" ? "jp" : l === "zh" ? "zh" : "en"; }
   ["childName", "age", "favorite", "preset"].forEach(function (id) {
     $(id).addEventListener("input", render);
   });
+  document.addEventListener("pt-lang-change", function (e) {
+    var l = (e.detail && e.detail.lang) || PT.lang();
+    var nextP = langToPreset(l);
+    if (prevLangPreset && $("preset").value === prevLangPreset) {
+      $("preset").value = nextP;
+    }
+    prevLangPreset = nextP;
+    render();
+  });
   $("printBtn").addEventListener("click", function () { PT.printSheet("A4", "portrait"); });
   PT.onReady(function () {
-    var l = PT.lang();
-    $("preset").value = l === "ja" ? "jp" : l === "zh" ? "zh" : "en";
+    prevLangPreset = langToPreset(PT.lang());
+    $("preset").value = prevLangPreset;
     render();
   });
 })();

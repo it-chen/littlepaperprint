@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://littlepaperprint.com/tianzige.html">
 <meta name="theme-color" content="#FAF7F0">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="assets/style.css?v=20270102d">
+<link rel="stylesheet" href="assets/style.css?v=20270102e">
 <!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-3VCE1RDM45"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-3VCE1RDM45');</script></head>
 <body>
 <a class="skip-link" href="#main">跳到主要内容</a>
@@ -145,8 +145,8 @@
   </span>
 </div></footer>
 
-<script src="assets/i18n-dict.js?v=20270102d"></script>
-<script src="assets/app.js?v=20270102d"></script>
+<script src="assets/i18n-dict.js?v=20270102e"></script>
+<script src="assets/app.js?v=20270102e"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -171,9 +171,10 @@
     var chars = Array.from($("text").value.slice(0, 500).replace(/[\s，。、；：？！·…—「」『』（）()《》〈〉""'']/g, ""));
     var html = "";
     if ($("showHead").checked) {
-      html += '<div class="sheet-head"><span>' + PT.t("name") + '：<span class="fill"></span></span>' +
-        '<span>' + PT.t("className") + '：<span class="fill"></span></span>' +
-        '<span>' + PT.t("date") + '：<span class="fill"></span></span></div>';
+      var colon = PT.lang() === "en" ? ": " : "：";
+      html += '<div class="sheet-head"><span>' + PT.t("name") + colon + '<span class="fill"></span></span>' +
+        '<span>' + PT.t("className") + colon + '<span class="fill"></span></span>' +
+        '<span>' + PT.t("date") + colon + '<span class="fill"></span></span></div>';
     }
     if (!chars.length) { /* blank template sized to one A4 page (190mm wide) */
       var cols = Math.max(1, Math.floor(190 / size));

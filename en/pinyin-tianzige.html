@@ -16,7 +16,7 @@
 <meta property="og:url" content="https://littlepaperprint.com/en/pinyin-tianzige">
 <meta name="theme-color" content="#FAF7F0">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="stylesheet" href="../assets/style.css?v=20270102d">
+<link rel="stylesheet" href="../assets/style.css?v=20270102e">
 <style>
   .py-unit{display:flex;flex-direction:column;flex:0 0 auto}
   .py-strip{position:relative;border:1px solid #8a94a6;border-bottom:none;box-sizing:border-box;
@@ -26,7 +26,7 @@
   .py-strip span{position:relative;z-index:1;line-height:1;font-family:var(--practice-font,"PingFang SC","Microsoft YaHei",sans-serif);font-weight:var(--practice-weight,400)}
 </style>
 <!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-3VCE1RDM45"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-3VCE1RDM45');</script>
-<link rel="preload" as="style" href="../assets/style.css?v=20270102d">
+<link rel="preload" as="style" href="../assets/style.css?v=20270102e">
 <link rel="manifest" href="../manifest.webmanifest">
 <meta property="og:image" content="https://littlepaperprint.com/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -159,7 +159,7 @@
     <a href="https://testnihongo.com/" data-i18n="sisterSite">Sister site: TestNihongo</a>
   </span>
 </div></footer>
-<script src="../assets/app.js?v=20270102d"></script>
+<script src="../assets/app.js?v=20270102e"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -235,9 +235,10 @@
     var pairs = parse($("text").value.slice(0, 2000)).slice(0, 200);
     var html = "";
     if ($("showHead").checked) {
-      html += '<div class="sheet-head"><span>' + PT.t("name") + '：<span class="fill"></span></span>' +
-        '<span>' + PT.t("className") + '：<span class="fill"></span></span>' +
-        '<span>' + PT.t("date") + '：<span class="fill"></span></span></div>';
+      var colon = PT.lang() === "en" ? ": " : "：";
+      html += '<div class="sheet-head"><span>' + PT.t("name") + colon + '<span class="fill"></span></span>' +
+        '<span>' + PT.t("className") + colon + '<span class="fill"></span></span>' +
+        '<span>' + PT.t("date") + colon + '<span class="fill"></span></span></div>';
     }
     if (!pairs.length) { /* blank template sized to one A4 page (190mm wide) */
       var cols = Math.max(1, Math.floor(190 / size));

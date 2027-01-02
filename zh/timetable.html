@@ -16,7 +16,7 @@
 <meta property="og:url" content="https://littlepaperprint.com/zh/timetable">
 <meta name="theme-color" content="#FAF7F0">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="stylesheet" href="../assets/style.css?v=20270102d">
+<link rel="stylesheet" href="../assets/style.css?v=20270102e">
 <style>
   .tt-head{text-align:center;margin:0 0 4mm}
   .tt-title{font-size:8mm;font-weight:700;line-height:1.25;color:#111;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -44,7 +44,7 @@
   }
 </style>
 <!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-3VCE1RDM45"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-3VCE1RDM45');</script>
-<link rel="preload" as="style" href="../assets/style.css?v=20270102d">
+<link rel="preload" as="style" href="../assets/style.css?v=20270102e">
 <link rel="manifest" href="../manifest.webmanifest">
 <meta property="og:image" content="https://littlepaperprint.com/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -67,7 +67,7 @@
         <a href="english-lines.html" data-i18n="navEnglish">四线三格</a>
         <a href="japanese.html" data-i18n="navJapanese">日语练习</a>
         <a href="name-tracing.html" data-i18n="navNameTracing">姓名描红</a>
-        <a href="genkouyoushi.html" data-i18n="navGenkouyoushi">原稿用紙</a>
+        <a href="genkouyoushi.html" data-i18n="navGenkouyoushi">原稿纸</a>
       </div></div>
     <div class="nav-group">
       <button type="button" class="nav-group-label" aria-haspopup="true"><span data-i18n="grpCalendar">日历假日</span><i aria-hidden="true"></i></button>
@@ -85,7 +85,7 @@
       <div class="nav-panel">
         <a href="math.html" data-i18n="navMath">数学练习</a>
         <a href="habit-chart.html" data-i18n="navHabit">习惯打卡</a>
-        <a href="oshitaku.html" data-i18n="navOshitaku">お支度ボード</a>
+        <a href="oshitaku.html" data-i18n="navOshitaku">早晚流程卡</a>
         <a href="name-labels.html" data-i18n="navNameLabels">姓名贴</a>
         <a href="timetable.html" class="current" data-i18n="navTimetable">课程表</a>
         <a href="labels.html" data-i18n="navLabels">收纳标签</a>
@@ -188,7 +188,7 @@
     <h2 data-i18n="relatedTitle">相关工具</h2>
     <div class="related-links">
       <a href="name-labels.html" data-i18n="navNameLabels">姓名贴</a>
-      <a href="oshitaku.html" data-i18n="navOshitaku">お支度ボード</a>
+      <a href="oshitaku.html" data-i18n="navOshitaku">早晚流程卡</a>
       <a href="habit-chart.html" data-i18n="navHabit">习惯打卡</a>
       <a href="calendar.html" data-i18n="navCalendar">日历</a>
       <a href="name-tracing.html" data-i18n="navNameTracing">姓名描红</a>
@@ -209,7 +209,7 @@
     <a href="https://testnihongo.com/" data-i18n="sisterSite">姊妹站 TestNihongo</a>
   </span>
 </div></footer>
-<script src="../assets/app.js?v=20270102d"></script>
+<script src="../assets/app.js?v=20270102e"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -318,8 +318,20 @@
     carryCells: ["", "", "", "", "", ""], dirty: false
   };
   var prevLang = null;
+  var curLang = null;
   var curRowH = 20;
 
+  function snapshotState() {
+    return {
+      preset: state.preset, days: state.days, periods: state.periods,
+      lunch: state.lunch, carry: state.carry, paper: state.paper,
+      orientation: state.orientation, color: state.color,
+      title: state.title, name: state.name,
+      cells: normalizeGrid(state.cells),
+      carryCells: state.carryCells.slice(0, MAX_DAYS),
+      dirty: !!state.dirty
+    };
+  }
   function loadPreset(key) {
     var p = PRESETS[key] || PRESETS.jp;
     state.preset = PRESETS[key] ? key : "jp";
@@ -354,19 +366,41 @@
     state.title = $("ttTitle").value.slice(0, 40);
     state.name = $("ttName").value.slice(0, 30);
   }
-  function save() {
+  function readStore() {
     try {
-      localStorage.setItem(STORE_KEY, JSON.stringify(state));
+      var raw = localStorage.getItem(STORE_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) { return null; }
+  }
+  function save(targetLang) {
+    var lang = targetLang || curLang || PT.lang() || "en";
+    try {
+      var existing = readStore();
+      var byLang = {};
+      if (existing && existing.v === 2 && existing.byLang && typeof existing.byLang === "object") {
+        Object.keys(existing.byLang).forEach(function (k) { byLang[k] = existing.byLang[k]; });
+      } else if (existing && typeof existing === "object" && existing.dirty && PRESETS[existing.preset]) {
+        var legacyLang = { cn: "zh", jp: "ja", en: "en" }[existing.preset];
+        if (legacyLang) byLang[legacyLang] = existing;
+      }
+      byLang[lang] = snapshotState();
+      localStorage.setItem(STORE_KEY, JSON.stringify({ v: 2, byLang: byLang }));
     } catch (e) { /* file:// or private mode: editing still works */ }
   }
-  var saveDb = PT.debounce(save, 200);
-  function restore() {
-    var raw = null;
-    try { raw = localStorage.getItem(STORE_KEY); } catch (e) {}
-    if (!raw) return false;
+  var saveDb = PT.debounce(function () { save(); }, 200);
+  function restore(lang) {
+    var target = lang || PT.lang() || "en";
+    var parsed = readStore();
+    if (!parsed || typeof parsed !== "object") return false;
+    var s = null;
+    if (parsed.v === 2 && parsed.byLang && typeof parsed.byLang === "object") {
+      s = parsed.byLang[target] || null;
+    } else if (parsed.dirty && PRESETS[parsed.preset]) {
+      var legacyLang = { cn: "zh", jp: "ja", en: "en" }[parsed.preset];
+      if (legacyLang === target) s = parsed;
+    }
+    if (!s || typeof s !== "object" || !PRESETS[s.preset]) return false;
     try {
-      var s = JSON.parse(raw);
-      if (!s || typeof s !== "object" || !PRESETS[s.preset]) return false;
       state.preset = s.preset;
       state.days = s.days === 6 ? 6 : 5;
       state.periods = PT.clampInt(s.periods, 4, 8, 6);
@@ -484,7 +518,6 @@
       (state.orientation === "landscape" ? " landscape" : "");
     sheet.innerHTML = html;
     PT.setPage(state.paper, state.orientation);
-    saveDb();
   }
 
   /* Cell editing: update state + recolour in place (no re-render, so
@@ -554,6 +587,7 @@
     }
     syncControls();
     render();
+    if (e.isTrusted) saveDb();
   });
   $("resetBtn").addEventListener("click", function () {
     if (state.dirty && !window.confirm(CONFIRM[PT.lang()] || CONFIRM.en)) return;
@@ -564,25 +598,27 @@
     state.orientation = keep.orientation; state.color = keep.color;
     syncControls();
     render();
+    saveDb();
   });
   ["ttTitle", "ttName", "days", "periods", "paper", "orientation",
    "colorMode", "showLunch", "showCarry"].forEach(function (id) {
-    $(id).addEventListener("input", render);
-    $(id).addEventListener("change", render);
+    $(id).addEventListener("input", function (e) { render(); if (e.isTrusted) saveDb(); });
+    $(id).addEventListener("change", function (e) { render(); if (e.isTrusted) saveDb(); });
   });
   document.addEventListener("pt-lang-change", function (e) {
     var lang = (e.detail && e.detail.lang) || PT.lang();
-    /* Follow the interface language only while the sheet is still an
-       untouched preset of the previous language. */
-    var langPreset = { zh: "cn", ja: "jp", en: "en" };
-    if (!state.dirty && prevLang && state.preset === langPreset[prevLang] &&
-        langPreset[lang] && langPreset[lang] !== state.preset) {
-      var keep = { title: state.title, name: state.name, paper: state.paper,
-                   orientation: state.orientation, color: state.color };
-      loadPreset(langPreset[lang]);
-      state.title = keep.title; state.name = keep.name; state.paper = keep.paper;
-      state.orientation = keep.orientation; state.color = keep.color;
+    if (curLang && curLang !== lang) {
+      if (state.dirty) save(curLang);
+      var keep = { paper: state.paper, orientation: state.orientation, color: state.color };
+      curLang = lang;
+      if (!restore(lang)) {
+        loadPreset({ zh: "cn", ja: "jp", en: "en" }[lang] || "jp");
+        state.title = ""; state.name = "";
+        state.paper = keep.paper; state.orientation = keep.orientation; state.color = keep.color;
+      }
       syncControls();
+    } else if (!curLang) {
+      curLang = lang;
     }
     prevLang = lang;
     render();
@@ -594,8 +630,9 @@
 
   PT.onReady(function () {
     prevLang = PT.lang();
-    if (!restore()) {
-      loadPreset({ zh: "cn", ja: "jp", en: "en" }[prevLang] || "jp");
+    curLang = prevLang;
+    if (!restore(curLang)) {
+      loadPreset({ zh: "cn", ja: "jp", en: "en" }[curLang] || "jp");
     } else {
       syncControls();
     }

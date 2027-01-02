@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://littlepaperprint.com/name-tracing.html">
 <meta name="theme-color" content="#FAF7F0">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="assets/style.css?v=20270102d">
+<link rel="stylesheet" href="assets/style.css?v=20270102e">
 <!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-3VCE1RDM45"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-3VCE1RDM45');</script></head>
 <body>
 <a class="skip-link" href="#main">跳到主要内容</a>
@@ -168,8 +168,8 @@
   </span>
 </div></footer>
 
-<script src="assets/i18n-dict.js?v=20270102d"></script>
-<script src="assets/app.js?v=20270102d"></script>
+<script src="assets/i18n-dict.js?v=20270102e"></script>
+<script src="assets/app.js?v=20270102e"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -353,10 +353,25 @@
   ["nameInput","reading","size","opacity","copies","blanks","paper","repeatAcross","showHead","lineColor","gridTheme","fadeOut","batchMode","classNames"].forEach(function (id) {
     $(id).addEventListener("input", render);
   });
-  document.addEventListener("pt-lang-change", function () { refreshLabels(); render(); });
+  var prevLang = null;
+  document.addEventListener("pt-lang-change", function (e) {
+    var lang = (e.detail && e.detail.lang) || PT.lang();
+    var prevMode = prevLang === "zh" || prevLang === "ja" ? prevLang : "en";
+    var nextMode = lang === "zh" || lang === "ja" ? lang : "en";
+    if (prevLang && !$("batchMode").checked && mode === prevMode &&
+        $("nameInput").value.trim() === DEFAULTS[mode] && nextMode !== mode) {
+      prevLang = lang;
+      setMode(nextMode);
+      return;
+    }
+    prevLang = lang;
+    refreshLabels();
+    render();
+  });
   $("printBtn").addEventListener("click", function () { PT.printSheet($("paper").value, "portrait"); });
   PT.onReady(function () {
     var l = PT.lang();
+    prevLang = l;
     var initialMode = l === "zh" || l === "ja" ? l : "en";
     if (PT.initShare) {
       PT.initShare("shareBtn", "shareStatus", function () {

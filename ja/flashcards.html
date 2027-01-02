@@ -16,9 +16,9 @@
 <meta property="og:url" content="https://littlepaperprint.com/ja/flashcards">
 <meta name="theme-color" content="#FAF7F0">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="stylesheet" href="../assets/style.css?v=20270102d">
+<link rel="stylesheet" href="../assets/style.css?v=20270102e">
 <!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-3VCE1RDM45"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-3VCE1RDM45');</script>
-<link rel="preload" as="style" href="../assets/style.css?v=20270102d">
+<link rel="preload" as="style" href="../assets/style.css?v=20270102e">
 <link rel="manifest" href="../manifest.webmanifest">
 <meta property="og:image" content="https://littlepaperprint.com/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -58,7 +58,7 @@
       <button type="button" class="nav-group-label" aria-haspopup="true"><span data-i18n="grpLife">生活・習慣</span><i aria-hidden="true"></i></button>
       <div class="nav-panel">
         <a href="math.html" data-i18n="navMath">算数プリント</a>
-        <a href="habit-chart.html" data-i18n="navHabit">お支度チェック</a>
+        <a href="habit-chart.html" data-i18n="navHabit">習慣チェック表</a>
         <a href="oshitaku.html" data-i18n="navOshitaku">お支度ボード</a>
         <a href="name-labels.html" data-i18n="navNameLabels">お名前シール</a>
         <a href="timetable.html" data-i18n="navTimetable">時間割</a>
@@ -103,7 +103,7 @@
         <option value="12">12枚（小さなカード）</option>
       </select></label>
       <label class="field wide">カスタム内容（1行に1枚：表|裏、裏は空でもOK）
-        <textarea id="customText" maxlength="4000" placeholder="猫|cat 🐱&#10;狗|dog 🐶&#10;苹果|apple 🍎"></textarea></label>
+        <textarea id="customText" maxlength="4000" placeholder="猫|cat 🐱&#10;犬|dog 🐶&#10;りんご|apple 🍎"></textarea></label>
     </div>
     <div class="panel-cta">
       <button class="btn" id="printBtn" data-i18n="print">印刷 / PDF保存</button>
@@ -145,7 +145,7 @@
     <a href="https://testnihongo.com/" data-i18n="sisterSite">姉妹サイト TestNihongo</a>
   </span>
 </div></footer>
-<script src="../assets/app.js?v=20270102d"></script>
+<script src="../assets/app.js?v=20270102e"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -166,13 +166,13 @@
   var PINYIN = ["b","p","m","f","d","t","n","l","g","k","h","j","q","x","zh","ch","sh","r","z","c","s","y","w",
     "a","o","e","i","u","ü","ai","ei","ui","ao","ou","iu","ie","üe","er","an","en","in","un","ün","ang","eng","ing","ong"];
   var AIUEO = [
-    ["あ","a","🍎 りんご"],["い","i","🐶 いぬ"],["う","u","🐰 うさぎ"],["え","e","🦐 えび"],["お","o","👹 おに"],
+    ["あ","a","🐜 あり"],["い","i","🐶 いぬ"],["う","u","🐰 うさぎ"],["え","e","🦐 えび"],["お","o","👹 おに"],
     ["か","ka","🐢 かめ"],["き","ki","🦒 きりん"],["く","ku","🐻 くま"],["け","ke","🍰 ケーキ"],["こ","ko","🐨 コアラ"],
     ["さ","sa","🐟 さかな"],["し","shi","🦁 しし"],["す","su","🍉 すいか"],["せ","se","🦗 せみ"],["そ","so","🌌 そら"],
     ["た","ta","🥚 たまご"],["ち","chi","🦋 ちょう"],["つ","tsu","🌙 つき"],["て","te","✋ て"],["と","to","🐯 とら"],
     ["な","na","🍆 なす"],["に","ni","🌈 にじ"],["ぬ","nu","🧸 ぬいぐるみ"],["ね","ne","🐱 ねこ"],["の","no","🚜 のうき"],
     ["は","ha","🌸 はな"],["ひ","hi","🐥 ひよこ"],["ふ","fu","🎈 ふうせん"],["へ","he","🐍 へび"],["ほ","ho","⭐ ほし"],
-    ["ま","ma","🐵 さる"],["み","mi","🍊 みかん"],["む","mu","🐛 むし"],["め","me","👁️ め"],["も","mo","🍑 もも"],
+    ["ま","ma","🫘 まめ"],["み","mi","🍊 みかん"],["む","mu","🐛 むし"],["め","me","👁️ め"],["も","mo","🍑 もも"],
     ["や","ya","🏔️ やま"],["ゆ","yu","❄️ ゆき"],["よ","yo","⛵ ヨット"],
     ["ら","ra","🦁 ライオン"],["り","ri","🍎 りんご"],["る","ru","🚗 くるま"],["れ","re","🍋 レモン"],["ろ","ro","🤖 ロボット"],
     ["わ","wa","🐊 わに"],["を","wo",""],["ん","n","🍞 パン"]
@@ -184,7 +184,9 @@
       return { front: String(i + 1), emoji: "", back: w + " · " + "●".repeat(Math.min(i + 1, 10)) + (i >= 10 ? "…" : "") };
     });
     if (p === "pinyin") return PINYIN.map(function (s) {
-      return { front: s, emoji: "", back: PINYIN.indexOf(s) < 23 ? "声母" : "韵母" };
+      var isInit = PINYIN.indexOf(s) < 23;
+      var lbl = PT.lang() === "en" ? (isInit ? "Initial (声母)" : "Final (韵母)") : (isInit ? "声母" : "韵母");
+      return { front: s, emoji: "", back: lbl };
     });
     if (p === "aiueo") return AIUEO.map(function (r) { return { front: r[0], emoji: "", back: r[1] + (r[2] ? " · " + r[2] : "") }; });
     return $("customText").value.slice(0, 4000).split(/\n/).map(function (line) { return line.trim(); }).filter(Boolean)

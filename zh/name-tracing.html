@@ -16,9 +16,9 @@
 <meta property="og:url" content="https://littlepaperprint.com/zh/name-tracing">
 <meta name="theme-color" content="#FAF7F0">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="stylesheet" href="../assets/style.css?v=20270102d">
+<link rel="stylesheet" href="../assets/style.css?v=20270102e">
 <!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-3VCE1RDM45"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-3VCE1RDM45');</script>
-<link rel="preload" as="style" href="../assets/style.css?v=20270102d">
+<link rel="preload" as="style" href="../assets/style.css?v=20270102e">
 <link rel="manifest" href="../manifest.webmanifest">
 <meta property="og:image" content="https://littlepaperprint.com/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -41,7 +41,7 @@
         <a href="english-lines.html" data-i18n="navEnglish">四线三格</a>
         <a href="japanese.html" data-i18n="navJapanese">日语练习</a>
         <a href="name-tracing.html" class="current" data-i18n="navNameTracing">姓名描红</a>
-        <a href="genkouyoushi.html" data-i18n="navGenkouyoushi">原稿用紙</a>
+        <a href="genkouyoushi.html" data-i18n="navGenkouyoushi">原稿纸</a>
       </div></div>
     <div class="nav-group">
       <button type="button" class="nav-group-label" aria-haspopup="true"><span data-i18n="grpCalendar">日历假日</span><i aria-hidden="true"></i></button>
@@ -59,7 +59,7 @@
       <div class="nav-panel">
         <a href="math.html" data-i18n="navMath">数学练习</a>
         <a href="habit-chart.html" data-i18n="navHabit">习惯打卡</a>
-        <a href="oshitaku.html" data-i18n="navOshitaku">お支度ボード</a>
+        <a href="oshitaku.html" data-i18n="navOshitaku">早晚流程卡</a>
         <a href="name-labels.html" data-i18n="navNameLabels">姓名贴</a>
         <a href="timetable.html" data-i18n="navTimetable">课程表</a>
         <a href="labels.html" data-i18n="navLabels">收纳标签</a>
@@ -84,11 +84,11 @@
 
 <div class="wrap"><main id="main" class="tool tool-split">
   <p class="crumb no-print"><a href="index.html">Little Paper Print</a><span aria-hidden="true">／</span><span data-i18n="grpWrite">写字练习</span></p>
-  <h1 class="no-print">名字描红生成器（姓名描红） <small style="color:var(--muted);font-size:15px">Name Tracing / 名前なぞり書き</small></h1>
+  <h1 class="no-print">名字描红生成器（姓名描红） <small style="color:var(--muted);font-size:15px">中文字帖・英文名四线格・日文名十字格</small></h1>
   <p class="lede no-print">输入孩子的名字，生成一整页姓名描红练习纸：英文名用四线三格、中文名用田字格、日语名用十字格。范字一行、浅色描红若干行、最后留空白行自己写——入园入学前练写自己的名字，三种语言一页搞定。</p>
 
   <section class="panel no-print" data-font-picker>
-    <div class="mode-toggle" role="group" aria-label="Name language">
+    <div class="mode-toggle" role="group" aria-label="姓名语言">
       <button type="button" data-mode="en" class="active" aria-pressed="true">英语</button>
       <button type="button" data-mode="zh" aria-pressed="false">中文姓名</button>
       <button type="button" data-mode="ja" aria-pressed="false">日语</button>
@@ -180,7 +180,7 @@
     <a href="https://testnihongo.com/" data-i18n="sisterSite">姊妹站 TestNihongo</a>
   </span>
 </div></footer>
-<script src="../assets/app.js?v=20270102d"></script>
+<script src="../assets/app.js?v=20270102e"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -364,10 +364,25 @@
   ["nameInput","reading","size","opacity","copies","blanks","paper","repeatAcross","showHead","lineColor","gridTheme","fadeOut","batchMode","classNames"].forEach(function (id) {
     $(id).addEventListener("input", render);
   });
-  document.addEventListener("pt-lang-change", function () { refreshLabels(); render(); });
+  var prevLang = null;
+  document.addEventListener("pt-lang-change", function (e) {
+    var lang = (e.detail && e.detail.lang) || PT.lang();
+    var prevMode = prevLang === "zh" || prevLang === "ja" ? prevLang : "en";
+    var nextMode = lang === "zh" || lang === "ja" ? lang : "en";
+    if (prevLang && !$("batchMode").checked && mode === prevMode &&
+        $("nameInput").value.trim() === DEFAULTS[mode] && nextMode !== mode) {
+      prevLang = lang;
+      setMode(nextMode);
+      return;
+    }
+    prevLang = lang;
+    refreshLabels();
+    render();
+  });
   $("printBtn").addEventListener("click", function () { PT.printSheet($("paper").value, "portrait"); });
   PT.onReady(function () {
     var l = PT.lang();
+    prevLang = l;
     var initialMode = l === "zh" || l === "ja" ? l : "en";
     if (PT.initShare) {
       PT.initShare("shareBtn", "shareStatus", function () {
