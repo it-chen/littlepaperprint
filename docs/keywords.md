@@ -264,3 +264,10 @@
 | zh | 搬家清单打印 / 搬家清单模板 / 在日搬家手续清单 | 33 项时间线+箱号反查表；在日华人差异化：解约通知、転出届/転入届、水电煤气、转园手续 |
 | ja | 引っ越し チェックリスト 無料 / 引っ越し やることリスト / 引っ越し 段ボール 番号 | 3–4 月引っ越し季+1 月中下旬预热；時期順 33 項目+箱番号リスト、labels 引っ越し段ボールと互链 |
 | en | free printable moving checklist / moving checklist printable / moving box inventory list | 英文成熟类目；timeline 33 items + box index 差异化，Letter 已标注 |
+
+## 打印设置指南模块（v2.9，2027-01-02 晚）
+| 语言 | 词 | 备注 |
+|---|---|---|
+| zh-CN | 打印尺寸不对怎么办 / 实际大小 100% 打印 / A4 Letter 打印区别 | 模块挂 name-tracing/timetable/checklist/habit-chart doc 区，不建独立页；等 GSC/留言出现打印设置类查询再评估独立页 |
+| ja | 印刷 サイズ 合わない 100% / 実際のサイズ 印刷 | 同上，ja 文案含背景グラフィック・ヘッダーフッター・両面とじ方向 |
+| en | printable worksheet wrong size / print at 100% actual size / A4 vs Letter printing | 同上，en 文案含 Background graphics / headers and footers / flip edge |

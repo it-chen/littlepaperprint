@@ -181,3 +181,8 @@
 - english-lines/tianzige/pinyin-tianzige/pinyin-lines 各加一节实用安排+1 条 FAQ（三语），修 tianzige/coloring 两处过时文案；108 页，?v=20270101b。见 docs/review-2027-01-01-evening.md。
 - 理由：ChatGPT+Gemini 共识 D>E，离 AdSense 变现门最近的是现有页质量而非新工具；证书/March 日历过审前不做，家庭周计划延后。
 - 下一步候选：E 入园入学季集群强化（季节文案+互链+首页季节格，不建聚合 hub）。KanjiVG/数学100/涂色/闪卡冻结不变。
+
+## v2.9 打印设置模块 + 姓名描红/课程表加厚（2027-01-02 晚 12小时循环）
+- 打印设置指南模块（三语，同一核心+每页专属开头）挂 name-tracing/timetable/checklist/habit-chart 四页 doc 区：A4/Letter 一致性、100% vs 适合页面、方向自动、背景图形、关页眉页脚、另存 PDF、双面翻转边、症状对照。不建独立指南页（等留言/GSC 出现打印设置类查询再建，防薄页）。
+- name-tracing 新增「入学前 4 周练名字安排」、timetable 新增「开学第一周和前一晚收书包」（三语）；english-lines/flashcards/name-tracing 三处「开发计划中」旧承诺改留言征集口径，词库删两条孤儿条目。108 页，?v=20270102d。见 docs/review-2027-01-02-evening.md。
+- 理由：ChatGPT+Gemini 共识 B 第一、D 暂缓；A 采 ChatGPT 克制版只做审计最薄的两张季节页。下一步候选：C 首页任务分流微调（等季节格数据）或 habit/japanese 选择性加厚；证书/March 日历/家庭周计划仍延后。KanjiVG/数学100/涂色/闪卡冻结不变。
