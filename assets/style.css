@@ -716,9 +716,22 @@ table.cal-mini-t td.other{background:#fafafa}
    absent (iOS/Android/Linux) fall back to Georgia / Kaiti / serif, all
    normal-ascender. Never add cursive/handwriting fonts to this stack;
    user-picked fonts via --practice-font are unaffected. */
+/* Vertical stretch calibration (v2.8.2, measured): natural font metrics
+   (x-height ~0.45-0.55em, ascender ~0.66-0.76em at font-size 0.62H) cannot
+   fill the middle cell AND reach the upper cell's upper half the way
+   textbook model letters do, so stretch glyphs like the textbook does.
+   scaleY(1.32) about the box bottom + translateY(.05em) to put the scaled
+   baseline back on line 3 (baseline sits ~0.17em above the box bottom at
+   line-height:1; (1.32-1)*0.17em = 0.054em). Measured (Liberation Serif,
+   H=row height): a/o/e/m top 0.385H (line2=0.333H), b/d/h/k/l 0.568H,
+   f 0.577H foot on baseline, t 0.462H, capitals 0.54H, p/g/q/y descender
+   0.17H below baseline (line4=0.333H), j three cells, i dot 0.54H,
+   tone marks a-macron 0.50H / u-umlaut+tone 0.66H (line1=0.667H).
+   Applies to print and to user-picked --practice-font alike. */
 .eline .txt{position:absolute;left:2mm;white-space:nowrap;line-height:1;
   font-family:var(--practice-font,"Comic Sans MS",Georgia,"Times New Roman","Kaiti SC","STKaiti","KaiTi",serif);
-  font-weight:var(--practice-weight,400);letter-spacing:.04em}
+  font-weight:var(--practice-weight,400);letter-spacing:.04em;
+  transform:translateY(.05em) scaleY(1.32);transform-origin:0 100%}
 /* japanese vertical */
 .jp-sheet.vertical{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:4mm}
 .jp-sheet.vertical .cell-row{flex-direction:column;margin-bottom:0}
